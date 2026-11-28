@@ -51,6 +51,11 @@
   ...LIGHT_MERGE.map(([name,ingredients])=>({name,type:/^(?:Bright Aura|Brilliant Aura|Loyal Spirit Orb|Spirit Orb)$/.test(name)?"Misc":"Weapon",source:LIGHT_SOURCE,sourceKind:"light-merge",reviewedOn:"2026-11-23",ingredients})),
   ...VOID_MERGES.map(row=>({...row,source:VOID_SOURCE,sourceKind:"void-highlord-shop",reviewedOn:"2026-11-23"}))
  ];
+ function accessNote(entry){
+  if(entry?.sourceKind==='forge-metal')return 'Complete Facing Vath to access Forge Metal. Verify quest completion in game.';
+  if(entry?.sourceKind==='final-merge')return 'Sin of the Abyss has base level 95. Confirm equip and shop requirements in game.';
+  return '';
+ }
  const indexed=new Map(reviewed.map(entry=>[normalize(entry.name),entry]));
  indexed.set("spirit orb (misc)",indexed.get("spirit orb"));
  indexed.set("void highlord (class)",indexed.get("void highlord"));
@@ -71,7 +76,7 @@
    complete:"final-merge",ingredients:entry.ingredients.map(row=>[...row]),
    methods:[{type:"Merge/Shop",title:entry.sourceKind==="forge-metal"?"Forge Metal — Geopetal, Dwarfhold Keep":entry.sourceKind==="light-merge"?"Light Merge — Artix, Necropolis":entry.sourceKind==="void-highlord-shop"?"Void Highlord Merge Shop — Tercessuinotlim":"Nulgath's Merge Shop (Ultra Nulgath)",
     url:entry.source,join:entry.sourceKind==="forge-metal"?"/join dwarfhold":entry.sourceKind==="light-merge"?"/join necropolis":entry.sourceKind==="void-highlord-shop"?"/join tercessuinotlim":"/join ultranulgath",
-    details:"These are the ingredients for this merge, not prerequisites of a later quest."}]
+    details:"These are the ingredients for this merge, not prerequisites of a later quest."+(accessNote(entry)?" "+accessNote(entry):""),accessNote:accessNote(entry)}]
   };
  }
  function stepMatches(step,item){
@@ -223,6 +228,6 @@
   return changed;
  }
 
- return Object.freeze({getGuidance,guidanceRecipe,guidanceAcquisition,guidanceFor,upgradeGuidance,sourceUrl,getVerified,getRecipe,getAcquisition,inspect,sync,isLegacySin,isLegacyForge,upgradeUntouchedLegacy,
+ return Object.freeze({getGuidance,guidanceRecipe,guidanceAcquisition,guidanceFor,upgradeGuidance,sourceUrl,getVerified,accessNote,getRecipe,getAcquisition,inspect,sync,isLegacySin,isLegacyForge,upgradeUntouchedLegacy,
   reviewedNames:Object.freeze(reviewed.map(entry=>entry.name))});
 });
