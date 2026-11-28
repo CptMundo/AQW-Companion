@@ -10,6 +10,10 @@ AQW Companion is a browser-based collection and planning tool with Home, Wishlis
 
 Players import their own Account Manager JSON exports or use the optional Chrome extension's user-initiated sync, then track inventory, Wishlist goals, farming materials, manually completed quests, Ultra strategies and Forge unlocks. The extension can capture public Character Page inventory/badges and official account progress using the browser's existing session. Public inventory is separate and incomplete; tracker checkmarks remain manual. Class Builds is available again with source-reviewed activity examples; recommendations remain under community review and are not definitive rankings. Account Statistics uses saved snapshots and does not fabricate game achievements or acquisition dates.
 
+## Information quality and release assurance
+
+Explore includes Boost Finder and Collections. Shared requirements and Smart Farming Route combine reviewed direct recipes and the current Verus DoomKnight stage. See [release assurance checkpoint](docs/RELEASE_ASSURANCE_015.md) for audited scope, sources and unresolved gates. A catalog row, passing test or local completion mark is not independent confirmation of an in-game fact. Report inaccurate information through Options → Report incorrect information; public GitHub issues must never contain private account exports or credentials.
+
 ## Current files
 
 - `index.html` — page shell, navigation and legacy inline application JavaScript (still intact).
@@ -57,7 +61,7 @@ The repository root is deployed to GitHub Pages on pushes to `main` by `.github/
 
 ## Recipe verification and Ultra boss cue modules (PR #85–86)
 
-- `js/recipe-integrity.js` and `css/recipe-coverage.css`: 37 individually reviewed merges (Sin of the Abyss, 14 Forge Metal recipes and 22 Light Merge entries), non-destructive legacy Checklist upgrades, and a compact update action only when known ingredients are stale.
+- `js/recipe-integrity.js` and `css/recipe-coverage.css`: 42 individually reviewed merge outputs (Sin of the Abyss, 14 Forge Metal recipes, 22 Light Merge entries and 5 Void Highlord Merge Shop entries), non-destructive legacy Checklist upgrades, and a compact update action only when known ingredients are stale.
 - `js/ultra-quote-actions.js` and `css/ultra-quote-actions.css`: reaction instructions to boss quotes, conditional on selected class and assigned role in Ultras.
 - `scripts/audit_recipe_catalog.cjs`: read-only structural scan across every public catalog item and acquisition entry. Its CI report is a **review queue**, not proof that thousands of game recipes are wrong or that they have been checked against live AQWWiki.
 - `docs/RECIPE_COVERAGE.md` and `docs/ULTRA_QUOTES_RECIPE_AUDIT.md`: limitations, sources, migration details and review workflow.
