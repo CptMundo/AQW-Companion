@@ -333,6 +333,17 @@ async function main(){
   assert.ok(await ownedGear.getByText('Percentages are individual',{exact:false}).isVisible());
   await page.setViewportSize({width:390,height:844});assert.ok(await ownedGear.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.setViewportSize({width:1360,height:1100});
   await go('projects','unlocks');await go('explore','boost-finder'); // restore actual demo snapshot provider
+  // Collections reuse the actual selected snapshot, local recipe and badge catalogs.
+  await go('explore','collections');
+  const collectionsView=page.locator('#collections-content');await collectionsView.locator('.collection-card').first().waitFor({state:'visible'});
+  const voidCollection=collectionsView.locator('details[data-collection="merge:https://aqwwiki.wikidot.com/void-highlord-merge-shop"]');
+  assert.ok(await voidCollection.getByText('0 / 5 reviewed outputs matched',{exact:true}).isVisible());
+  await voidCollection.locator('summary').click();assert.ok(await voidCollection.getByRole('button',{name:'Void Crystal A',exact:true}).isVisible());
+  assert.ok(await collectionsView.locator('[data-category="Epic Hero"]').isVisible());
+  assert.ok(await collectionsView.getByText('Recorded windows come from',{exact:false}).isVisible());
+  await page.setViewportSize({width:390,height:844});assert.ok(await collectionsView.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.setViewportSize({width:1360,height:1100});
+  await collectionsView.locator('[data-category="Epic Hero"]').getByRole('button',{name:'Open badge category ↗'}).click();
+  assert.equal(await page.locator('#badge-hunter-category').inputValue(),'Epic Hero');
   // Add a reviewed recipe whose existing catalog includes a quantified weekly reward.
   await page.evaluate(()=>{const k='aqw-companion-unlocks',all=JSON.parse(localStorage.getItem(k)||'[]');if(!all.some(p=>p.name==='Sin of the Abyss'))all.push({id:'next-routine-sin',name:'Sin of the Abyss',type:'Weapon',steps:[]});localStorage.setItem(k,JSON.stringify(all))});
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#dashboard').waitFor({state:'visible'});
