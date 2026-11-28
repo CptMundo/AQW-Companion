@@ -11,7 +11,7 @@ function checkedRows(rows,kind){
 }
 function describe(name,integrity){
  const entry=integrity.getVerified(name);
- if(entry)return {name:entry.name,source:entry.source,reviewedOn:entry.reviewedOn,kind:'merge',rows:checkedRows(entry.ingredients,'consume')};
+ if(entry)return {name:entry.name,source:entry.source,reviewedOn:entry.reviewedOn,kind:'merge',accessNote:integrity.accessNote?.(entry)||'',rows:checkedRows(entry.ingredients,'consume')};
  const guide=integrity.getGuidance(name);
  if(guide?.kind==='quest'&&guide.name==='Drakath the Eternal')return {name:guide.name,source:guide.source,kind:'quest',rows:[...checkedRows(guide.requirements.map(item=>[item,1]),'possess'),...checkedRows(guide.ingredients,'consume')]};
  return null;
@@ -128,7 +128,7 @@ function combine(routes,stock=null){
   if(!integrity)return pending;
   const route=describe(project.name,integrity);if(!route)return pending;
   const result=combine([route],stock),rows=[...result.rows,...result.possession];
-  const base={source:route.source,coverage:'Source-reviewed direct requirements',note:'Verify access, availability and other requirements in game.'};
+  const base={source:route.source,coverage:'Source-reviewed direct requirements',note:[route.accessNote,'Verify access, availability and other requirements in game.'].filter(Boolean).join(' ')};
   if(!rows.length)return pending;
   if(rows.some(r=>r.missing===null))return {...base,rank:2,state:'Stock unknown',detail:'Import a full inventory to check direct requirements.'};
   if(rows.some(r=>r.overlap||r.outputConflict))return {...base,rank:2,state:'Verify requirement order',detail:'A possession gate or goal output overlaps with consumed stock.'};
@@ -166,7 +166,7 @@ function recurringOpportunities(rows,tasks,{isRecurring=()=>false,isDone=()=>fal
   if(typeof t.wiki!=='string'||!/^https:\/\/aqwwiki\.wikidot\.com\/[a-z0-9-]+$/i.test(t.wiki))continue;
   const matches=new Map();
   for(const reward of t.rewards||[]){
-   const match=String(reward).match(/^(.+?)\s+×([1-9][0-9,]*)$/);
+   const match=String(reward).match(/^(.+?)\s+×([1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)$/);
    if(!match)continue;
    const k=key(match[1]),goals=needs.get(k);
    if(!goals||!Number.isSafeInteger(Number(match[2].replace(/,/g,''))))continue;
@@ -216,7 +216,7 @@ function farmingDestinations(combined,integrity){
   if(methods.length!==1||!integrity.sourceUrl(route.source))return null;
   const method=methods[0];
   if(method.url!==route.source||!/^\/join [a-z0-9-]+$/i.test(method.join||''))return null;
-  return {join:method.join.toLowerCase(),source:route.source,role:route.kind==='merge'?'Merge':'Quest turn-in',title:method.title};
+  return {join:method.join.toLowerCase(),source:route.source,role:route.kind==='merge'?'Merge':'Quest turn-in',title:method.title,...(method.accessNote?{accessNote:method.accessNote}:{})};
  }
  function add(dest,entry){
   if(!groups.has(dest.join))groups.set(dest.join,{join:dest.join,entries:[]});
@@ -258,7 +258,7 @@ function farmingRoutineRoutes(combined,tasks,options={}){
  for(const o of opportunities){
   const t=o.task,locations=new Map(),info=options.routeFor?.(t.id);
   const matchRows=o.matches.map(m=>{
-   const row=needed.get(key(m.reward.replace(/\s+×[1-9][0-9,]*$/,'')));
+   const row=needed.get(key(m.reward.replace(/\s+×(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)$/,'')));
    const cap=options.capFor?.(row.item);
    return {item:row.item,reward:m.reward,missing:row.missing,goals:row.goals.map(g=>g.name),cap:cap||null};
   });
