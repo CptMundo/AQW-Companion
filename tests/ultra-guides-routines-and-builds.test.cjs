@@ -573,7 +573,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(homeTile.includes('makeCopyJoin(route.join)'));
  assert.ok(homeTile.includes("joinBox.classList.toggle('has-multiple',joins.length>1)"));
  assert.ok(!homeTile.includes('home-quest-extra-joins'));
- assert.ok(html.includes('css/site.css?v=161'),'Invalidate previously cached stylesheet');
+ assert.ok(html.includes('css/site.css?v=162'),'Invalidate previously cached stylesheet');
  assert.ok(html.includes("grid.dataset.frequency=freq"));
  console.log('Home quest gallery: shared artwork, copyable joins, accessible reversible completion and conflict guard verified.');
 }
@@ -935,3 +935,17 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  const sameSlot=api.bestOwnedLoadout(rows.slice(0,2),inventory,true,'dragon');assert.equal(sameSlot.pieces.length,1);assert.equal(sameSlot.multiplier,1.75);
  const malformed=inventory.map(x=>({...x,ID:'same'}));assert.equal(api.bestOwnedLoadout(rows,malformed,true,'dragon').state,'no-match');
  console.log('Smart gear loadouts: same-type max, multiplicative distinct kinds, slot conflicts, dual item, unknown and tagged guard passed.');}
+
+{const api=require('../js/collections.js'),integrity=require('../js/recipe-integrity.js');
+ const inventory=[{Name:'Void Highlord',Type:'Class',ID:'1',Count:1,Bank:1},{Name:'Void Crystal A',Type:'Armor',ID:'2',Count:1,Bank:0},{Name:'Void Crystal B',Type:'Misc',ID:'3',Count:1,Bank:0},{Name:'Void Crystal B',Type:'Misc',ID:'4',Count:1,Bank:1}];
+ const groups=api.mergeGroups(integrity,inventory,true),voids=groups.find(g=>g.join==='/join tercessuinotlim');
+ assert.equal(voids.total,5);assert.equal(voids.owned,1);assert.equal(voids.ambiguous,1);
+ assert.equal(voids.rows.find(r=>r.name==='Void Crystal A').status,'not-in-snapshot');
+ assert.ok(api.mergeGroups(integrity,inventory,false).every(g=>g.owned===0&&g.rows.every(r=>r.status==='unknown')));
+ const catalog=[{id:'a',name:'One',category:'Epic',kind:'seasonal',window:{start:'2026-11-01',end:'2026-11-30'}},{id:'b',name:'Two',category:'Epic',kind:'event'},{id:'c',name:'Three',category:'Epic',kind:'quest'},{id:'p',name:'Placeholder',category:'Epic',placeholder:true},{id:'a',name:'Duplicate',category:'Epic'}];
+ const progress={available:true,observed:['a'],manual:{a:'owned',b:'owned',c:'tracked',p:'owned'}};
+ const badges=api.badgeGroups(catalog,progress);assert.equal(badges[0].total,3);assert.equal(badges[0].observed,1);assert.equal(badges[0].manual,1);assert.equal(badges[0].tracked,1);
+ assert.equal(api.badgeGroups(catalog,null)[0].unconfirmed,3);
+ const seasonal=api.seasonalBadges(catalog,progress,'2026-11-28');assert.equal(seasonal.length,2);assert.equal(seasonal[0].period,'Within recorded window — verify');assert.equal(seasonal[1].period,'No recorded dates');
+ assert.equal(api.seasonalBadges(catalog,progress,'2026-12-01')[0].period,'After recorded window');
+ console.log('Collections: partial merge coverage, typed stock, separate badge evidence, placeholders and dated windows passed.');}

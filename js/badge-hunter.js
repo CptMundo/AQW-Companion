@@ -524,5 +524,6 @@ $('badge-character-clear').addEventListener('click',e=>{if(e.isTrusted&&confirm(
 root.addEventListener('storage',e=>{if(e.key===CAPTURE_KEY)render()});
 function openFromHash(){if(location.hash==='#aqwc-badge-hunter')d.querySelector('[data-group="badges"]')?.click()}
 root.addEventListener('hashchange',openFromHash);
+api.collectionProgress=()=>{read();return {available:storageOK,observed:storageOK?[...(capture?.ids||[])]:[],manual:storageOK?{...manual}:{}}};
 api.render=render;read();renderAlert();openFromHash();
 })(typeof globalThis==='object'?globalThis:this);
