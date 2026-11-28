@@ -98,15 +98,42 @@ function combine(routes,stock=null){
 
  // Read-only recommendation for one goal. Stock coverage is not game eligibility,
  // time-to-complete, or simultaneous allocation across goals.
- function stockIndex(items){
-  const map=new Map();
+ // An ambiguous name is unknown, not zero or a sum of unrelated objects.
+ // Retain count-only legacy rows when no identity/category evidence exists.
+ const stockType=v=>{const t=String(v??'').trim().toLowerCase();return /^(weapon|sword|axe|bow|dagger|gauntlet|gun|handgun|mace|polearm|rifle|staff|wand|whip)$/.test(t)?'weapon':t};
+ const suffixType=v=>stockType(String(v??'').match(/\((class|sword|misc)\)\s*$/i)?.[1]);
+ const countValue=v=>typeof v==='number'||(typeof v==='string'&&/^\d+$/.test(v.trim()))?Number(v):NaN;
+ function stockIndex(items,typeFor=()=>null){
+  const map=new Map(),identities=new Map();
   for(const item of items||[]){
    const k=key(item?.Name);if(!k)continue;
-   const n=Number(item.Count),prior=map.has(k)?map.get(k):0;
-   const total=prior===null||item.Count===null||item.Count===''||!Number.isSafeInteger(n)||n<0?null:prior+n;
-   map.set(k,Number.isSafeInteger(total)&&total>=0?total:null);
+   const declared=stockType(item.Type),suffix=suffixType(item.Name),type=declared||suffix;
+   const id=item.ID==null?'':String(item.ID).trim();
+   const row={type,id,count:countValue(item.Count),bank:item.Bank==null||item.Bank===''?'':String(item.Bank),conflict:!!(declared&&suffix&&declared!==suffix)};
+   if(!map.has(k))map.set(k,[]);map.get(k).push(row);
+   if(id){if(!identities.has(id))identities.set(id,new Set());identities.get(id).add(k+'|'+type)}
   }
-  return name=>map.has(key(name))?map.get(key(name)):0;
+  return (name,expectedType)=>{
+   const rows=map.get(key(name));if(!rows)return 0;
+   const expected=stockType(expectedType??typeFor(name))||suffixType(name);
+   if(rows.some(r=>r.conflict))return null;
+   const legacy=rows.every(r=>!r.type&&!r.id);
+   let candidates=rows;
+   if(!legacy){
+    if(expected){
+     if(rows.some(r=>!r.type))return null;
+     candidates=rows.filter(r=>r.type===expected);
+     if(!candidates.length)return null;
+    }
+    if(new Set(candidates.map(r=>r.type)).size!==1||candidates.some(r=>!r.id||identities.get(r.id).size!==1)||new Set(candidates.map(r=>r.id)).size!==1)return null;
+    // The same definition may occur in bag and bank. Repeated rows in
+    // one or unknown location cannot establish additional stock.
+    if(candidates.length>1&&(candidates.some(r=>!['0','1'].includes(r.bank))||new Set(candidates.map(r=>r.bank)).size!==candidates.length))return null;
+   }
+   let total=0;
+   for(const r of candidates){if(!Number.isSafeInteger(r.count)||r.count<0)return null;total+=r.count;if(!Number.isSafeInteger(total))return null}
+   return total;
+  };
  }
  function recommend(project,{quest,integrity,stock=null}={}){
   const pending={rank:3,state:'Pending review',detail:'Review the acquisition requirements in Wishlist.',coverage:'No reviewed route available'};
