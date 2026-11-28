@@ -964,3 +964,30 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.deepEqual(api.recurringOpportunities(rows,[task('bad','Test Material ×1,,0'),task('bad2','Test Material ×1,00'),task('valid','Test Material ×1,000')],{isRecurring:()=>true}).map(r=>r.id),['valid']);
  assert.ok(html.includes('id="aqwc-report-issue"'));assert.ok(html.includes('Ownership unknown — import a full snapshot'));
  console.log('Release assurance: access gates, date link, explicit unknowns and reward syntax passed.');}
+
+ // B2: stock evidence must never manufacture quantity or hide ambiguity.
+ {const api=require('../js/merge-dependencies.js'),integrity=require('../js/recipe-integrity.js');
+ const row=(Name,Type,ID,Count,Bank=0)=>({Name,Type,ID,Count,Bank});
+ const input=[row('Spirit Orb','Misc','orb',10),row('Spirit Orb','Misc','orb',5,1),row('Spirit Orb','Pet','pet',99)];
+ const before=JSON.stringify(input),read=api.stockIndex(input,n=>integrity.getVerified(n)?.type);
+ assert.equal(read('Spirit Orb'),15);assert.equal(read('Spirit Orb (Misc)'),15);assert.equal(read('Spirit Orb','Pet'),99);assert.equal(JSON.stringify(input),before);
+ assert.equal(api.stockIndex(input)('Spirit Orb'),null);
+ assert.equal(api.stockIndex([row('Spirit Orb','Pet','pet',99)],()=> 'Misc')('Spirit Orb'),null);
+ assert.equal(api.stockIndex([row('Spirit Orb','Misc','1',10),row('Spirit Orb','Misc','2',10)])('Spirit Orb'),null);
+ assert.equal(api.stockIndex([row('Spirit Orb','Misc','1',10),row('Spirit Orb','Misc','1',10)])('Spirit Orb'),null);
+ assert.equal(api.stockIndex([row('Spirit Orb','Misc','1',10),row('Other','Pet','1',1)])('Spirit Orb'),null);
+ assert.equal(api.stockIndex([row('Spirit Orb (Misc)','Pet','1',10)])('Spirit Orb'),null);
+ assert.equal(api.stockIndex([row('Spirit Orb','Misc','',10)])('Spirit Orb'),null);
+ for(const count of [null,'',' ',true,'1e2','0x10',-1,1.5,undefined])assert.equal(api.stockIndex([row('Spirit Orb','Misc','1',count)])('Spirit Orb'),null);
+ assert.equal(api.stockIndex([row('Spirit Orb','Misc','1',0)])('Spirit Orb'),0);
+ assert.equal(api.stockIndex([row('Spirit Orb','Misc','1','5')])('Spirit Orb'),5);
+ assert.equal(api.stockIndex([row('Spirit Orb','Misc','1',Number.MAX_SAFE_INTEGER),row('Spirit Orb','Misc','1',1,1)])('Spirit Orb'),null);
+ assert.equal(api.stockIndex([{Name:'Legacy',Count:1},{Name:'Legacy',Count:2}])('Legacy'),3);
+ assert.equal(api.stockIndex([])('Spirit Orb'),0);
+ const first=api.stockIndex([row('Void Highlord','Class','vhl',1)]),second=api.stockIndex([]);
+ assert.equal(first('Void Highlord','Class'),1);assert.equal(second('Void Highlord','Class'),0);
+ const route=api.describe('Blade of Destiny',integrity);
+ const combined=api.combine([route],api.stockIndex([row('Spirit Orb','Pet','p',999)],n=>integrity.getVerified(n)?.type));
+ assert.equal(combined.rows.find(x=>x.item==='Spirit Orb').missing,null);
+ assert.equal(api.recommend({name:'Blade of Destiny'},{integrity,stock:api.stockIndex([row('Spirit Orb','Pet','p',999)],n=>integrity.getVerified(n)?.type)}).state,'Stock unknown');
+ console.log('B2: typed stock, duplicate identities, invalid counts, legacy and snapshot isolation passed.');}
