@@ -263,14 +263,18 @@ function questCards(panel,content,title){
    .aqwc-story-pilot .aqwc-story-reward small{font-size:11px;color:var(--story-accent)}
    .aqwc-quest-top.aqwc-story-pilot .aqwc-story-dialogue{order:3;width:100%;box-sizing:border-box;margin:14px 0 0;padding:10px 12px;border:1px solid var(--story-line);border-radius:7px;background:var(--story-panel)}
    .aqwc-story-pilot .aqwc-story-dialogue summary{cursor:pointer;font-weight:600}
-   .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art{display:flex;flex-wrap:wrap;align-items:start;gap:8px;width:100%;margin:4px 0 0}
-   .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art .aqwc-quest-target{display:flex;flex:0 1 auto;flex-direction:row;align-items:center;gap:8px;min-width:0;max-width:100%;padding:4px;background:transparent!important;border:0!important}
-   .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art .aqwc-quest-target img{width:72px;height:72px;max-width:100%;object-fit:contain}
+   .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-with-art{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:12px}
+   .aqwc-story-pilot .aqwc-story-objective-text{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+   .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art{display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;gap:6px;width:auto;max-width:42%;margin:0}
+   .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art:not(:has(.aqwc-quest-target:not([hidden]):not([data-no-image="true"]))){display:none!important}
+   .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art .aqwc-quest-target{display:flex;flex:0 1 auto;flex-direction:row;align-items:center;gap:0;min-width:0;max-width:100%;padding:0;background:transparent!important;border:0!important}
+   .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art .aqwc-quest-target>a{display:none}
+   .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art .aqwc-quest-target img{width:80px;height:80px;max-width:100%;object-fit:contain;border-radius:5px}
    .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art .aqwc-quest-target[data-no-image="true"]{display:none!important}
    .aqwc-quest-top.aqwc-story-pilot .aqwc-story-objective-art .aqwc-quest-target[hidden]{display:none!important}
    .aqwc-story-pilot .aqwc-story-navigation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:12px 20px 16px;border-top:1px solid var(--story-line)}
-   .aqwc-story-pilot .aqwc-story-navigation button{border:1px solid var(--story-line);border-radius:7px;padding:8px 12px;background:var(--story-panel);color:var(--story-text);cursor:pointer;text-align:left;font-size:12px;overflow-wrap:anywhere}
-   .aqwc-story-pilot .aqwc-story-navigation button:last-child{text-align:right;border-color:var(--story-accent)}
+   .aqwc-story-pilot .aqwc-story-navigation button{border:1px solid var(--story-line);border-radius:7px;padding:8px 12px;background:var(--story-panel);color:var(--story-text);cursor:pointer;text-align:left;font-size:12px;overflow-wrap:anywhere;width:fit-content!important;min-width:0;max-width:100%;justify-self:start}
+   .aqwc-story-pilot .aqwc-story-navigation button:last-child{text-align:right;border-color:var(--story-accent);justify-self:end}
    .aqwc-story-pilot .aqwc-story-navigation button:disabled{opacity:.45;cursor:default}
    .aqwc-story-pilot .aqwc-story-navigation small{font-size:11px;text-align:center;opacity:.8}
    @media(max-width:800px){.aqwc-story-pilot .aqwc-story-layout{grid-template-columns:minmax(0,1fr)}.aqwc-story-pilot .aqwc-quest-cards{max-height:230px}.aqwc-quest-top.aqwc-story-pilot .aqwc-quest-body{padding:12px}.aqwc-story-pilot .aqwc-story-navigation{padding:10px;grid-template-columns:1fr 1fr}.aqwc-story-pilot .aqwc-story-navigation small{grid-column:1/-1;grid-row:1}.aqwc-story-pilot .aqwc-story-meta>div{grid-template-columns:minmax(70px,90px) minmax(0,1fr)}}
@@ -338,7 +342,7 @@ function questCards(panel,content,title){
      const hit=stock.get(x.linked?.name);if(hit&&['owned','not-found'].includes(hit.state)){const badge=document.createElement('small');badge.textContent='Stock '+(hit.state==='owned'?hit.total:0);row.append(badge)}
      for(const instruction of x.instructions){const help=document.createElement('div');help.className='aqwc-quest-drops';help.textContent=instruction;row.append(help)}
      if(x.drops.length){const list=document.createElement('div');list.className='aqwc-quest-drops';list.append(document.createTextNode('Dropped by: '));for(const d of x.drops){const a=document.createElement('a');a.href=origin+'/'+d.slug;a.textContent=d.name;list.append(a)}row.append(list)}
-     if(pilot&&g.role==='requirement'&&x.drops.length){const art=document.createElement('div');art.className='aqwc-story-objective-art';for(const d of x.drops){const tile=targetTiles.get(d.slug);if(tile){art.append(tile);targetTiles.delete(d.slug)}}if(art.children.length)row.append(art)}
+     if(pilot&&g.role==='requirement'&&x.drops.length){const art=document.createElement('div');art.className='aqwc-story-objective-art';for(const d of x.drops){const tile=targetTiles.get(d.slug);if(tile){art.append(tile);targetTiles.delete(d.slug)}}if(art.children.length){const detailText=document.createElement('div');detailText.className='aqwc-story-objective-text';detailText.append(...row.childNodes);row.classList.add('aqwc-story-objective-with-art');row.append(art,detailText)}}
      (reward&&rewardStrip?rewardStrip:section).append(row)
     }
     (g.role==='requirement'?main:aside).append(section)
