@@ -332,6 +332,12 @@ async function main(){
   assert.ok(await page.locator('.bf-results').getByRole('link',{name:'Cape of Awe',exact:true}).isVisible());
   assert.ok(await ownedGear.getByText('Percentages are individual',{exact:false}).isVisible());
   await page.setViewportSize({width:390,height:844});assert.ok(await ownedGear.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.setViewportSize({width:1360,height:1100});
+  // Changing the active provider must not reuse a preceding draw's ownership.
+  await page.evaluate(()=>window.AQWCBoostFinder.render(()=>({loaded:true,tracked:[],items:[]}),null));
+  assert.ok(await gearLoadout.getByText('No unambiguous owned candidates',{exact:false}).isVisible());
+  assert.equal(await ownedGear.locator('.bf-gear-candidate').count(),0);
+  await page.evaluate(()=>window.AQWCBoostFinder.render(()=>({loaded:false,tracked:[],items:[]}),null));
+  assert.ok(await ownedGear.getByText('Import a full Inventory & Bank snapshot',{exact:false}).isVisible());
   await go('projects','unlocks');await go('explore','boost-finder'); // restore actual demo snapshot provider
   // Collections reuse the actual selected snapshot, local recipe and badge catalogs.
   await go('explore','collections');
@@ -342,6 +348,17 @@ async function main(){
   assert.ok(await collectionsView.locator('[data-category="Epic Hero"]').isVisible());
   assert.ok(await collectionsView.getByText('Recorded windows come from',{exact:false}).isVisible());
   await page.setViewportSize({width:390,height:844});assert.ok(await collectionsView.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.setViewportSize({width:1360,height:1100});
+  for(const theme of ['companion','dark','light','cas','stars']){
+   await page.locator('#aqwc-site-theme').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))},theme);
+   await page.waitForFunction(v=>document.documentElement.dataset.aqwcBackground===v,theme);
+   for(const width of [390,1360]){
+    await page.setViewportSize({width,height:900});
+    await go('explore','collections');assert.ok(await collectionsView.evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Collections '+theme+' '+width);
+    await go('explore','boost-finder');assert.ok(await ownedGear.evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Gear '+theme+' '+width);
+   }
+  }
+  await page.locator('#aqwc-site-theme').evaluate(e=>{e.value='companion';e.dispatchEvent(new Event('change',{bubbles:true}))});
+  await page.setViewportSize({width:1360,height:1100});await go('explore','collections');
   await collectionsView.locator('[data-category="Epic Hero"]').getByRole('button',{name:'Open badge category ↗'}).click();
   assert.equal(await page.locator('#badge-hunter-category').inputValue(),'Epic Hero');
   // Add a reviewed recipe whose existing catalog includes a quantified weekly reward.
@@ -397,7 +414,18 @@ async function main(){
   await fresh.reload({waitUntil:'domcontentloaded'});await fresh.locator('#dashboard').waitFor({state:'visible'});
   const roundTrip=await fresh.evaluate(()=>Object.fromEntries(Object.entries(window.AQWCPortableProgress.keys).map(([field,key])=>[field,field==='theme'?localStorage.getItem(key):JSON.parse(localStorage.getItem(key))])));
   assert.deepEqual(roundTrip,expectedProgress);assert.equal(await fresh.evaluate(()=>localStorage.getItem('fixture-private-consent')),'keep');assert.equal(await fresh.locator('#historylist .historyitem').count(),2);
-  console.log('PORTABLE_BACKUP_ROUNDTRIP: download, cancel, confirmed restore, reload and seven progress sections passed');
+  // Cancel a conflicting backup in a populated profile, not just an empty one.
+  const localBefore=await fresh.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+  const conflict=structuredClone(portableBackup);conflict.progressV1.theme='light';conflict.progressV1.forge=[];conflict.unlocks=[];
+  const secondCancel=fresh.waitForEvent('dialog').then(d=>d.dismiss());
+  await fresh.locator('#file').setInputFiles({name:'Conflicting.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(conflict))});await secondCancel;
+  await fresh.waitForFunction(()=>document.querySelector('#alert')?.textContent.includes('cancelled'));
+  await fresh.reload({waitUntil:'domcontentloaded'});await fresh.locator('#dashboard').waitFor({state:'visible'});
+  const afterCancel=await fresh.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(localBefore));
+  for(const key of Object.values(await fresh.evaluate(()=>window.AQWCPortableProgress.keys)))assert.equal(afterCancel[key],localBefore[key],key+' changed on cancel');
+  assert.equal(await fresh.locator('#historylist .historyitem').count(),2);
+  assert.equal(await fresh.evaluate(()=>localStorage.getItem('aqw-companion-unlocks')),localBefore['aqw-companion-unlocks']);
+  console.log('PORTABLE_BACKUP_ROUNDTRIP: download, cancel (empty and populated), confirmed restore, reload and seven progress sections passed');
   await restored.close();await context.close();
   // The production Wiki assistant is loaded against an explicit fictional Wiki fixture.
   const wc=await browser.newContext({viewport:{width:1300,height:1050}});const wiki=await wc.newPage();await wiki.route('**/*',r=>r.request().isNavigationRequest()?r.fulfill({contentType:'text/html',body:'<!doctype html><html><body></body></html>'}):r.abort());
