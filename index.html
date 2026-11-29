@@ -21,7 +21,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=186">
+<link rel="stylesheet" href="css/planner-routines.css?v=187">
 <link rel="stylesheet" href="css/recipe-coverage.css">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=139">
@@ -7644,6 +7644,21 @@ function plannerObjectiveHeading(t,pinned,multiple,done,conflict,label,requireme
  };
  row.append(button,heading);return row;
 }
+function plannerJoinKey(join){return typeof join==='string'&&/^\/join [a-z0-9_-]+$/i.test(join.trim())?join.trim().toLowerCase():''}
+function plannerFrontRoutes(t,info){
+ const routes=new Map();
+ const add=(join,label)=>{const key=plannerJoinKey(join);if(key&&!routes.has(key))routes.set(key,{join:join.trim(),label})};
+ const accept=t.acceptJoin||(!t.farmJoin?t.join:'');
+ const farm=t.farmJoin||(t.acceptJoin&&plannerJoinKey(t.join)!==plannerJoinKey(t.acceptJoin)?t.join:'');
+ const maps=new Map();
+ const remember=join=>{const key=plannerJoinKey(join);if(key&&!maps.has(key))maps.set(key,join)};
+ if(info?.targets?.length){for(const target of info.targets)remember(target[2])}
+ else for(const target of t.targets||[])for(const join of String(target).match(/\/join [a-z0-9_-]+\b/gi)||[])remember(join);
+ add(accept,t.kind==='activity'?'Location':String(t.id||'').startsWith('user-')?'Location':'Quest NPC');
+ add(farm,'Farm / boss');
+ if(routes.size<2&&maps.size===1)add([...maps.values()][0],'Farm / boss');
+ return routes;
+}
 function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t);
  const card=node('article',undefined,'task-card planner-quest-card'+(done?' done':''));card.dataset.questId=t.id;
  const category=plannerCategory(t),art=plannerArt(t);
@@ -7658,30 +7673,37 @@ function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t);
  header.append(name);card.append(header);
  const reward=plannerRewardParts(t);
  const preview=node('div',reward.main||'','planner-reward-preview');preview.title=reward.all.join(' · ');card.append(preview);
- const info=taskRoutes[t.id],details=node('details',undefined,'task-route planner-quest-details');details.append(node('summary',t.kind==='activity'?'Activity details':'Quest details'));
+ const info=taskRoutes[t.id],frontRoutes=plannerFrontRoutes(t,info),front=node('div',undefined,'planner-front-joins');
+ for(const route of frontRoutes.values()){
+  const cell=node('div',undefined,'planner-front-route'),button=makeCopyJoin(route.join);
+  button.title='Copy '+route.join+' · '+route.label;button.setAttribute('aria-label',button.title);
+  const command=button.querySelector?.('.ultra-copy-command');if(command&&frontRoutes.size>1)command.textContent=route.join.slice(6);
+  cell.append(node('small',route.label,'planner-front-label'),button);front.append(cell);
+ }
+ if(!frontRoutes.size)front.append(node('small','See objectives for maps','muted tiny planner-front-empty'));
+ card.append(front);
+ const details=node('details',undefined,'task-route planner-quest-details');details.append(node('summary',t.kind==='activity'?'Activity details':'Quest details'));
  if(reward.all.length){const rewards=node('div',undefined,'planner-quest-rewards');rewards.append(node('small','Rewards','planner-quest-label'));for(const x of reward.all)rewards.append(node('div',x,'planner-reward-item'));details.append(rewards)}
  if(pinned&&Array.isArray(t.sourceProjects)&&t.sourceProjects.length)details.append(node('small','🎯 '+t.sourceProjects.join(' · '),'task-project'));
  if(t.note)details.append(node('small',t.note,'task-unverified'));
  const unresolvedTargets=[];
- const routes=node('div',undefined,'planner-quest-routes');
- const route=(label,join)=>{const row=node('div',undefined,'planner-quest-route');row.append(node('small',label,'planner-quest-label'),makeCopyJoin(join));routes.append(row)};
- const accept=t.acceptJoin||(!t.farmJoin?t.join:'');
- if(accept)route(t.kind==='activity'?'Activity location':String(t.id||'').startsWith('user-')?'Location':'Accept quest',accept);
- const farm=t.farmJoin||(t.acceptJoin&&t.join!==t.acceptJoin?t.join:'');
- if(farm&&!(info?.targets||[]).some(x=>x[2]===farm))route('Farm / boss',farm);
- if(routes.children.length)details.append(routes);
+ const appendTargetJoin=(root,join,multiple)=>{
+  const route=frontRoutes.get(plannerJoinKey(join));
+  if(!route)root.append(makeCopyJoin(join));
+  else if(multiple)root.append(node('small',route.label+' map above','task-location'));
+ };
  if(!pinned){const tags=node('div',undefined,'planner-tags');for(const tag of taskCategories(t))tags.append(node('span',tag,'pill'));details.append(tags)}
  if(info?.npc||t.npc||t.location)details.append(node('div',info?.npc?info.npc.replace(/\s*·\s*\/join\s+[a-z0-9-]+/gi,''):[t.npc,t.location].filter(Boolean).join(' · '),'task-location'));
  if(info?.targets?.length){
-  for(const target of info.targets){const line=node('div',undefined,'task-target');line.append(plannerObjectiveHeading(t,pinned,info.targets.length>1,done,conflict,target[0],target[1]),node('small',target[1]));if(target[2])line.append(makeCopyJoin(target[2]));else line.append(node('small','Map not yet verified','task-unverified'));details.append(line)}
+  for(const target of info.targets){const line=node('div',undefined,'task-target');line.append(plannerObjectiveHeading(t,pinned,info.targets.length>1,done,conflict,target[0],target[1]),node('small',target[1]));if(target[2])appendTargetJoin(line,target[2],info.targets.length>1);else line.append(node('small','Map not yet verified','task-unverified'));details.append(line)}
  }else if(t.targets?.length){
-  for(const target of [...new Set(t.targets)]){const line=node('div',undefined,'task-target');line.append(plannerObjectiveHeading(t,pinned,new Set(t.targets).size>1,done,conflict,target,''));const maps=[...new Set(String(target).match(/\/join [a-z0-9-]+\b/gi)||[])];for(const map of maps)line.append(makeCopyJoin(map));if(!maps.length&&t.kind!=='activity'){const hint=node('div',undefined,'planner-objective-hints');line.append(hint);unresolvedTargets.push([target,hint])}details.append(line)}
+  for(const target of [...new Set(t.targets)]){const line=node('div',undefined,'task-target');line.append(plannerObjectiveHeading(t,pinned,new Set(t.targets).size>1,done,conflict,target,''));const maps=[...new Set(String(target).match(/\/join [a-z0-9-]+\b/gi)||[])];for(const map of maps)appendTargetJoin(line,map,new Set(t.targets).size>1||maps.length>1);if(!maps.length&&t.kind!=='activity'){const hint=node('div',undefined,'planner-objective-hints');line.append(hint);unresolvedTargets.push([target,hint])}details.append(line)}
  }else details.append(node('small','Open the quest in-game to confirm its current objectives.','task-unverified'));
  const refreshHints=()=>{
   for(const [target,root] of unresolvedTargets){
    const hints=plannerObjectiveMapHints(target,typeof communityLocationFor==='function'?communityLocationFor:null);
    if(typeof root.replaceChildren==='function')root.replaceChildren();else root.children.length=0;
-   if(hints.length){root.append(node('small','Possible maps · community index; verify the quest drop in game','task-unverified'));for(const h of hints){const row=node('div',undefined,'planner-quest-route');row.append(node('small',h.monster,'planner-quest-label'),makeCopyJoin(h.join));root.append(row)}}
+   if(hints.length){root.append(node('small','Possible maps · community index; verify the quest drop in game','task-unverified'));for(const h of hints){const row=node('div',undefined,'planner-quest-route');row.append(node('small',h.monster,'planner-quest-label'));appendTargetJoin(row,h.join,true);root.append(row)}}
    else root.append(node('small','Objective location not yet verified','task-unverified'));
   }
  };
@@ -7691,14 +7713,13 @@ function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t);
  card.append(details);
  if(conflict){const summary=details.querySelector?.('summary')||details.children[0];summary.textContent=(t.kind==='activity'?'Activity':'Quest')+' details · Alt. done';summary.title='Alternative already completed: '+conflict.name;details.append(node('small','Alternative already completed: '+conflict.name,'task-unverified'))}
  const actions=node('div',undefined,'planner-quest-actions');
- const mainJoin=t.acceptJoin||(!t.farmJoin?t.join:'');if(mainJoin){const join=makeCopyJoin(mainJoin);join.title='Copy '+mainJoin+(t.acceptJoin&&t.acceptJoin!==t.join?' · Accept quest':'');actions.append(join)}
  if(pinned){const action=node('button',done?'×':'✓','smallbutton planner-complete-action'+(done?' is-complete':''));
  action.type='button';action.disabled=!!conflict;action.title=conflict?'Alternative already completed':done?'Undo completion':'Mark complete';
  action.setAttribute('aria-label',(done?'Undo completion of ':'Complete ')+t.name);action.setAttribute('aria-pressed',String(done));
  action.onclick=()=>{if(done&&$('plannerstatus').value==='completed')$('plannerstatus').value='all';toggleTask(t,!done)};
  actions.append(action)}
- const button=node('button',undefined,'smallbutton planner-pin-action '+(pinned?'is-pinned':'is-unpinned'));
- button.type='button';button.title=pinned?'Unpin '+t.name:'Pin '+t.name;button.setAttribute('aria-label',button.title);
+ const button=node('button',pinned?undefined:'✓ Add quest','smallbutton planner-pin-action '+(pinned?'is-pinned':'is-unpinned'));
+ button.type='button';button.title=pinned?'Unpin '+t.name:'Add quest: '+t.name;button.setAttribute('aria-label',button.title);
  button.onclick=()=>pinned?unpinTask(t):pinTask(t);actions.append(button);card.append(actions);
  return card
 }
