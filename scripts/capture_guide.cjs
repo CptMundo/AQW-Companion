@@ -102,7 +102,7 @@ async function main(){
    }
   };
   await go('ultras','ultras');
-  const detail=page.locator('#ultradetail'),builder=detail.locator('.guide-v2-builder'),strategyPick=detail.locator('[aria-label="Team strategy"]'),party=detail.locator('.guide-v2-party'),best=detail.locator('.ultra-best-group'),browse=detail.locator('.ultra-class-browser'),exact=detail.getByRole('combobox',{name:'Exact documented team'});
+  const detail=page.locator('#ultradetail'),builder=detail.locator('.guide-v2-builder'),strategyPick=detail.getByRole('combobox',{name:'Strategy & Team',exact:true}),party=detail.locator('.guide-v2-party'),best=detail.locator('.ultra-best-group'),browse=detail.locator('.ultra-class-browser');
   const selected=()=>builder.getAttribute('data-selected-class');
   const displayedTeam=()=>party.locator('.ultra-team-chip').evaluateAll(es=>es.map(e=>e.dataset.cls));
   const sourceHtml=fs.readFileSync(path.join(root,'index.html'),'utf8'),sourceStart=sourceHtml.indexOf('const approvedUltraGuides='),sourceEnd=sourceHtml.indexOf('const approvedOtherBossGuides=',sourceStart),extraStart=sourceHtml.indexOf('const ultraExtraLineups='),extraEnd=sourceHtml.indexOf('function sourceOtherGuide(',extraStart);
@@ -113,8 +113,8 @@ async function main(){
   const chooseTeam=async(id,cls)=>{
    const target=(await sourceLineups()).find(v=>v.id===id);assert.ok(target&&target.names.includes(cls),id+' '+cls);
    await pickClass(cls);
-   if(await strategyPick.inputValue()!==target.family)await strategyPick.selectOption(target.family);
-   if(await party.getAttribute('data-variant-id')!==id){assert.ok(await exact.isVisible());await exact.selectOption(id)}
+   if(await strategyPick.inputValue()!==id){assert.ok(await strategyPick.isVisible());await strategyPick.selectOption(id)}
+   assert.equal(await strategyPick.inputValue(),id);assert.equal(await detail.locator('.ultra-strategy-panel select').count(),1);assert.equal(await detail.getByRole('combobox',{name:'Exact documented team'}).count(),0);
    assert.equal(await party.getAttribute('data-variant-id'),id);assert.equal(await selected(),cls);assert.deepEqual(await displayedTeam(),target.slots);assert.equal(await detail.locator('.guide-v2-party').count(),1);
   };
   await page.locator('#ultracards button').filter({hasText:'God of the Depths'}).click();
@@ -147,7 +147,7 @@ async function main(){
   await detail.getByRole('button',{name:'Combat mode',exact:true}).click();assert.ok(await builder.isHidden());assert.ok(await detail.locator('.ultra-personal-loadout').isHidden());assert.ok(await detail.locator('.ultra-critical-section').getByText('USE VIGIL',{exact:true}).isVisible());await detail.getByRole('button',{name:'Exit combat mode',exact:true}).click();assert.ok(await builder.isVisible());
   await page.locator('#ultracards button').filter({hasText:'Ultra Avatar Tyndarius'}).click();
   assert.equal(await builder.getAttribute('data-best-group-only'),'true');assert.deepEqual(await displayedTeam(),workbook.tyndarius.team);assert.equal(await party.getAttribute('data-variant-id'),'best-group-reference');assert.ok(await detail.locator('.ultra-personal-loadout').isHidden());assert.match(await detail.locator('.ultra-critical-section').innerText(),/no complete matching rotation/);
-  await chooseTeam('hub-cav','ArchPaladin');assert.equal(await builder.getAttribute('data-best-group-only'),'false');assert.equal(await exact.locator('option').count(),4);await exact.selectOption('hub-dot');assert.equal(await party.getAttribute('data-variant-id'),'hub-dot');assert.equal(await selected(),'ArchPaladin');
+  await chooseTeam('hub-cav','ArchPaladin');assert.equal(await builder.getAttribute('data-best-group-only'),'false');assert.equal(await strategyPick.locator('optgroup').filter({has:strategyPick.locator('option[value="hub-cav"]')}).locator('option').count(),4);await strategyPick.selectOption('hub-dot');assert.equal(await party.getAttribute('data-variant-id'),'hub-dot');assert.equal(await selected(),'ArchPaladin');
   assert.match(await detail.locator('.ultra-fight-during').innerText(),/ArchPaladin/);
   await chooseTeam('nand-ssot','ArchPaladin');assert.match(await party.innerText(),/ShadowStalker of Time/);
   const colleagueSlot=party.locator('.ultra-team-chip:not(.is-you) .guide-v2-slot-select');assert.ok(await colleagueSlot.isVisible());const previousClass=await selected();await colleagueSlot.selectOption('hub-cav');assert.equal(await selected(),previousClass);assert.equal(await party.getAttribute('data-variant-id'),'hub-cav');
@@ -164,7 +164,8 @@ async function main(){
   for(let i=0;i<totalUltra;i++){
    await allUltraCards.nth(i).click();const bossId=await party.getAttribute('data-boss');
    await best.locator('.ultra-return-best').evaluate(e=>e.click());assert.deepEqual((await displayedTeam()).slice().sort(),workbook[bossId].team.slice().sort());
-   for(const v of await sourceLineups()){
+   const variants=await sourceLineups();const optionIds=await strategyPick.locator('option').evaluateAll(es=>es.map(e=>e.value).filter(v=>v!=='best-group-reference'));assert.deepEqual(optionIds.slice().sort(),variants.map(v=>v.id).sort());assert.equal(new Set(optionIds).size,variants.length);
+   for(const v of variants){
     await chooseTeam(v.id,v.names[0]);variantsChecked++;
     assert.ok(await detail.locator('.ultra-personal-loadout').isVisible());assert.ok(await detail.locator('.ultra-critical-card').count()>0);
     await assertGuideWidth('#ultradetail','Ultra desktop '+i+' '+v.id);
