@@ -574,3 +574,11 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 #ultradetail .ultra-critical-section .ultra-role-selected{display:none}
 #ultradetail.ultra-combat-mode .ultra-class-guide:not(:has(.guide-v2-timing-table)){display:none!important}
 @media(max-width:600px){#ultradetail .ultra-best-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#ultradetail .ultra-active-team{min-width:0}
+#ultradetail .ultra-team-and-gear{grid-template-columns:minmax(0,1fr)}
+#ultradetail .ultra-team-and-gear>.ultra-personal-loadout{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
+#ultradetail .ultra-team-and-gear .ultra-personal-gear-grid:not(.ultra-personal-consumables){grid-template-columns:repeat(4,minmax(0,1fr))}
+#ultradetail .ultra-team-and-gear .ultra-personal-consumables{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ultradetail .ultra-team-chip{cursor:pointer}
+@media(max-width:600px){#ultradetail .ultra-team-and-gear .ultra-personal-gear-grid:not(.ultra-personal-consumables){grid-template-columns:repeat(2,minmax(0,1fr))}#ultradetail .ultra-team-and-gear .ultra-personal-consumables{grid-template-columns:minmax(0,1fr)}}
