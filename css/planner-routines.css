@@ -187,3 +187,11 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
 :is(#planner,#planner-discover) .planner-quest-card .planner-quest-actions{height:27px;min-height:27px;flex:0 0 27px}
 :is(#planner,#planner-discover) .planner-quest-card .planner-quest-actions .ultra-copy-join{height:27px;max-height:27px;box-sizing:border-box;overflow:hidden}
 :is(#planner,#planner-discover) .planner-quest-card .planner-quest-actions .ultra-copy-command{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* Per-objective marks keep quest details compact and distinguish incomplete from complete. */
+.planner-quest-card .planner-objective-heading{display:flex;align-items:center;gap:6px;min-width:0;width:100%}
+.planner-quest-card .planner-objective-heading strong{min-width:0;overflow-wrap:anywhere}
+.planner-quest-card .planner-objective-check{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;min-width:24px;height:24px;padding:0!important;border-radius:5px;border:1px solid #52728a;background:#162c3d;color:#b7cbd7;font-size:15px;font-weight:800;cursor:pointer}
+.planner-quest-card .planner-objective-check[aria-pressed="true"]{border-color:#488b70;background:#245a46;color:#c2f5db}
+.planner-quest-card .planner-objective-check:focus-visible{outline:2px solid #8edcff;outline-offset:2px}
+.planner-quest-card .planner-objective-check:disabled{cursor:default;opacity:.8}
