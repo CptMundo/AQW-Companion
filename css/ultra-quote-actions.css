@@ -849,3 +849,5 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 .workbook-fight-view .workbook-skill-footer[hidden]{display:none!important}
 .workbook-fight-view .workbook-skill-footer summary{font-weight:700;cursor:pointer}
 .workbook-fight-view .workbook-skill-footer .workbook-insight-skill{min-width:0}
+
+#ultradetail.ultra-combat-mode .workbook-skill-footer{display:none!important}
