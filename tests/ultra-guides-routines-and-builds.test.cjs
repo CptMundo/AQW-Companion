@@ -1170,3 +1170,18 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(ultraCSS.includes('.workbook-slot-picker[hidden]{display:none!important}'));
  console.log('Flexible workbook slots: exact role-specific source ratings, ordering and duplicate exclusions across '+checked+' slots.');
 }
+
+{const ultra=JSON.parse(html.match(/const workbookUltraFights=(.*?);\n/)[1]),other=JSON.parse(html.match(/const workbookOtherFights=(.*?);\n/)[1]);
+ const art=JSON.parse(html.match(/const WISHLIST_ART=Object.freeze\((.*?)\);/s)[1]);
+ const normalize=n=>String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const portrait=vm.runInNewContext(html.slice(html.indexOf('const ultraPortraits='),html.indexOf('function ultraPortrait('))+'\nultraClassArt',{WISHLIST_ART:art,sameUltraClass:(a,b)=>normalize(a)===normalize(b)});
+ const entries=[...Object.values(ultra),...Object.values(other)].flatMap(d=>[...(d.ratings||[]).map(r=>r.name),...(d.team||[]).map(t=>t.cls),...(d.options||[]).flatMap(r=>r.classes)]);
+ const classes=new Map(entries.map(n=>[normalize(n),n]));let covered=0;
+ for(const name of classes.values()){
+  if(['Starting Classes','Other Chronomancers'].includes(name)){assert.equal(portrait(name),null);continue}
+  const a=portrait(name);assert.ok(a,'Missing portrait reference: '+name);assert.match(a.image,/^https:\/\/(?:i\.imgur\.com|aqwwiki\.wdfiles\.com)\/.+\.png$/);assert.match(a.source,/^https:\/\/aqwwiki\.wikidot\.com\/[a-z0-9-]+$/);assert.ok(a.credit);covered++;
+ }
+ assert.equal(covered,50);assert.equal(portrait('LIGHT CASTER').image,portrait('LightCaster').image);assert.equal(portrait('nonexistent class'),null);
+ assert.match(portrait('Ultra OmniKnight').image,/UOKm\.png$/);assert.match(portrait('Dragon Knight').image,/ChronoDragonknightM\.png$/);
+ console.log('Artwork mapping: '+covered+' concrete workbook class names; generic categories retain fallback. Remote loads require live verification.');
+}
