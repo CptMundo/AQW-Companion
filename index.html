@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AQW Companion | AQWorlds Inventory & Farming Tracker">
 <meta name="twitter:description" content="A free unofficial AdventureQuest Worlds companion with inventory, Wishlist, farming and Forge tracking."><link rel="icon" type="image/png" href="assets/brand-favicon.png">
-<link rel="stylesheet" href="css/site.css?v=163"><link rel="stylesheet" href="css/boost-finder.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=164"><link rel="stylesheet" href="css/boost-finder.css?v=5">
 
 
 <link rel="stylesheet" href="css/item-icons.css">
@@ -874,9 +874,34 @@ const inventoryRecipeKey=name=>String(name||'').toLowerCase().trim()
  .replace(/^elders' blood$/,"elder's blood");
 const stock=item=>items.filter(x=>inventoryRecipeKey(x.Name)===inventoryRecipeKey(item)).reduce((a,b)=>a+Number(b.Count??0),0);
 const owned=item=>items.some(x=>inventoryRecipeKey(x.Name)===inventoryRecipeKey(item)&&Number(x.Count)>0);
-function reviewedStockIndex(){
+function reviewedStockIndex(rows=items){
  const api=window.AQWCMergeDependencies,integrity=window.AQWCRecipeIntegrity;
- return api.stockIndex(items,name=>integrity?.getVerified(name)?.type||integrity?.getGuidance(name)?.type||(window.AQWCDependencies?.matches(name)?'Class':null));
+ return api.stockIndex(rows,name=>integrity?.getVerified(name)?.type||integrity?.getGuidance(name)?.type||(window.AQWCDependencies?.matches(name)?'Class':null));
+}
+// Compare the selected full inventory snapshot to the immediately preceding
+// export, not to an incomplete public character-page list or an arbitrary save.
+function wishlistDeltaReader(active,history,readStock){
+ if(!active||!Array.isArray(active.items))return ()=>null;
+ const time=Date.parse(active.exportedAt);
+ if(!Number.isFinite(time))return ()=>null;
+ const earlier=history.filter(s=>s.uid!==active.uid&&Array.isArray(s.items)&&Number.isFinite(Date.parse(s.exportedAt))&&Date.parse(s.exportedAt)<time).sort((a,b)=>Date.parse(b.exportedAt)-Date.parse(a.exportedAt));
+ const prior=earlier[0];if(!prior||earlier[1]&&Date.parse(prior.exportedAt)===Date.parse(earlier[1].exportedAt))return ()=>null;
+ const old=readStock(prior.items),now=readStock(active.items);
+ const identities=rows=>{const map=new Map();for(const r of rows){const k=inventoryRecipeKey(r.Name);if(!map.has(k))map.set(k,new Set());if(r.ID!=null&&String(r.ID).trim())map.get(k).add(String(r.ID).trim())}return map};
+ const beforeIds=identities(prior.items),afterIds=identities(active.items);
+ return (name,displayed)=>{
+  const a=old(name),b=now(name);
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<0||b<0||b!==displayed)return null;
+  const key=inventoryRecipeKey(name),prev=beforeIds.get(key),next=afterIds.get(key);
+  if(prev?.size&&next?.size&&(prev.size!==next.size||[...prev].some(id=>!next.has(id))))return null;
+  return a===b?null:{diff:b-a,before:a,after:b,previous:prior.exportedAt,current:active.exportedAt};
+ };
+}
+function wishlistDeltaChip(delta){
+ if(!delta)return null;
+ const sign=delta.diff>0?'+':'−',chip=node('span',sign+fmt(Math.abs(delta.diff)),'wishlist-stock-delta '+(delta.diff>0?'gain':'loss'));
+ chip.title='Net stock change since previous export ('+safeDate(delta.previous)+' → '+safeDate(delta.current)+'): '+fmt(delta.before)+' → '+fmt(delta.after)+'. Bag + bank; not proof of farming or spending.';
+ chip.setAttribute('aria-label',chip.title);return chip;
 }
 function projectStock(read,project){
  const type=canonicalWishlistType(project.name,project.type);
@@ -936,14 +961,20 @@ function projectProgress(project,read=null){
  return{materialPct,checkpointsPct,trackedTotal,complete,trackedPct:trackedTotal?complete/trackedTotal*100:0};
 }
 
-function appendDependencyStages(card,project){
+function appendDependencyStages(card,project,delta=()=>null){
  const api=window.AQWCDependencies,states=api.status(project),stages=api.evaluate(api.stages,states,current?reviewedStockIndex():null);
- const panel=node('div',undefined,'wishlist-acquisition dependency-panel');
- panel.append(node('strong','Questline · Source reviewed'),node('p','Eight sequential quests at A Mysterious Stranger. Level and Evil reputation are manual checks. Mark quests complete only after turn-in; missing materials do not reverse a completed quest.','tiny'),makeCopyJoin('/join terminatemple'));
+ const panel=node('div',undefined,'wishlist-acquisition dependency-panel wishlist-questline');
+ const head=node('div',undefined,'wishlist-questline-head');head.append(node('strong','Questline'),node('span',stages.filter(s=>s.state==='done').length+' / '+stages.length+' quests completed','muted tiny'));panel.append(head);
+ const intro=node('div',undefined,'wishlist-questline-intro');intro.append(node('span','A Mysterious Stranger · Source reviewed','muted tiny'),makeCopyJoin('/join terminatemple'));panel.append(intro);
+ panel.append(node('small','Confirm levels, reputation and quest turn-ins in game.','muted tiny'));
+ const shown=new Set();
  const next=stages.find(s=>s.state!=='done');
  for(const [i,stage] of stages.entries()){
   const details=node('details',undefined,'dependency-stage');details.dataset.stage=stage.id;details.open=stage===next;
-  const summary=node('summary');summary.append(node('strong',(i+1)+'. '+stage.name),node('span',stage.state==='done'?'✓ Completed':stage.state==='blocked'?'Previous quest unconfirmed':'Quest not confirmed','tiny'));details.append(summary);
+  const summary=node('summary');summary.append(node('strong',(i+1)+'. '+stage.name),node('span',stage.state==='done'?'✓ Done':stage.state==='blocked'?'Check prior':'Next quest','tiny wishlist-stage-status '+stage.state));details.append(summary);
+  details.dataset.state=stage.state;
+  const step=project.steps.find(s=>s.kind==='manual'&&s.label===api.labels[i]);
+  if(step){shown.add(step);const control=node('div',undefined,'wishlist-stage-control'),selector=document.createElement('select');selector.className='stepselect';selector.setAttribute('aria-label','Manual status for '+stage.name);for(const [value,text] of [['unknown','Unknown'],['todo','To do'],['done','Completed']])selector.append(new Option(text,value));selector.value=step.status||'unknown';selector.classList.add('state-'+selector.value);selector.onchange=()=>{step.status=selector.value;saveUnlocks();renderUnlocks()};control.append(node('small','Quest status · manual','muted tiny'),selector);details.append(control);}
   if(stage.level||stage.reputation)details.append(node('p',[stage.level?'Level '+stage.level:null,stage.reputation].filter(Boolean).join(' · ')+' · Confirm in game','muted tiny'));
   if(stage.state==='done')details.append(node('p','Marked completed manually. Turn-in stock is no longer counted.','muted tiny'));
   else{
@@ -951,14 +982,14 @@ function appendDependencyStages(card,project){
    for(const r of stage.rows){
     const line=node('div',undefined,'dependency-material');const name=node('button',r.item+' ×'+fmt(r.count),'itemlink');name.type='button';name.onclick=()=>openItemDetails(r.item,project.id);
     const label=r.have===null?'Stock unknown':fmt(r.have)+' / '+fmt(r.count)+' · '+fmt(r.missing)+' remaining';
-    const meta=node('div',undefined,'dependency-material-meta');meta.append(name,node('small',label,'muted tiny'));line.append(meta);if(r.join)line.append(makeCopyJoin(r.join));details.append(line);
+    const meta=node('div',undefined,'dependency-material-meta');const amount=node('small',label,'muted tiny wishlist-stage-stock');const change=wishlistDeltaChip(delta(r.item,r.have));if(change)amount.append(change);meta.append(name,amount);line.append(meta);if(r.join)line.append(makeCopyJoin(r.join));details.append(line);
    }
    if(stage.note)details.append(node('p',stage.note,'muted tiny'));
    if(stage.alternative)details.append(makeCopyJoin(stage.alternative.join));
   }
   panel.append(details);
  }
- const links=node('div',undefined,'methodbuttons');for(const [label,url] of [['Quest source ↗',api.wiki],['Class shop ↗',api.shop]]){const a=node('a',label,'tiny');a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}panel.append(links);card.append(panel);
+ const links=node('div',undefined,'methodbuttons');for(const [label,url] of [['Quest source ↗',api.wiki],['Class shop ↗',api.shop]]){const a=node('a',label,'tiny');a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}panel.append(links);card.append(panel);return shown;
 }
 function reviewedDependencyRoute(name){
  const api=window.AQWCMergeDependencies,integrity=window.AQWCRecipeIntegrity;
@@ -1000,8 +1031,8 @@ function appendReviewedMergePlan(card,project,route){
  }
  card.append(panel);
 }
-function appendWishlistGuidance(card,project){
- if(window.AQWCDependencies?.matches(project.name)){appendDependencyStages(card,project);return}
+function appendWishlistGuidance(card,project,delta){
+ if(window.AQWCDependencies?.matches(project.name))return appendDependencyStages(card,project,delta);
  const reviewedRoute=reviewedDependencyRoute(project.name);if(reviewedRoute)appendReviewedMergePlan(card,project,reviewedRoute);
  if(isBlodProject(project.name)){
   const panel=node('details',undefined,'wishlist-acquisition');
@@ -1187,7 +1218,7 @@ function appendSharedFarmQuest(box,quest){
  const actions=node('div',undefined,'methodbuttons'),open=node('button','View quest ↗','smallbutton');open.type='button';open.onclick=()=>{const t=taskCatalog.find(t=>routineCanonicalId(t.id)===quest.id);if(t)openNextRoutine(t)};actions.append(open);
  const source=node('a','Quest source ↗','tiny');source.href=quest.source;source.target='_blank';source.rel='noopener noreferrer';actions.append(source);line.append(actions);box.append(line);
 }
-function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStockIndex():()=>null;const list=$('unlocklist');wishlistMasonryObserver?.disconnect();list.classList.remove('wishlist-masonry');list.replaceChildren();const columnCount=1;const columns=columnCount>1?Array.from({length:columnCount},()=>node('div',undefined,'unlock-column')):[];if(columns.length)list.append(...columns);const q=$('unlocksearch').value.toLowerCase().trim(),filter=$('unlockfilter').value;let projects=unlocks.filter(u=>u.name.toLowerCase().includes(q)).filter(u=>filter==='all'||(filter==='owned')===(projectStock(read,u)>0));if(!projects.length){let p=node('div',undefined,'placeholder');p.append(node('h2',unlocks.length?'No matching projects':'Start your first unlock project'),node('p','Click “Add starter projects” or create your own class, weapon or saga.'));list.append(p);return}for(const [projectIndex,project] of projects.entries()){const card=node('div',undefined,'unlockcard'),top=node('div',undefined,'unlockhead'),title=node('div');card.dataset.projectId=String(project.id);const heading=node('h3');heading.append(itemTypeNode(canonicalWishlistType(project.name,project.type)),document.createTextNode(' '+project.name));title.append(heading,node('small',itemTypeLabel(canonicalWishlistType(project.name,project.type)),'muted'));const rm=node('button','×','smallbutton wishlist-dismiss');rm.type='button';rm.title='Remove '+project.name+' from Wishlist';rm.setAttribute('aria-label','Remove '+project.name+' from Wishlist');rm.onclick=()=>{if(confirm('Remove this unlock project?')){unlocks=unlocks.filter(u=>u.id!==project.id);saveUnlocks();renderUnlocks()}};const identity=node('div',undefined,'wishlist-item-identity');identity.append(title,wishlistItemArt(project));top.append(identity,rm);card.append(top);
+function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStockIndex():()=>null;const delta=wishlistDeltaReader(current,snapshots,reviewedStockIndex);const list=$('unlocklist');wishlistMasonryObserver?.disconnect();list.classList.remove('wishlist-masonry');list.replaceChildren();const columnCount=1;const columns=columnCount>1?Array.from({length:columnCount},()=>node('div',undefined,'unlock-column')):[];if(columns.length)list.append(...columns);const q=$('unlocksearch').value.toLowerCase().trim(),filter=$('unlockfilter').value;let projects=unlocks.filter(u=>u.name.toLowerCase().includes(q)).filter(u=>filter==='all'||(filter==='owned')===(projectStock(read,u)>0));if(!projects.length){let p=node('div',undefined,'placeholder');p.append(node('h2',unlocks.length?'No matching projects':'Start your first unlock project'),node('p','Click “Add starter projects” or create your own class, weapon or saga.'));list.append(p);return}for(const [projectIndex,project] of projects.entries()){const card=node('div',undefined,'unlockcard'),top=node('div',undefined,'unlockhead'),title=node('div');card.dataset.projectId=String(project.id);const heading=node('h3');heading.append(itemTypeNode(canonicalWishlistType(project.name,project.type)),document.createTextNode(' '+project.name));title.append(heading,node('small',itemTypeLabel(canonicalWishlistType(project.name,project.type)),'muted'));const rm=node('button','×','smallbutton wishlist-dismiss');rm.type='button';rm.title='Remove '+project.name+' from Wishlist';rm.setAttribute('aria-label','Remove '+project.name+' from Wishlist');rm.onclick=()=>{if(confirm('Remove this unlock project?')){unlocks=unlocks.filter(u=>u.id!==project.id);saveUnlocks();renderUnlocks()}};const identity=node('div',undefined,'wishlist-item-identity');identity.append(title,wishlistItemArt(project));top.append(identity,rm);card.append(top);
  if(projectStock(read,project)>0){
   card.classList.add('wishlist-completed-card');
   const done=node('div',undefined,'wishlist-completion');
@@ -1210,7 +1241,7 @@ function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStock
   };
   coverage.append(fix);card.append(coverage);
  }
- const browse=node('button','⌕ How to obtain','smallbutton');browse.onclick=()=>openItemDetails(project.name,project.id);card.append(browse);appendWishlistGuidance(card,project);
+ const browse=node('button','⌕ How to obtain','smallbutton');browse.onclick=()=>openItemDetails(project.name,project.id);card.append(browse);const integratedSteps=appendWishlistGuidance(card,project,delta)||new Set();
  const matchedTasks=relevantProjectTasks(project);
  if(matchedTasks.length){const plannerActions=node('div',undefined,'project-planner');const pbtn=node('button','▣ Pin '+matchedTasks.length+' relevant daily / weekly task'+(matchedTasks.length>1?'s':''),'smallbutton');pbtn.onclick=()=>{let added=0;for(const t of matchedTasks){const existing=pinnedTasks.find(x=>x.id===t.id);if(!existing){pinnedTasks.push({...t,sourceProjects:[project.name]});added++}else{existing.sourceProjects=[...new Set([...(existing.sourceProjects||[]),project.name])] }}savePlanner();renderPlanner();message(added+' task(s) pinned from '+project.name+'. Review availability in game.')};plannerActions.append(pbtn);const go=node('button','Daily / Weekly ↗','smallbutton');go.onclick=()=>selectTab('planner');plannerActions.append(go);card.append(plannerActions)}
  if(project.parentName){const backrow=node('div',undefined,'recipecontext');backrow.append(node('span','↳ Sub-branch of '+project.parentName+' '));const back=node('button','← Back to '+project.parentName,'smallbutton');back.onclick=()=>{$('unlocksearch').value=project.parentName;$('unlockfilter').value='all';renderUnlocks();const target=$('unlocklist');target.scrollIntoView({behavior:'smooth',block:'start'})};backrow.append(back);card.append(backrow)}const stepRead=reviewedDependencyRoute(project.name)||window.AQWCDependencies?.matches(project.name)?read:null;const pr=projectProgress(project,stepRead);card.append(progressLabel('Checklist progress',pr.trackedPct,'overallbar'));card.append(node('div',`${pr.complete} / ${pr.trackedTotal} steps complete`,'muted tiny wishlist-progress-note'));const totalMaterials=new Map(),visitedBranches=new Set();
@@ -1249,11 +1280,11 @@ function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStock
    summary.append(node('div',reviewedMaterials?'Direct reviewed recipe only; includes consumed single items, excludes possession gates and alternative routes. See Requirements for optional expanded routes.':'Totals combine repeated material steps and linked Wishlist sub-projects. Other recipe branches may be missing; inventory stock is counted once per material.','muted tiny wishlist-missing-disclaimer'));
    materialsSummary=summary;
  }
- const steps=node('div',undefined,'unlocksteps');for(const step of project.steps){if(step.kind==='manual'&&step.label==='Acquisition route not yet in the catalog'&&['unknown',null,undefined].includes(step.status))continue;const row=node('div',undefined,'unlockstep');let status=stepStatus(step,stepRead),line=node('div',undefined,'steprow');row.classList.toggle('wishlist-step-complete',status==='done');let label=step.item?node('button',step.label,'itemlink'):node('span',step.label.replace(/\s*[—-]?\s*\/join\s+[a-z0-9-]+/gi,''),'steptext');if(step.item){label.type='button';label.title='View item acquisition methods and linked recipes';label.onclick=()=>openItemDetails(step.item,project.id)}const chip=node('span',status==='done'?'✓ Completed':status==='todo'?'◯ To do':'? Unknown','status '+status);line.classList.add('farming-step-header');line.append(label,chip);row.append(line);if(!step.item){const joined=String(step.label||'').match(/\/join\s+[a-z0-9-]+/i);if(joined)row.append(makeCopyJoin(joined[0]))}if(step.item){const actions=node('div',undefined,'farming-step-actions');if(step.kind==='owned'&&normalizedName(step.item)!==normalizedName(project.name)){const alreadyTracked=unlocks.some(u=>normalizedName(u.name)===normalizedName(step.item));let link=node('button',alreadyTracked?'↗ View in Wishlist':'+ Add to Wishlist','smallbutton');link.title=alreadyTracked?'View this item in your Wishlist':'Track this item separately in your Wishlist';link.onclick=()=>addProjectByName(step.item);actions.append(link)}let details=node('button','How to get ↗','smallbutton');details.onclick=()=>openItemDetails(step.item,project.id);actions.append(details);row.append(actions)}if(step.kind==='material'){
+ const steps=node('div',undefined,'unlocksteps');for(const step of project.steps){if(integratedSteps.has(step))continue;if(step.kind==='manual'&&step.label==='Acquisition route not yet in the catalog'&&['unknown',null,undefined].includes(step.status))continue;const row=node('div',undefined,'unlockstep');let status=stepStatus(step,stepRead),line=node('div',undefined,'steprow');row.classList.toggle('wishlist-step-complete',status==='done');let label=step.item?node('button',step.label,'itemlink'):node('span',step.label.replace(/\s*[—-]?\s*\/join\s+[a-z0-9-]+/gi,''),'steptext');if(step.item){label.type='button';label.title='View item acquisition methods and linked recipes';label.onclick=()=>openItemDetails(step.item,project.id)}const chip=node('span',status==='done'?'✓ Completed':status==='todo'?'◯ To do':'? Unknown','status '+status);line.classList.add('farming-step-header');line.append(label,chip);row.append(line);if(!step.item){const joined=String(step.label||'').match(/\/join\s+[a-z0-9-]+/i);if(joined)row.append(makeCopyJoin(joined[0]))}if(step.item){const actions=node('div',undefined,'farming-step-actions');if(step.kind==='owned'&&normalizedName(step.item)!==normalizedName(project.name)){const alreadyTracked=unlocks.some(u=>normalizedName(u.name)===normalizedName(step.item));let link=node('button',alreadyTracked?'↗ View in Wishlist':'+ Add to Wishlist','smallbutton');link.title=alreadyTracked?'View this item in your Wishlist':'Track this item separately in your Wishlist';link.onclick=()=>addProjectByName(step.item);actions.append(link)}let details=node('button','How to get ↗','smallbutton');details.onclick=()=>openItemDetails(step.item,project.id);actions.append(details);row.append(actions)}if(step.kind==='material'){
   const have=stepRead?stepRead(step.item):stock(step.item),target=Math.max(1,Number(step.target)||1),percent=Math.min(100,Math.max(0,have/target*100));
   const meter=node('div',undefined,'wishlist-material-meter');
   const summary=node('div',undefined,'wishlist-material-info');
-  summary.append(node('span',have===null?'Stock unknown · verify inventory':fmt(have)+' / '+fmt(target)+' · '+fmt(Math.max(0,target-have))+' remaining'),node('strong',have===null?'—':Math.round(percent)+'%'));
+  const stockLine=node('span',have===null?'Stock unknown · verify inventory':fmt(have)+' / '+fmt(target)+' · '+fmt(Math.max(0,target-have))+' remaining','wishlist-stock-line');const change=wishlistDeltaChip(delta(step.item,have));if(change)stockLine.append(change);summary.append(stockLine,node('strong',have===null?'—':Math.round(percent)+'%'));
   const track=node('div',undefined,'wishlist-material-track');const fill=node('div',undefined,'wishlist-material-fill');fill.style.width=percent+'%';track.append(fill);
   meter.append(summary,track);row.append(meter)
 }else if(step.kind==='owned'){row.append(node('div','Checked against your last inventory import','muted tiny wishlist-stock-note'))}else{let selector=document.createElement('select');selector.className='stepselect';for(const [value,text]of [['unknown','Unknown'],['todo','To do'],['done','Completed']])selector.append(new Option(text,value));selector.value=step.status||'unknown';selector.classList.add('state-'+selector.value);selector.onchange=()=>{step.status=selector.value;saveUnlocks();renderUnlocks()};row.append(selector);if(step.kind==='manual'){const questName=(step.label||'').replace(/^Complete (?:quest:\s*)?/i,'').replace(/\s*\(confirm in game\).*$/i,'').trim();const related=matchingStoryChapters(questName);if(related.length===1){const story=node('button','📖 Story: '+related[0].saga,'smallbutton');story.title='Related chapter matched by exact name — completion remains manual';story.onclick=()=>goToStoryChapter(related[0]);row.append(story)}}}steps.append(row)}card.append(steps);let form=node('div',undefined,'entrybox');let inp=document.createElement('input');inp.placeholder='New step description';inp.maxLength=250;let kind=document.createElement('select');for(const [val,label]of [['manual','Quest / manual'],['material','Material stock'],['owned','Own an item']])kind.append(new Option(label,val));let it=document.createElement('input');it.placeholder='Exact item name (for auto-check)';it.maxLength=150;let qty=document.createElement('input');qty.type='number';qty.min='1';qty.value='1';qty.placeholder='Target';let btn=node('button','+ Add step','primary wide');const toggle=()=>{it.style.display=kind.value==='manual'?'none':'';qty.style.display=kind.value==='material'?'':'none'};kind.onchange=toggle;toggle();btn.onclick=()=>{let label=inp.value.trim(),item=it.value.trim(),n=Number(qty.value);if(!label||(kind.value!=='manual'&&!item)||(kind.value==='material'&&(!Number.isSafeInteger(n)||n<1))){message('Enter a step description and, for automatic checks, an exact item name and valid target.');return}project.steps.push(freshStep({label,kind:kind.value,item,target:n||1}));saveUnlocks();renderUnlocks()};form.append(inp,kind,it,qty,btn);const custom=node('details',undefined,'customstep');custom.append(node('summary','+ Add a custom step (optional)'),form);card.append(custom);if(materialsSummary)card.append(materialsSummary);(columns.length?columns[projectIndex%columnCount]:list).append(card)}observeWishlistCards(list)}

@@ -36,3 +36,18 @@ console.log("Wishlist step controls verified: no per-step X, steps and top-level
 
 // BLoD: separate final turn-in from optional farming gear, migrate without losing custom work.
 {const a=html.indexOf('const blodFinalIngredients='),b=html.indexOf('const catalogExtras=',a);const api=vm.runInNewContext(html.slice(a,b)+'\n({blodRecipe,blodAcquisition,upgradeBlodProject,isBlodProject})');const final=Array.from(api.blodRecipe.steps.filter(s=>s.kind==='material'),s=>[s.item,s.target]);assert.deepEqual(final,[['Spirit Orb',500],['Loyal Spirit Orb',250],['Bright Aura',125],['Brilliant Aura',75],['Blinding Aura',1],['Ultimate Weapon Kit',1]]);assert.equal(api.blodAcquisition.methods.length,9);assert.ok(api.isBlodProject('Blinding Light of Destiny (Axe)'));assert.ok(!api.isBlodProject('Blinding Mace of Destiny'));let id=0;const fresh=s=>({...s,id:'new-'+(++id),status:'unknown'});const p={id:'old',name:'Blinding Light of Destiny',steps:[{kind:'manual',label:'Collect Spirit Orbs (check actual recipe requirements)',status:'unknown'},{kind:'manual',label:'Acquire and craft Destiny metal / weapon chain',status:'done',id:'keep'},{kind:'manual',label:'Complete final BLoD crafting steps',status:'unknown'},{kind:'manual',label:'My custom note',status:'done',id:'custom'}]};assert.equal(api.upgradeBlodProject(p,fresh),true);assert.equal(p.id,'old');assert.ok(p.steps.some(s=>s.id==='custom'&&s.status==='done'));assert.ok(p.steps.some(s=>s.id==='keep'&&s.status==='done'));assert.ok(!p.steps.some(s=>s.label==='Collect Spirit Orbs (check actual recipe requirements)'));assert.equal(api.upgradeBlodProject(p,fresh),false);assert.ok(html.includes('if(isBlodProject(name))return blodAcquisition'));console.log('BLoD final requirements and non-destructive legacy migration checked.');}
+
+{const start=html.indexOf('function wishlistDeltaReader('),end=html.indexOf('function wishlistDeltaChip(',start);
+ const read=vm.runInNewContext(html.slice(start,end)+'\nwishlistDeltaReader',{inventoryRecipeKey:s=>String(s).toLowerCase()});
+ const stock=require('../js/merge-dependencies.js').stockIndex;
+ const row=(name,id,count,bank=0)=>({Name:name,ID:id,Count:count,Type:'Misc',Bank:bank});
+ const snap=(uid,day,items)=>({uid,exportedAt:'2026-11-'+day+'T10:00:00Z',items});
+ const prev=snap('p','27',[row('Gem','1',100),row('Spent','2',50),row('Moved','3',25),row('Replaced','4',8),row('Unknown','6',10),row('Unknown','7',10)]);
+ const next=snap('n','28',[row('Gem','1',130),row('Moved','3',25,1),row('Replaced','5',10),row('New','8',7),row('Unknown','6',11)]);
+ const future=snap('f','29',[row('Gem','1',500)]);
+ const delta=read(next,[future,next,prev],stock);
+ assert.equal(delta('Gem',130).diff,30);assert.equal(delta('Spent',0).diff,-50);assert.equal(delta('New',7).diff,7);assert.equal(delta('Moved',25),null);assert.equal(delta('Replaced',10),null);assert.equal(delta('Unknown',11),null);assert.equal(delta('Gem',131),null);assert.equal(read(prev,[prev,next],stock)('Gem',100),null);
+ assert.equal(read(next,[prev,{...prev,uid:'duplicate'},next],stock)('Gem',130),null);
+ assert.ok(wishlist.includes('integratedSteps.has(step)'));assert.ok(html.includes("shown.add(step)"));assert.ok(html.includes("step.status=selector.value;saveUnlocks();renderUnlocks()"));assert.ok(html.includes('return shown;'));
+ const dense=fs.readFileSync(path.join(root,'css/site.css'),'utf8');assert.ok(dense.includes('gap:5px!important;margin:7px 0'));console.log('Wishlist snapshot delta, moved stock, new/removed stock, unknown/identity conflicts and integrated quest controls checked.');
+}
