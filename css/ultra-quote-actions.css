@@ -389,3 +389,16 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
  #ultradetail .ultra-personal-gear-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  #ultradetail .ultra-personal-consumables{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Guide section shortcuts and fight-only view. */
+#ultradetail .ultra-guide-jumps{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+#ultradetail .ultra-guide-jumps button{flex:0 0 auto}
+#ultradetail .ultra-combat-reminder{display:none;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);overflow-wrap:anywhere}
+#ultradetail .ultra-combat-reminder p{font-size:14px;margin:5px 0 0;line-height:1.45}
+#ultradetail.ultra-combat-mode .ultra-guide-jumps{display:none!important}
+#ultradetail.ultra-combat-mode .ultra-combat-reminder{display:block}
+#ultradetail.ultra-combat-mode .guide-v2-instruction-rows{display:none!important}
+#ultradetail.ultra-combat-mode .guide-v2-strategy-note{display:none!important}
+#ultradetail.ultra-combat-mode .ultra-class-guide:not(:has(.guide-v2-timing-table)){display:none!important}
+#ultradetail .ultra-class-browser-choice:hover{border-color:var(--cyan)}
+@media(max-width:460px){#ultradetail .ultra-class-filters{grid-template-columns:1fr}#ultradetail .ultra-guide-jumps{gap:5px}}
