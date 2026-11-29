@@ -119,6 +119,20 @@ async function main(){
   };
   await classPick.selectOption('Verus DoomKnight');assert.ok((await detail.locator('.ultra-class-guide').innerText()).includes('Debuff the eyes'));
   await classPick.selectOption('StoneCrusher');assert.equal(await party.locator('.guide-v2-play-class').count(),7);const targetCard=party.locator('.ultra-team-chip[data-cls="Verus DoomKnight"]');await targetCard.scrollIntoViewIfNeeded();const roleBox=await targetCard.locator('.guide-v2-party-role').boundingBox();assert.ok(roleBox);await page.mouse.click(roleBox.x+Math.min(10,roleBox.width/2),roleBox.y+roleBox.height/2);assert.equal(await classPick.inputValue(),'Verus DoomKnight');assert.ok(await party.locator('.ultra-team-chip.is-you').getAttribute('data-cls')==='Verus DoomKnight');
+  // Browse all documented classes and source-only alternatives, then enter and exit combat mode.
+  const browse=detail.locator('.ultra-class-browser');await browse.locator(':scope > summary').click();
+  assert.equal(await browse.locator('.ultra-class-browser-choice').count(),7);
+  await browse.getByRole('searchbox',{name:'Search Ultra classes'}).fill('StoneCrusher');
+  assert.equal(await browse.locator('.ultra-class-browser-choice').count(),1);
+  await browse.locator('.ultra-class-browser-choice').click();assert.equal(await classPick.inputValue(),'StoneCrusher');
+  assert.ok(await detail.locator('.ultra-personal-loadout').getByText('Lacerate',{exact:true}).isVisible());
+  await browse.getByRole('searchbox',{name:'Search Ultra classes'}).fill('');
+  await browse.locator(':scope > details > summary').click();assert.ok(await browse.locator('.ultra-class-source-row').count()>0);
+  await detail.getByRole('button',{name:'Combat mode',exact:true}).click();
+  assert.ok(await detail.locator('.guide-v2-builder').isHidden());assert.ok(await detail.locator('.ultra-personal-loadout').isHidden());
+  assert.ok(await detail.locator('.ultra-critical-section').getByText('USE VIGIL',{exact:true}).isVisible());
+  await detail.getByRole('button',{name:'Exit combat mode',exact:true}).click();
+  assert.ok(await detail.locator('.guide-v2-builder').isVisible());
   await page.locator('#ultracards button').filter({hasText:'Ultra Avatar Tyndarius'}).click();
   await chooseTeam('hub-cav','ArchPaladin');assert.equal(await strategyPick.locator('option').count(),1);assert.ok(await strategyPick.isHidden());assert.ok(await detail.locator('.guide-v2-strategy-static').isVisible());assert.ok(await party.locator('.guide-v2-slot-select').count());
   await chooseTeam('nand-ssot','ArchPaladin');assert.ok((await party.innerText()).includes('ShadowStalker of Time'));
@@ -131,8 +145,8 @@ async function main(){
   const groups=await classPick.locator('optgroup').evaluateAll(g=>g.map(x=>x.label));assert.ok(groups.length>0&&groups.every(x=>['Owned','Not owned','Ownership not checked'].includes(x)));assert.ok((await classPick.locator('option').allTextContents()).every(x=>!x.startsWith('✓')));
   for(const [label,cls,color] of [['Owned','guide-v2-owned-group','rgb(140, 230, 172)'],['Not owned','guide-v2-not-owned-group','rgb(255, 146, 156)']]){const group=classPick.locator('optgroup[label="'+label+'"]');if(await group.count()){assert.ok((await group.getAttribute('class')).includes(cls));assert.equal(await group.evaluate(e=>getComputedStyle(e).color),color)}}
   await page.locator('#ultracards button').filter({hasText:'Champion Drakath'}).click();await classPick.selectOption('Lord of Order');assert.ok(await strategyPick.locator('option').count()>=3);
-  await classPick.selectOption('ArchPaladin');assert.equal(await strategyPick.locator('option').count(),3);const incompatible=strategyPick.locator('option.guide-v2-incompatible-option');assert.equal(await incompatible.count(),1);assert.ok((await incompatible.innerText()).includes('Incompatible with your class'));assert.ok(await incompatible.isEnabled());assert.equal(await incompatible.evaluate(e=>getComputedStyle(e).color),'rgb(255, 146, 156)');const incompatibleId=await incompatible.getAttribute('value');await strategyPick.selectOption(incompatibleId);assert.equal(await classPick.inputValue(),'ArchPaladin');assert.equal(await party.getAttribute('data-family-id'),incompatibleId);assert.equal(await party.locator('.ultra-team-chip.is-you').count(),0);assert.ok(await detail.locator('.guide-v2-builder-strategy .guide-v2-strategy-warning').isVisible());assert.ok((await detail.locator('.ultra-class-guide').innerText()).includes('Shared fight instructions'));await classPick.selectOption('Lord of Order');assert.equal(await strategyPick.locator('option.guide-v2-incompatible-option').count(),0);assert.ok(await detail.locator('.guide-v2-builder-strategy .guide-v2-strategy-warning').isHidden());
-  const ordered=await detail.evaluate(e=>{const top=e.querySelector('.guide-v2-builder').getBoundingClientRect(),overview=e.querySelector('.guide-v2-overview').getBoundingClientRect(),fight=e.querySelector('.ultra-class-guide').getBoundingClientRect();return top.bottom<=overview.top+1&&overview.bottom<=fight.top+1});assert.ok(ordered);
+  await classPick.selectOption('ArchPaladin');assert.equal(await strategyPick.locator('option').count(),5);const incompatible=strategyPick.locator('option.guide-v2-incompatible-option');assert.equal(await incompatible.count(),1);assert.ok((await incompatible.innerText()).includes('Incompatible with your class'));assert.ok(await incompatible.isEnabled());assert.equal(await incompatible.evaluate(e=>getComputedStyle(e).color),'rgb(255, 146, 156)');const incompatibleId=await incompatible.getAttribute('value');await strategyPick.selectOption(incompatibleId);assert.equal(await classPick.inputValue(),'ArchPaladin');assert.equal(await party.getAttribute('data-family-id'),incompatibleId);assert.equal(await party.locator('.ultra-team-chip.is-you').count(),0);assert.ok(await detail.locator('.guide-v2-builder-strategy .guide-v2-strategy-warning').isVisible());assert.ok((await detail.locator('.ultra-class-guide').innerText()).includes('Shared fight instructions'));await classPick.selectOption('Lord of Order');assert.equal(await strategyPick.locator('option.guide-v2-incompatible-option').count(),0);assert.ok(await detail.locator('.guide-v2-builder-strategy .guide-v2-strategy-warning').isHidden());
+  const ordered=await detail.evaluate(e=>{const top=e.querySelector('.guide-v2-builder').getBoundingClientRect(),overview=e.querySelector('.guide-v2-overview').getBoundingClientRect(),fight=e.querySelector('.ultra-class-guide').getBoundingClientRect();return overview.bottom<=top.top+1&&top.bottom<=fight.top+1});assert.ok(ordered);
   await page.locator('#ultracards button').filter({hasText:'Ultra Speaker'}).click();await chooseTeam('three-vhl','Void Highlord');assert.ok((await detail.locator('.ultra-class-guide').innerText()).includes('Zone 1'));await classPick.selectOption('Lord of Order');assert.ok((await detail.locator('.ultra-class-guide').innerText()).includes('Listen'));
   assert.equal(await detail.locator('.guide-v2-timing-table').count(),2);assert.equal(await detail.locator('.guide-v2-timing-table').nth(1).locator('tbody tr').count(),20);
   await page.locator('#ultracards button').filter({hasText:'Ultra Ezrajal'}).click();assert.ok((await detail.innerText()).includes('Counter Attack'));
@@ -141,7 +155,7 @@ async function main(){
    await allUltraCards.nth(i).click();
    for(const v of await sourceLineups()){
     await chooseTeam(v.id,v.names[0]);variantsChecked++;
-    assert.ok((await detail.innerText()).includes('Fight instructions'));assert.equal(await detail.locator('.ultra-focus-gear').count(),0);
+    assert.ok((await detail.innerText()).includes('Fight instructions'));assert.equal(await detail.locator('.ultra-focus-gear').count(),0);assert.ok(await detail.locator('.ultra-personal-loadout').isVisible());assert.ok(await detail.locator('.ultra-critical-card').count()>0);
     await assertGuideWidth('#ultradetail','Ultra desktop '+i+' '+v.id);
     for(const cls of new Set(v.names)){
      await chooseTeam(v.id,cls);
@@ -152,7 +166,7 @@ async function main(){
     }
    }
   }
-  assert.equal(variantsChecked,35);
+  assert.equal(variantsChecked,51);
   await page.locator('#ultrasearch').evaluate(e=>{e.value='Frailty';e.dispatchEvent(new Event('input',{bubbles:true}))});assert.equal(await allUltraCards.count(),1);await page.locator('#ultrasearch').evaluate(e=>{e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))});
   await page.setViewportSize({width:390,height:844});
   for(let i=0;i<totalUltra;i++){await allUltraCards.nth(i).click();for(const v of await sourceLineups()){await chooseTeam(v.id,v.names[0]);await assertGuideWidth('#ultradetail','Ultra mobile '+i+' '+v.id)}}
