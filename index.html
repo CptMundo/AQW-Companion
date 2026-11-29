@@ -3251,7 +3251,7 @@ const approvedUltraGuides={
   "shared": [
    [
     "Counter Attack",
-    "Untarget or stop damaging skills when the reflection is announced; resume only when it ends."
+    "Stop attacking as Counter Cast begins. The charge lasts 2 seconds and Counter Attack reflects damage for 6 seconds. Resume when the reflection aura expires."
    ],
    [
     "Survival",
@@ -3317,15 +3317,15 @@ const approvedUltraGuides={
  "warden": {
   "depth": "Quick",
   "goal": "Recover quickly from the 1-HP attack; protect the Berserk phase.",
-  "avoid": "A taunt redirects eligible attacks, not Berserk itself.",
+  "avoid": "A taunt redirects attacks, not Berserk itself. Do not push thresholds before recovery is ready.",
   "shared": [
    [
     "Recovery",
-    "Celestial Shockwave is triggered at 5% HP intervals. Keep recovery available for the sudden HP drop; avoid pushing the next threshold if heals are not ready."
+    "Celestial Shockwaves occur at every 5% HP loss (75,000 HP per threshold). Focus can redirect the 1-HP hit to the assigned taunter. Coordinate immediate recovery and pause burst if taunt or healing is not ready."
    ],
    [
     "Berserk",
-    "At 30% HP (450k), the boss attacks faster. The assigned durable player redirects eligible attacks; LoO times skill 5 for eligible damage, not the fixed HP drop itself. Recover promptly."
+    "At 30% HP (450k), Berserk accelerates attacks. Coordinate the taunter and recovery before crossing this threshold. LoO skill 5 mitigates eligible damage but cannot negate the fixed HP reduction."
    ]
   ],
   "variants": [
@@ -3340,7 +3340,7 @@ const approvedUltraGuides={
     ],
     "roles": {
      "Lord of Order": "Time skill 5 and heals for the Berserk transition.",
-     "Legion Revenant": "Take the assigned taunts, especially near Berserk; coordinate recovery.",
+     "Legion Revenant": "Coordinate Scroll of Enrage for the 5% Shockwaves and the Berserk transition. Keep recovery ready; pause damage if the next threshold is too close.",
      "StoneCrusher": "Maintain support and recovery after HP drops.",
      "Chrono ShadowHunter": "Control damage at the Berserk threshold until your team is ready."
     },
@@ -3374,7 +3374,7 @@ const approvedUltraGuides={
     ],
     "roles": {
      "Lord of Order": "Coordinate recovery and skill 5 near Berserk.",
-     "Legion Revenant": "Use assigned taunts to redirect dangerous attacks.",
+     "Legion Revenant": "Coordinate Scroll of Enrage to redirect Shockwaves at the 5% thresholds and protect the Berserk transition.",
      "StoneCrusher": "Maintain steady recovery.",
      "Chaos Avenger": "Deal damage and hold the transition until recovery is ready."
     },
@@ -3396,7 +3396,7 @@ const approvedUltraGuides={
   ],
   "access": "4-player encounter; level 61+. Time Inn progression unlocks the challenge buttons.",
   "accessRef": "https://aqwwiki.wikidot.com/ultra-warden-location",
-  "auditNote": "SC is a documented healer alternative, not a guarantee of recovery. Time skill 5 for eligible damage, not the fixed HP reduction."
+  "auditNote": "The Wiki explicitly marks Celestial Shockwaves as focusable. SC is a documented recovery option; skill 5 does not prevent the fixed HP reduction. Exact threshold timing depends on team damage."
  },
  "engineer": {
   "depth": "Quick",
@@ -3409,7 +3409,7 @@ const approvedUltraGuides={
    ],
    [
     "Drones",
-    "Kill Defense Drone first and Attack Drone second. Stop hitting Defense Drone during Counter Attack. Engineer is protected while drones remain."
+    "Kill Defense Drone first, then Attack Drone. Defense Drone charges its counter for 2 seconds and reflects damage for 6 seconds. Stop attacking during the charge and resume after the aura expires. Focus Engineer after both drones die."
    ],
    [
     "Finish",
@@ -3489,7 +3489,7 @@ const approvedUltraGuides={
   "shared": [
    [
     "Before pulling",
-    "Agree who handles the boss and each orb. Keep assigned targets controlled and kill the orbs rapidly."
+    "Agree on three separate targets before pulling: AP takes Tyndarius, LR and DPS each take an orb. In this three-taunter strategy, refresh each assigned taunt on cooldown; LoO does not taunt."
    ],
    [
     "Repeat",
@@ -3599,7 +3599,7 @@ const approvedUltraGuides={
    ],
    [
     "Time limit",
-    "Guard debuffs accumulate; finish the guards promptly to avoid the lethal Judgement Day."
+    "Guard debuffs accumulate. The AQWG strategy warns of a lethal wipe if both guards are not defeated within three minutes; prioritize their removal."
    ]
   ],
   "variants": [
@@ -3649,7 +3649,7 @@ const approvedUltraGuides={
   "shared": [
    [
     "Phase 1 DPS check",
-    "Reach the transition near 15.56M HP within 72 seconds. Then respect the alternating Elegy and healing plan."
+    "Reach the 70% transition near 15.56M HP within 72 seconds. “Prepare for the next act!” marks the transition. Follow the selected pair's taunt and healing plan."
    ],
    [
     "Healing",
@@ -3661,7 +3661,7 @@ const approvedUltraGuides={
    ],
    [
     "Transition",
-    "The team must agree the taunt and healing timing around the HP refill and final phase before entering."
+    "At 20% HP (~4.44M), Aria deals unavoidable-by-taunt damage and restores Darkon to 90% max HP. Decay cannot prevent the refill. Agree recovery and final-phase timing before pulling; the opening rotation is not a complete final-phase plan."
    ]
   ],
   "variants": [
@@ -3743,11 +3743,11 @@ const approvedUltraGuides={
   "shared": [
    [
     "Truth / Listen",
-    "Truth increases incoming magic damage; Listen petrifies. Intercept only the attacks assigned by the selected chart."
+    "Truth (“I will make you see the truth.”) increases incoming magic damage; Listen (“You shall listen.”) stuns. Both charge for 2 seconds. Taunt only the attack assigned to you in this chart."
    ],
    [
     "Zone",
-    "One assigned player stays inside the red square to cleanse auto-attack stacks. Everyone else exits; a player with prohibited debuffs must not zone."
+    "At the Equal cue (“All stand equal beneath the eyes of the Eternal.”), the assigned player stays inside the red square; everyone else exits. Do not enter with Magia Burn, Stasis or Sanctity active."
    ],
    [
     "Preparation",
@@ -3837,11 +3837,11 @@ const approvedUltraGuides={
   "shared": [
    [
     "Vigil",
-    "When “You cannot resist.” appears, activate Vigil within the three-second charge. Every player must do this. Missing it applies a severe stun and healing block; a taunt is not a substitute."
+    "When “You cannot resist.” appears, use Vigil immediately (3-second charge). All seven players need their own scroll from the map's merge shop. Missing it causes a long stun and healing block; taunting cannot intercept this attack."
    ],
    [
     "Targets",
-    "Supports handle spawning tendrils while DPS and debuffing supports focus the eyes. Agree the split before pulling; do not assign a target solely from a rating."
+    "Agree the tendril/eye target split before pulling. StoneCrusher helps counter the increased mana costs from Kathool's Glare. Do not assign targets solely from class ratings."
    ]
   ],
   "variants": [
@@ -3978,11 +3978,11 @@ const approvedUltraGuides={
    ],
    [
     "Safe zones",
-    "On the protection-spells cue, move to the illuminated platform within three seconds; the zone check recurs throughout the fight."
+    "When Dage says “Cower behind your meager protection spells!”, reach the lit platform within 3 seconds. The zone attack recurs about every 15 seconds."
    ],
    [
     "Regeneration",
-    "On the Legion power cue, the assigned Decay player covers the 10-second regeneration cast; coordinate backup coverage where needed. Every player death restores 500,000 HP to Dage."
+    "“I possess the full power of the Legion at my disposal.” starts a 10-second charge and Dage gains a 14-second healing effect. Apply and maintain Decay through the healing window, not just the charge; agree backup coverage. Each player death restores 500,000 HP."
    ]
   ],
   "variants": [
@@ -4068,11 +4068,11 @@ const approvedUltraGuides={
    ],
    [
     "Timing",
-    "The Abyssal Charge line is a synchronization reference for a later Contracts taunt, not an attack that can be redirected. Follow one agreed timing method."
+    "“Behold the power of the Abyss!” signals Abyssal Charge, which ignores taunt. Contracts of the Abyss has no text warning and recurs every 7 seconds; the quote can synchronize a Contracts rotation. Agree on one timing method before pulling."
    ],
    [
     "Sword",
-    "Damage dealers focus Nulgath; kill the Blade before its lethal charge if the boss will not die in time. Each Blade kill strengthens Nulgath."
+    "Damage dealers focus Nulgath. If he will survive the Blade's roughly 45-second cycle, kill the Blade before its lethal attack. Each Blade kill strengthens Nulgath; avoid unnecessary kills."
    ]
   ],
   "variants": [
@@ -4153,19 +4153,19 @@ const approvedUltraGuides={
   "shared": [
    [
     "Crystal pairs",
-    "Shaman + Lord of Order take one crystal; Legion Revenant + StoneCrusher take the other in this roster. Alternate within each pair at the defense-shattering cue; destroy both crystals within five seconds."
+    "Shaman + Lord of Order take the right crystal; Legion Revenant + StoneCrusher take the left in this source example. Alternate Focus within each pair on “The Grace Crystal prepares a defense shattering attack!” Balance crystal HP and destroy them close together (aim for within five seconds)."
    ],
    [
     "Break the guard",
-    "When Gramiel attempts to drain your power, attack him to break the guard, then return to the crystals. Do not apply Decay to Gramiel during the crystal phase; it increases his damage."
+    "On the drain-power warning, attack Gramiel until his guard breaks, then return to the crystals. Do not apply Decay to Gramiel during the crystal phase; it increases his damage."
    ],
    [
     "After crystals",
-    "Wait for the explosion, then each player taunts in turn and takes two autos before the next player takes over. Repeat after the beam."
+    "After the crystal transition, agree the four-player taunt order before attacking (community example: Shaman → LoO → SC → LR, two auto attacks per turn). Watch the auras and phase cues; do not blindly repeat if the attack order changes."
    ],
    [
     "HP checkpoints",
-    "At 70%, 40% and 10% HP, each player needs Vendetta or Death’s Door to gain protection against Celestial Vanquish. Five Vendetta stacks are lethal when Grace Unleashed resolves."
+    "At 70%, 40% and 10% HP, each player needs Vendetta or Death’s Door to gain protection against Celestial Vanquish. Five Vendetta stacks are lethal when Grace Unleashed resolves. Pause DPS before each threshold until everyone has protection; re-coordinate after the threshold clears the stacks."
    ]
   ],
   "variants": [
@@ -5361,7 +5361,7 @@ const ultraExtraLineups={
    ],
    "roles": {
     "Lord of Order": "Keep party buffs and recovery available.",
-    "Legion Revenant": "Use Scroll of Enrage near 450k HP; coordinate healing and survivability.",
+    "Legion Revenant": "Coordinate Shockwave taunts at each 5% HP threshold and protect the Berserk transition near 450k HP; keep recovery ready.",
     "Frostval Barbarian": "Provide group support; follow the shared fight instructions.",
     "Void Highlord": "Deal controlled damage and follow the shared fight instructions."
    },
@@ -5388,7 +5388,7 @@ const ultraExtraLineups={
    ],
    "roles": {
     "Lord of Order": "Keep party buffs and recovery available.",
-    "Legion Revenant": "Use Scroll of Enrage near 450k HP; coordinate healing and survivability.",
+    "Legion Revenant": "Coordinate Shockwave taunts at each 5% HP threshold and protect the Berserk transition near 450k HP; keep recovery ready.",
     "LightCaster": "Provide support and recovery; coordinate healing with the group.",
     "Dragon of Time": "Deal damage and follow the shared fight instructions; coordinate any assigned taunt."
    },
@@ -5415,7 +5415,7 @@ const ultraExtraLineups={
    ],
    "roles": {
     "Lord of Order": "Coordinate healing and skill 5 for eligible damage near Berserk.",
-    "Legion Revenant": "Use assigned taunts near Berserk; coordinate recovery.",
+    "Legion Revenant": "Coordinate Shockwave taunts at the 5% thresholds and Berserk; keep recovery ready.",
     "ArchPaladin": "Maintain mitigation and time heals after the fixed HP drop.",
     "Chaos Avenger": "Control damage at the Berserk threshold until recovery is ready."
    },
@@ -5973,6 +5973,7 @@ function appendConsolidatedSpeakerChart(root,variant,cls){
  const all=guideDisclosure('Full team timing reference');
  all.append(guideTimingTable(['#','Event','Assigned','Skill cue'],teamRows));panel.append(all);root.append(panel);
 }
+const ultraMechanicAuditSources=Object.freeze({"ezrajal":"https://aqwwiki.wikidot.com/ultra-ezrajal-monster","warden":"https://aqwwiki.wikidot.com/ultra-warden-monster","engineer":"https://aqwwiki.wikidot.com/defense-drone","tyndarius":"https://nandixer.github.io/tyndarius/","drago":"https://aqwwiki.wikidot.com/king-drago-monster","darkon":"https://aqwwiki.wikidot.com/darkon-the-conductor","speaker":"https://aqw.app/monsters/ultraspeaker","kathool":"https://aqw.app/monsters/kathooldepths","drakath":"https://aqwwiki.wikidot.com/champion-drakath-monster","dage":"https://aqw.app/monsters/ultradage","nulgath":"https://aqw.app/monsters/ultranulgath","gramiel":"https://aqwwiki.wikidot.com/gramiel-the-graceful"});
 function renderUltraDetail(b){
  const root=$('ultradetail');root.classList.toggle('hidden',!b);root.replaceChildren();if(!b)return;
  const evidence=approvedUltraGuides[b.id],profile=simplifiedProfiles[b.id];
@@ -6042,6 +6043,8 @@ function renderUltraDetail(b){
   details.append(node('p','Fixed = fixed for this strategy, not for the boss. Flexible = a documented alternative; other slots may constrain the choice.','muted tiny'));
   if(evidence.access){const access=node('p',evidence.access,'muted tiny');const link=node('a',' Location / requirements ↗');link.href=evidence.accessRef;link.target='_blank';link.rel='noopener noreferrer';access.append(link);details.append(access)}
   for(const [label,url] of variant.refs){const link=node('a',label+' ↗','muted tiny');link.href=url;link.target='_blank';link.rel='noopener noreferrer';details.append(link)}
+  if(exampleNames.includes('Lord of Order')){const note=node('p','Balance changes in August 2026 affected Lord of Order healing and mitigation. Older team examples need current-patch survivability checks.','muted tiny');const link=node('a','Official balance notes ↗','muted tiny');link.href='https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515';link.target='_blank';link.rel='noopener noreferrer';details.append(note,link)}
+  if(ultraMechanicAuditSources[b.id]){const link=node('a','Encounter mechanics cross-check ↗','muted tiny');link.href=ultraMechanicAuditSources[b.id];link.target='_blank';link.rel='noopener noreferrer';details.append(link)}
   sequence.append(details);
  }
  function updateStrategy(){
