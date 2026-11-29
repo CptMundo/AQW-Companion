@@ -123,7 +123,8 @@
     const sourceNodes=[...content.childNodes].filter(n=>n!==prior&&n!==status&&n!==farm);
     // A legacy nested workspace can never become part of the native disclosure.
     if(prior){if(farm)farm.remove();if(status)status.remove();prior.remove()}
-    const summary=api?.itemSummary?.(api.acquisitionLines(content),location.origin,location.pathname.replace(/^\/|\/$/g,''));
+    const sourceRows=api?.acquisitionLines?.(content)||[];
+    const summary=api?.itemSummary?.(sourceRows,location.origin,location.pathname.replace(/^\/|\/$/g,''));
     const section=(cls,label)=>{const n=doc.createElement('section');n.className=cls;const h=doc.createElement('div');h.className='aqwc-item-section-label';h.textContent=label;n.append(h);return n};
     const info=section('aqwc-item-native-section aqwc-item-info','Item information');
     const details=section('aqwc-item-native-section','Original Wiki details');
@@ -136,6 +137,11 @@
     const ambiguous=!summary;
     const fallback={description:itemField(info,'Description')||'',locations:[],prices:[],methods:[]};
     compactItemInformation(info,details,summary||fallback);
+    // Surface explicit native notes, including bank/shop/quest access, with original links.
+    // Do not merge notes across ambiguous item variants: their full native widget remains available.
+    if(summary){let inNotes=false;const notes=[];for(const line of sourceRows){const match=line.text.match(/^Notes?\s*:\s*(.*)$/i);if(match){inNotes=true;if(match[1])notes.push({...line,text:match[1]});continue}if(!inNotes)continue;if(/^Thanks to\b|^(?:Location|Price|Sellback|Rarity|Description|Base Damage)\s*:/i.test(line.text))break;if(line.listDepth>0)notes.push(line);else if(line.text)break}
+     if(notes.length){const box=doc.createElement('div');box.className='aqwc-info-line aqwc-item-notes';const heading=doc.createElement('strong');heading.textContent='Notes';box.append(heading);const list=doc.createElement('ul');for(const line of notes){const li=doc.createElement('li');let rest=line.text;for(const a of line.links||[]){const x=api.sourceLink(a,location.origin);if(!x)continue;const i=rest.indexOf(x.name);if(i<0)continue;li.append(doc.createTextNode(rest.slice(0,i)));const anchor=doc.createElement('a');anchor.href=location.origin+'/'+x.slug+(x.hash||'');anchor.textContent=x.name;li.append(anchor);rest=rest.slice(i+x.name.length)}if(rest)li.append(doc.createTextNode(rest));list.append(li)}box.append(list);info.append(box)}
+    }
     if(meta.length){const fields=doc.createElement('div');fields.className='aqwc-item-meta-grid';for(const [label,value] of meta){const field=doc.createElement('div'),key=doc.createElement('strong'),val=doc.createElement('span');key.textContent=label;val.textContent=value;field.append(key,val);fields.append(field)}info.append(fields)}
     const tagRow=info.querySelector('.aqwc-item-tags')||doc.createElement('div');tagRow.className='aqwc-item-tags';if(!tagRow.parentNode)info.querySelector('.aqwc-item-section-label').after(tagRow);
     const tagKind=img=>{
