@@ -1625,3 +1625,29 @@ html[data-aqwc-background] #unlocks .wishlist-step-complete .wishlist-material-i
 
 /* Collections: reviewed coverage, explicit evidence, responsive cards. */
 #collections .collection-section{margin:16px 0;min-width:0}#collections .collection-section h4{margin:0 0 5px}#collections .collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;align-items:start}#collections .collection-card{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0;overflow-wrap:anywhere}#collections details.collection-card:not([open]){display:block}#collections .collection-card summary{cursor:pointer;line-height:1.5}#collections .collection-card summary small{display:block}#collections progress{width:100%;height:9px;accent-color:var(--cyan);margin:5px 0}#collections .collection-entry{display:grid;gap:5px;border-top:1px solid var(--line);padding:8px 0;min-width:0}#collections .collection-entry .itemlink{text-align:left;justify-self:start;white-space:normal;max-width:100%;overflow-wrap:anywhere}#collections .collection-entry .smallbutton{justify-self:start}#collections .collection-event{margin:8px 0}#collections .collection-card .methodbuttons{flex-wrap:wrap}#collections .collection-card button{white-space:normal}
+
+/* Wishlist density and net changes between complete inventory exports. */
+#unlocks .unlocksteps{gap:5px!important;margin:7px 0}
+#unlocks .unlocksteps>.unlockstep{margin:0!important;padding:8px 9px!important}
+#unlocks .unlockstep .farming-step-actions{margin-top:4px;gap:5px}
+#unlocks .unlockstep .wishlist-material-meter{margin-top:5px}
+#unlocks .wishlist-stock-line,#unlocks .wishlist-stage-stock{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;min-width:0}
+#unlocks .wishlist-stock-delta{display:inline-block;white-space:nowrap;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;border-radius:4px;padding:0 5px;line-height:1.45;border:1px solid currentColor}
+#unlocks .wishlist-stock-delta.gain{color:var(--aqwc-success-text,#75e9b1)}
+#unlocks .wishlist-stock-delta.loss{color:var(--danger,#ff939d)}
+#unlocks .wishlist-questline{gap:3px;padding:8px 9px}
+#unlocks .wishlist-questline-head,#unlocks .wishlist-questline-intro,#unlocks .wishlist-stage-control{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 7px;min-width:0}
+#unlocks .wishlist-questline .dependency-stage{padding:4px 5px;border:0;border-radius:4px;border-top:1px solid var(--line)}
+#unlocks .wishlist-questline .dependency-stage[open]{background:var(--panel);padding:5px}
+#unlocks .wishlist-questline .dependency-stage>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
+#unlocks .wishlist-questline .dependency-stage>summary strong::before{content:'▸ ';color:var(--muted)}
+#unlocks .wishlist-questline .dependency-stage[open]>summary strong::before{content:'▾ '}
+#unlocks .wishlist-stage-status{white-space:nowrap;font-size:10px}
+#unlocks .wishlist-stage-status.done{color:var(--aqwc-success-text,#75e9b1)}
+#unlocks .wishlist-stage-status.blocked{color:var(--muted)}
+#unlocks .wishlist-questline .wishlist-stage-control{margin:5px 0}
+#unlocks .wishlist-questline .stepselect{width:auto;max-width:100%;padding:3px 5px;font-size:11px}
+#unlocks .wishlist-questline .dependency-material{padding:4px 0}
+#unlocks .wishlist-questline .dependency-material-meta{gap:1px}
+#unlocks .wishlist-questline .dependency-material-meta .itemlink{font-size:12px;line-height:1.35}
+#unlocks .wishlist-questline .methodbuttons{margin-top:4px}
