@@ -682,3 +682,58 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 #ultradetail .ultra-consumable-column{border-left:1px solid var(--line);padding-left:14px}
 @container(max-width:620px){#ultradetail .ultra-gear-columns{grid-template-columns:minmax(0,1fr)}#ultradetail .ultra-consumable-column{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
 @media(max-width:600px){#ultradetail .ultra-gear-columns{grid-template-columns:minmax(0,1fr)}#ultradetail .ultra-consumable-column{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
+
+/* A single collapsed disclosure, after the full fight and equipment sections. */
+#ultradetail>.ultra-source-footer{margin:12px 0 0;min-width:0}
+#ultradetail>.ultra-source-footer .ultra-source-notes-section{display:grid;gap:6px;padding:10px 0;min-width:0;overflow-wrap:anywhere}
+#ultradetail>.ultra-source-footer .ultra-source-notes-section+.ultra-source-notes-section{border-top:1px solid var(--line)}
+#ultradetail>.ultra-source-footer .ultra-source-notes-section h4{margin:0!important;text-align:left;font-size:13px}
+#ultradetail>.ultra-source-footer .ultra-source-notes-section p{margin:0;line-height:1.5}
+
+/* The public combat views share the same single-source layout. */
+:is(#ultradetail,#bossguidedetail).workbook-fight-view [hidden]{display:none!important}
+.workbook-fight-view{min-width:0}
+.workbook-fight-view>.guide-v2-builder,.workbook-fight-view>.ultra-critical-section,.workbook-fight-view>.ultra-quickstart{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.workbook-fight-view .guide-v2-party{display:grid;gap:8px;min-width:0}
+.workbook-fight-view .guide-v2-builder-partyhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.workbook-fight-view .guide-v2-builder-partyhead h3{margin:0!important}
+.workbook-fight-view .ultra-team-strategy-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;min-width:0}
+.workbook-fight-view .ultra-strategy-panel{display:grid;gap:5px;min-width:0}
+.workbook-fight-view .ultra-strategy-panel select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.workbook-fight-view .ultra-class-browser-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,115px),1fr));gap:7px;min-width:0}
+.workbook-fight-view .ultra-best-group-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr))}
+.workbook-fight-view .workbook-class-card,.workbook-fight-view .workbook-role-placeholder{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center;overflow-wrap:anywhere;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
+.workbook-fight-view .workbook-class-card .ultra-portrait{width:52px;height:64px;overflow:hidden}
+.workbook-fight-view .workbook-class-card img{width:100%;height:100%;object-fit:contain}
+.workbook-fight-view .workbook-class-card[data-ownership="owned"]{background:color-mix(in srgb,#2e9761 15%,var(--panel2));border-color:#478466}
+.workbook-fight-view .workbook-class-card[data-ownership="missing"]{background:color-mix(in srgb,#b84b57 15%,var(--panel2));border-color:#96515b}
+.workbook-fight-view .workbook-class-card[aria-pressed=true]{outline:2px solid var(--cyan);outline-offset:-2px}
+.workbook-fight-view .workbook-class-card .ultra-workbook-stars{color:#e5b956}
+.workbook-fight-view .workbook-class-card .ultra-ownership-label{font-size:11px}
+.workbook-fight-view .ultra-class-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.workbook-fight-view .ultra-class-filters>*{width:100%;min-width:0}
+.workbook-fight-view .ultra-class-source-list{display:grid;gap:12px;min-width:0}
+.workbook-fight-view .ultra-class-source-group{border-bottom:1px solid var(--line);padding-bottom:10px;min-width:0}
+.workbook-fight-view .ultra-class-source-group h4{margin:0 0 6px!important}
+.workbook-fight-view .ultra-fight-setup,.workbook-fight-view .ultra-gear-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;min-width:0}
+.workbook-fight-view .workbook-fight-line{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.workbook-fight-view .workbook-fight-line:last-child{border-bottom:0}
+.workbook-fight-view .ultra-react-quote{color:var(--cyan);font-weight:700}
+.workbook-fight-view .ultra-instruction-heading{margin:8px 0 0!important}
+.workbook-fight-view .ultra-personal-loadout{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.workbook-fight-view .ultra-gear-columns>section{display:grid;gap:8px;min-width:0}
+.workbook-fight-view .ultra-gear-columns h3{margin:0!important;text-align:left}
+.workbook-fight-view .ultra-personal-gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.workbook-fight-view .ultra-personal-consumables{grid-template-columns:minmax(0,1fr)}
+.workbook-fight-view .ultra-personal-gear-cell{min-width:0;display:grid;gap:4px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:8px;overflow-wrap:anywhere}
+.workbook-fight-view .ultra-gear-label{display:flex;gap:6px;align-items:center}
+.workbook-fight-view .ultra-consumable-icon svg{width:26px;height:26px}
+.workbook-fight-view .guide-v2-timing-wrap{overflow-x:auto;max-width:100%;min-width:0}
+.workbook-fight-view .guide-v2-timing-table{width:100%;font-size:12px}
+.workbook-fight-view .workbook-repeat-row td{font-weight:700;color:var(--cyan)}
+.workbook-fight-view>.ultra-source-footer{margin:12px 0 0;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--panel2)}
+.workbook-fight-view .ultra-source-notes-section{display:grid;gap:6px;padding:10px 0;min-width:0;overflow-wrap:anywhere}
+.workbook-fight-view .ultra-source-notes-section+.ultra-source-notes-section{border-top:1px solid var(--line)}
+.workbook-fight-view .ultra-source-notes-section h4{margin:0!important;text-align:left}
+.workbook-fight-view .ultra-source-notes-section p{margin:0}
+@media(max-width:600px){.workbook-fight-view .ultra-team-strategy-row,.workbook-fight-view .ultra-fight-setup,.workbook-fight-view .ultra-gear-columns{grid-template-columns:minmax(0,1fr)}.workbook-fight-view .ultra-class-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
