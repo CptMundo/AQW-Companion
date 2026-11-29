@@ -788,3 +788,43 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 .workbook-fight-view .workbook-insight-group ul{padding-left:17px;margin:7px 0 0;display:grid;gap:5px;font-size:12px;line-height:1.45}
 .workbook-fight-view .workbook-insight-skill{display:grid;gap:3px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .workbook-fight-view .workbook-insight-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+
+/* Filled flexible slots: two sibling buttons, never an interactive button inside another. */
+.workbook-fight-view .workbook-filled-card-wrap{position:relative;display:flex;min-width:0}
+.workbook-fight-view .workbook-filled-card-wrap>.workbook-class-card{width:100%;height:100%;min-width:0}
+.workbook-fight-view .workbook-remove-slot{position:absolute;z-index:2;top:6px;right:6px;width:25px;height:25px;min-width:0;padding:0;border:1px solid #a85d67;border-radius:6px;background:var(--panel2);color:#f08e99;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.workbook-fight-view .workbook-remove-slot:hover{background:#783b47;color:#fff}
+.workbook-fight-view .workbook-remove-slot:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.workbook-fight-view .workbook-filled-card-wrap .workbook-selection-header{padding:0 22px}
+.workbook-fight-view .workbook-insight-skill{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;gap:9px;padding:9px 0}
+.workbook-fight-view .workbook-skill-icon{position:relative;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:var(--panel2);overflow:hidden}
+.workbook-fight-view .workbook-skill-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.workbook-fight-view .workbook-skill-icon img.is-loaded{opacity:1}
+.workbook-fight-view .workbook-skill-fallback{font-weight:700;color:var(--cyan)}
+.workbook-fight-view .workbook-skill-body{display:grid;gap:4px;min-width:0}
+.workbook-fight-view .workbook-skill-meta{color:var(--muted);font-size:11px}
+.workbook-fight-view .workbook-skill-body>small:last-child{line-height:1.5}
+#ultradetail.workbook-fight-view .ultra-critical-section .workbook-prep-grid,.workbook-fight-view .ultra-critical-section .workbook-prep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;padding:0;margin:10px 0;border:0}
+#ultradetail.workbook-fight-view .ultra-critical-section .workbook-prep-grid .workbook-prep-card,.workbook-fight-view .ultra-critical-section .workbook-prep-grid .workbook-prep-card{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);display:grid;align-content:start;gap:8px;min-width:0;overflow-wrap:anywhere}
+.workbook-fight-view .workbook-prep-card h4{font-size:14px;margin:0!important}
+.workbook-fight-view .workbook-prep-card[data-kind="before"] h4{color:#d6a950!important}
+.workbook-fight-view .workbook-prep-card[data-kind="role"] h4{color:var(--cyan)!important}
+.workbook-fight-view .workbook-prep-rule{border-left:3px solid #d6a950;padding:5px 8px;background:color-mix(in srgb,#d6a950 7%,var(--panel2));border-radius:4px;font-weight:650}
+.workbook-fight-view .workbook-prep-card ul{padding-left:17px;margin:0;display:grid;gap:5px;font-size:12px;line-height:1.5}
+.workbook-fight-view .workbook-prep-card p{margin:0!important;font-size:13px!important;line-height:1.5}
+@media(max-width:600px){#ultradetail.workbook-fight-view .ultra-critical-section .workbook-prep-grid,.workbook-fight-view .ultra-critical-section .workbook-prep-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* A lone restriction belongs in preparation, not a full-width overview card. */
+.workbook-fight-view .workbook-combat-restriction{display:none}
+.workbook-fight-view.ultra-combat-mode .workbook-combat-restriction{display:block;margin:4px 0;padding:5px 9px;border-left:3px solid #d6a950;font-size:12px;color:var(--txt)}
+.workbook-fight-view .workbook-team-needs{gap:5px;padding:7px 9px;margin-top:8px;border-radius:7px}
+.workbook-fight-view .workbook-team-needs-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.workbook-fight-view .workbook-team-needs-heading h3{font-size:13px!important}
+.workbook-fight-view .workbook-team-needs-heading a{font-size:10px}
+.workbook-fight-view .workbook-team-needs-grid{display:flex;flex-wrap:wrap;gap:5px 12px}
+.workbook-fight-view .workbook-team-need{flex:1 1 180px;display:block;padding:2px 0;background:none;border:0;border-radius:0;line-height:1.4}
+.workbook-fight-view .workbook-team-need strong{display:inline;font-size:11px;margin-right:5px;color:var(--cyan)}
+.workbook-fight-view .workbook-team-need strong::after{content:":"}
+.workbook-fight-view .workbook-team-need small{display:inline;font-size:11px;color:var(--muted)}
+.workbook-fight-view .workbook-skill-section-title{padding:8px 0 4px;font-size:13px;color:var(--cyan);border-bottom:1px solid var(--line)}
+.workbook-fight-view .workbook-skill-fallback[hidden]{display:none!important}
