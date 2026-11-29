@@ -1711,7 +1711,7 @@ const ultraBattleCues={
 };
 let selectedUltra='drakath';const selectedUltraClasses=new Map();
 // Exact inventory names remain separate; only explicitly documented identical-skill aliases count for guide compatibility.
-function ultraOwned(name){const aliases={chronoshadowslayer:'chronoshadowhunter',phantomchronomancer:'phantasmchronomancer',nechronomancer:'necroticchronomancer'};const key=n=>aliases[ultraClassKey(n)]||ultraClassKey(n);return items.some(x=>String(x.Type||'').toLowerCase()==='class'&&key(x.Name)===key(name))}
+function ultraOwned(name){const aliases={chronoshadowslayer:'chronoshadowhunter',phantomchronomancer:'phantasmchronomancer',nechronomancer:'necroticchronomancer'};const key=n=>aliases[ultraClassKey(n)]||ultraClassKey(n);return items.some(x=>String(x.Type||'').toLowerCase()==='class'&&Number.isSafeInteger(Number(x.Count))&&Number(x.Count)>0&&key(x.Name)===key(name))}
 function ultraTeamReady(b){return ultraStrategyVariants(b,simplifiedProfiles[b.id]).some(v=>v.names.every(ultraOwned))}
 function renderUltras(){renderUltraCatalog();const term=$('ultrasearch').value.toLowerCase().trim(),filter=$('ultrafilter').value;const all=ultraGuides.filter(b=>(filter!=='ready'||ultraTeamReady(b))&&(!term||[b.name,b.join,approvedUltraGuides[b.id]?.goal,approvedUltraGuides[b.id]?.avoid,...(approvedUltraGuides[b.id]?.shared||[]).flat(),...ultraStrategyVariants(b,simplifiedProfiles[b.id]).flatMap(v=>[...v.names,...Object.values(v.roles),...(v.prep||[]),v.note||''])].join(' ').toLowerCase().includes(term))).sort((a,b)=>(a.type==='Daily'?0:a.type==='Weekly'?1:2)-(b.type==='Daily'?0:b.type==='Weekly'?1:2)||a.name.localeCompare(b.name));
  if(!all.some(x=>x.id===selectedUltra))selectedUltra=all[0]?.id||'';
@@ -6440,17 +6440,25 @@ function appendUltraPersonalGear(root,boss,variant,cls,matches){
   grid.append(card);
  });root.append(grid);
  const pot=node('div',undefined,'ultra-personal-gear-grid ultra-personal-consumables');
- for(const [label,value] of [['Tonic',gear?.tonic],['Elixir',gear?.elixir],['Potion / scroll',gear?.use]]){
-  const card=node('div',undefined,'ultra-personal-gear-cell');card.append(node('small',label),node('strong',value||'Not specified'));pot.append(card);
+ const sourceUse=gear?.use||null;
+ const assignedUse=boss==='kathool'?'Vigil':boss==='speaker'&&['Lord of Order','Legion Revenant','ArchPaladin'].includes(cls)?'Scroll of Enrage':boss==='gramiel'?'Scroll of Enrage':boss==='nulgath'&&['Lord of Order','Legion Revenant'].includes(cls)?'Scroll of Enrage':boss==='warden'&&cls==='Legion Revenant'?'Scroll of Enrage':boss==='tyndarius'&&cls!=='Lord of Order'?'Scroll of Enrage':boss==='drakath'&&variant.id.startsWith('aqwg')&&cls==='Lord of Order'?'Scroll of Enrage':boss==='drakath'&&variant.id.startsWith('jix-cav')&&cls==='Chaos Avenger'?'Scroll of Enrage':boss==='dage'&&cls==='Chaos Avenger'?'Scroll of Enrage':null;
+ for(const [label,value] of [['Tonic',gear?.tonic],['Elixir',gear?.elixir],['Potion / scroll',assignedUse||sourceUse]]){
+  const card=node('div',undefined,'ultra-personal-gear-cell');card.append(node('small',label),node('strong',value||'Not specified'));
+  if(label==='Potion / scroll'&&assignedUse)card.append(node('small','Assigned for this strategy','muted tiny'));
+  if(label==='Potion / scroll'&&value&&current&&['Scroll of Enrage','Scroll of Decay','Vigil','Potent Honor Potion'].includes(value)){
+   const stock=reviewedStockIndex()(value,'Misc');card.append(node('small',stock===null?'Stock unknown':fmt(stock)+' in imported bag / bank','muted tiny'));
+  }pot.append(card);
  }root.append(pot);
  if(variant.prep?.length)root.append(node('p',variant.prep.join(' '),'ultra-personal-prep'));
  if(gear?.note)root.append(node('p',gear.note,'muted tiny'));
  if(gear){const link=node('a',gear.source+' ↗','tiny');link.href=gear.url;link.target='_blank';link.rel='noopener noreferrer';root.append(link)}
  const forge=node('button','Open Forge Tracker ↗','smallbutton');forge.type='button';forge.onclick=()=>selectTab('forge');root.append(forge);
- root.append(node('p','Forge status is your manual tracker, not proof of unlocked enhancements. Missing gear or consumables are not silently substituted.','muted tiny'));
+ root.append(node('p','Forge status is your manual tracker; stock is from your selected snapshot (including bank), not equipped gear. Missing slots and items are not silently substituted.','muted tiny'));
 }
-function appendUltraCriticalCards(root,boss,variant){
+function appendUltraCriticalCards(root,boss,variant,cls,matches){
  root.replaceChildren(node('h3','Critical reactions & timings'));
+ const reminder=node('div',undefined,'ultra-combat-reminder');reminder.append(node('strong',cls+' · '+variant.label),node('p',matches?(variant.roles[cls]||'Follow the shared instructions and the agreed team assignment.'):'Your class is not in this strategy. These are shared team instructions.'));
+ root.append(reminder);
  for(const [action,signal,who,timing,instruction,fail] of ultraCueRows(boss,variant)){
   const card=node('article',undefined,'ultra-critical-card');card.dataset.action=action;
   const top=node('div',undefined,'ultra-critical-head');top.append(node('strong',action),node('span',timing,'ultra-critical-timing'));card.append(top,node('strong',signal,'ultra-critical-signal'),node('small',who,'muted tiny'),node('p',instruction),node('small','If missed: '+fail,'muted tiny'));root.append(card);
@@ -6514,7 +6522,7 @@ function renderUltraDetail(b){
  const copyTeam=makeCopyJoin('');copyTeam.classList.add('guide-v2-copy-team');partyHead.append(copyTeam);
  const chips=node('div',undefined,'ultra-recommended-classes guide-v2-class-buttons');
  party.append(partyHead,chips);
- controls.append(settings,party);root.append(controls,summary);
+ controls.append(settings,party);root.append(summary,controls);
  const allNames=[...new Set(variants.flatMap(v=>v.names))].sort((a,b)=>Number(ultraOwned(b))-Number(ultraOwned(a)));
  fillStrategyClasses(select,allNames,selectedUltraClasses.get(b.id),true);
  const families=ultraTeamFamilies(b.id,variants),lineups=families.flatMap(f=>f.variants);
@@ -6529,6 +6537,8 @@ function renderUltraDetail(b){
  const mechanicsTitle=node('h3','Fight instructions');mechanics.append(mechanicsTitle);
  const roleName=node('strong',undefined,'ultra-role-selected'),sequence=node('div',undefined,'ultra-flow-list');
  mechanics.append(roleName,sequence);root.append(mechanics);
+ const jumps=node('nav',undefined,'ultra-guide-jumps');jumps.setAttribute('aria-label','Ultra guide sections');
+ for(const [label,target] of [['Overview',summary],['Team',controls],['Loadout',loadout],['Reactions',critical],['Instructions',mechanics]]){const jump=node('button',label,'smallbutton');jump.type='button';jump.onclick=()=>target.scrollIntoView({block:'start'});jumps.append(jump)}root.insertBefore(jumps,summary);
  const active=()=>chosen;
  const browser=createUltraClassBrowser(b.id,allNames,families,select,cls=>{select.value=cls;selectedSlot=-1;if(!classInExampleTeam(chosen.names,cls))chosen=lineups.find(v=>classInExampleTeam(v.names,cls))||chosen;updateStrategy()});controls.insertBefore(browser.panel,party);
  function updateRole(){
@@ -6538,7 +6548,7 @@ function renderUltraDetail(b){
   rating.replaceChildren(node('span',ultraOwned(cls)?'Class owned':items.length?'Not in imported inventory':'Import inventory to check ownership',ultraOwned(cls)?'ultra-owned':'muted'));
   roleName.textContent=cls;sequence.replaceChildren();
   const personal=matches?variant.roles[cls]:null;
-  browser.refresh();appendUltraPersonalGear(loadout,b.id,variant,cls,matches);appendUltraCriticalCards(critical,b.id,variant);
+  browser.refresh();appendUltraPersonalGear(loadout,b.id,variant,cls,matches);appendUltraCriticalCards(critical,b.id,variant,cls,matches);
   const first= evidence.shared[0];
   focus.replaceChildren(
    focusCard('TEAM GOAL',evidence.goal,'ultra-focus-good'),
