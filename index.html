@@ -6685,16 +6685,18 @@ const workbookOtherFights={"Void Flibbi":{"sheet":"Void Bosses","gid":1827579588
 // Tyndarius strategy, not an inferred correction to the original spreadsheet.
 const tyndariusCommunityStrategy=Object.freeze({
  source:'Discord community recommendation · Vonellion (screenshot supplied by project owner)',
+ best:['Lord of Order','ArchPaladin','Legion Revenant','Dragon of Time'],
  recommended:['Lord of Order','ArchPaladin','Legion Revenant','DPS'],
- roles:{'Lord of Order':'Taunt Tyndarius. Coordinate boss taunts with ArchPaladin.','ArchPaladin':'Taunt Tyndarius. Coordinate boss taunts with Lord of Order.','Legion Revenant':'Taunt one orb; DPS taunts the other.','DPS':'Taunt the other orb; prioritize killing the orbs.'},
- prep:'Agree boss taunts (AP and LoO) and assign one orb each to LR and DPS before pulling. Exact timing and loadouts are not specified in the community message.',
- needs:[['Boss taunts','ArchPaladin and Lord of Order taunt Tyndarius.'],['Orb taunts','Legion Revenant and DPS each taunt one orb.'],['Orb damage','Kill the orbs quickly.']],
- mechanics:['ArchPaladin and Lord of Order taunt Tyndarius.','Legion Revenant and DPS taunt one orb each.','The orbs periodically debuff the party; killing them quickly limits the pressure.'],
- notes:'The community message recommends LoO / AP / LR / DPS, but does not specify a DPS class, exact rotation, timing, enhancements or consumables. The workbook provides the orb mechanics and class ratings; its contradictory Best Group is not offered as an active strategy.'
+ dpsSources:[['Ultra Tyndarius Guide · Nandixer','https://nandixer.github.io/tyndarius/'],['One Simple Strategy for each Ultra · Tuzi07','https://www.reddit.com/r/AQW/comments/117va34/guide_one_simple_strategy_for_each_ultra/']],
+ roles:{'Lord of Order':'Taunt Tyndarius. Coordinate boss taunts with ArchPaladin.','ArchPaladin':'Taunt Tyndarius. Coordinate boss taunts with Lord of Order.','Legion Revenant':'Taunt the Left Orb; return to it when it respawns.','DPS':'Taunt the Right Orb; return to it when it respawns. Prioritize killing the orbs.'},
+ prep:'Agree boss taunts (AP and LoO). LR takes Left Orb; DPS takes Right Orb. Prepare a taunt method for each assignment. Exact timing and loadouts are not specified in the community message.',
+ needs:[['Boss taunts','ArchPaladin and Lord of Order taunt Tyndarius.'],['Orb taunts','Legion Revenant: Left Orb. DPS: Right Orb.'],['Orb damage','Kill the orbs quickly.']],
+ mechanics:['ArchPaladin and Lord of Order taunt Tyndarius.','Legion Revenant taunts the Left Orb; DPS taunts the Right Orb.','The orbs periodically debuff the party; killing them quickly limits the pressure.'],
+ notes:'Discord recommends LoO / AP / LR / DPS. The fixed left/right assignment is a Companion convention requested by the owner; published guides permit either assignment. Dragon of Time is our recommended DPS for its multi-target damage and durability, supported by Nandixer and Tuzi07; Chaos Avenger is also documented. No current comparative benchmark proves the fastest DPS. Exact timing and equipment are not confirmed for this four-taunter strategy. Published guides differ on whether LoO taunts; this strategy follows Vonellion. The workbook supplies class ratings, not the corrected team.'
 });
 function activeUltraFight(key){
  const data=workbookUltraFights[key];if(!data||key!=='tyndarius')return data;
- return {...data,team:[],recommended:tyndariusCommunityStrategy.recommended,mechanics:tyndariusCommunityStrategy.mechanics,restriction:'Coordinate taunts before pulling.',extra:[],charts:[],communityStrategy:tyndariusCommunityStrategy};
+ return {...data,team:tyndariusCommunityStrategy.best.map(cls=>({cls})),recommended:tyndariusCommunityStrategy.recommended,mechanics:tyndariusCommunityStrategy.mechanics,restriction:'Coordinate taunts before pulling.',extra:[],charts:[],communityStrategy:tyndariusCommunityStrategy};
 }
 const workbookFightSelection=new Map();
 function workbookSourceLink(data,label='Simplified Bosses Guide ↗'){
@@ -6786,8 +6788,8 @@ function workbookRoleEvidence(key,name){
  return Object.entries(workbookTeamEvidence[key]?.roles||{}).find(([cls])=>sameUltraClass(cls,name))?.[1]||'';
 }
 function workbookTeamCardEvidence(card,key,name,mode,flexible,community=null){
- const note=community?(flexible?community.roles.DPS:community.roles[name]):workbookRoleEvidence(key,name);
- const label=flexible?'Flexible Slot':mode==='best'?'Best Group Class':'Recommended Class';
+ const note=community?(flexible||name===community.best[3]?community.roles.DPS:community.roles[name]):workbookRoleEvidence(key,name);
+ const label=flexible?'Flexible Slot':mode==='best'?'Best Team Class':community?'Fixed Class':'Recommended Class';
  const block=node('div',undefined,'workbook-card-evidence');block.append(node('span',label,'workbook-team-label'+(flexible?' is-flexible':'')));
  if(note)block.append(node('span','Strategy Role','workbook-strategy-label'),node('small',note,'workbook-role-note'));
  else if(!flexible)block.append(node('small','No class-specific reason documented.','muted tiny'));
@@ -6848,7 +6850,7 @@ function renderWorkbookGroup(root,data,key,actions){
  root.classList.add('workbook-fight-view');
  const focus=node('p',data.restriction||'No special requirement specified in the guide.','workbook-combat-restriction');
  const builder=node('section',undefined,'ultra-focus-card guide-v2-builder'),party=node('section',undefined,'guide-v2-party');party.dataset.boss=key;
- const head=node('div',undefined,'guide-v2-builder-partyhead'),title=node('h3','Team composition · Best Group'),copy=node('div'),status=node('p',undefined,'muted tiny'),pick=node('select',undefined,'guide-v2-strategy-select');pick.setAttribute('aria-label','Strategy & Team');if(data.communityStrategy)pick.append(new Option('Community recommendation','recommended'));else pick.append(new Option('Best Group','best'),new Option('Recommended Group · role template','recommended'));
+ const head=node('div',undefined,'guide-v2-builder-partyhead'),title=node('h3','Team composition · Best Team'),copy=node('div'),status=node('p',undefined,'muted tiny'),pick=node('select',undefined,'guide-v2-strategy-select');pick.setAttribute('aria-label','Strategy & Team');pick.append(new Option('Best Team','best'),new Option('Build Your Team','recommended'));
  for(const [i,c] of (data.charts||[]).entries())pick.append(new Option(c.title+' · role chart','chart-'+i));
  const strategy=node('section',undefined,'ultra-strategy-panel');strategy.append(node('h4','Strategy & Team'),pick);strategy.hidden=pick.options.length===1;const line=node('div',undefined,'ultra-team-strategy-row');line.append(status,strategy);head.append(title,copy);
  const grid=node('div',undefined,'ultra-class-browser-grid ultra-best-group-grid'),mode=()=>pick.value;const saved=workbookFightSelection.get(key);if(saved&&Array.from(pick.options).some(o=>o.value===saved.mode))pick.value=saved.mode;let slot=0,cls='';
@@ -6867,9 +6869,9 @@ function renderWorkbookGroup(root,data,key,actions){
  const draw=()=>{
   const m=mode(),shown=team(),chart=m.startsWith('chart-')?data.charts[Number(m.slice(6))]:null;
   workbookFightSelection.set(key,{mode:m,slot,cls,assigned:{...assigned}});builder.dataset.selectedClass=cls||'';builder.dataset.sourceMode=m;party.dataset.variantId=m;grid.replaceChildren();copy.replaceChildren();
-  title.textContent='Team composition · '+(data.communityStrategy?'Community recommendation':m==='best'?'Best Group':chart?'Role chart':'Recommended Group');
-  if(data.communityStrategy)status.replaceChildren(document.createTextNode('Community-recommended team · choose your DPS. Class ratings: '),workbookSourceLink(data,'Simplified Bosses Guide'),document.createTextNode('.'));else status.replaceChildren(document.createTextNode(m==='best'?'Exact Best Group from ':chart?'Role chart from ':'Recommended Group from '),workbookSourceLink(chart?{gid:data.chartGid}:data,'Simplified Bosses Guide'),document.createTextNode(m==='best'?'.':chart?' · no named full lineup supplied.':' · choose flexible classes; custom teams are not verified.'));
-  if(m==='best'||data.communityStrategy){const button=makeCopyJoin(shown.join(' / '));button.querySelector('.ultra-copy-command').textContent='Copy team';copy.append(button)}
+  title.textContent='Team composition · '+(m==='best'?'Best Team':chart?'Role chart':'Build Your Team');
+  if(data.communityStrategy)status.replaceChildren(document.createTextNode(m==='best'?'Community core · Dragon of Time recommended for multi-target damage and durability. Class ratings: ':'Fixed community core · choose your DPS. Class ratings: '),workbookSourceLink(data,'Simplified Bosses Guide'),document.createTextNode('.'));else status.replaceChildren(document.createTextNode(m==='best'?'Exact Best Group from ':chart?'Role chart from ':'Role template from '),workbookSourceLink(chart?{gid:data.chartGid}:data,'Simplified Bosses Guide'),document.createTextNode(m==='best'?'.':chart?' · no named full lineup supplied.':' · choose flexible classes; custom teams are not verified.'));
+  if(m==='best'||data.communityStrategy&&shown.every(n=>!workbookFlexibleRole(n))){const button=makeCopyJoin(shown.join(' / '));button.querySelector('.ultra-copy-command').textContent='Copy team';copy.append(button)}
   if(chart){grid.append(node('p','Use the chart below to confirm all role assignments before combat.','muted tiny'))}
   else for(const [i,name] of shown.entries()){
    const flexible=m==='recommended'&&workbookFlexibleRole(data.recommended[i]),choice=flexible?assigned[i]:null;
@@ -6895,7 +6897,7 @@ function renderWorkbookGroup(root,data,key,actions){
    search.oninput=()=>{searchValue=search.value;drawRows()};filter.onchange=()=>{roleFilter=filter.value;drawRows()};drawRows();
   }
   options.draw();fight.replaceChildren(node('h3',chart?'Fight instructions · '+chart.title:'Your fight instructions'+(cls?' · '+cls:'')));
-  const personal=workbookPersonalRoles[key]||{},responsibility=data.communityStrategy?(data.communityStrategy.roles[cls]||(assigned[slot]?.name===cls?data.communityStrategy.roles.DPS:'')):personal.named?.[cls]||workbookRoleEvidence(key,cls);
+  const personal=workbookPersonalRoles[key]||{},responsibility=data.communityStrategy?(data.communityStrategy.roles[cls]||((m==='best'&&cls===data.communityStrategy.best[3]||m==='recommended'&&assigned[slot]?.name===cls)?data.communityStrategy.roles.DPS:'')):personal.named?.[cls]||workbookRoleEvidence(key,cls);
   if(!chart){
    const setup=node('div',undefined,'ultra-fight-setup workbook-prep-grid'),prep=node('section',undefined,'ultra-fight-prep workbook-prep-card'),during=node('section',undefined,'ultra-fight-during workbook-prep-card');
    prep.dataset.kind='before';during.dataset.kind='role';prep.append(node('h4','Before the fight'),node('p',data.restriction||'Agree assignments; no extra requirement specified.','workbook-prep-rule'));
@@ -6918,7 +6920,7 @@ function renderWorkbookGroup(root,data,key,actions){
   renderWorkbookSkillFooter(skillFooter,data,key,chart?'':cls);
   sources.replaceChildren(node('summary','Sources & notes'));
   const strategyNotes=node('section',undefined,'ultra-source-notes-section');strategyNotes.append(node('h4','Strategy sources & notes'),workbookSourceLink(data),node('p',data.sheet+' · '+data.range+' · community guide, not live gameplay verified.','muted tiny'));
-  if(data.communityStrategy)strategyNotes.append(node('p',data.communityStrategy.source,'muted tiny'),node('p',data.communityStrategy.notes,'tiny'));if(chart)strategyNotes.append(workbookSourceLink({gid:data.chartGid},'Speaker Charts · '+chart.range+' ↗'));
+  if(data.communityStrategy){strategyNotes.append(node('p',data.communityStrategy.source,'muted tiny'),node('p',data.communityStrategy.notes,'tiny'));for(const [label,url] of data.communityStrategy.dpsSources){const a=node('a',label+' ↗','tiny');a.href=url;a.target='_blank';a.rel='noopener noreferrer';strategyNotes.append(a)}}if(chart)strategyNotes.append(workbookSourceLink({gid:data.chartGid},'Speaker Charts · '+chart.range+' ↗'));
   const gearNotes=node('section',undefined,'ultra-source-notes-section');gearNotes.append(node('h4','Loadout sources & notes'),node('p',data.communityStrategy?'No exact loadout documented by the community source.':m==='best'?'Exact enhancement cells beside Best Group. Missing consumables are left unspecified. Forge status is manually tracked.':'No exact build supplied for this selection.','muted tiny'));sources.append(strategyNotes,gearNotes);
  };
  pick.onchange=()=>{editing=-1;const names=team();const existing=names.findIndex(n=>pickable(n)&&sameUltraClass(n,cls));slot=existing>=0?existing:defaultSlot(names);cls=pickable(names[slot])?names[slot]:'';draw()};draw();
