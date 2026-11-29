@@ -991,3 +991,21 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.equal(combined.rows.find(x=>x.item==='Spirit Orb').missing,null);
  assert.equal(api.recommend({name:'Blade of Destiny'},{integrity,stock:api.stockIndex([row('Spirit Orb','Pet','p',999)],n=>integrity.getVerified(n)?.type)}).state,'Stock unknown');
  console.log('B2: typed stock, duplicate identities, invalid counts, legacy and snapshot isolation passed.');}
+
+ // B3: one render-scoped ownership context, no cross-snapshot caching.
+ {const api=globalThis.AQWCBoostFinderHelpers;
+ const rows=[{name:'Blade',slug:'blade',category:'weapons',boost:{all:15,dragon:25},flags:[]},{name:'Cape',slug:'cape',category:'capes-back-items',boost:{all:20,dragon:10},flags:[]}];
+ const inv=[{Name:'Blade',Type:'Sword',ID:'1',Count:1,Bank:0},{Name:'Cape',Type:'Cape',ID:'2',Count:1,Bank:1}];
+ const before=JSON.stringify(inv),ctx=api.createOwnershipContext(rows,inv,true);
+ assert.equal(ctx.get(rows[0]).state,'owned');assert.equal(ctx.get(rows[0]),ctx.get(rows[0]));
+ for(const target of ['all','dragon','xp','tagged']){
+  assert.deepEqual(api.ownedGearBySlot(rows,inv,true,target,ctx),api.ownedGearBySlot(rows,inv,true,target));
+  assert.deepEqual(api.bestOwnedLoadout(rows,inv,true,target,ctx),api.bestOwnedLoadout(rows,inv,true,target));
+ }
+ assert.equal(JSON.stringify(inv),before);
+ assert.equal(api.createOwnershipContext(rows,[],true).get(rows[0]).state,'not-found');
+ assert.equal(api.createOwnershipContext(rows,inv,false).get(rows[0]).state,'unknown');
+ assert.equal(api.createOwnershipContext(rows,[...inv,{...inv[0],ID:'different'}],true).get(rows[0]).state,'ambiguous');
+ assert.equal(api.createOwnershipContext([...rows,{...rows[0],slug:'duplicate'}],inv,true).get(rows[0]).state,'ambiguous');
+ assert.equal(api.createOwnershipContext(rows,[{...inv[0],Bank:1}],true).get(rows[0]).matches[0].Bank,1);
+ console.log('Boost Finder render-scoped evidence, same results and snapshot refresh passed.');}

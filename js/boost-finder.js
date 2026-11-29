@@ -22,28 +22,41 @@ function exactInventoryRows(r,index){
  if(subtype&&norm(subtype)!=='weapon')return [...new Set(exact)].filter(x=>norm(x.Type)===norm(subtype));
  return [...new Set(exact)];
 }
-function ownership(r,inventory,loaded,duplicate=false,index=null){
+function ownership(r,inventory,loaded,duplicate=false,index=null,matches=null){
  if(!loaded)return 'unknown';if(duplicate)return 'ambiguous';
  const c=candidate(r),name=norm(c.name),idx=index||inventoryIndex(inventory),b=idx.get(r.category);if(!b)return 'unknown';
- const exact=exactInventoryRows(r,idx);
+ const exact=matches||exactInventoryRows(r,idx);
  if(exact.length)return exact.every(x=>x.ID!=null&&String(x.ID).trim())&&new Set(exact.map(x=>String(x.ID))).size===1?'owned':'ambiguous';
  if(b.families.has(family(name))||c.variant)return 'ambiguous';
  return 'not-found'
 }
 function artworkUrl(src){try{const u=new URL(src);return u.protocol==='https:'&&!u.username&&!u.password&&(!u.port||u.port==='443')&&['aqwwiki.wikidot.com','aqwwiki.wdfiles.com','i.imgur.com','static.wikidot.com'].includes(u.hostname)&&!/\/image-tags\//i.test(u.pathname)&&/\.(?:png|jpe?g|webp)$/i.test(u.pathname)?u.href:null}catch{return null}}
+// Per-render evidence only: never retain across snapshot changes or redraws.
+function createOwnershipContext(rows,inventory,loaded){
+ const duplicates=new Map(),index=inventoryIndex(inventory||[]),cache=new Map();
+ const duplicateKey=r=>r.category+'|'+norm(candidate(r).name);
+ for(const r of rows){const k=duplicateKey(r);duplicates.set(k,(duplicates.get(k)||0)+1)}
+ const duplicate=r=>(duplicates.get(duplicateKey(r))||0)>1;
+ function get(r){
+  if(!cache.has(r)){
+   const repeated=duplicate(r),matches=loaded&&!repeated?exactInventoryRows(r,index):[];
+   cache.set(r,{state:ownership(r,inventory,loaded,repeated,index,matches),matches});
+  }
+  return cache.get(r);
+ }
+ return {get,duplicate};
+}
 // Individual equipment candidates, never a simulated or combined loadout.
-function ownedGearBySlot(rows,inventory,loaded,boost){
- const duplicates=new Map(),index=inventoryIndex(inventory||[]);
- for(const r of rows){const k=r.category+'|'+norm(candidate(r).name);duplicates.set(k,(duplicates.get(k)||0)+1)}
+function ownedGearBySlot(rows,inventory,loaded,boost,context=null){
  const slots=Object.keys(types).map(category=>({category,owned:[],ambiguous:0}));
  if(!loaded)return slots;
+ const evidence=context||createOwnershipContext(rows,inventory,loaded);
  for(const r of rows){
   const value=r.boost?.[boost];if(!Number.isFinite(value)||value<=0)continue;
   const slot=slots.find(s=>s.category===r.category);if(!slot)continue;
-  const state=ownership(r,inventory,true,duplicates.get(r.category+'|'+norm(candidate(r).name))>1,index);
+  const {state,matches}=evidence.get(r);
   if(state==='ambiguous'){slot.ambiguous++;continue}
   if(state!=='owned')continue;
-  const matches=exactInventoryRows(r,index);
   const locations=[...new Set(matches.map(x=>Number(x.Bank)===1?'Bank':Number(x.Bank)===0&&x.Bank!=null&&x.Bank!==''?'Bag':'Location unknown'))].sort();
   slot.owned.push({name:r.name,slug:r.slug,value,flags:r.flags||[],locations,itemId:String(matches[0].ID)});
  }
@@ -56,12 +69,13 @@ function ownedGearBySlot(rows,inventory,loaded,boost){
 // No generic "all tagged" multiplier, class/stat/DoT math, consumables or events.
 const raceKeys=new Set(['chaos','dragon','elemental','human','undead','drakath','orc']);
 const progressionKeys=new Set(['cp','gold','rep','xp']);
-function bestOwnedLoadout(rows,inventory,loaded,target){
+function bestOwnedLoadout(rows,inventory,loaded,target,context=null){
  if(!loaded)return {state:'unknown',pieces:[]};
  if(target==='tagged')return {state:'choose-race',pieces:[]};
  if(target!=='all'&&!raceKeys.has(target)&&!progressionKeys.has(target))return {state:'unsupported',pieces:[]};
  const race=raceKeys.has(target),primary=race?'all':target;
- const a=ownedGearBySlot(rows,inventory,true,primary),b=race?ownedGearBySlot(rows,inventory,true,target):[];
+ const evidence=context||createOwnershipContext(rows,inventory,true);
+ const a=ownedGearBySlot(rows,inventory,true,primary,evidence),b=race?ownedGearBySlot(rows,inventory,true,target,evidence):[];
  const map=new Map(),ids=new Map();
  for(const [slots,part] of [[a,'primary'],[b,'racial']])for(const slot of slots)for(const r of slot.owned){
   const k=slot.category+'|'+r.slug,old=map.get(k)||{...r,category:slot.category,primary:0,racial:0};old[part]=r.value;map.set(k,old);
@@ -89,7 +103,7 @@ function bestOwnedLoadout(rows,inventory,loaded,target){
  }
  return best;
 }
-globalThis.AQWCBoostFinderHelpers=Object.freeze({candidate,ownership,typed,artworkUrl,ownedGearBySlot,bestOwnedLoadout});
+globalThis.AQWCBoostFinderHelpers=Object.freeze({candidate,ownership,typed,artworkUrl,ownedGearBySlot,bestOwnedLoadout,createOwnershipContext});
 if(typeof document==='undefined'||!core)return;
 let state=null,add=null,data=null,loading=null,root=null,page=0,selected=new Set(),controls=null,artwork={};
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -127,11 +141,11 @@ async function load(){
  controls.status.textContent='Loading local boost index…';
  loading=(async()=>{try{const r=await fetch('extension/boost-index.json',{credentials:'same-origin'});if(!r.ok)throw Error('Catalog unavailable');const d=await r.json();if(!Array.isArray(d.rows)||d.rows.length>10000)throw Error('Invalid catalog');data={rows:validRows(d.rows),updatedAt:String(d.updatedAt||'')};fetch('data/boost-artwork.json?v=2',{credentials:'same-origin',cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{if(x?.images&&typeof x.images==='object'){artwork=x.images;draw()}}).catch(()=>{});if(!data.rows.length)throw Error('Empty catalog');draw()}catch(err){data=null;controls.status.textContent='Could not load the boost catalog. Reopen Boost Finder to retry.'}finally{loading=null}})();return loading
 }
-function drawLoadout(st){
+function drawLoadout(st,evidence){
  const {loadout,gearBoost}=controls;loadout.replaceChildren();
  const title=el('strong','Smart equipment loadout');loadout.append(title);
  if(!st.loaded||!data){loadout.append(el('p',st.loaded?'Loading boost catalog…':'Import a full snapshot to calculate a gear-only combination.','muted tiny'));return}
- const target=gearBoost.value,result=bestOwnedLoadout(data.rows,st.items||[],true,target);
+ const target=gearBoost.value,result=bestOwnedLoadout(data.rows,st.items||[],true,target,evidence);
  if(result.state!=='ready'){
   loadout.append(el('p',result.state==='choose-race'?'All Tagged is a group of five kinds, not an extra damage multiplier. Select a specific monster kind to compare combinations.':'No unambiguous owned candidates for this target in the bundled catalog.','muted tiny'));
  }else{
@@ -153,12 +167,12 @@ function drawLoadout(st){
  const sources=el('div',undefined,'bf-loadout-sources');for(const [label,url] of [['Official AQW boost guide ↗','https://www.aq.com/Lore/Guides/AQWBoosts'],['AQWWiki stacking rules ↗','https://aqwwiki.wikidot.com/boosted-items-sorted-by-boost']]){const a=el('a',label,'tiny');a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a)}
  loadout.append(note,sources);
 }
-function drawOwnedGear(st){
+function drawOwnedGear(st,evidence){
  const {gearBoost,gearBody,q,cat,min,avail,own,order}=controls;
- gearBody.replaceChildren();gearBoost.disabled=!st.loaded;drawLoadout(st);
+ gearBody.replaceChildren();gearBoost.disabled=!st.loaded;drawLoadout(st,evidence);
  if(!st.loaded){gearBody.append(el('p','Import a full Inventory & Bank snapshot to compare your owned gear.','muted tiny'));return}
  if(!data)return;
- for(const slot of ownedGearBySlot(data.rows,st.items||[],true,gearBoost.value)){
+ for(const slot of ownedGearBySlot(data.rows,st.items||[],true,gearBoost.value,evidence)){
   const card=el('div',undefined,'bf-gear-slot');card.dataset.slot=slot.category;
   const top=el('div',undefined,'bf-gear-slot-head');top.append(el('strong',types[slot.category]),el('small',slot.owned.length+' matched','muted tiny'));card.append(top);
   if(!slot.owned.length)card.append(el('p','No unambiguous owned match for this boost in the catalog.','muted tiny'));
@@ -177,10 +191,10 @@ function draw(){
  if(!controls)return;
  const {q,cat,min,avail,own,order,btns,status,results,pager}=controls;for(const [k,b] of Object.entries(btns))b.setAttribute('aria-pressed',String(selected.has(k)));
  const st=state?.()||{items:[],loaded:false,tracked:[]};own.disabled=!st.loaded;if(!st.loaded)own.value='';
- drawOwnedGear(st);
+ const evidence=data?createOwnershipContext(data.rows,st.items||[],st.loaded):null;
+ drawOwnedGear(st,evidence);
  if(!data)return;
- const duplicates=new Map();for(const r of data.rows){const key=r.category+'|'+norm(candidate(r).name);duplicates.set(key,(duplicates.get(key)||0)+1)}
- const inv=inventoryIndex(st.items||[]),owned={};for(const r of data.rows)owned[r.slug]=ownership(r,st.items||[],st.loaded,(duplicates.get(r.category+'|'+norm(candidate(r).name))||0)>1,inv);
+ const owned={};for(const r of data.rows)owned[r.slug]=evidence.get(r).state;
  const tracked=new Set((st.tracked||[]).map(norm));
  const filtered=core.filter(data.rows,{query:q.value,boosts:[...selected],min:Math.max(0,Number(min.value)||0),category:cat.value,availability:avail.value,ownership:own.value,owned,sort:order.value});
  const pages=Math.max(1,Math.ceil(filtered.length/48));page=Math.min(page,pages-1);
@@ -191,7 +205,7 @@ function draw(){
   const row=el('div',undefined,'bf-row'),left=el('div',undefined,'bf-item'),a=el('a',r.name);a.href='https://aqwwiki.wikidot.com/'+r.slug;a.target='_blank';a.rel='noopener noreferrer';
   const c=candidate(r),o=owned[r.slug],meta=el('small',[types[r.category],...r.flags,o==='owned'?'Owned':o==='not-found'?'Not in snapshot':o==='ambiguous'?'Ambiguous match':'Ownership unknown'].join(' · '),'muted');
   const visual=el('a',undefined,'bf-artwork');visual.href=a.href;visual.target='_blank';visual.rel='noopener noreferrer';visual.setAttribute('aria-label','View '+r.name+' on Wiki');const fallback=el('span','No artwork available','bf-art-placeholder');visual.append(fallback);const src=artworkUrl(artwork[r.slug]);if(src){const img=el('img');img.alt=r.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.addEventListener('load',()=>{fallback.hidden=true});img.addEventListener('error',()=>{img.remove();fallback.hidden=false});visual.append(img);img.src=src}row.append(visual);left.append(a,meta);const chips=el('div',undefined,'bf-chips');core.showChips(chips,r.boost);row.append(left,chips);
-  const duplicate=(duplicates.get(r.category+'|'+norm(c.name))||0)>1;
+  const duplicate=evidence.duplicate(r);
   if(!c.variant&&!duplicate&&typeof add==='function'){const isSaved=tracked.has(norm(c.name)),b=button(isSaved?'✓ Wishlist':'+ Wishlist',()=>{if(b.disabled)return;try{add(c.name,c.type);draw()}catch(err){status.textContent='Could not add item to Wishlist.'}},'smallbutton');b.disabled=isSaved;row.append(b)}results.append(row)
  }
  const prev=button('Previous',()=>{page--;draw()}),next=button('Next',()=>{page++;draw()});prev.disabled=page<=0;next.disabled=page>=pages-1;pager.append(prev,el('span','Page '+(page+1)+' / '+pages),next)
