@@ -93,6 +93,7 @@
 <script src="js/boost-finder.js?v=6"></script><script src="js/collections.js?v=1"></script>
 <script src="js/stack-alerts.js?v=140"></script>
 <script src="js/ultra-quote-actions.js"></script>
+<script src="assets/drakath-skill-icons.js?v=1"></script>
 <script src="js/ultra-guide-rows.js"></script>
 <script src="js/routine-library.js?v=126"></script>
 <script src="js/wishlist-finds.js"></script>
@@ -6644,6 +6645,9 @@ const workbookFightSelection=new Map();
 function workbookSourceLink(data,label='Simplified Bosses Guide ↗'){
  const a=node('a',label,'tiny');a.href=simplifiedGuideSource+'#gid='+data.gid;a.target='_blank';a.rel='noopener noreferrer';return a;
 }
+function workbookGuideAttribution(target,data,value){
+ for(const part of String(value||'').split(/(\b(?:the )?workbook\b)/gi))if(part)target.append(/^(?:the )?workbook$/i.test(part)?workbookSourceLink(data,'Simplified Bosses Guide'):document.createTextNode(part));
+}
 function workbookPlain(target,value){
  for(const part of String(value||'').split(/("[^"\n]+"|“[^”\n]+”)/g))if(part)target.append(/^["“]/.test(part)?node('strong',part,'ultra-react-quote'):document.createTextNode(part));
 }
@@ -6759,7 +6763,7 @@ function renderWorkbookSkillRows(details,cls,insight){
   if(slot.startsWith('P')&&!passiveHeading){details.append(node('h4','Passive skills','workbook-skill-section-title'));passiveHeading=true}
   const row=node('div',undefined,'workbook-insight-skill');row.dataset.skillSlot=slot;
   const icon=node('span',undefined,'workbook-skill-icon'),fallback=node('span',slot.startsWith('P')?'P':slot,'workbook-skill-fallback');icon.append(fallback);
-  const img=document.createElement('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('load',()=>{fallback.hidden=true;img.classList.add('is-loaded')},{once:true});img.addEventListener('error',()=>img.remove(),{once:true});img.src='https://aqwwiki.wdfiles.com/local--files/'+insight.wiki+'/'+file;img.dataset.sourcePage='https://aqwwiki.wikidot.com/'+insight.wiki;icon.append(img);
+  const img=document.createElement('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('load',()=>{fallback.hidden=true;img.classList.add('is-loaded')},{once:true});img.addEventListener('error',()=>img.remove(),{once:true});const art=globalThis.AQW_DRAKATH_SKILL_ICONS?.[file];img.src=art?.data||'https://aqwwiki.wdfiles.com/local--files/classes-skills/'+file;img.dataset.sourcePage='https://aqwwiki.wikidot.com/'+insight.wiki;img.dataset.artSource=art?.source||'https://aqwwiki.wdfiles.com/local--files/classes-skills/'+file;icon.title='Original AQWorlds skill artwork · AQW Wiki';icon.append(img);
   const body=node('div',undefined,'workbook-skill-body');body.append(node('strong',(slot==='1'?'1 · Basic attack':slot.startsWith('P')?'Passive':slot)+' · '+name),node('small',mana===null?'Passive':mana+' mana · '+cd+'s base CD · '+type,'workbook-skill-meta'),node('small',effect));row.append(icon,body);details.append(row);
  }
 }
@@ -6841,10 +6845,10 @@ function renderWorkbookGroup(root,data,key,actions){
    const setup=node('div',undefined,'ultra-fight-setup workbook-prep-grid'),prep=node('section',undefined,'ultra-fight-prep workbook-prep-card'),during=node('section',undefined,'ultra-fight-during workbook-prep-card');
    prep.dataset.kind='before';during.dataset.kind='role';prep.append(node('h4','Before the fight'),node('p',data.restriction||'Agree assignments; no extra requirement specified.','workbook-prep-rule'));
    const shared=key==='drakath'?['Agree who taunts every 2M HP lost.','Taunter: at least 3500 buffed HP; others: 3000 recommended.']: [personal.all||'Review the workbook mechanics before pulling.'];
-   const checklist=node('ul');for(const line of shared)checklist.append(node('li',line));prep.append(checklist);
+   const checklist=node('ul');for(const line of shared){const item=node('li');workbookGuideAttribution(item,data,line);checklist.append(item)}prep.append(checklist);
    during.append(node('h4','Your responsibility'));
    const drakathRole=key==='drakath'?({'Lord of Order':'Keep HP full; coordinate healing with the other healer.','Legion Revenant':'Taunt every 2M HP lost; may alternate with a healer.','Paladin Chronomancer':'Keep HP full and stagger healing; taunt if assigned.','Chrono ShadowHunter':'DPS role in Best Group; coordinate threshold damage with the taunter.'})[cls]:null;
-   during.append(node('p',drakathRole||responsibility||'Follow shared mechanics and confirm your assignment.','workbook-prep-role-text'));
+   const roleText=node('p',undefined,'workbook-prep-role-text');workbookGuideAttribution(roleText,data,drakathRole||responsibility||'Follow shared mechanics and confirm your assignment.');during.append(roleText);
    if(!drakathRole&&!responsibility)during.append(node('small','No separate class assignment documented.','muted tiny'));
    else if(drakathRole){const note=node('small','Role summary based on ','muted tiny');note.append(workbookSourceLink(data,'Simplified Bosses Guide'));during.append(note)}
    setup.append(prep,during);fight.append(setup)
