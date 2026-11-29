@@ -17,3 +17,11 @@
 #unlocks #unlocklist.wishlist-masonry>.unlockcard{align-self:start!important;height:auto!important;min-height:0;margin:0!important;box-sizing:border-box}
 .wishlist-acquisition{display:grid;gap:5px;margin:8px 0;padding:10px;border:1px solid #365f78;border-radius:9px;background:#132b3b;color:#c9e1ef;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .wishlist-acquisition p{margin:0}.wishlist-acquisition a{color:#8ce0ff;width:fit-content}.wishlist-acquisition.legacy,.wishlist-acquisition.rare,.wishlist-acquisition.seasonal{border-color:#a57c3b;background:#31291e;color:#ffe0a3}.wishlist-acquisition.unknown{border-color:#52677d;background:#1b2937}.wishlist-acquisition .smallbutton{justify-self:start}
+
+/* Clearly labeled acquisition fields; keep action buttons together. */
+#unlocks .wishlist-acquisition-summary{gap:5px;padding:8px 10px}
+#unlocks .wishlist-acquisition-field{display:grid;grid-template-columns:minmax(0,88px) minmax(0,1fr);gap:6px;align-items:baseline;line-height:1.4}
+#unlocks .wishlist-acquisition-field>span:last-child{min-width:0;overflow-wrap:anywhere}
+#unlocks .wishlist-acquisition-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:3px}
+#unlocks .wishlist-acquisition-actions .smallbutton{display:inline-flex;align-items:center;text-decoration:none}
+#unlocks .wishlist-acquisition-actions .ultra-copy-join{margin:0}
