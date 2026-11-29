@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
 <link rel="stylesheet" href="css/planner-routines.css?v=187">
-<link rel="stylesheet" href="css/recipe-coverage.css">
+<link rel="stylesheet" href="css/recipe-coverage.css?v=2">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=146">
 <link rel="stylesheet" href="css/badge-hunter.css?v=4">
@@ -87,7 +87,7 @@
 </section><section id="planner-history" class="view"><div class="card"><div class="planner-my-toolbar"><h3 class="sectiontitle">Task History</h3><button id="plannerbackfromhistory" class="smallbutton" type="button">← Daily / Weekly</button></div><div id="planner-task-history"></div></div></section><section id="compare" class="view"><div class="card"><h3 class="sectiontitle">Compare two snapshots</h3><p class="muted" style="font-size:13px">Import both snapshots into the same browser. Comparison uses <b>ID</b> and quantity; moving items between inventory and bank does not count as a new item.</p><div class="comparecontrols"><label>Older <select id="oldselect"></select></label><label>Newer <select id="newselect"></select></label><button id="comparebtn" class="primary">Compare</button></div><div id="compareresult" class="muted">Import at least two snapshots to get started.</div></div></section>
 <section id="history" class="view"><div class="card"><h3 class="sectiontitle">Local import history</h3><div id="historylist"></div><p class="muted" style="font-size:12px">Each imported file is validated and saved in your browser's IndexedDB. The Backup button downloads a JSON file you can import later to restore your data. Clear data removes snapshots, farming goals and unlock projects.</p></div></section><div class="foot">Created by <strong>CptMundo</strong> for the AQWorlds community · Unofficial fan project · Not affiliated with Artix Entertainment · v0.13.11 Beta</div></div>
 <div id="itemdetails" class="detailoverlay hidden" role="dialog" aria-modal="true" aria-label="Item acquisition details"><div class="detailpanel"><div class="detailhead"><div><small style="color:#7da5d1;font-weight:700">AQW COMPANION · ACQUISITION EXPLORER</small><h2 id="detailname"></h2></div><button type="button" class="smallbutton" id="closedetails" aria-label="Close details">✕ Close</button></div><div id="detailcontent"></div></div></div><aside id="aqwc-tour" class="aqwc-tour" role="region" aria-labelledby="aqwc-tour-title" hidden><div class="aqwc-tour-top"><span>QUICK TOUR <span id="aqwc-tour-count">1 / 6</span></span><button id="aqwc-tour-close" type="button" aria-label="Close quick tour">×</button></div><progress id="aqwc-tour-progress" aria-label="Tour progress" max="6" value="1"></progress><div class="aqwc-tour-content" aria-live="polite"><span id="aqwc-tour-icon" aria-hidden="true">📊</span><div><h3 id="aqwc-tour-title" tabindex="-1">Your adventure starts here</h3><p id="aqwc-tour-body"></p></div></div><div class="aqwc-tour-actions"><button id="aqwc-tour-skip" type="button">Skip tour</button><div><button id="aqwc-tour-back" type="button">Back</button><button id="aqwc-tour-next" type="button">Next →</button></div></div><a href="extension/quick-start.html" class="aqwc-tour-guide">Full visual guide ↗</a></aside><script src="js/meta-class-builds.js"></script>
-<script src="js/recipe-integrity.js?v=2"></script><script src="js/quest-dependencies.js?v=1"></script><script src="js/merge-dependencies.js?v=10"></script>
+<script src="js/recipe-integrity.js?v=3"></script><script src="js/quest-dependencies.js?v=1"></script><script src="js/merge-dependencies.js?v=10"></script>
 <script src="extension/wishlist-link.js?v=126"></script>
 <script src="extension/wiki-boosts.js?v=51"></script>
 <script src="js/boost-finder.js?v=6"></script><script src="js/collections.js?v=1"></script>
@@ -1031,6 +1031,10 @@ function appendReviewedMergePlan(card,project,route){
  }
  card.append(panel);
 }
+// Only suppress an explicit possession requirement already represented in the saved checklist.
+function wishlistUnlistedRequirements(info,steps){
+ return (info.requirements||[]).filter(req=>!(info.kind==='quest'&&!info.community&&steps.some(s=>s.kind==='owned'&&normalizedName(s.item)===normalizedName(req)&&Number(s.target||1)>=1)));
+}
 function appendWishlistGuidance(card,project,delta){
  if(window.AQWCDependencies?.matches(project.name))return appendDependencyStages(card,project,delta);
  const reviewedRoute=reviewedDependencyRoute(project.name);if(reviewedRoute)appendReviewedMergePlan(card,project,reviewedRoute);
@@ -1047,15 +1051,20 @@ function appendWishlistGuidance(card,project,delta){
  const api=window.AQWCRecipeIntegrity;
  const info=api?.guidanceFor(project.name,communityItems.get(communityKey(project.name)),acquisitionFor(project.name));
  if(!info)return;
- const panel=node('div',undefined,'wishlist-acquisition '+info.kind);
- panel.append(node('strong',info.label));
+ const panel=node('div',undefined,'wishlist-acquisition '+info.kind+' wishlist-acquisition-summary');
+ panel.append(node('strong','How to obtain'));
+ function field(label,value){if(!value)return;const line=node('div',undefined,'wishlist-acquisition-field');line.append(node('span',label,'muted tiny'),node('span',value));panel.append(line)}
+ field('Acquisition',info.label);
  if(info.note)panel.append(node('p',info.note,'tiny'));
- if(info.price)panel.append(node('div','Shop price: '+info.price));
- if(info.shop)panel.append(node('div',info.shop));
- for(const req of info.requirements||[])panel.append(node('div','Requirement: '+req,'tiny'));
- const join=safeCommunityJoin(info.join);if(join)panel.append(makeCopyJoin(join));
+ if(info.price)field('Shop price',info.price);
+ if(info.kind==='quest'&&info.quest){field('Quest',info.quest);field('NPC',info.npc)}
+ else if(info.shop)field(info.kind==='quest'?'Quest source':'Shop',info.shop);
+ for(const req of wishlistUnlistedRequirements(info,project.steps||[]))field('Requirement',req);
+ const actions=node('div',undefined,'wishlist-acquisition-actions');
+ const join=safeCommunityJoin(info.join);if(join)actions.append(makeCopyJoin(join));
  const source=api.sourceUrl(info.source)||api.sourceUrl(info.wiki);
- if(source){const a=node('a',info.community?'↗ Community source (verify in game)':'↗ AQWWiki source','tiny');a.href=source;a.target='_blank';a.rel='noopener noreferrer';panel.append(a)}
+ if(source){const a=node('a',info.community?'Community source (verify in game) ↗':info.kind==='quest'&&info.quest&&api.sourceUrl(info.source)?'View quest ↗':'AQWWiki source ↗','smallbutton');a.href=source;a.target='_blank';a.rel='noopener noreferrer';actions.append(a)}
+ if(actions.childNodes.length)panel.append(actions);
  card.append(panel);
 }
 let wishlistMasonryObserver=null;
