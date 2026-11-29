@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/planner-routines.css?v=185">
 <link rel="stylesheet" href="css/recipe-coverage.css">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
-<link rel="stylesheet" href="css/ultra-quote-actions.css?v=137">
+<link rel="stylesheet" href="css/ultra-quote-actions.css?v=138">
 <link rel="stylesheet" href="css/badge-hunter.css?v=4">
 </head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo"><img src="assets/brand-logo.png" width="52" height="52" alt="AQW Companion Prometheus-inspired helmet logo"></div><div><h1>AQW Companion <span class="aqwc-stars-label" style="display:none">STARS</span> <span class="tag">BETA 0.13.10</span></h1><small>AdventureQuest Worlds Inventory & Farming · Created by CptMundo</small></div></div><div class="actions inventory-header-actions"><div class="inventory-tools" role="group" aria-label="Inventory tools"><a id="aqwc-get-extension" class="primary" href="extension/quick-start.html">🧩 Get extension</a><details class="inventory-advanced"><summary title="Advanced inventory options" aria-label="Advanced inventory options">⚙ <span>Options</span></summary><div class="inventory-advanced-menu"><div class="aqwc-theme-tools aqwc-options-theme"><label for="aqwc-site-theme" class="muted tiny">Theme</label><select id="aqwc-site-theme"><option value="companion">Companion</option><option value="dark">Dark Mode</option><option value="light">Light Mode</option><option value="cas">Cas B Neophyte</option><option value="stars">Stars</option></select></div><div class="aqwc-options-main"><a href="extension/quick-start.html">📘 Guide &amp; Download</a><a href="privacy.html">🔒 Privacy details</a><a href="https://github.com/CptMundo/AQW-Companion/issues/new" target="_blank" rel="noopener noreferrer" id="aqwc-report-issue" title="Public issue: do not include inventory exports, credentials or personal data">Report incorrect information ↗</a><button id="aqwc-tour-replay" type="button">✦ Quick tour</button></div><details id="aqwc-data-management" class="aqwc-data-management"><summary>📦 Data Management <span aria-hidden="true" class="aqwc-data-chevron">›</span></summary><div class="aqwc-data-actions"><button id="backup" title="Download backup">⬇ Download backup</button><label class="upload" title="Import JSON file">📂 Import JSON / Restore backup<input id="file" type="file" accept=".json,application/json" multiple></label><button id="aqwc-account-import" type="button" title="Import the Account Manager export and automatically sync the extension" disabled>📥 Import &amp; Sync</button><button id="aqwc-sync-inventory" type="button" disabled title="Send selected Companion snapshot to extension only">↻ Sync to extension</button><button id="clear" title="Clear local data">Clear local data…</button></div></details></div></details></div><div class="inventory-header-status"><span id="aqwc-sync-status" role="status" aria-live="polite" class="muted tiny">Extension not detected</span><span id="aqwc-account-status" role="status" aria-live="polite" class="muted tiny">Use Full Sync in the extension.</span></div></div></header><div id="aqwc-unified-progress-panel" class="notice" hidden style="margin:8px 0"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong id="aqwc-unified-progress-label" role="status" aria-live="polite">Sync in progress</strong><button id="aqwc-unified-progress-close" type="button" class="smallbutton" aria-label="Dismiss sync notification" title="Dismiss notification" style="flex:none;min-width:30px;padding:2px 8px;font-size:18px;line-height:1.2">×</button></div><progress id="aqwc-unified-progress" aria-label="Companion sync progress" max="1" style="display:block;width:100%;height:9px;accent-color:#59c3e8;margin-top:6px"></progress></div><div id="alert" class="alert"></div><details id="aqwc-public-panel" class="notice" hidden style="margin:8px 0"><summary id="aqwc-public-summary">Public Character Inventory</summary><p class="muted tiny">Separate public snapshot. Bank and unlisted items are unknown. Full account history and farming calculations remain unchanged.</p><input id="aqwc-public-search" type="search" placeholder="Search public inventory" aria-label="Search public inventory"><p id="aqwc-public-count" class="muted tiny"></p><p id="aqwc-public-active-source" class="muted tiny" role="status"></p><div id="aqwc-public-list" style="max-height:320px;overflow:auto"></div></details><div class="notice aqw-storage-diagnostics" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong id="inventory-storage-status" aria-live="polite">💾 Inventory: checking browser storage…</strong><button id="inventory-storage-diagnostic" class="smallbutton" type="button">📋 Copy storage diagnostic</button></div><div class="notice" id="aqwc-privacy-notice"><div><strong>🔒 Your game data stays in this browser.</strong> Inventory, Wishlist and progress are stored locally. Cookie-free visit statistics via Umami. <a href="privacy.html">Privacy details</a>. <a href="extension/quick-start.html">📘 Visual guide &amp; download ↗</a></div><button id="aqwc-privacy-notice-close" class="smallbutton" type="button" aria-label="Dismiss privacy notice" title="Dismiss privacy notice">×</button></div>
 <nav class="primarynav" aria-label="Main navigation"><button class="active" data-group="home">📊 Home</button><button data-group="projects">🎯 Wishlist</button><button data-group="planner">📅 Quest Tracker</button><button data-group="ultras">⚡ Ultras &amp; Bosses</button><button data-group="builds">⚒️ Builds &amp; Forge</button><button data-group="story">📖 Story</button><button data-group="badges">🏆 Badge Hunter</button><button data-group="explore">✨ Explore</button><button data-group="inventory">📦 Inventory</button></nav>
@@ -6627,14 +6627,14 @@ function renderUltraDetail(b){
  summary.append(focus);
  const controls=node('section',undefined,'ultra-focus-card guide-v2-builder guide-v2-top-grid');
  const select=node('select'); // Internal selection model; class cards are the only visible class selector.
- const strategySelect=node('select',undefined,'guide-v2-strategy-select');strategySelect.setAttribute('aria-label','Team strategy');
+ const strategySelect=node('select',undefined,'guide-v2-strategy-select');strategySelect.setAttribute('aria-label','Strategy & Team');
  const strategyStatic=node('div',undefined,'guide-v2-strategy-static');strategyStatic.hidden=true;
  const party=node('section',undefined,'guide-v2-party');party.dataset.boss=b.id;
  const partyHead=node('div',undefined,'guide-v2-builder-partyhead');const teamTitle=node('h3','Team composition · Best Group');partyHead.append(teamTitle);
  const copyTeam=makeCopyJoin('');copyTeam.classList.add('guide-v2-copy-team');partyHead.append(copyTeam);
  const chips=node('div',undefined,'ultra-recommended-classes guide-v2-class-buttons ultra-best-group-grid');
  party.append(partyHead,chips);
- const strategyPanel=node('section',undefined,'ultra-strategy-panel');strategyPanel.append(node('h4','Strategy','ultra-strategy-label'));const exactPick=node('select');exactPick.setAttribute('aria-label','Exact documented team');const exactLabel=node('label',undefined,'ultra-exact-picker');exactLabel.append(node('span','Team variant'),exactPick);const visibleWarning=node('p','Incompatible with your class. Choose a compatible class or strategy.','guide-v2-strategy-warning ultra-visible-strategy-warning');strategyPanel.append(strategySelect,strategyStatic,exactLabel,visibleWarning);
+ const strategyPanel=node('section',undefined,'ultra-strategy-panel');strategyPanel.append(node('h4','Strategy & Team','ultra-strategy-label'));const visibleWarning=node('p','Incompatible with your class. Choose a compatible class or strategy.','guide-v2-strategy-warning ultra-visible-strategy-warning');strategyPanel.append(strategySelect,strategyStatic,visibleWarning);
  const sourceGroup=ultraWorkbookGroups[b.id];
  const best=node('section',undefined,'ultra-best-group');
  const bestLink=node('a','Workbook ↗','tiny');bestLink.href=simplifiedGuideSource+'#gid='+sourceGroup.gid;bestLink.target='_blank';bestLink.rel='noopener noreferrer';partyHead.append(bestLink);
@@ -6694,15 +6694,24 @@ function renderUltraDetail(b){
  }
  function updateStrategy(){
   const v=active();selectedUltraStrategies.set(b.id,bestOnly?'best-group-reference':v.id);
-  const available=families.filter(f=>f.variants.some(t=>classInExampleTeam(t.names,select.value)));
   const family=families.find(f=>f.variants.some(t=>t.id===v.id));
   strategySelect.replaceChildren();
   if(!bestVariant)strategySelect.append(new Option('Best Group · rotation not documented','best-group-reference'));
-  for(const f of families){const compatible=available.includes(f);const option=new Option(friendlyTeamName(f)+(compatible?'':' — Incompatible with your class'),f.id);option.className=compatible?'':'guide-v2-incompatible-option';option.dataset.variants=f.variants.map(t=>t.id).join(' ');strategySelect.append(option)}
-  strategySelect.value=bestOnly?'best-group-reference':family.id;strategySelect.disabled=families.length===1&&!!bestVariant;strategySelect.hidden=families.length===1&&!!bestVariant;strategyStatic.hidden=!strategySelect.hidden;strategyStatic.textContent=friendlyTeamName(family);
+  for(const f of families){
+   const group=node('optgroup');group.label=friendlyTeamName(f);
+   const changing=f.variants[0].slots.map((_,i)=>i).filter(i=>new Set(f.variants.map(t=>t.slots[i])).size>1);
+   const compact=t=>changing.length?changing.map(i=>t.slots[i]).join(' + '):friendlyTeamName(t);
+   for(const candidate of f.variants){
+    const compatible=classInExampleTeam(candidate.names,select.value);
+    const label=compact(candidate),duplicate=f.variants.filter(t=>compact(t)===label).length>1;
+    const option=new Option((candidate.id===bestVariant?.id?'Best Group · ':'')+label+(duplicate?' · '+friendlyTeamName(candidate):'')+(compatible?'':' — Incompatible with your class'),candidate.id);
+    option.className=compatible?'':'guide-v2-incompatible-option';option.title=candidate.slots.join(' / ');option.dataset.family=f.id;group.append(option);
+   }
+   strategySelect.append(group);
+  }
+  strategySelect.value=bestOnly?'best-group-reference':v.id;
+  strategySelect.disabled=lineups.length===1&&!!bestVariant;strategySelect.hidden=strategySelect.disabled;strategyStatic.hidden=!strategySelect.hidden;strategyStatic.textContent=friendlyTeamName(v);
   visibleWarning.hidden=bestOnly||classInExampleTeam(v.names,select.value);
-
-  exactLabel.hidden=bestOnly||family.variants.length<=1;exactPick.replaceChildren();for(const candidate of family.variants)exactPick.append(new Option(candidate.label+' · '+candidate.slots.join(' / '),candidate.id));exactPick.value=v.id;exactPick.onchange=()=>{const next=family.variants.find(t=>t.id===exactPick.value);if(next){bestOnly=false;chosen=next;selectedSlot=-1;updateStrategy()}};
   const sameBest=bestOnly||v.id===bestVariant?.id;
   teamTitle.textContent=sameBest?'Team composition · Best Group':'Team composition · Selected strategy';
   bestStatus.textContent=bestOnly?'Workbook Best Group · rotation pending.':sameBest?'Select your class from the Best Group.':'Select your class from this team.';
@@ -6731,7 +6740,7 @@ function renderUltraDetail(b){
   updateRole();
  }
  resetBest.onclick=()=>{bestOnly=!bestVariant;if(bestVariant)chosen=bestVariant;select.value=sourceGroup.team.find(n=>sameUltraClass(n,select.value))||sourceGroup.team.find(ultraOwned)||sourceGroup.team[0];selectedSlot=-1;updateStrategy();};
- strategySelect.onchange=()=>{if(strategySelect.value==='best-group-reference'){resetBest.click();return}bestOnly=false;const f=families.find(t=>t.id===strategySelect.value);const next=f?.variants.find(v=>classInExampleTeam(v.names,select.value))||f?.variants[0];if(next){chosen=next;selectedSlot=-1;updateStrategy()}};
+ strategySelect.onchange=()=>{if(strategySelect.value==='best-group-reference'){resetBest.click();return}const next=lineups.find(v=>v.id===strategySelect.value);if(next){bestOnly=false;chosen=next;selectedSlot=-1;updateStrategy()}};
  updateStrategy();
 }
 $('ultrasearch').addEventListener('input',renderUltras);$('ultrafilter').addEventListener('change',renderUltras);$('bossguidesearch').addEventListener('input',renderUltraCatalog);$('bossguidecategory').addEventListener('change',renderUltraCatalog);

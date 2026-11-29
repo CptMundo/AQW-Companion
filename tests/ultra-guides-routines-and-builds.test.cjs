@@ -1076,8 +1076,8 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  const fit=vm.runInNewContext(segment+'\n ultraSourceFit', {ultraSourceClassOptions:{test:{classes:[{name:'A',role:'Support',tier:'Source recommended'},{name:'A',role:'Damage',tier:'Situational'},{name:'B',role:'Support',tier:'Source recommended'},{name:'C',role:'Damage',tier:'Low-rated in source'}]}},sameUltraClass:(a,b)=>a===b});
  assert.equal(fit('test','A').label,'Varies by role');assert.equal(fit('test','B').label,'Recommended');assert.equal(fit('test','C').label,'Limited fit');assert.equal(fit('test','D').label,'Not rated');
  assert.ok(fit('test','A').detail.includes('Damage: Situational'));
- assert.ok(html.includes("exactPick.value=v.id"));
- assert.ok(html.includes("family.variants.find(t=>t.id===exactPick.value)"));
+ assert.ok(html.includes("strategySelect.value=bestOnly?'best-group-reference':v.id"));
+ assert.ok(html.includes("lineups.find(v=>v.id===strategySelect.value)"));
  assert.ok(!html.includes("Viewing teammate only. Your selected class and loadout have not changed."));
  assert.ok(!html.includes("tab.onclick=()=>showRole(i)"));assert.ok(!html.includes("guideDisclosure('Quick selectors')"));
  assert.ok(ultraCSS.includes('.ultra-best-group'));assert.ok(ultraCSS.includes('.ultra-workbook-stars'));
@@ -1099,3 +1099,5 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
 
 // Render filled stars only; distinguish zero from unknown. Ownership has an explicit unknown state.
 {const start=html.indexOf('function ultraStarLabel('),end=html.indexOf('function ultraCardOwnership(',start);const star=vm.runInNewContext(html.slice(start,end)+'\nultraStarLabel');assert.equal(star(3),'★★★');assert.equal(star(5),'★★★★★');assert.equal(star(0),'No stars');assert.equal(star(null),'Not rated');assert.ok(html.includes("card.dataset.ownership=!current?'unknown':ultraOwned(name)?'owned':'missing'"));assert.ok(ultraCSS.includes('[data-ownership="owned"]'));assert.ok(ultraCSS.includes('[data-ownership="missing"]'));assert.ok(html.includes("audience=assigned;awareness=cls!==assigned"));console.log('Filled source stars, inventory ownership tints, assigned team cues checked.');}
+
+{const d=html.slice(html.indexOf('function renderUltraDetail(b)'),html.indexOf("$('ultrasearch').addEventListener"));assert.ok(d.includes("strategySelect.setAttribute('aria-label','Strategy & Team')"));assert.ok(d.includes("const group=node('optgroup')"));assert.ok(d.includes("const compatible=classInExampleTeam(candidate.names,select.value)"));assert.ok(d.includes("candidate.id===bestVariant?.id"));assert.ok(!d.includes("exactPick"));assert.ok(!d.includes("Team variant"));console.log('Single strategy selector preserves each exact lineup and per-option compatibility.');}
