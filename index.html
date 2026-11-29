@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/planner-routines.css?v=185">
 <link rel="stylesheet" href="css/recipe-coverage.css">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
-<link rel="stylesheet" href="css/ultra-quote-actions.css?v=130">
+<link rel="stylesheet" href="css/ultra-quote-actions.css?v=131">
 <link rel="stylesheet" href="css/badge-hunter.css?v=4">
 </head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo"><img src="assets/brand-logo.png" width="52" height="52" alt="AQW Companion Prometheus-inspired helmet logo"></div><div><h1>AQW Companion <span class="aqwc-stars-label" style="display:none">STARS</span> <span class="tag">BETA 0.13.10</span></h1><small>AdventureQuest Worlds Inventory & Farming · Created by CptMundo</small></div></div><div class="actions inventory-header-actions"><div class="inventory-tools" role="group" aria-label="Inventory tools"><a id="aqwc-get-extension" class="primary" href="extension/quick-start.html">🧩 Get extension</a><details class="inventory-advanced"><summary title="Advanced inventory options" aria-label="Advanced inventory options">⚙ <span>Options</span></summary><div class="inventory-advanced-menu"><div class="aqwc-theme-tools aqwc-options-theme"><label for="aqwc-site-theme" class="muted tiny">Theme</label><select id="aqwc-site-theme"><option value="companion">Companion</option><option value="dark">Dark Mode</option><option value="light">Light Mode</option><option value="cas">Cas B Neophyte</option><option value="stars">Stars</option></select></div><div class="aqwc-options-main"><a href="extension/quick-start.html">📘 Guide &amp; Download</a><a href="privacy.html">🔒 Privacy details</a><a href="https://github.com/CptMundo/AQW-Companion/issues/new" target="_blank" rel="noopener noreferrer" id="aqwc-report-issue" title="Public issue: do not include inventory exports, credentials or personal data">Report incorrect information ↗</a><button id="aqwc-tour-replay" type="button">✦ Quick tour</button></div><details id="aqwc-data-management" class="aqwc-data-management"><summary>📦 Data Management <span aria-hidden="true" class="aqwc-data-chevron">›</span></summary><div class="aqwc-data-actions"><button id="backup" title="Download backup">⬇ Download backup</button><label class="upload" title="Import JSON file">📂 Import JSON / Restore backup<input id="file" type="file" accept=".json,application/json" multiple></label><button id="aqwc-account-import" type="button" title="Import the Account Manager export and automatically sync the extension" disabled>📥 Import &amp; Sync</button><button id="aqwc-sync-inventory" type="button" disabled title="Send selected Companion snapshot to extension only">↻ Sync to extension</button><button id="clear" title="Clear local data">Clear local data…</button></div></details></div></details></div><div class="inventory-header-status"><span id="aqwc-sync-status" role="status" aria-live="polite" class="muted tiny">Extension not detected</span><span id="aqwc-account-status" role="status" aria-live="polite" class="muted tiny">Use Full Sync in the extension.</span></div></div></header><div id="aqwc-unified-progress-panel" class="notice" hidden style="margin:8px 0"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong id="aqwc-unified-progress-label" role="status" aria-live="polite">Sync in progress</strong><button id="aqwc-unified-progress-close" type="button" class="smallbutton" aria-label="Dismiss sync notification" title="Dismiss notification" style="flex:none;min-width:30px;padding:2px 8px;font-size:18px;line-height:1.2">×</button></div><progress id="aqwc-unified-progress" aria-label="Companion sync progress" max="1" style="display:block;width:100%;height:9px;accent-color:#59c3e8;margin-top:6px"></progress></div><div id="alert" class="alert"></div><details id="aqwc-public-panel" class="notice" hidden style="margin:8px 0"><summary id="aqwc-public-summary">Public Character Inventory</summary><p class="muted tiny">Separate public snapshot. Bank and unlisted items are unknown. Full account history and farming calculations remain unchanged.</p><input id="aqwc-public-search" type="search" placeholder="Search public inventory" aria-label="Search public inventory"><p id="aqwc-public-count" class="muted tiny"></p><p id="aqwc-public-active-source" class="muted tiny" role="status"></p><div id="aqwc-public-list" style="max-height:320px;overflow:auto"></div></details><div class="notice aqw-storage-diagnostics" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong id="inventory-storage-status" aria-live="polite">💾 Inventory: checking browser storage…</strong><button id="inventory-storage-diagnostic" class="smallbutton" type="button">📋 Copy storage diagnostic</button></div><div class="notice" id="aqwc-privacy-notice"><div><strong>🔒 Your game data stays in this browser.</strong> Inventory, Wishlist and progress are stored locally. Cookie-free visit statistics via Umami. <a href="privacy.html">Privacy details</a>. <a href="extension/quick-start.html">📘 Visual guide &amp; download ↗</a></div><button id="aqwc-privacy-notice-close" class="smallbutton" type="button" aria-label="Dismiss privacy notice" title="Dismiss privacy notice">×</button></div>
 <nav class="primarynav" aria-label="Main navigation"><button class="active" data-group="home">📊 Home</button><button data-group="projects">🎯 Wishlist</button><button data-group="planner">📅 Quest Tracker</button><button data-group="ultras">⚡ Ultras &amp; Bosses</button><button data-group="builds">⚒️ Builds &amp; Forge</button><button data-group="story">📖 Story</button><button data-group="badges">🏆 Badge Hunter</button><button data-group="explore">✨ Explore</button><button data-group="inventory">📦 Inventory</button></nav>
@@ -6435,50 +6435,110 @@ function appendUltraPersonalGear(root,boss,variant,cls,matches){
  const grid=node('div',undefined,'ultra-personal-gear-grid');
  ['Weapon','Class','Helm','Cape'].forEach((slot,i)=>{
   const value=gear?.slots[i]||'Not specified';
-  const card=node('div',undefined,'ultra-personal-gear-cell');card.append(node('small',slot),node('strong',value));
+  const card=node('div',undefined,'ultra-personal-gear-cell');const label=node('div',undefined,'ultra-gear-label');label.append(itemTypeNode(slot),node('span',slot));card.append(label,node('strong',value));
   const tracking=ultraForgeEvidence(slot,value);if(tracking)card.append(node('small',tracking,'muted tiny'));
   grid.append(card);
  });root.append(grid);
- const pot=node('div',undefined,'ultra-personal-gear-grid ultra-personal-consumables');
+ root.append(node('h4','Consumables','ultra-consumable-title'));const pot=node('div',undefined,'ultra-personal-gear-grid ultra-personal-consumables');
  const sourceUse=gear?.use||null;
  const assignedUse=boss==='kathool'?'Vigil':boss==='speaker'&&['Lord of Order','Legion Revenant','ArchPaladin'].includes(cls)?'Scroll of Enrage':boss==='gramiel'?'Scroll of Enrage':boss==='nulgath'&&['Lord of Order','Legion Revenant'].includes(cls)?'Scroll of Enrage':boss==='warden'&&cls==='Legion Revenant'?'Scroll of Enrage':boss==='tyndarius'&&cls!=='Lord of Order'?'Scroll of Enrage':boss==='drakath'&&variant.id.startsWith('aqwg')&&cls==='Lord of Order'?'Scroll of Enrage':boss==='drakath'&&variant.id.startsWith('jix-cav')&&cls==='Chaos Avenger'?'Scroll of Enrage':boss==='dage'&&cls==='Chaos Avenger'?'Scroll of Enrage':null;
  for(const [label,value] of [['Tonic',gear?.tonic],['Elixir',gear?.elixir],['Potion / scroll',assignedUse||sourceUse]]){
-  const card=node('div',undefined,'ultra-personal-gear-cell');card.append(node('small',label),node('strong',value||'Not specified'));
+  const card=node('div',undefined,'ultra-personal-gear-cell');card.append(ultraConsumableIcon(label,value),node('small',label),node('strong',value||'Not specified'));
   if(label==='Potion / scroll'&&assignedUse)card.append(node('small','Assigned for this strategy','muted tiny'));
   if(label==='Potion / scroll'&&value&&current&&['Scroll of Enrage','Scroll of Decay','Vigil','Potent Honor Potion'].includes(value)){
    const stock=reviewedStockIndex()(value,'Misc');card.append(node('small',stock===null?'Stock unknown':fmt(stock)+' in imported bag / bank','muted tiny'));
   }pot.append(card);
  }root.append(pot);
- if(variant.prep?.length)root.append(node('p',variant.prep.join(' '),'ultra-personal-prep'));
- if(gear?.note)root.append(node('p',gear.note,'muted tiny'));
- if(gear){const link=node('a',gear.source+' ↗','tiny');link.href=gear.url;link.target='_blank';link.rel='noopener noreferrer';root.append(link)}
+ const notes=guideDisclosure('Loadout source & notes');if(gear?.note)notes.append(node('p',gear.note,'muted tiny'));
+ if(gear){const link=node('a',gear.source+' ↗','tiny');link.href=gear.url;link.target='_blank';link.rel='noopener noreferrer';notes.append(link)}
  const forge=node('button','Open Forge Tracker ↗','smallbutton');forge.type='button';forge.onclick=()=>selectTab('forge');root.append(forge);
- root.append(node('p','Forge status is your manual tracker; stock is from your selected snapshot (including bank), not equipped gear. Missing slots and items are not silently substituted.','muted tiny'));
+ notes.append(node('p','Forge status is your manual tracker; stock is from your selected snapshot (including bank), not equipped gear. Missing slots and items are not silently substituted.','muted tiny'));root.append(notes);
 }
 function appendUltraCriticalCards(root,boss,variant,cls,matches){
- root.replaceChildren(node('h3','Critical reactions & timings'));
+ root.replaceChildren(node('h3','Your fight instructions'));
  const reminder=node('div',undefined,'ultra-combat-reminder');reminder.append(node('strong',cls+' · '+variant.label),node('p',matches?(variant.roles[cls]||'Follow the shared instructions and the agreed team assignment.'):'Your class is not in this strategy. These are shared team instructions.'));
  root.append(reminder);
+ const prep=node('div',undefined,'ultra-fight-prep');prep.append(node('h4','Before the fight'));for(const step of variant.prep?.length?variant.prep:['Agree your role and check your equipment before pulling.'])prep.append(node('p','• '+step));
+ const during=node('div',undefined,'ultra-fight-during guide-v2-focus-role');during.append(node('h4','During the fight · '+cls),node('p',matches?(variant.roles[cls]||'Follow the agreed team assignment.'):'Incompatible with your class. Select a compatible class for personal instructions.'));root.append(prep,during,node('h4','Critical reactions & timings','ultra-reactions-title'));
  for(const [action,signal,who,timing,instruction,fail] of ultraCueRows(boss,variant)){
   const card=node('article',undefined,'ultra-critical-card');card.dataset.action=action;
-  const top=node('div',undefined,'ultra-critical-head');top.append(node('strong',action),node('span',timing,'ultra-critical-timing'));card.append(top,node('strong',signal,'ultra-critical-signal'),node('small',who,'muted tiny'),node('p',instruction),node('small','If missed: '+fail,'muted tiny'));root.append(card);
+  const top=node('div',undefined,'ultra-critical-head');top.append(node('strong',(/TAUNT|DECAY|SYNC/.test(action)?'◷ ':action==='STOP ATTACKING'||action==='DO NOT HEAL'||action==='CHECK PROTECTION'?'⚠ ':'')+action),node('span',timing,'ultra-critical-timing'));card.append(top,node('strong',signal,'ultra-critical-signal'),node('small',who,'muted tiny'),node('p',instruction),node('small','If missed: '+fail,'muted tiny'));root.append(card);
  }
 }
+// Class and encounter artwork from existing curated Wiki assets and exact class pages.
+const ultraPortraits=Object.freeze({
+ 'Lord of Order':['6I5Gum8','lord-of-order-quest','Apus'],
+ 'ArchPaladin':['lqq9RWF','archpaladin-ac','Apus and Qloudy'],
+ 'ArchFiend':['4jCPcxA','archfiend-0-ac','Flitterifie, Shal and Sivedy'],
+ 'Shaman':['y1d1qWp','shaman','Diamon skull, L0re, Sam041 and SirBlackAxe'],
+ 'LightCaster':['zdCmRlN','lightcaster-class','Apus, Qloudy and Tris'],
+ 'Chrono ShadowHunter':['6WNSwai','chrono-shadowslayer-armor','Apus (equivalent calendar armor)'],
+ 'Paladin Chronomancer':['cDPj0yY','paladin-chronomancer-armor','Apus (calendar armor)'],
+ 'Frostval Barbarian':['GkVr9PW','frostval-barbarian-ac','Ness860 and Tris'],
+ 'Great Thief':['0e4vRCb','great-thief','Apus'],
+ 'Chrono Commandant':['jAjACxO','chrono-commandant','Apus and ingomarelementary'],
+ 'Dragonslayer General':['edTGix4','dragonslayer-general-class-merge','Apus'],
+ 'Continuum Chronomancer':['hyZeN5c','continuum-chronomancer-class','Apus'],
+ 'Legion DoomKnight':['PVSEyfY','legion-doomknight-class-merge-1','Apus and kittyDEMON']
+});
+function ultraClassArt(name){
+ const direct=ultraPortraits[name];
+ if(direct)return {image:'https://i.imgur.com/'+direct[0]+'.png',source:'https://aqwwiki.wikidot.com/'+direct[1],credit:direct[2]};
+ const found=WISHLIST_ART.find(x=>x.type==='Class'&&sameUltraClass(x.name.replace(/\s*\(Merge\)$/i,''),name));
+ return found||null;
+}
+function ultraPortrait(art,fallbackType='Class',style=''){
+ const frame=node('span',undefined,'ultra-portrait '+style);
+ const fallback=node('span',undefined,'ultra-portrait-fallback');fallback.append(itemTypeNode(fallbackType));frame.append(fallback);
+ if(art){
+  frame.dataset.artSource=art.source;frame.title='Artwork: '+(art.credit||'AQWorlds Wiki')+' · '+art.source;
+  const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.addEventListener('load',()=>{fallback.hidden=true;img.classList.add('is-loaded')},{once:true});
+  img.addEventListener('error',()=>img.remove(),{once:true});img.src=art.image||art.url;frame.append(img);
+ }return frame;
+}
+function ultraConsumableIcon(kind,value){
+ const span=node('span',undefined,'ultra-consumable-icon');span.setAttribute('aria-hidden','true');
+ // Original local pictograms denote the slot rather than claiming to be exact item art.
+ const scroll=/scroll|vigil/i.test(value||'');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('width','42');svg.setAttribute('height','42');
+ const shape=(tag,attrs)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);svg.append(el)};
+ if(scroll){
+  shape('path',{d:'M13 7H34Q41 7 37 14L33 16V35Q33 41 26 41H10Q4 41 7 34L12 31V14Q12 9 13 7Z',fill:'#e2c387',stroke:'#8b6335','stroke-width':'2'});
+  shape('path',{d:'M17 17H29M17 22H29M17 27H26',stroke:'#876238','stroke-width':'2','stroke-linecap':'round'});
+  shape('path',{d:'M10 34H27Q33 34 30 40M16 8Q20 13 13 15',fill:'none',stroke:'#997047','stroke-width':'2'});
+ }else{
+  const liquid=kind==='Tonic'?'#61c89c':kind==='Elixir'?'#a58be2':'#dc7b87';
+  shape('path',{d:kind==='Tonic'?'M18 7H30V17L40 35Q43 42 35 42H13Q5 42 8 35L18 17Z':'M18 7H30V17C43 22 44 40 34 42H14C4 40 5 22 18 17Z',fill:'#253b4e',stroke:'#a9c9da','stroke-width':'2'});
+  shape('path',{d:kind==='Tonic'?'M13 30Q24 35 35 30L39 37Q40 40 34 40H14Q8 40 10 36Z':'M10 29Q24 34 38 29Q42 39 33 40H15Q7 39 10 29Z',fill:liquid});
+  shape('rect',{x:'17',y:'4',width:'14',height:'6',rx:'2',fill:'#b38a63',stroke:'#876238'});
+  shape('path',{d:'M15 24L12 31',stroke:'#d5ecf1','stroke-width':'2','stroke-linecap':'round'});
+ }
+ span.append(svg);return span;
+}
 function createUltraClassBrowser(boss,allNames,families,select,onPick){
- const panel=guideDisclosure('Browse classes · '+allNames.length+' with documented teams');panel.classList.add('ultra-class-browser');
+ const panel=guideDisclosure('Choose your class · '+allNames.length+' documented options');panel.classList.add('ultra-class-browser');panel.open=true;
  const filters=node('div',undefined,'ultra-class-filters'),search=node('input'),filter=node('select');
  search.type='search';search.placeholder='Search classes';search.setAttribute('aria-label','Search Ultra classes');
  filter.setAttribute('aria-label','Filter Ultra classes');for(const [v,label] of [['all','All classes'],['owned','Owned'],['missing','Not owned']])filter.append(new Option(label,v));
  filter.disabled=!current;filters.append(search,filter);panel.append(filters);
- const teams=node('div',undefined,'ultra-class-browser-grid'),additional=node('div',undefined,'ultra-class-source-list');panel.append(teams);
+ const teams=node('div',undefined,'ultra-class-groups'),additional=node('div',undefined,'ultra-class-source-list');panel.append(teams);
  const source=ultraSourceClassOptions[boss];
  const extra=guideDisclosure('Other source suggestions · team not verified');extra.append(node('p','Source opinions by role, not confirmed substitutions or current-patch recommendations. Only classes above have a complete strategy in Companion.','muted tiny'),additional);panel.append(extra);
  function visible(name){return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(filter.value==='all'||(filter.value==='owned'&&ultraOwned(name))||(filter.value==='missing'&&!ultraOwned(name)))}
  function refresh(){
   teams.replaceChildren();additional.replaceChildren();
+  const groups=new Map();
   for(const cls of allNames.filter(visible)){
    const slots=[...new Set(families.flatMap(f=>f.variants.flatMap(v=>v.slots.map((n,i)=>n===cls?f.slotNames[i]:null).filter(Boolean))))];
-   const btn=node('button',undefined,'ultra-class-browser-choice');btn.type='button';btn.dataset.class=cls;btn.setAttribute('aria-pressed',String(cls===select.value));btn.append(node('strong',cls),node('small',slots.join(' / ')||'Documented team'),node('small',current?(ultraOwned(cls)?'Owned':'Not owned'):'Ownership unknown','muted tiny'));btn.onclick=()=>{onPick(cls);refresh();teams.querySelectorAll('button').forEach(b=>{if(b.dataset.class===cls)b.focus()})};teams.append(btn);
+   const sourceRole=source?.classes.find(x=>sameUltraClass(x.name,cls))?.role||'';
+   const label=slots.some(x=>/taunt|heal|support|mitigation|buff|recovery|decay/i.test(x))?'Taunt, healing & support':slots.some(x=>/damage/i.test(x))||/DPS/i.test(sourceRole)?'Damage dealers':/support|healer/i.test(sourceRole)?'Support & healing':'Other documented roles';
+   if(!groups.has(label))groups.set(label,[]);
+   const btn=node('button',undefined,'ultra-class-browser-choice');btn.type='button';btn.dataset.class=cls;btn.setAttribute('aria-pressed',String(cls===select.value));
+   btn.append(ultraPortrait(ultraClassArt(cls)),node('strong',cls),node('small',current?(ultraOwned(cls)?'Owned':'Not owned'):'Ownership unknown',current&&ultraOwned(cls)?'ultra-owned':'muted tiny'));
+   btn.title=slots.join(' / ')||'Documented team';btn.onclick=()=>{onPick(cls);teams.querySelectorAll('button').forEach(b=>{if(b.dataset.class===cls)b.focus()})};groups.get(label).push(btn);
+  }
+  for(const [label,buttons] of groups){const section=node('section',undefined,'ultra-class-group');section.append(node('h4',label));const grid=node('div',undefined,'ultra-class-browser-grid');grid.append(...buttons);section.append(grid);teams.append(section);
   }
   if(!teams.children.length)teams.append(node('p','No matching documented teams.','muted tiny'));
   const list=(source?.classes||[]).filter(x=>!allNames.some(n=>sameUltraClass(n,x.name))&&visible(x.name));
@@ -6497,8 +6557,9 @@ function renderUltraDetail(b){
  const evidence=approvedUltraGuides[b.id],profile=simplifiedProfiles[b.id];
  const variants=ultraStrategyVariants(b,profile);
  const titleBar=node('div',undefined,'goalhead ultra-title-row'),actions=node('div',undefined,'ultra-title-actions');
- actions.append(makeCopyJoin(b.join),node('span',b.type,'quick-pill'),node('span',evidence?.depth||b.difficulty,'pill'));
- titleBar.append(node('h2',ultraEmojiFor(b)+' '+b.name),actions);root.append(titleBar);
+ actions.append(makeCopyJoin(b.join),node('span',b.type,'quick-pill'),node('span',b.difficulty||evidence?.depth,'pill ultra-difficulty'));
+ const hero=node('div',undefined,'ultra-guide-hero'),heroArt=plannerArt({...b,group:'Ultra Boss'});
+ hero.append(ultraPortrait(heroArt,'Class','ultra-boss-portrait'),node('h2',b.name));titleBar.append(hero,actions);root.append(titleBar);
  if(!variants.length){root.append(node('p','Guide pending · source coverage incomplete.','muted'));const a=node('a','Source workbook ↗');a.href=simplifiedGuideSource;a.target='_blank';a.rel='noopener noreferrer';root.append(a);return}
  const summary=node('section',undefined,'ultra-focus-card ultra-quickstart guide-v2-overview');
  summary.append(node('h3','🎯 Fight at a glance'));
@@ -6533,14 +6594,14 @@ function renderUltraDetail(b){
  const loadout=node('section',undefined,'ultra-focus-card ultra-personal-loadout');root.append(loadout);
  const critical=node('section',undefined,'ultra-focus-card ultra-critical-section');root.append(critical);
  const combat=node('button','Combat mode','smallbutton ultra-combat-toggle');combat.type='button';combat.setAttribute('aria-pressed','false');combat.onclick=()=>{const on=root.classList.toggle('ultra-combat-mode');combat.setAttribute('aria-pressed',String(on));combat.textContent=on?'Exit combat mode':'Combat mode'};actions.append(combat);
- const mechanics=node('section',undefined,'ultra-focus-card ultra-mechanics ultra-class-guide');
- const mechanicsTitle=node('h3','Fight instructions');mechanics.append(mechanicsTitle);
+ const mechanics=node('details',undefined,'ultra-focus-card ultra-mechanics ultra-class-guide');mechanics.open=b.id==='speaker';
+ const mechanicsTitle=node('summary','Full fight instructions & rotation');mechanics.append(mechanicsTitle);
  const roleName=node('strong',undefined,'ultra-role-selected'),sequence=node('div',undefined,'ultra-flow-list');
  mechanics.append(roleName,sequence);root.append(mechanics);
  const jumps=node('nav',undefined,'ultra-guide-jumps');jumps.setAttribute('aria-label','Ultra guide sections');
- for(const [label,target] of [['Overview',summary],['Team',controls],['Loadout',loadout],['Reactions',critical],['Instructions',mechanics]]){const jump=node('button',label,'smallbutton');jump.type='button';jump.onclick=()=>target.scrollIntoView({block:'start'});jumps.append(jump)}root.insertBefore(jumps,summary);
+ for(const [label,target] of [['Overview',summary],['Team',controls],['Loadout',loadout],['Reactions',critical],['Instructions',mechanics]]){const jump=node('button',label,'smallbutton');jump.type='button';jump.onclick=()=>{if(target===mechanics)mechanics.open=true;target.scrollIntoView({block:'start'})};jumps.append(jump)}root.insertBefore(jumps,summary);
  const active=()=>chosen;
- const browser=createUltraClassBrowser(b.id,allNames,families,select,cls=>{select.value=cls;selectedSlot=-1;if(!classInExampleTeam(chosen.names,cls))chosen=lineups.find(v=>classInExampleTeam(v.names,cls))||chosen;updateStrategy()});controls.insertBefore(browser.panel,party);
+ const browser=createUltraClassBrowser(b.id,allNames,families,select,cls=>{select.value=cls;selectedSlot=-1;if(!classInExampleTeam(chosen.names,cls))chosen=lineups.find(v=>classInExampleTeam(v.names,cls))||chosen;updateStrategy()});controls.insertBefore(browser.panel,settings);
  function updateRole(){
   const variant=active(),exampleNames=variant.names,cls=select.value;selectedUltraClasses.set(b.id,cls);
   const matches=classInExampleTeam(exampleNames,cls);
@@ -6549,12 +6610,9 @@ function renderUltraDetail(b){
   roleName.textContent=cls;sequence.replaceChildren();
   const personal=matches?variant.roles[cls]:null;
   browser.refresh();appendUltraPersonalGear(loadout,b.id,variant,cls,matches);appendUltraCriticalCards(critical,b.id,variant,cls,matches);
-  const first= evidence.shared[0];
   focus.replaceChildren(
    focusCard('TEAM GOAL',evidence.goal,'ultra-focus-good'),
-   focusCard('AVOID',evidence.avoid,'ultra-focus-danger'),
-   focusCard('YOUR ROLE · '+cls,matches?(personal||'No separate assignment documented. Follow the shared fight instructions.'):'Incompatible with your class. Select a class in this team to see its personal instructions.','guide-v2-focus-role'+(matches?'':' guide-v2-role-incompatible')),
-   focusCard(variant.prep?.length?'TEAM PREPARATION':first?'KEY MECHANIC · '+first[0]:'BEFORE THE FIGHT',variant.prep?.length?variant.prep.join(' '):first?first[1]:'Review the full fight instructions.','guide-v2-focus-prep')
+   focusCard('AVOID',evidence.avoid,'ultra-focus-danger')
   );
   const rows=node('div',undefined,'guide-v2-instruction-rows');
   if(variant.prep?.length)appendStrategyStep(rows,'Preparation & consumables',variant.prep.join(' '),b.id);
@@ -6587,7 +6645,7 @@ function renderUltraDetail(b){
    const slotNames=[...new Set(family.variants.map(t=>t.slots[index]))],mine=index===selectedSlot;
    const meta=node('div',undefined,'guide-v2-slot-meta');meta.append(node('small',family.slotNames[index]||'Assigned class','guide-v2-slot-label'),node('small',slotNames.length>1?'Flexible':'Fixed','guide-v2-slot-kind'+(slotNames.length>1?' is-flexible':'')));chip.append(meta);
    const heading=node('span',undefined,'guide-v2-party-heading'),you=node('small','YOU','guide-v2-you');you.hidden=true;
-   const play=node('button',name,'guide-v2-play-class');play.type='button';play.setAttribute('aria-label','Play as '+name+' (slot '+(index+1)+')');play.setAttribute('aria-pressed',String(mine));play.title='Select this class as yours';play.onclick=()=>{select.value=name;selectedSlot=index;updateStrategy();chips.querySelector('[data-slot="'+index+'"] .guide-v2-play-class')?.focus()};heading.append(play,you);chip.append(heading);
+   const play=node('button',name,'guide-v2-play-class');play.type='button';play.setAttribute('aria-label','Play as '+name+' (slot '+(index+1)+')');play.setAttribute('aria-pressed',String(mine));play.title='Select this class as yours';play.onclick=()=>{select.value=name;selectedSlot=index;updateStrategy();chips.querySelector('[data-slot="'+index+'"] .guide-v2-play-class')?.focus()};heading.append(play,you);chip.append(heading);const portrait=ultraPortrait(ultraClassArt(name),'Class','ultra-team-portrait');chip.prepend(portrait);
    const role=v.roles[name];if(role)chip.append(node('span',role,'guide-v2-party-role'));else chip.append(node('span','Follow the shared fight instructions.','guide-v2-party-role'));
    const possible=family.variants.filter(t=>t.slots.every((n,i)=>i===index||n===v.slots[i]));
    if(new Set(possible.map(t=>t.slots[index])).size>1){
