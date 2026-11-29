@@ -21,7 +21,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=185">
+<link rel="stylesheet" href="css/planner-routines.css?v=186">
 <link rel="stylesheet" href="css/recipe-coverage.css">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=139">
@@ -7484,7 +7484,7 @@ function resetUltraChecks(freq){
  const done=matches.filter(taskDone);
  if(!done.length){message('No completed '+freq+' Ultra tasks to reset for the current tracking period.');return}
  if(!confirm('Reset '+done.length+' completed '+freq+' Ultra check(s) for this tracking period? This does not reset game quests.'))return;
- for(const t of done)delete taskChecks[taskKey(t)];
+ for(const t of done){delete taskChecks[taskKey(t)];delete t.objectiveProgress;}
  savePlanner();renderPlanner();renderHomeInsights();message('Reset '+done.length+' local Ultra check(s).');
 }
 
@@ -7614,6 +7614,36 @@ function plannerObjectiveMapHints(target,lookup){
  }
  return results.slice(0,4);
 }
+// Manual per-objective progress is stored on the pinned task, not in quest completion history.
+function plannerObjectiveKeys(t,period=taskPeriod(t.freq)){
+ const progress=t.objectiveProgress;
+ return progress?.period===period&&Array.isArray(progress.keys)?progress.keys.filter(k=>typeof k==='string'):[]; 
+}
+function plannerSetObjective(t,key,checked,period=taskPeriod(t.freq)){
+ const keys=new Set(plannerObjectiveKeys(t,period));
+ if(checked)keys.add(key);else keys.delete(key);
+ t.objectiveProgress={period,keys:[...keys]};
+}
+function plannerObjectiveHeading(t,pinned,multiple,done,conflict,label,requirement){
+ const heading=node('strong',label);
+ if(!pinned||!multiple||t.kind==='activity')return heading;
+ const row=node('div',undefined,'planner-objective-heading'),key=JSON.stringify([String(label),String(requirement||'')]);
+ const period=taskPeriod(t.freq),button=node('button',undefined,'planner-objective-check');
+ button.type='button';button.dataset.taskId=t.id;button.dataset.objectiveKey=key;
+ const paint=(el,checked)=>{el.textContent=checked?'✓':'○';el.setAttribute('aria-pressed',String(checked));el.title=(checked?'Undo objective: ':'Mark objective complete: ')+label;el.setAttribute('aria-label',el.title)};
+ paint(button,done||plannerObjectiveKeys(t,period).includes(key));
+ button.disabled=!!(done||conflict);
+ button.onclick=()=>{
+  // Recheck period and pin against live state; never update quest-level checks.
+  const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);
+  if(!pin||taskPeriod(t.freq)!==period||taskDone(pin)||routineConflict(pin))return;
+  const checked=!plannerObjectiveKeys(pin,period).includes(key);
+  plannerSetObjective(pin,key,checked,period);savePlanner();
+  paint(button,checked);
+  for(const el of document.querySelectorAll('.planner-objective-check'))if(el.dataset.taskId===t.id&&el.dataset.objectiveKey===key)paint(el,checked);
+ };
+ row.append(button,heading);return row;
+}
 function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t);
  const card=node('article',undefined,'task-card planner-quest-card'+(done?' done':''));card.dataset.questId=t.id;
  const category=plannerCategory(t),art=plannerArt(t);
@@ -7643,9 +7673,9 @@ function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t);
  if(!pinned){const tags=node('div',undefined,'planner-tags');for(const tag of taskCategories(t))tags.append(node('span',tag,'pill'));details.append(tags)}
  if(info?.npc||t.npc||t.location)details.append(node('div',info?.npc?info.npc.replace(/\s*·\s*\/join\s+[a-z0-9-]+/gi,''):[t.npc,t.location].filter(Boolean).join(' · '),'task-location'));
  if(info?.targets?.length){
-  for(const target of info.targets){const line=node('div',undefined,'task-target');line.append(node('strong',target[0]),node('small',target[1]));if(target[2])line.append(makeCopyJoin(target[2]));else line.append(node('small','Map not yet verified','task-unverified'));details.append(line)}
+  for(const target of info.targets){const line=node('div',undefined,'task-target');line.append(plannerObjectiveHeading(t,pinned,info.targets.length>1,done,conflict,target[0],target[1]),node('small',target[1]));if(target[2])line.append(makeCopyJoin(target[2]));else line.append(node('small','Map not yet verified','task-unverified'));details.append(line)}
  }else if(t.targets?.length){
-  for(const target of [...new Set(t.targets)]){const line=node('div',undefined,'task-target');line.append(node('strong',target));const maps=[...new Set(String(target).match(/\/join [a-z0-9-]+\b/gi)||[])];for(const map of maps)line.append(makeCopyJoin(map));if(!maps.length&&t.kind!=='activity'){const hint=node('div',undefined,'planner-objective-hints');line.append(hint);unresolvedTargets.push([target,hint])}details.append(line)}
+  for(const target of [...new Set(t.targets)]){const line=node('div',undefined,'task-target');line.append(plannerObjectiveHeading(t,pinned,new Set(t.targets).size>1,done,conflict,target,''));const maps=[...new Set(String(target).match(/\/join [a-z0-9-]+\b/gi)||[])];for(const map of maps)line.append(makeCopyJoin(map));if(!maps.length&&t.kind!=='activity'){const hint=node('div',undefined,'planner-objective-hints');line.append(hint);unresolvedTargets.push([target,hint])}details.append(line)}
  }else details.append(node('small','Open the quest in-game to confirm its current objectives.','task-unverified'));
  const refreshHints=()=>{
   for(const [target,root] of unresolvedTargets){
