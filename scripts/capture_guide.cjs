@@ -83,12 +83,20 @@ async function main(){
    else assert.ok(Math.abs(m.ax-m.bx)<=3&&m.by>=m.ab-1,label+': mobile columns not stacked '+JSON.stringify(m));
   };
   const assertGuideWidth=async(selector,label)=>{
+   const disclosure=selector==='#ultradetail'?page.locator('#ultradetail .ultra-class-guide'):null;
+   const wasOpen=disclosure?await disclosure.evaluate(e=>e.open):false;
+   if(disclosure&&!wasOpen)await disclosure.evaluate(e=>e.open=true);
    const metrics=await page.locator(selector+' .guide-v2-step:visible').evaluateAll(steps=>steps.map(step=>{
     const body=step.querySelector('.ultra-role-step-body'),p=body?.querySelector('p'),s=getComputedStyle(step);
     const inner=step.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);
     const width=body?.getBoundingClientRect().width||0, textWidth=p?.getBoundingClientRect().width||0;
     return {inner,width,textWidth,title:body?.querySelector('h4')?.textContent||'',height:p?.getBoundingClientRect().height||0,length:p?.textContent?.length||0};
    }));
+   if(disclosure){
+    const overflow=await page.locator('#ultradetail .ultra-class-browser-grid,#ultradetail .ultra-personal-gear-grid,#ultradetail .ultra-critical-card,#ultradetail .guide-v2-class-buttons').evaluateAll(es=>es.filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>e.className));
+    assert.deepEqual(overflow,[],label+': visual card overflow');
+    if(!wasOpen)await disclosure.evaluate(e=>e.open=false);
+   }
    assert.ok(metrics.length,label+': no visible instruction cards');
    for(const m of metrics){
     assert.ok(m.inner>=100&&m.width>=m.inner*.95&&m.textWidth>=m.inner*.90,label+': compressed instruction '+JSON.stringify(m));
@@ -123,8 +131,8 @@ async function main(){
   const browse=detail.locator('.ultra-class-browser');assert.equal(await browse.evaluate(e=>e.open),true);
   assert.equal(await browse.locator('.ultra-class-browser-choice').count(),7);
   assert.equal(await browse.locator('.ultra-class-browser-choice .ultra-portrait').count(),7);
-  assert.ok(await browse.locator('.ultra-class-browser-choice .ultra-portrait>img').count()>=6);
-  assert.ok(await detail.locator('.ultra-boss-portrait>img').count());
+  assert.ok(await browse.locator('.ultra-class-browser-choice .ultra-portrait[data-art-source]').count()>=6);
+  assert.ok(await detail.locator('.ultra-boss-portrait[data-art-source]').count());
   assert.ok(await detail.locator('.ultra-gear-label .itemtypeicon').count()===4);
   assert.equal(await detail.locator('.ultra-consumable-icon svg').count(),3);
   assert.ok(await detail.locator('.ultra-fight-prep').isVisible());
