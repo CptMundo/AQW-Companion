@@ -97,7 +97,7 @@
 <script src="js/ultra-guide-rows.js"></script>
 <script src="js/routine-library.js?v=126"></script>
 <script src="js/wishlist-finds.js"></script>
-<script src="js/account-statistics.js?v=101"></script><script src="js/portable-progress.js?v=1"></script><script src="js/onboarding.js?v=1"></script>
+<script src="js/account-statistics.js?v=101"></script><script src="js/portable-progress.js?v=2"></script><script src="js/onboarding.js?v=1"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const fmt=n=>Number(n||0).toLocaleString('en-US');let snapshots=[],current=null,items=[],page=0,filtered=[],goals=[];let unlocks=[];let storyStatuses={};let db;const DB='AQWCompanion_local',STORE='snapshots',ACTIVE_SNAPSHOT_KEY='aqwc-active-snapshot-v1',INVENTORY_RECOVERY_KEY='aqwc-inventory-recovery-v1',STACK_CAPS_KEY='aqwc-stack-caps-v1';
 let userStackCaps={};let stackListExpanded=false;
@@ -8883,7 +8883,7 @@ function finishInventoryStartup(){
 init().catch(e=>{console.error('Companion startup failed',e);inventoryStorageError=e?.message||String(e);finishInventoryStartup()});})();
 </script>
 <script src="js/badge-catalog.js?v=3"></script>
-<script src="js/badge-hunter.js?v=13"></script><script src="js/account-progress.js?v=2"></script>
+<script src="js/badge-hunter.js?v=14"></script><script src="js/account-progress.js?v=2"></script>
 <script defer src="js/umami-analytics.js"></script>
 <script src="extension/companion-theme.js?v=55"></script>
 <script src="js/site-theme.js?v=2"></script>
