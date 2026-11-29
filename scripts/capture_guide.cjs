@@ -132,16 +132,16 @@ async function main(){
    const slotIndex=Number(await empty.getAttribute('data-slot')),slotLabel=data.recommended[slotIndex],roles=slotLabel.split(' / ');
    await empty.click();const chooser=root.locator('.workbook-slot-picker');assert.ok(await chooser.isVisible());
    const norm=n=>n.toLowerCase().replace(/[^a-z0-9]/g,'');
-   const expectedSlot=data.ratings.filter(r=>!data.recommended.some(n=>norm(n)===norm(r.name))&&(roles.includes(r.role)||roles.includes('DPS')&&r.role.endsWith(' DPS'))).map(r=>[r.name,r.role,String(r.rating)].join('|')).sort();
+   const expectedSlot=data.ratings.filter(r=>r.rating>=3&&!data.recommended.some(n=>norm(n)===norm(r.name))&&(roles.includes(r.role)||roles.includes('DPS')&&r.role.endsWith(' DPS'))).map(r=>[r.name,r.role,String(r.rating)].join('|')).sort();
    assert.deepEqual(await chooser.locator('[data-source-class]').evaluateAll(es=>es.map(e=>[e.dataset.sourceClass,e.dataset.role,e.dataset.sourceRating].join('|')).sort()),expectedSlot);
-   assert.equal(await chooser.locator('button[data-source-rating="0"]').count(),0);
+   assert.equal(await chooser.locator('[data-source-rating="0"],[data-source-rating="1"],[data-source-rating="2"]').count(),0);
    await checkWidth(root,label+' slot picker');
    const candidate=chooser.locator('button[data-source-class]').first();const chosen=await candidate.getAttribute('data-class'),chosenRole=await candidate.getAttribute('data-role');
    await candidate.click();assert.ok(await chooser.isHidden());assert.equal(await team.locator('[data-slot="'+slotIndex+'"]').getAttribute('data-class'),chosen);assert.equal(await team.locator('[data-slot="'+slotIndex+'"] .ultra-team-role').innerText(),chosenRole);
    assert.equal(await root.locator('.guide-v2-builder').getAttribute('data-selected-class'),chosen);assert.ok(await root.locator('.ultra-team-and-gear').isHidden());
    await pick.selectOption('best');assert.deepEqual(await team.locator('[data-class]').evaluateAll(es=>es.map(e=>e.dataset.class)),data.team.map(x=>x.cls));
    await pick.selectOption('recommended');assert.equal(await team.locator('[data-slot="'+slotIndex+'"]').getAttribute('data-class'),chosen);
-   await team.locator('[data-slot="'+slotIndex+'"]').click();assert.ok(await chooser.isVisible());await chooser.getByRole('button',{name:'Remove class from slot'}).click();assert.ok(await chooser.isHidden());assert.deepEqual(await team.locator(':scope > * > strong').allTextContents(),data.recommended);
+   assert.equal(await team.locator('.workbook-remove-slot').count(),1);await team.locator('.workbook-remove-slot').click();assert.ok(await chooser.isHidden());assert.deepEqual(await team.locator(':scope > * > strong').allTextContents(),data.recommended);
    if(data.charts)for(let i=0;i<data.charts.length;i++){await pick.selectOption('chart-'+i);assert.equal(await root.locator('.guide-v2-timing-table tbody tr:not(.workbook-repeat-row)').count(),data.charts[i].rows.length);assert.equal(await root.locator('.workbook-repeat-row').count(),1);assert.ok(await root.locator('.ultra-team-and-gear').isHidden());await checkWidth(root,label+' chart '+i)}
    await pick.selectOption('best');await checkFooter(root,data);await checkWidth(root,label);
   };
@@ -149,10 +149,10 @@ async function main(){
   for(let i=0;i<12;i++){await allUltraCards.nth(i).click();const key=await detail.locator('.guide-v2-party').getAttribute('data-boss');await checkGroup(detail,ultra[key],key+' desktop')}
   await allUltraCards.filter({hasText:'Champion Drakath'}).click();assert.match(await detail.innerText(),/every 2m HP lost/i);assert.ok(!(await detail.innerText()).includes('2M HP · Meteor'));
   {const pick=detail.locator('[aria-label="Strategy & Team"]'),team=detail.locator('.ultra-best-group-grid'),insight=detail.locator('.workbook-class-insights');await pick.selectOption('best');
-   for(let i=0;i<ultra.drakath.team.length;i++){await team.locator('button[data-slot="'+i+'"]').click();assert.equal(await insight.getAttribute('data-class'),ultra.drakath.team[i].cls);assert.equal(await insight.locator('.workbook-insight-group').count(),3);assert.equal(await insight.locator('details').evaluate(e=>e.open),false);await insight.locator('summary').click();assert.equal(await insight.locator('a').count(),2);}
+   for(let i=0;i<ultra.drakath.team.length;i++){await team.locator('button[data-slot="'+i+'"]').click();assert.equal(await insight.getAttribute('data-class'),ultra.drakath.team[i].cls);assert.equal(await insight.locator('.workbook-insight-group').count(),3);assert.equal(await insight.locator('details').evaluate(e=>e.open),false);await insight.locator('summary').click();assert.equal(await insight.locator('a').count(),2);assert.equal(await insight.locator('[data-skill-slot]').count(),8);assert.match(await insight.locator('[data-skill-slot="1"]').innerText(),/Basic attack/);assert.equal(await insight.locator('.workbook-skill-icon').count(),8);assert.equal(await detail.locator('.workbook-prep-card').count(),2);}
    await page.setViewportSize({width:390,height:844});assert.equal(await insight.evaluate(e=>e.scrollWidth<=e.clientWidth+3),true);await page.setViewportSize({width:1360,height:1100});
    await pick.selectOption('recommended');await team.locator('button.workbook-role-placeholder').first().click();const chooser=detail.locator('.workbook-slot-picker');await chooser.locator('button[data-source-class="ArchPaladin"]').first().click();assert.match(await insight.innerText(),/not reviewed yet/);assert.equal(await insight.locator('.workbook-insight-group').count(),0);
-   await team.locator('button.workbook-filled-slot').first().click();await chooser.getByRole('button',{name:'Remove class from slot'}).click();await pick.selectOption('best');}
+   await team.locator('.workbook-remove-slot').first().click();await pick.selectOption('best');}
 
   await allUltraCards.filter({hasText:'God of the Depths'}).click();assert.match(await detail.innerText(),/You cannot resist/);
   const gearBounds=()=>detail.locator('.ultra-gear-columns').evaluate(e=>{const a=e.querySelector('.ultra-enchant-column').getBoundingClientRect(),b=e.querySelector('.ultra-consumable-column').getBoundingClientRect();return {a:a.left,b:b.left,r:a.right,t:a.top,u:b.top,d:a.bottom}});
