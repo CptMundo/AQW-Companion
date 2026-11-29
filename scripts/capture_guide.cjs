@@ -161,7 +161,7 @@ async function main(){
     assert.ok(await detail.locator('.ultra-personal-loadout').isVisible());assert.ok(await detail.locator('.ultra-critical-card').count()>0);
     await assertGuideWidth('#ultradetail','Ultra desktop '+i+' '+v.id);
     for(const cls of new Set(v.names)){
-     await chooseTeam(v.id,cls);assert.equal(await party.locator('.ultra-team-chip.is-you').count(),1);assert.equal(await party.locator('.ultra-team-chip.is-you').getAttribute('data-cls'),cls);assert.equal(await party.locator('.guide-v2-play-class[aria-pressed="true"]').count(),1);assert.match(await detail.locator('.ultra-fight-during').innerText(),new RegExp(cls.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&')));assert.ok(await detail.locator('.ultra-class-guide .guide-v2-disclosure').count());
+     await chooseTeam(v.id,cls);assert.equal(await party.locator('.ultra-team-chip.is-you').count(),1);assert.equal(await party.locator('.ultra-team-chip.is-you').getAttribute('data-cls'),cls);assert.equal(await party.locator('.guide-v2-play-class[aria-pressed="true"]').count(),1);assert.ok((await detail.locator('.ultra-fight-during').innerText()).includes(cls));assert.ok(await detail.locator('.ultra-class-guide .guide-v2-disclosure').count());
      assert.deepEqual(await best.locator('.ultra-best-class').evaluateAll(es=>es.map(e=>e.dataset.class)),workbook[bossId].team);
     }
    }
@@ -207,7 +207,7 @@ async function main(){
    await page.locator('#aqwc-site-theme').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))},theme);
    await page.waitForFunction(v=>document.documentElement.dataset.aqwcBackground===v,theme);
    await allBossCards.filter({hasText:'Temple Shrine — Middle'}).click();await assertGuideWidth('#bossguidedetail','Boss '+theme+' mobile');
-   await go('ultras','ultras');await allUltraCards.filter({hasText:'Ultra Avatar Tyndarius'}).click();await assertGuideWidth('#ultradetail','Tyndarius '+theme+' mobile');
+   await go('ultras','ultras');await allUltraCards.filter({hasText:'Ultra Avatar Tyndarius'}).click();await chooseTeam('hub-cav','ArchPaladin');await assertGuideWidth('#ultradetail','Tyndarius '+theme+' mobile');
    await page.setViewportSize({width:1360,height:1100});await assertGuideWidth('#ultradetail','Tyndarius '+theme+' desktop');
    await go('ultras','boss-guides');await allBossCards.filter({hasText:'Temple Shrine — Middle'}).click();await assertGuideWidth('#bossguidedetail','Boss '+theme+' desktop');
    await page.setViewportSize({width:390,height:844});
