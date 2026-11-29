@@ -126,6 +126,11 @@ async function main(){
   const bestVDK=best.locator('.ultra-team-chip[data-cls="Verus DoomKnight"]');assert.equal(await bestVDK.locator('.ultra-workbook-stars').innerText(),'★★★★★');assert.equal(await bestVDK.getAttribute('data-ownership'),'missing');await bestVDK.click();assert.equal(await selected(),'Verus DoomKnight');assert.match(await detail.locator('.ultra-fight-during').innerText(),/Debuff the eyes/i);
   await best.locator('.ultra-team-chip[data-cls="StoneCrusher"]').click();assert.equal(await selected(),'StoneCrusher');assert.match(await detail.locator('.ultra-fight-during').innerText(),/Every player must use their own Vigil/);
   assert.ok(await detail.locator('.ultra-personal-loadout').getByText('Lacerate',{exact:true}).isVisible());
+  const gearGeometry=()=>detail.locator('.ultra-gear-columns').evaluate(e=>{const a=e.querySelector('.ultra-enchant-column').getBoundingClientRect(),b=e.querySelector('.ultra-consumable-column').getBoundingClientRect();return {left:a.left,right:a.right,top:a.top,bottom:a.bottom,otherLeft:b.left,otherTop:b.top,overflow:e.scrollWidth>e.clientWidth+2}});
+  assert.equal(await detail.locator('.ultra-enchant-column .ultra-personal-gear-cell').count(),4);assert.equal(await detail.locator('.ultra-consumable-column .ultra-personal-gear-cell').count(),3);
+  let gearBounds=await gearGeometry();assert.ok(Math.abs(gearBounds.top-gearBounds.otherTop)<3&&gearBounds.otherLeft>=gearBounds.right-1&&!gearBounds.overflow,'Desktop gear columns '+JSON.stringify(gearBounds));
+  await page.setViewportSize({width:390,height:844});gearBounds=await gearGeometry();assert.ok(gearBounds.otherTop>=gearBounds.bottom-1&&Math.abs(gearBounds.left-gearBounds.otherLeft)<3&&!gearBounds.overflow,'Mobile gear stack '+JSON.stringify(gearBounds));await page.setViewportSize({width:1360,height:1100});
+
   assert.equal(await detail.locator('.ultra-gear-label .itemtypeicon').count(),4);
   assert.equal(await detail.locator('.ultra-consumable-icon svg').count(),3);
   assert.ok(await detail.locator('.ultra-boss-portrait[data-art-source]').count());
