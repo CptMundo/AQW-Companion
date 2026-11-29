@@ -236,6 +236,63 @@ function layoutRoomVariants(content){
   if(typeof MutationObserver==='function'){const observer=new MutationObserver(update);observer.observe(unfolded,{attributes:true,attributeFilter:['style','class','hidden']});observer.observe(folded,{attributes:true,attributeFilter:['style','class','hidden']})}
  }
 }
+// Curated collection lists are not alphabetical directories: preserve source order
+// and include every entry, even when its name contains neither "chest" nor "collection".
+function collectionChestEntries(content,origin){
+ const seen=new Set(),out=[];
+ for(const a of content.querySelectorAll('a[href]')){
+  if(a.closest('#breadcrumbs,.breadcrumbs,#breadcrumb,.breadcrumb,.pager,.pagination,.page-tags,.page-rate-widget-box,form,table'))continue;
+  const item=entry(a,origin);if(!item||seen.has(item.url+'\n'+item.name))continue;
+  seen.add(item.url+'\n'+item.name);item.tags=directoryTags(a);
+  item.year=(item.name.match(/\b(20\d{2})\b/)||[])[1]||'';
+  out.push(item);
+ }
+ return out;
+}
+function styleCollectionChests(content){
+ if(clean(document.getElementById('page-title')?.textContent)!=='List of all Collection Chests')return false;
+ const rows=collectionChestEntries(content,location.origin);if(!rows.length)return false;
+ const host=document.createElement('section');host.id='aqwc-directory-v2';host.className='aqwc-chest-index';host.style.display='none';host.setAttribute('aria-label','Collection chests directory');
+ const make=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
+ const toolbar=make('div','aqwc-index-toolbar'),search=make('input');search.type='search';search.placeholder='Search collection chests…';search.setAttribute('aria-label','Search collection chests');
+ const status=make('span');status.setAttribute('role','status');
+ const original=make('button','','Show original Wiki list');original.type='button';original.setAttribute('aria-expanded','false');
+ original.addEventListener('click',()=>{const open=content.classList.toggle('aqwc-index-original-open');original.textContent=open?'Hide original Wiki list':'Show original Wiki list';original.setAttribute('aria-expanded',String(open))});
+ toolbar.append(search,status,original);
+ const filterbar=make('div','aqwc-index-alphabet'),year=make('select');year.setAttribute('aria-label','Filter by year shown in name');
+ for(const [v,label] of [['All','All years'],...[...new Set(rows.map(r=>r.year).filter(Boolean))].sort().reverse().map(y=>[y,y]),['unknown','Year not in name']]){const o=make('option','',label);o.value=v;year.append(o)}
+ const sort=make('select');sort.setAttribute('aria-label','Sort collection chests');for(const [v,label] of [['source','Wiki order'],['reverse','Reverse Wiki order'],['name','Name A–Z']]){const o=make('option','',label);o.value=v;sort.append(o)}
+ filterbar.append(year,sort);
+ const grid=make('div','aqwc-chest-grid'),empty=make('p','','No matching collection chests.');empty.hidden=true;
+ const hint=make('p','aqwc-index-coverage','Artwork loads as you scroll. Year filters use only years explicitly shown in entry names.');
+ host.append(toolbar,filterbar,hint,grid,empty);content.before(host);content.classList.add('aqwc-index-source');document.getElementById('main-content')?.classList.add('aqwc-directory-aligned');
+ // At most 3 outstanding requests, not one burst for the entire list. Filter
+ // changes keep the same DOM/cards and do not re-fetch successful previews.
+ const api=globalThis.AQWCWikiMaterials,pending=new Set();let running=0;
+ function drain(){while(running<3&&pending.size){const card=pending.values().next().value;pending.delete(card);if(card.hidden||card.dataset.state!=='idle')continue;running++;card.dataset.state='loading';const frame=card.querySelector('.aqwc-chest-art'),placeholder=frame.firstElementChild;
+  Promise.resolve().then(()=>api?.itemPreview?.(location.origin,card.dataset.slug)).then(urls=>{
+   const candidates=Array.isArray(urls)?urls:[];let i=0;
+   return new Promise(resolve=>{function tryNext(){if(i>=candidates.length){placeholder.textContent='Artwork unavailable';card.dataset.state='empty';resolve();return}const img=make('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';img.addEventListener('load',()=>{frame.replaceChildren(img);card.dataset.state='ready';resolve()},{once:true});img.addEventListener('error',tryNext,{once:true});img.src=candidates[i++]}tryNext()})
+  }).catch(()=>{placeholder.textContent='Artwork unavailable';card.dataset.state='empty'}).finally(()=>{running--;drain()})
+ }}
+ const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&!e.target.hidden&&e.target.dataset.state==='idle')pending.add(e.target);else if(!e.isIntersecting)pending.delete(e.target)}drain()},{rootMargin:'120px 0px'}):null;
+ for(const r of rows){
+  const card=make('a','aqwc-chest-card');card.href=r.url;card.dataset.slug=new URL(r.url).pathname.replace(/^\/|\/$/g,'');card.dataset.state='idle';
+  const frame=make('div','aqwc-chest-art'),placeholder=make('span','aqwc-chest-placeholder','Artwork preview');frame.append(placeholder);
+  const meta=make('div','aqwc-chest-meta'),name=make('strong','',r.name);meta.append(name);
+  const badges=make('div','aqwc-index-badges');badges.append(...coloredBadges(r.anchor,r.tags));if(badges.childNodes.length)meta.append(badges);
+  card.append(frame,meta);grid.append(card);r.card=card;
+  // A failed image never hides the entry; navigation is always available.
+  if(observer)observer.observe(card);else card.addEventListener('pointerenter',()=>{pending.add(card);drain()},{once:true});
+  card.addEventListener('focus',()=>{if(card.dataset.state==='idle'){pending.add(card);drain()}});
+ }
+ function render(){
+  const list=sort.value==='reverse'?rows.slice().reverse():sort.value==='name'?rows.slice().sort((a,b)=>a.name.localeCompare(b.name)):rows;
+  let count=0;for(const r of list){r.card.hidden=!(matchesDirectory(r,search.value)&&(year.value==='All'||(year.value==='unknown'?!r.year:r.year===year.value)));if(!r.card.hidden)count++;else pending.delete(r.card);grid.append(r.card)}
+  status.textContent=count+' / '+rows.length+' entries';empty.hidden=count!==0;
+ }
+ search.addEventListener('input',render);year.addEventListener('change',render);sort.addEventListener('change',render);render();return true;
+}
 function styleSearch(content){
  const path=location.pathname.replace(/%3a/ig,':').replace(/\/$/,'');if(!/^\/(?:search(?:[-:][a-z0-9-]+)?|system:search)$/.test(path))return false;
  content.classList.add('aqwc-search-profile');document.getElementById('main-content')?.classList.add('aqwc-directory-aligned');setupSearch(content);return true;
@@ -410,7 +467,7 @@ function styleRegion(content){
 }
 function init(){
  if(location.origin!=='https://aqwwiki.wikidot.com')return;const kind=indexKind(location.pathname),content=document.getElementById('page-content');if(!content||document.getElementById('aqwc-directory-v2'))return;
- if(!kind){if(styleHome(content)){paletteHome(content);return}if(styleSearch(content)||styleWars(content)||styleFactionV2(content)||styleShop(content))return;if(styleMap(content)){moveRoomGallery(content);mapNavigation(content);decorateMapCards(content);layoutRoomVariants(content);return}if(styleRegion(content))return;styleMonster(content);return}
+ if(!kind){if(styleHome(content)){paletteHome(content);return}if(styleCollectionChests(content)||styleSearch(content)||styleWars(content)||styleFactionV2(content)||styleShop(content))return;if(styleMap(content)){moveRoomGallery(content);mapNavigation(content);decorateMapCards(content);layoutRoomVariants(content);return}if(styleRegion(content))return;styleMonster(content);return}
  if(kind==='categories'){
   if(directoryPath(location.pathname)==='/weapons'&&styleWeapons(content))return;
   const list=[...content.children].find(el=>el.tagName==='UL'&&el.children.length>=3);if(!list)return;content.classList.add('aqwc-directory','aqwc-category-index');list.classList.add('aqwc-category-grid');document.getElementById('main-content')?.classList.add('aqwc-directory-aligned');for(const li of list.children){const sub=li.querySelector('ul'),a=li.querySelector('a');if(!sub)li.classList.add('aqwc-category-leaf');if(sub&&sub.children.length>=6)li.classList.add('aqwc-category-wide');if(a){a.classList.add('aqwc-category-title');const key=categoryIconKey(a.getAttribute('href'),location.origin);addCategoryIcon(a,key)}}categorySubIcons(list);return;
@@ -475,6 +532,6 @@ function styleMonster(content){
  content.classList.add('aqwc-monster-profile');if(node.parentElement!==content)return;
  const wrap=document.createElement('section');wrap.className='aqwc-monster-art';const heading=document.createElement('h3');heading.textContent='Monster artwork';const next=node.nextElementSibling;wrap.append(heading,node);if(next&&/^Thanks to\b/i.test(clean(next.textContent)))wrap.append(next);content.prepend(wrap);
 }
-globalThis.AQWCDirectory=Object.freeze({indexKind,rowName,runs,entry,directoryEntries,letter,mapSectionName,mapSections,tagLabels,nameTags,factionName,factionHeading,searchUrl,isMapOverviewSection,directoryPath,searchKey,matchesDirectory,paginationLinks,pageNumber,exactCandidates,lookupExactDirectory,readWikiHtml,categoryIconKey,categoryImageUrl,homepageIcons,categorySpriteIndex,addCategoryIcon,categorySubIcons,coalescedUpdate});
+globalThis.AQWCDirectory=Object.freeze({indexKind,rowName,runs,entry,directoryEntries,collectionChestEntries,letter,mapSectionName,mapSections,tagLabels,nameTags,factionName,factionHeading,searchUrl,isMapOverviewSection,directoryPath,searchKey,matchesDirectory,paginationLinks,pageNumber,exactCandidates,lookupExactDirectory,readWikiHtml,categoryIconKey,categoryImageUrl,homepageIcons,categorySpriteIndex,addCategoryIcon,categorySubIcons,coalescedUpdate});
 if(typeof document!=='undefined'){try{init()}finally{globalThis.AQWCWikiBoot?.layoutReady()}}
 })();
