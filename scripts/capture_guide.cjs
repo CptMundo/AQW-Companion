@@ -83,19 +83,17 @@ async function main(){
    else assert.ok(Math.abs(m.ax-m.bx)<=3&&m.by>=m.ab-1,label+': mobile columns not stacked '+JSON.stringify(m));
   };
   const assertGuideWidth=async(selector,label)=>{
-   const disclosure=selector==='#ultradetail'?page.locator('#ultradetail .ultra-class-guide .ultra-flow-list > details').first():null;
-   const wasOpen=disclosure?await disclosure.evaluate(e=>e.open):false;
-   if(disclosure&&!wasOpen)await disclosure.evaluate(e=>e.open=true);
+   const isUltra=selector==='#ultradetail';
    const metrics=await page.locator(selector+' .guide-v2-step:visible').evaluateAll(steps=>steps.map(step=>{
     const body=step.querySelector('.ultra-role-step-body'),p=body?.querySelector('p'),s=getComputedStyle(step);
     const inner=step.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);
     const width=body?.getBoundingClientRect().width||0, textWidth=p?.getBoundingClientRect().width||0;
     return {inner,width,textWidth,title:body?.querySelector('h4')?.textContent||'',height:p?.getBoundingClientRect().height||0,length:p?.textContent?.length||0};
    }));
-   if(disclosure){
+   if(isUltra){
     const overflow=await page.locator('#ultradetail .ultra-class-browser-grid,#ultradetail .ultra-personal-gear-grid,#ultradetail .ultra-critical-card,#ultradetail .guide-v2-class-buttons,#ultradetail .ultra-strategy-cards,#ultradetail .ultra-best-group-grid,#ultradetail .ultra-team-and-gear').evaluateAll(es=>es.filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>e.className));
     assert.deepEqual(overflow,[],label+': visual card overflow');
-    if(!wasOpen)await disclosure.evaluate(e=>e.open=false);
+
    }
    assert.ok(metrics.length,label+': no visible instruction cards');
    for(const m of metrics){
@@ -110,8 +108,8 @@ async function main(){
   const sourceHtml=fs.readFileSync(path.join(root,'index.html'),'utf8'),sourceStart=sourceHtml.indexOf('const approvedUltraGuides='),sourceEnd=sourceHtml.indexOf('const approvedOtherBossGuides=',sourceStart),extraStart=sourceHtml.indexOf('const ultraExtraLineups='),extraEnd=sourceHtml.indexOf('function sourceOtherGuide(',extraStart);
   const lineupApi=require('node:vm').runInNewContext(sourceHtml.slice(sourceStart,sourceEnd)+sourceHtml.slice(extraStart,extraEnd)+'\n({ultraTeamFamilies,ultraStrategyVariants})');
   const workbook=JSON.parse(sourceHtml.match(/const ultraWorkbookGroups=(.*?);\n/)[1]);
-  const sourceLineups=async()=>{const id=await party.getAttribute('data-boss');return lineupApi.ultraTeamFamilies(id,lineupApi.ultraStrategyVariants({id})).flatMap(f=>f.variants.map(v=>({id:v.id,family:f.id,names:v.names,slots:v.slots})))};
-  const pickClass=async cls=>{await browse.evaluate(e=>e.open=true);await browse.getByRole('searchbox',{name:'Search Ultra classes'}).fill('');await browse.locator('.ultra-class-browser-choice').evaluateAll((es,name)=>{const card=es.find(e=>e.dataset.class===name);if(!card)throw Error('Missing class '+name);card.click()},cls);assert.equal(await selected(),cls)};
+  const sourceLineups=async()=>{const id=await party.getAttribute('data-boss');return Array.from(lineupApi.ultraTeamFamilies(id,lineupApi.ultraStrategyVariants({id})).flatMap(f=>f.variants.map(v=>({id:v.id,family:f.id,names:Array.from(v.names),slots:Array.from(v.slots)}))))};
+  const pickClass=async cls=>{const picked=await party.locator('.ultra-team-chip').evaluateAll((es,name)=>{const card=es.find(e=>e.dataset.cls===name);if(!card)return false;card.querySelector('button.guide-v2-play-class').click();return true},cls);if(!picked){await browse.evaluate(e=>e.open=true);await browse.getByRole('searchbox',{name:'Search Ultra classes'}).fill('');await browse.locator('button.ultra-class-browser-choice').evaluateAll((es,name)=>{const card=es.find(e=>e.dataset.class===name);if(!card)throw Error('Missing class '+name);card.click()},cls)}assert.equal(await selected(),cls)};
   const chooseTeam=async(id,cls)=>{
    const target=(await sourceLineups()).find(v=>v.id===id);assert.ok(target&&target.names.includes(cls),id+' '+cls);
    await pickClass(cls);
@@ -137,8 +135,10 @@ async function main(){
   assert.match(await detail.locator('.ultra-critical-section').innerText(),/Your fight instructions · StoneCrusher/);
   assert.match(await detail.locator('.ultra-critical-card[data-action="USE VIGIL"]').innerText(),/You cannot resist/);
   await browse.evaluate(e=>e.open=true);await browse.getByRole('searchbox',{name:'Search Ultra classes'}).fill('StoneCrusher');
-  assert.equal(await browse.locator('.ultra-class-browser-choice').count(),1);assert.match(await browse.locator('.ultra-class-browser-choice').innerText(),/3\/5 ★★★☆☆/);
-  await browse.getByRole('searchbox',{name:'Search Ultra classes'}).fill('');await browse.locator(':scope > details > summary').click();assert.ok(await browse.locator('.ultra-class-source-row .ultra-workbook-stars').count()>0);
+  assert.equal(await browse.locator('.ultra-class-browser-choice').count(),0,'Active team is not duplicated');assert.match(await best.locator('.ultra-team-chip[data-cls="StoneCrusher"]').innerText(),/3\/5 ★★★☆☆/);
+  assert.equal(await best.locator('.ultra-team-chip[data-cls="Lord of Order"] .ultra-team-role').innerText(),'Healer');
+  await browse.getByRole('searchbox',{name:'Search Ultra classes'}).fill('');assert.ok(await browse.locator('.ultra-class-source-row .ultra-workbook-stars').count()>0);assert.ok(await browse.locator('.ultra-class-source-row .ultra-portrait').count()>0);assert.ok(await browse.locator('.ultra-class-source-group h4').filter({hasText:'Healer'}).count());assert.equal(await browse.locator('button[data-class="Legendary Hero"]').count(),0);assert.ok(await browse.locator('.ultra-source-only[data-class="Legendary Hero"]').count());
+  assert.equal(await browse.locator(':scope > details').count(),0);assert.equal(await detail.locator('.ultra-active-team').count(),0);assert.ok(await detail.locator('.ultra-class-guide .guide-v2-instruction-rows').isVisible());assert.equal(await detail.getByText('Shared mechanics & further explanation',{exact:true}).count(),0);assert.ok(await detail.evaluate(e=>e.querySelector('.ultra-critical-section').getBoundingClientRect().bottom<=e.querySelector('.ultra-personal-loadout').getBoundingClientRect().top+1));
   await detail.getByRole('button',{name:'Combat mode',exact:true}).click();assert.ok(await builder.isHidden());assert.ok(await detail.locator('.ultra-personal-loadout').isHidden());assert.ok(await detail.locator('.ultra-critical-section').getByText('USE VIGIL',{exact:true}).isVisible());await detail.getByRole('button',{name:'Exit combat mode',exact:true}).click();assert.ok(await builder.isVisible());
   await page.locator('#ultracards button').filter({hasText:'Ultra Avatar Tyndarius'}).click();
   assert.equal(await builder.getAttribute('data-best-group-only'),'true');assert.deepEqual(await displayedTeam(),workbook.tyndarius.team);assert.equal(await party.getAttribute('data-variant-id'),'best-group-reference');assert.ok(await detail.locator('.ultra-personal-loadout').isHidden());assert.match(await detail.locator('.ultra-critical-section').innerText(),/no complete matching rotation/);
