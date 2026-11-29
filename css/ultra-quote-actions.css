@@ -670,3 +670,15 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
  #ultradetail .ultra-team-strategy-row,#ultradetail .ultra-fight-setup,#ultradetail .ultra-critical-section .ultra-critical-card{grid-template-columns:minmax(0,1fr);gap:8px}
  #ultradetail .ultra-critical-section{padding:11px}
 }
+
+/* Equipment and consumables share a row after the combat guide. */
+#ultradetail .ultra-gear-columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+#ultradetail .ultra-gear-columns>section{display:grid;gap:8px;min-width:0;align-content:start}
+#ultradetail .ultra-gear-columns h3{margin:0!important;text-align:left;font-size:15px}
+#ultradetail .ultra-enchant-column>p{margin:0;font-size:12px;line-height:1.45}
+#ultradetail .ultra-enchant-column>button{justify-self:start}
+#ultradetail .ultra-gear-columns .ultra-enchant-column .ultra-personal-gear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ultradetail .ultra-gear-columns .ultra-consumable-column .ultra-personal-consumables{grid-template-columns:minmax(0,1fr)}
+#ultradetail .ultra-consumable-column{border-left:1px solid var(--line);padding-left:14px}
+@container(max-width:620px){#ultradetail .ultra-gear-columns{grid-template-columns:minmax(0,1fr)}#ultradetail .ultra-consumable-column{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
+@media(max-width:600px){#ultradetail .ultra-gear-columns{grid-template-columns:minmax(0,1fr)}#ultradetail .ultra-consumable-column{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
