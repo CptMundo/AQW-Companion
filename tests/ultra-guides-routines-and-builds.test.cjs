@@ -1185,3 +1185,17 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.match(portrait('Ultra OmniKnight').image,/UOKm\.png$/);assert.match(portrait('Dragon Knight').image,/ChronoDragonknightM\.png$/);
  console.log('Artwork mapping: '+covered+' concrete workbook class names; generic categories retain fallback. Remote loads require live verification.');
 }
+
+{const ultra=JSON.parse(html.match(/const workbookUltraFights=(.*?);\n/)[1]),other=JSON.parse(html.match(/const workbookOtherFights=(.*?);\n/)[1]),evidence=JSON.parse(html.match(/const workbookTeamEvidence=(.*?);\n/)[1]);
+ const groups=Object.entries({...ultra,...other}).filter(([k,d])=>d.kind==='group');
+ assert.deepEqual(Object.keys(evidence).sort(),groups.map(([k])=>k).sort());
+ for(const [key,d] of groups){const e=evidence[key];assert.ok(e.needs.length);const row=Number(e.cell.slice(1)),bounds=d.range.match(/A(\d+):U(\d+)/);assert.ok(row>=Number(bounds[1])&&row<=Number(bounds[2]),key);for(const [label,description] of e.needs){assert.ok(label&&description)}for(const [name,note] of Object.entries(e.roles)){assert.ok(name&&note);assert.ok(d.ratings.some(r=>r.name.toLowerCase().replace(/[^a-z0-9]/g,'')===name.toLowerCase().replace(/[^a-z0-9]/g,'')),key+' '+name)}}
+ assert.equal(evidence.drakath.roles['Lord of Order'],undefined);assert.match(evidence.drakath.roles['Legion Revenant'],/healer/);
+ for(const key of ['engineer','tyndarius','drago','speaker','Astral Empyrean','Temple Shrine — Middle'])assert.ok(evidence[key].conflict,key);
+ const norm=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'');const api=vm.runInNewContext(html.slice(html.indexOf('const workbookTeamEvidence='),html.indexOf('function renderWorkbookGroup('))+'\n({workbookRoleEvidence,workbookTeamCardEvidence,renderWorkbookTeamNeeds})',{sameUltraClass:(a,b)=>norm(a)===norm(b),node:makeNode,workbookSourceLink:()=>({href:'https://example.com/#gid=1'})});
+ assert.match(api.workbookRoleEvidence('drakath','legion revenant'),/2M/);
+ const card=makeNode('div');api.workbookTeamCardEvidence(card,'drakath','Lord of Order','recommended',false);assert.ok(flatten109(card).some(x=>x.text==='Recommended Class'));assert.ok(!flatten109(card).some(x=>x.text==='Strategy Role'));
+ const flex=makeNode('div');api.workbookTeamCardEvidence(flex,'dage','ArchPaladin','recommended',true);assert.ok(flatten109(flex).some(x=>x.text==='Flexible Slot'));assert.ok(flatten109(flex).some(x=>x.text==='Strategy Role'));
+ assert.ok(ultraCSS.includes('.workbook-team-needs-grid'));
+ console.log('Source-linked role evidence: all 22 group fights, explicit roles vs recommendations and preserved source conflicts.');
+}

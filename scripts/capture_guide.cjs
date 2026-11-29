@@ -117,6 +117,10 @@ async function main(){
    const actual=await browse.locator('[data-source-class]').evaluateAll(es=>es.map(e=>[e.dataset.sourceClass,e.dataset.role,e.dataset.sourceRating].join('|')).sort());assert.deepEqual(actual,expected);
    assert.equal(await browse.locator('button.workbook-class-card').count(),0);await checkWidth(root,label+' expanded options');await browse.evaluate(e=>e.open=false);
    await pick.selectOption('recommended');assert.deepEqual(await team.locator(':scope > * > strong').allTextContents(),data.recommended);assert.ok(await root.locator('.ultra-team-and-gear').isHidden());assert.equal(await team.locator('.workbook-role-placeholder').count(),data.recommended.filter(x=>/^(?:DPS|Support|Healer)(?:\s*\/\s*(?:DPS|Support|Healer))?$/i.test(x)).length);
+   const needs=root.locator('.workbook-team-needs');assert.ok(await needs.isVisible());assert.ok(await needs.locator('.workbook-team-need').count()>0);
+   assert.equal(await team.locator('.workbook-team-label.is-flexible').count(),await team.locator('.workbook-role-placeholder').count());
+   assert.ok((await team.locator('.workbook-class-card .workbook-team-label').allTextContents()).every(x=>x==='Recommended Class'));
+   assert.match(await needs.locator('a').getAttribute('href'),/&range=A\d+$/);
    const empty=team.locator('button.workbook-role-placeholder').first();
    const slotIndex=Number(await empty.getAttribute('data-slot')),slotLabel=data.recommended[slotIndex],roles=slotLabel.split(' / ');
    await empty.click();const chooser=root.locator('.workbook-slot-picker');assert.ok(await chooser.isVisible());
