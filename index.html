@@ -6741,8 +6741,8 @@ function renderWorkbookGroup(root,data,key,actions){
    search.oninput=()=>{searchValue=search.value;drawRows()};filter.onchange=()=>{roleFilter=filter.value;drawRows()};drawRows();
   }
   options.draw();fight.replaceChildren(node('h3',chart?'Fight instructions · '+chart.title:'Your fight instructions'+(cls?' · '+cls:'')));
-  const personal=workbookPersonalRoles[key]||{},assigned=personal.named?.[cls];
-  if(!chart){const setup=node('div',undefined,'ultra-fight-setup'),prep=node('div',undefined,'ultra-fight-prep'),during=node('div',undefined,'ultra-fight-during');prep.append(node('h4','Before the fight'));workbookLines(prep,[data.restriction||'Agree assignments; no extra requirement specified.',personal.all||'Review the workbook mechanics before pulling.']);during.append(node('h4','Your responsibility'));workbookLines(during,[assigned||'No separate class rotation is stated for this selection. Follow the shared mechanics and confirm your assignment.']);setup.append(prep,during);fight.append(setup)}
+  const personal=workbookPersonalRoles[key]||{},responsibility=personal.named?.[cls];
+  if(!chart){const setup=node('div',undefined,'ultra-fight-setup'),prep=node('div',undefined,'ultra-fight-prep'),during=node('div',undefined,'ultra-fight-during');prep.append(node('h4','Before the fight'));workbookLines(prep,[data.restriction||'Agree assignments; no extra requirement specified.',personal.all||'Review the workbook mechanics before pulling.']);during.append(node('h4','Your responsibility'));workbookLines(during,[responsibility||'No separate class rotation is stated for this selection. Follow the shared mechanics and confirm your assignment.']);setup.append(prep,during);fight.append(setup)}
   if(chart)workbookCharts(data,chart,fight);
   if(key==='speaker'&&!chart)workbookLines(fight,data.ranked);
   fight.append(node('h4','Fight mechanics','ultra-instruction-heading'));workbookLines(fight,data.mechanics);
