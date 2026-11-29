@@ -117,6 +117,20 @@ async function main(){
    const actual=await browse.locator('[data-source-class]').evaluateAll(es=>es.map(e=>[e.dataset.sourceClass,e.dataset.role,e.dataset.sourceRating].join('|')).sort());assert.deepEqual(actual,expected);
    assert.equal(await browse.locator('button.workbook-class-card').count(),0);await checkWidth(root,label+' expanded options');await browse.evaluate(e=>e.open=false);
    await pick.selectOption('recommended');assert.deepEqual(await team.locator(':scope > * > strong').allTextContents(),data.recommended);assert.ok(await root.locator('.ultra-team-and-gear').isHidden());assert.equal(await team.locator('.workbook-role-placeholder').count(),data.recommended.filter(x=>/^(?:DPS|Support|Healer)(?:\s*\/\s*(?:DPS|Support|Healer))?$/i.test(x)).length);
+   const empty=team.locator('button.workbook-role-placeholder').first();
+   const slotIndex=Number(await empty.getAttribute('data-slot')),slotLabel=data.recommended[slotIndex],roles=slotLabel.split(' / ');
+   await empty.click();const chooser=root.locator('.workbook-slot-picker');assert.ok(await chooser.isVisible());
+   const norm=n=>n.toLowerCase().replace(/[^a-z0-9]/g,'');
+   const expectedSlot=data.ratings.filter(r=>!data.recommended.some(n=>norm(n)===norm(r.name))&&(roles.includes(r.role)||roles.includes('DPS')&&r.role.endsWith(' DPS'))).map(r=>[r.name,r.role,String(r.rating)].join('|')).sort();
+   assert.deepEqual(await chooser.locator('[data-source-class]').evaluateAll(es=>es.map(e=>[e.dataset.sourceClass,e.dataset.role,e.dataset.sourceRating].join('|')).sort()),expectedSlot);
+   assert.equal(await chooser.locator('button[data-source-rating="0"]').count(),0);
+   await checkWidth(root,label+' slot picker');
+   const candidate=chooser.locator('button[data-source-class]').first();const chosen=await candidate.getAttribute('data-class'),chosenRole=await candidate.getAttribute('data-role');
+   await candidate.click();assert.ok(await chooser.isHidden());assert.equal(await team.locator('[data-slot="'+slotIndex+'"]').getAttribute('data-class'),chosen);assert.equal(await team.locator('[data-slot="'+slotIndex+'"] .ultra-team-role').innerText(),chosenRole);
+   assert.equal(await root.locator('.guide-v2-builder').getAttribute('data-selected-class'),chosen);assert.ok(await root.locator('.ultra-team-and-gear').isHidden());
+   await pick.selectOption('best');assert.deepEqual(await team.locator('[data-class]').evaluateAll(es=>es.map(e=>e.dataset.class)),data.team.map(x=>x.cls));
+   await pick.selectOption('recommended');assert.equal(await team.locator('[data-slot="'+slotIndex+'"]').getAttribute('data-class'),chosen);
+   await team.locator('[data-slot="'+slotIndex+'"]').click();assert.ok(await chooser.isVisible());await chooser.getByRole('button',{name:'Remove class from slot'}).click();assert.ok(await chooser.isHidden());assert.deepEqual(await team.locator(':scope > * > strong').allTextContents(),data.recommended);
    if(data.charts)for(let i=0;i<data.charts.length;i++){await pick.selectOption('chart-'+i);assert.equal(await root.locator('.guide-v2-timing-table tbody tr:not(.workbook-repeat-row)').count(),data.charts[i].rows.length);assert.equal(await root.locator('.workbook-repeat-row').count(),1);assert.ok(await root.locator('.ultra-team-and-gear').isHidden());await checkWidth(root,label+' chart '+i)}
    await pick.selectOption('best');await checkFooter(root,data);await checkWidth(root,label);
   };
