@@ -1148,3 +1148,25 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
 
 // The owner has switched live fights to one source. Archived guides are not runtime recommendations.
 {const ultra=JSON.parse(html.match(/const workbookUltraFights=(.*?);\n/)[1]),other=JSON.parse(html.match(/const workbookOtherFights=(.*?);\n/)[1]);assert.equal(Object.keys(ultra).length,12);assert.equal(Object.keys(other).length,28);assert.equal(Object.values(other).filter(x=>x.kind==='group').length,10);for(const x of [...Object.values(ultra),...Object.values(other)]){assert.ok(Number.isInteger(x.gid)&&/^A\d+:U\d+$/.test(x.range));if(x.kind==='group'){assert.ok([4,7].includes(x.team.length));assert.equal(x.ratings.length,42);for(const t of x.team)assert.equal(t.slots.length,4);assert.equal(x.recommended.length,x.team.length)}}assert.equal(ultra.speaker.charts.length,6);assert.equal(ultra.speaker.charts[1].rows.length,20);assert.deepEqual(ultra.warden.team.map(t=>t.cls),['Lord of Order','Legion Revenant','StoneCrusher','Chrono ShadowHunter']);assert.deepEqual(ultra.speaker.team.map(t=>t.cls),['StoneCrusher','Legion Revenant','ArchPaladin','Guardian']);assert.equal(other['Fourth Lynaria'],undefined);const active=html.slice(html.indexOf('function workbookSourceLink('),html.indexOf('// Legacy implementation retained'));assert.ok(active.includes("root.append(focus,builder,fight,gearWrap,sources)"));assert.ok(!active.includes("ultraStrategyVariants("));assert.ok(!active.includes("ultraCueRows("));assert.ok(!active.includes("ultraLoadoutFor("));assert.ok(!active.includes("ultraExplainText("));assert.ok(!active.includes("approvedUltraGuides"));assert.ok(!active.includes("approvedOtherBossGuides"));assert.ok(html.includes("renderWorkbookUltraDetail(chosen)"));assert.ok(html.includes("renderWorkbookBossDetail(matches.find"));console.log('Single-source live combat data: 12 Ultra + 28 other encounters; no fallback to archived combat recommendations.');}
+
+{const ultra=JSON.parse(html.match(/const workbookUltraFights=(.*?);\n/)[1]),other=JSON.parse(html.match(/const workbookOtherFights=(.*?);\n/)[1]);
+ const normalize=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'');
+ const api=vm.runInNewContext(html.slice(html.indexOf('function workbookFlexibleRole('),html.indexOf('function renderWorkbookGroup('))+'\n({workbookFlexibleRole,workbookFlexibleOptions})',{sameUltraClass:(a,b)=>normalize(a)===normalize(b)});
+ let checked=0;for(const data of [...Object.values(ultra),...Object.values(other)].filter(x=>x.kind==='group')){
+  for(const [i,label] of data.recommended.entries()){
+   const roles=label.split(' / '),flex=roles.every(r=>['DPS','Support','Healer'].includes(r));
+   assert.equal(api.workbookFlexibleRole(label),flex);
+   const rows=Array.from(api.workbookFlexibleOptions(data,i));
+   if(!flex){assert.equal(rows.length,0);continue}
+   checked++;const fixed=data.recommended.filter(n=>!api.workbookFlexibleRole(n));
+   const expected=data.ratings.filter(r=>!fixed.some(n=>normalize(n)===normalize(r.name))&&(roles.includes(r.role)||roles.includes('DPS')&&r.role.endsWith(' DPS')));
+   const key=r=>[r.name,r.role,r.rating].join('|');assert.deepEqual(rows.map(key).sort(),expected.map(key).sort());
+   assert.ok(rows.every((r,j)=>j===0||rows[j-1].rating>=r.rating));
+   const peer=data.recommended.findIndex((n,j)=>j!==i&&api.workbookFlexibleRole(n)),choice=rows.find(r=>r.rating>0);
+   if(peer>=0&&choice)assert.ok(Array.from(api.workbookFlexibleOptions(data,i,{[peer]:choice})).every(r=>normalize(r.name)!==normalize(choice.name)));
+  }
+ }
+ assert.ok(checked>22);assert.equal(api.workbookFlexibleOptions(ultra.kathool,99).length,0);
+ assert.ok(ultraCSS.includes('.workbook-slot-picker[hidden]{display:none!important}'));
+ console.log('Flexible workbook slots: exact role-specific source ratings, ordering and duplicate exclusions across '+checked+' slots.');
+}
