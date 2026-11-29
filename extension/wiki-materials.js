@@ -79,13 +79,13 @@
  if(/^Merge the following\b/i.test(t))return 'stop';
  return null;
  }
- function acquisitionLines(content){
+ function acquisitionLines(content,{skipObsolete=false}={}){
   const rows=[];let value='',links=[],listDepth=0;
   function flush(){const text=clean(value);if(text||links.length)rows.push({text,links,listDepth});value='';links=[]}
   function walk(node){
    if(node.nodeType===3){value+=node.textContent||'';return}
    if(node.nodeType!==1)return;
-   const tag=node.tagName;if(['SCRIPT','STYLE','IMG','IFRAME'].includes(tag))return;
+   const tag=node.tagName;if(['SCRIPT','STYLE','IMG','IFRAME'].includes(tag)||skipObsolete&&['S','STRIKE','DEL'].includes(tag))return;
    if(node.matches?.('#breadcrumbs,.breadcrumbs,.breadcrumb,.page-tags,.page-rate-widget-box'))return;
    if(tag==='BR'||tag==='HR'){flush();return}
    if(tag==='A'){value+=node.textContent||'';links.push(node);return}
@@ -305,19 +305,26 @@
   if(origin!=='https://aqwwiki.wikidot.com'||! /^[a-z0-9][a-z0-9-]{0,199}$/.test(slug))return Promise.resolve([]);
   return previewCacheRequest(monsterCache,slug,()=>{if(monsterRequests>=64)return [];monsterRequests++;const p=monsterQueue.then(()=>loadDocument(origin,slug)).then(doc=>monsterImages(doc,origin,slug));monsterQueue=p.then(()=>{},()=>{});return p});
  }
- const itemArtCache=new Map();let itemArtRequests=0,itemArtQueue=Promise.resolve();
+ const itemArtCache=new Map();
+ // Bounded concurrency, with newest hover requests ahead of stale queued requests.
+ function previewPool(limit=3,maxQueued=12){
+  let running=0;const queued=[];
+  function drain(){while(running<limit&&queued.length){const job=queued.pop();running++;Promise.resolve().then(job.request).then(job.resolve,()=>job.resolve([])).finally(()=>{running--;drain()})}}
+  return request=>new Promise(resolve=>{if(queued.length>=maxQueued)queued.shift().resolve([]);queued.push({request,resolve});drain()});
+ }
+ const scheduleItemArt=previewPool();
  function itemImages(doc,origin,slug){
   const crumb=doc.querySelector('#breadcrumbs,.breadcrumbs,#breadcrumb,.breadcrumb'),content=doc.querySelector('#page-content');
   if(!content||![...(crumb?.querySelectorAll('a[href]')||[])].some(a=>sourceLink(a,origin)?.slug==='items'))return [];
   const headings=[...content.querySelectorAll('strong,b')].filter(el=>/^(?:Description|Rarity|Base Damage|Sellback|Notes?)\s*:/i.test(String(el.textContent||'').trim()));
   const last=headings[headings.length-1];if(!last)return [];
   const urls=[];for(const img of content.querySelectorAll('img[src]')){
-   if(!(last.compareDocumentPosition(img)&4)||img.closest('li,table,.page-rate-widget-box'))continue;
-   const src=img.getAttribute('src')||'';if(/(?:badge|icon|(?:ac|legend|rare|seasonal)(?:small|large))\.(?:png|gif|jpe?g)/i.test(src))continue;
-   try{const u=new URL(src,origin+'/'+slug);if(u.protocol==='http:')u.protocol='https:';if(u.protocol!=='https:'||u.username||u.password||!/\.(png|gif|jpe?g|webp)$/i.test(u.pathname)||!(u.hostname==='aqwwiki.wikidot.com'||u.hostname.endsWith('.wdfiles.com')||u.hostname==='i.imgur.com'))continue;const w=Number(img.getAttribute('width')),h=Number(img.getAttribute('height'));if((w>0&&w<90)||(h>0&&h<75))continue;urls.push(u.href)}catch{}
+   if(!(last.compareDocumentPosition(img)&4)||img.closest('li,.page-rate-widget-box'))continue;
+   const src=img.getAttribute('src')||'';if(/(?:^|\/)(?:badge|icon|(?:ac|legend|rare|seasonal|special|pseudo(?:-rare)?|member|free)(?:[-_]?(?:small|large|tag))?)\.(?:png|gif|jpe?g|webp)(?:[?#]|$)/i.test(src))continue;
+   try{const u=new URL(src,origin+'/'+slug);if(u.protocol==='http:')u.protocol='https:';if(u.protocol!=='https:'||u.username||u.password||!/\.(png|gif|jpe?g|webp)$/i.test(u.pathname)||!(u.hostname==='aqwwiki.wikidot.com'||u.hostname.endsWith('.wdfiles.com')||u.hostname==='i.imgur.com'))continue;const w=Number(img.getAttribute('width')),h=Number(img.getAttribute('height'));if(w>0&&h>0&&w<90&&h<75)continue;urls.push(u.href)}catch{}
   }return [...new Set(urls)].slice(0,4);
  }
- function itemPreview(origin,slug){if(origin!=='https://aqwwiki.wikidot.com'||! /^[a-z0-9][a-z0-9-]{0,199}$/.test(slug))return Promise.resolve([]);return previewCacheRequest(itemArtCache,slug,()=>{if(itemArtRequests>=48)return [];itemArtRequests++;const p=itemArtQueue.then(()=>loadDocument(origin,slug)).then(doc=>itemImages(doc,origin,slug));itemArtQueue=p.then(()=>{},()=>{});return p})}
+ function itemPreview(origin,slug){if(origin!=='https://aqwwiki.wikidot.com'||! /^[a-z0-9][a-z0-9-]{0,199}$/.test(slug))return Promise.resolve([]);if(!itemArtCache.has(slug)&&itemArtCache.size>=128)itemArtCache.delete(itemArtCache.keys().next().value);return previewCacheRequest(itemArtCache,slug,()=>scheduleItemArt(()=>loadDocument(origin,slug).then(doc=>itemImages(doc,origin,slug))))}
  async function loadRecipe(origin,slug){
    const doc=await loadDocument(origin,slug),content=doc.querySelector('#page-content'),url=origin+'/'+slug;
    const body=String(content?.textContent||'');
@@ -522,5 +529,5 @@
   }
   draw();lookup().catch(()=>{statusLine.textContent='Inventory unavailable. Sync in Companion and refresh this page.'}).finally(()=>{busy=false;draw()});return panel;
  }
- globalThis.AQWCWikiMaterials=Object.freeze({parse,parseRow,plan,render,parseSources,reviewedSources,mergeSources,renderSources,mapCommand,joinControl,recipeLabel,reviewedRoutes,sourceLink,compactData,acquisitionKind,parseAcquisitionLines,acquisitionLines,itemSummary,acquisitionGroups,monsterPreview,monsterImage,monsterImages,itemImages,itemPreview,previewCacheRequest});
+ globalThis.AQWCWikiMaterials=Object.freeze({parse,parseRow,plan,render,parseSources,reviewedSources,mergeSources,renderSources,mapCommand,joinControl,recipeLabel,reviewedRoutes,sourceLink,compactData,acquisitionKind,parseAcquisitionLines,acquisitionLines,itemSummary,acquisitionGroups,monsterPreview,monsterImage,monsterImages,itemImages,itemPreview,previewCacheRequest,previewPool});
 })();

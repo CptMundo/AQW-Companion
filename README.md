@@ -1,4 +1,4 @@
-# AQW Companion — Beta 0.13.10
+# AQW Companion — Beta 0.13.11
 
 Created by **CptMundo**. Unofficial AdventureQuest Worlds fan project, not affiliated with Artix Entertainment.
 
