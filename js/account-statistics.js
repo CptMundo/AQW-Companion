@@ -195,6 +195,13 @@
     };
   }
   // Retrospective snapshot evidence only; tracker and catalog edits have no historical unlock timestamps.
+  // Home labels are explicit about what is counted; never infer game completion.
+  function milestoneRemaining(m){
+    const n=Math.max(0,m.goal-m.value),id=String(m.id||''),p=id.replace(/\d+$/,'');
+    const units={import:['saved snapshot','saved snapshots'],snapshots:['saved snapshot','saved snapshots'],items:['unique item','unique items'],class:['unique class','unique classes'],weapon:['unique weapon','unique weapons'],armor:['unique armor','unique armors'],helm:['unique helm','unique helms'],cape:['unique cape','unique capes'],misc:['unique misc item','unique misc items'],rare:['unique Rare item','unique Rare items'],seasonal:['unique Seasonal item','unique Seasonal items'],ac:['unique AC-tagged item','unique AC-tagged items'],legend:['unique Legend-tagged item','unique Legend-tagged items'],pseudo:['unique Pseudo Rare item','unique Pseudo Rare items'],wishlist:['Wishlist target owned','Wishlist targets owned'],badge:['official badge detected','official badges detected'],saga:['official saga unlock detected','official saga unlocks detected'],endgame:['listed endgame item','listed endgame items'],forge:['Forge unlock confirmed','Forge unlocks confirmed'],'forge-all':['Forge unlock confirmed','Forge unlocks confirmed'],forgew:['weapon Forge unlock confirmed','weapon Forge unlocks confirmed'],forgec:['cape Forge unlock confirmed','cape Forge unlocks confirmed'],forgeh:['helm Forge unlock confirmed','helm Forge unlocks confirmed'],daily:['daily quest completion recorded','daily quest completions recorded'],weekly:['weekly quest completion recorded','weekly quest completions recorded'],ultra:['Ultra quest completion recorded','Ultra quest completions recorded'],stack:['material stack at its known limit','material stacks at their known limits'],age:['year of account age','years of account age']};
+    const unit=units[p];
+    return unit?fmt(n)+' '+unit[n===1?0:1]+' remaining':fmt(n)+' remaining · '+m.detail;
+  }
   function homeMilestoneHighlights(stats,snapshots){
     const milestones=stats?.milestones||[];
     const next=milestones.filter(m=>!m.unlocked&&m.goal>0).sort((a,b)=>b.value/b.goal-a.value/a.goal||(a.goal-a.value)-(b.goal-b.value)||a.name.localeCompare(b.name))[0]||null;
@@ -489,5 +496,5 @@
     }
     root.append(element('p','aqwm-footnote','Personal Companion milestones based on your selected inventory and tracker data. These are not official AQWorlds badges.'));
   }
-  return {analyze,timeline,uniqueItems,category,render,renderMilestones,homeMilestoneHighlights,milestoneArtwork,milestoneImage,routineTotals};
+  return {analyze,timeline,uniqueItems,category,render,renderMilestones,homeMilestoneHighlights,milestoneRemaining,milestoneArtwork,milestoneImage,routineTotals};
 });
