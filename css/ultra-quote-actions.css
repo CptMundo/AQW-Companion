@@ -828,3 +828,26 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 .workbook-fight-view .workbook-team-need small{display:inline;font-size:11px;color:var(--muted)}
 .workbook-fight-view .workbook-skill-section-title{padding:8px 0 4px;font-size:13px;color:var(--cyan);border-bottom:1px solid var(--line)}
 .workbook-fight-view .workbook-skill-fallback[hidden]{display:none!important}
+
+/* The requirements are a single disclosure row, leaving the team selector as the main focus. */
+.workbook-fight-view .workbook-team-needs{border:0;padding:0;margin:6px 0 0;gap:6px;background:none}
+.workbook-fight-view .workbook-team-needs-disclosure{padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel2)}
+.workbook-fight-view .workbook-team-needs-disclosure summary{font-size:12px;font-weight:700;cursor:pointer;line-height:1.45}
+.workbook-fight-view .workbook-needs-preview{margin-left:8px;font-size:11px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.workbook-fight-view .workbook-team-needs-disclosure[open] .workbook-needs-preview{display:none}
+.workbook-fight-view .workbook-team-needs-grid{display:grid;grid-template-columns:1fr;gap:4px;margin:7px 0 5px}
+.workbook-fight-view .workbook-team-need{padding:2px 0}
+.workbook-fight-view .workbook-mechanics-panel{padding:10px 12px;margin:10px 0;border:1px solid var(--line);border-radius:9px;background:var(--panel2);min-width:0}
+.workbook-fight-view .workbook-mechanics-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.workbook-fight-view .workbook-mechanics-heading h4{margin:0!important;font-size:14px}
+.workbook-fight-view .workbook-mechanics-group + .workbook-mechanics-group{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.workbook-fight-view .workbook-mechanics-group h5{font-size:12px;margin:0 0 5px;color:var(--cyan)}
+.workbook-fight-view .workbook-mechanics-list{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.workbook-fight-view .workbook-mechanics-item{position:relative;padding:3px 0 3px 15px;font-size:13px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.workbook-fight-view .workbook-mechanics-item::before{content:"";position:absolute;left:1px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.workbook-fight-view .workbook-skill-footer{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:10px 12px;margin:8px 0}
+.workbook-fight-view .workbook-skill-footer[hidden]{display:none!important}
+.workbook-fight-view .workbook-skill-footer summary{font-weight:700;cursor:pointer}
+.workbook-fight-view .workbook-skill-footer .workbook-insight-skill{min-width:0}
+
+#ultradetail.ultra-combat-mode .workbook-skill-footer{display:none!important}
