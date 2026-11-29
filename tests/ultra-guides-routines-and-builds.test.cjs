@@ -1199,3 +1199,15 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(ultraCSS.includes('.workbook-team-needs-grid'));
  console.log('Source-linked role evidence: all 22 group fights, explicit roles vs recommendations and preserved source conflicts.');
 }
+
+{const ultra=JSON.parse(html.match(/const workbookUltraFights=(.*?);\n/)[1]),insights=JSON.parse(html.match(/const workbookClassInsights=(.*?);\n/)[1]);
+ assert.deepEqual(Object.keys(insights),['drakath']);
+ assert.deepEqual(Object.keys(insights.drakath).sort(),ultra.drakath.team.map(t=>t.cls).sort());
+ for(const [cls,data] of Object.entries(insights.drakath)){assert.match(data.wiki,/^[a-z0-9-]+$/);for(const kind of ['strengths','limitations','care','skills'])assert.ok(data[kind].length>=2,cls+' '+kind)}
+ const norm=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'');const api=vm.runInNewContext(html.slice(html.indexOf('const workbookClassInsights='),html.indexOf('function renderWorkbookClassInsight('))+'\nworkbookClassInsight',{sameUltraClass:(a,b)=>norm(a)===norm(b)});
+ assert.ok(api('drakath','Paladin Chronomancer'));assert.equal(api('drakath','ArchPaladin'),null);assert.equal(api('dage','Lord of Order'),null);
+ assert.match(insights.drakath['Paladin Chronomancer'].limitations.join(' '),/No native taunt/);
+ assert.ok(ultraCSS.includes('.workbook-insight-grid'));
+ assert.ok(html.includes('if(!chart)renderWorkbookClassInsight(fight,data,key,cls)'));
+ console.log('Drakath pilot: four exact Best Group class analyses, source attribution and no fabricated fallback.');
+}
