@@ -117,6 +117,13 @@ async function main(){
    const actual=await browse.locator('[data-source-class]').evaluateAll(es=>es.map(e=>[e.dataset.sourceClass,e.dataset.role,e.dataset.sourceRating].join('|')).sort());assert.deepEqual(actual,expected);
    assert.equal(await browse.locator('button.workbook-class-card').count(),0);await checkWidth(root,label+' expanded options');await browse.evaluate(e=>e.open=false);
    await pick.selectOption('recommended');assert.deepEqual(await team.locator(':scope > * > strong').allTextContents(),data.recommended);assert.ok(await root.locator('.ultra-team-and-gear').isHidden());assert.equal(await team.locator('.workbook-role-placeholder').count(),data.recommended.filter(x=>/^(?:DPS|Support|Healer)(?:\s*\/\s*(?:DPS|Support|Healer))?$/i.test(x)).length);
+   const selected=team.locator('button.workbook-class-card[aria-pressed="true"]');assert.equal(await selected.count(),1);
+   assert.equal(await selected.locator(':scope > :first-child').innerText(),'Selected');
+   assert.equal(await selected.locator(':scope > :first-child').getAttribute('class'),'workbook-selection-header');
+   assert.equal(await selected.locator(':scope > :last-child').getAttribute('class'),'workbook-card-evidence');
+   assert.equal(await selected.locator('.guide-v2-you').count(),0);
+   assert.equal(await selected.evaluate(e=>getComputedStyle(e,'::after').content),'none');
+   assert.equal(await team.locator('.workbook-selection-header').count(),data.recommended.length);
    const needs=root.locator('.workbook-team-needs');assert.ok(await needs.isVisible());assert.ok(await needs.locator('.workbook-team-need').count()>0);
    assert.equal(await team.locator('.workbook-team-label.is-flexible').count(),await team.locator('.workbook-role-placeholder').count());
    assert.ok((await team.locator('.workbook-class-card .workbook-team-label').allTextContents()).every(x=>x==='Recommended Class'));
