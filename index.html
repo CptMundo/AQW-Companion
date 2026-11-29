@@ -97,7 +97,7 @@
 <script src="js/ultra-guide-rows.js"></script>
 <script src="js/routine-library.js?v=126"></script>
 <script src="js/wishlist-finds.js"></script>
-<script src="js/account-statistics.js?v=100"></script><script src="js/portable-progress.js?v=1"></script><script src="js/onboarding.js?v=1"></script>
+<script src="js/account-statistics.js?v=101"></script><script src="js/portable-progress.js?v=1"></script><script src="js/onboarding.js?v=1"></script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const fmt=n=>Number(n||0).toLocaleString('en-US');let snapshots=[],current=null,items=[],page=0,filtered=[],goals=[];let unlocks=[];let storyStatuses={};let db;const DB='AQWCompanion_local',STORE='snapshots',ACTIVE_SNAPSHOT_KEY='aqwc-active-snapshot-v1',INVENTORY_RECOVERY_KEY='aqwc-inventory-recovery-v1',STACK_CAPS_KEY='aqwc-stack-caps-v1';
 let userStackCaps={};let stackListExpanded=false;
@@ -7342,8 +7342,8 @@ function renderHomeMilestones(){
  else recentText.append(node('small','No dated milestone crossing in saved exports.','muted tiny'));
  recent.append(recentText);recent.title='Inventory and snapshot milestones only; past Forge, Wishlist and catalog tag unlock dates are not recorded.';
  const upcoming=node('div',undefined,'home-milestone-tile home-milestone-with-art'),nextText=node('div',undefined,'home-milestone-description');
- nextText.append(node('small','Closest next milestone','muted tiny'));
- if(next){const track=node('progress');track.max=next.goal;track.value=next.value;track.setAttribute('aria-label',next.name+' progress');upcoming.append(api.milestoneImage(next,'home-milestone-art'));const label=node('div',undefined,'home-next-milestone-label');label.append(node('strong',next.name),node('small',fmt(next.value)+' / '+fmt(next.goal)+' · '+Math.floor(next.value/next.goal*100)+'%','muted tiny'));nextText.append(label,track,node('small',fmt(Math.max(0,next.goal-next.value))+' remaining to unlock','home-next-remaining muted tiny'))}
+ nextText.append(node('small','Closest next milestone'+(next?.group?' · '+next.group:''),'muted tiny'));
+ if(next){const track=node('progress');track.max=next.goal;track.value=next.value;track.setAttribute('aria-label',next.name+' progress');upcoming.append(api.milestoneImage(next,'home-milestone-art'));const label=node('div',undefined,'home-next-milestone-label');label.append(node('strong',next.name),node('small',fmt(next.value)+' / '+fmt(next.goal)+' · '+Math.floor(next.value/next.goal*100)+'%','muted tiny'));nextText.append(label,node('small',next.detail,'muted tiny'),track,node('small',api.milestoneRemaining(next),'home-next-remaining muted tiny'))}
  else nextText.append(node('small','All current milestones unlocked.','muted tiny'));
  upcoming.append(nextText);box.append(head,recent);nextBox.append(upcoming);
  }catch(error){console.warn('Home milestone highlights unavailable',error);box.replaceChildren(node('p','Milestone summary unavailable. Open Companion Milestones for details.','muted tiny'))}
