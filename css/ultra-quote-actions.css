@@ -769,6 +769,7 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 
 /* Personal selection sits above the portrait; footer remains about the slot and source evidence. */
 .workbook-fight-view .ultra-best-group-grid .workbook-selection-header{display:block;width:100%;min-height:14px;line-height:14px;text-align:center;font-size:11px;font-weight:750;color:var(--cyan)}
+.workbook-fight-view .ultra-best-group-grid .workbook-class-card[aria-pressed="true"]::after,
 #ultradetail .workbook-fight-view .ultra-best-group-grid .workbook-class-card[aria-pressed="true"]::after,
 #ultradetail.workbook-fight-view .ultra-best-group-grid .workbook-class-card[aria-pressed="true"]::after{content:none;display:none}
 .workbook-fight-view .ultra-best-group-grid .workbook-card-evidence{margin-top:auto}
