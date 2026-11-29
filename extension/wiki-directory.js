@@ -524,13 +524,17 @@ function init(){
  host.append(toolbar,coverage,filters,alphabet,body,nav);content.before(host);content.classList.add('aqwc-index-source');render();document.getElementById('main-content')?.classList.add('aqwc-directory-aligned');document.getElementById('aqwc-list-wishlist')?.remove();
 }
 function styleMonster(content){
+ if(content.querySelector(':scope > .aqwc-monster-art'))return;
  const api=globalThis.AQWCWikiMaterials,slug=location.pathname.replace(/^\/|\/$/g,'');if(!api?.monsterImages||!slug)return;
  const images=api.monsterImages(document,location.origin,slug);if(!images.length)return;
  // Keep tabs, credits, and original data in place; only relocate a verified standalone illustration.
  const imgs=[...content.querySelectorAll('img[src]')];const img=imgs.find(i=>images.includes(i.src.replace(/^http:/,'https:')));if(!img)return;
  let node=img;while(node.parentElement&&node.parentElement!==content){const p=node.parentElement;if(!['A','P','SPAN','DIV','CENTER'].includes(p.tagName)||p.querySelectorAll('img').length!==1||clean(p.textContent)||p.querySelector('button,input,ul,ol,table'))break;node=p}
- content.classList.add('aqwc-monster-profile');if(node.parentElement!==content)return;
- const wrap=document.createElement('section');wrap.className='aqwc-monster-art';const heading=document.createElement('h3');heading.textContent='Monster artwork';const next=node.nextElementSibling;wrap.append(heading,node);if(next&&/^Thanks to\b/i.test(clean(next.textContent)))wrap.append(next);content.prepend(wrap);
+ if(node.parentElement!==content){content.classList.add('aqwc-monster-profile');return;}
+ const wrap=document.createElement('section');wrap.className='aqwc-monster-art';const heading=document.createElement('h3');heading.textContent='Monster artwork';const next=node.nextElementSibling;wrap.append(heading,node);if(next&&/^Thanks to\b/i.test(clean(next.textContent)))wrap.append(next);
+ // Use separate grid tracks rather than a float: native YUI tab panels are full-width blocks.
+ // Move original nodes together without cloning, so tab state, IDs and listeners stay intact.
+ const details=document.createElement('div');details.className='aqwc-monster-details';details.append(...content.childNodes);content.append(details,wrap);content.classList.add('aqwc-monster-profile','aqwc-monster-split');
 }
 globalThis.AQWCDirectory=Object.freeze({indexKind,rowName,runs,entry,directoryEntries,collectionChestEntries,letter,mapSectionName,mapSections,tagLabels,nameTags,factionName,factionHeading,searchUrl,isMapOverviewSection,directoryPath,searchKey,matchesDirectory,paginationLinks,pageNumber,exactCandidates,lookupExactDirectory,readWikiHtml,categoryIconKey,categoryImageUrl,homepageIcons,categorySpriteIndex,addCategoryIcon,categorySubIcons,coalescedUpdate});
 if(typeof document!=='undefined'){try{init()}finally{globalThis.AQWCWikiBoot?.layoutReady()}}
