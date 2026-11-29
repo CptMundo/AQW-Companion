@@ -79,13 +79,13 @@
  if(/^Merge the following\b/i.test(t))return 'stop';
  return null;
  }
- function acquisitionLines(content){
+ function acquisitionLines(content,{skipObsolete=false}={}){
   const rows=[];let value='',links=[],listDepth=0;
   function flush(){const text=clean(value);if(text||links.length)rows.push({text,links,listDepth});value='';links=[]}
   function walk(node){
    if(node.nodeType===3){value+=node.textContent||'';return}
    if(node.nodeType!==1)return;
-   const tag=node.tagName;if(['SCRIPT','STYLE','IMG','IFRAME'].includes(tag))return;
+   const tag=node.tagName;if(['SCRIPT','STYLE','IMG','IFRAME'].includes(tag)||skipObsolete&&['S','STRIKE','DEL'].includes(tag))return;
    if(node.matches?.('#breadcrumbs,.breadcrumbs,.breadcrumb,.page-tags,.page-rate-widget-box'))return;
    if(tag==='BR'||tag==='HR'){flush();return}
    if(tag==='A'){value+=node.textContent||'';links.push(node);return}
