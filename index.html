@@ -971,7 +971,7 @@ function appendDependencyStages(card,project,delta=()=>null){
  const next=stages.find(s=>s.state!=='done');
  for(const [i,stage] of stages.entries()){
   const details=node('details',undefined,'dependency-stage');details.dataset.stage=stage.id;details.open=stage===next;
-  const summary=node('summary');summary.append(node('strong',(i+1)+'. '+stage.name),node('span',stage.state==='done'?'✓ Done':stage.state==='blocked'?'Locked':'Next quest','tiny wishlist-stage-status '+stage.state));details.append(summary);
+  const summary=node('summary');summary.append(node('strong',(i+1)+'. '+stage.name),node('span',stage.state==='done'?'✓ Done':stage.state==='blocked'?'Check prior':'Next quest','tiny wishlist-stage-status '+stage.state));details.append(summary);
   details.dataset.state=stage.state;
   const step=project.steps.find(s=>s.kind==='manual'&&s.label===api.labels[i]);
   if(step){shown.add(step);const control=node('div',undefined,'wishlist-stage-control'),selector=document.createElement('select');selector.className='stepselect';selector.setAttribute('aria-label','Manual status for '+stage.name);for(const [value,text] of [['unknown','Unknown'],['todo','To do'],['done','Completed']])selector.append(new Option(text,value));selector.value=step.status||'unknown';selector.classList.add('state-'+selector.value);selector.onchange=()=>{step.status=selector.value;saveUnlocks();renderUnlocks()};control.append(node('small','Quest status · manual','muted tiny'),selector);details.append(control);}
