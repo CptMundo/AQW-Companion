@@ -3340,7 +3340,7 @@ const approvedUltraGuides={
     ],
     "roles": {
      "Lord of Order": "Time skill 5 and heals for the Berserk transition.",
-     "Legion Revenant": "Take the assigned taunts, especially near Berserk; coordinate recovery.",
+     "Legion Revenant": "Coordinate Scroll of Enrage for the 5% Shockwaves and the Berserk transition. Keep recovery ready; pause damage if the next threshold is too close.",
      "StoneCrusher": "Maintain support and recovery after HP drops.",
      "Chrono ShadowHunter": "Control damage at the Berserk threshold until your team is ready."
     },
@@ -3374,7 +3374,7 @@ const approvedUltraGuides={
     ],
     "roles": {
      "Lord of Order": "Coordinate recovery and skill 5 near Berserk.",
-     "Legion Revenant": "Use assigned taunts to redirect dangerous attacks.",
+     "Legion Revenant": "Coordinate Scroll of Enrage to redirect Shockwaves at the 5% thresholds and protect the Berserk transition.",
      "StoneCrusher": "Maintain steady recovery.",
      "Chaos Avenger": "Deal damage and hold the transition until recovery is ready."
     },
@@ -3409,7 +3409,7 @@ const approvedUltraGuides={
    ],
    [
     "Drones",
-    "Kill Defense Drone first, then Attack Drone. Stop damage to Defense Drone while its Counter Attack aura is active. Focus Engineer after both drones die."
+    "Kill Defense Drone first, then Attack Drone. Defense Drone charges its counter for 2 seconds and reflects damage for 6 seconds. Stop attacking during the charge and resume after the aura expires. Focus Engineer after both drones die."
    ],
    [
     "Finish",
@@ -3743,11 +3743,11 @@ const approvedUltraGuides={
   "shared": [
    [
     "Truth / Listen",
-    "Truth increases incoming magic damage; Listen petrifies. Intercept only the attacks assigned by the selected chart."
+    "Truth (“I will make you see the truth.”) increases incoming magic damage; Listen (“You shall listen.”) stuns. Both charge for 2 seconds. Taunt only the attack assigned to you in this chart."
    ],
    [
     "Zone",
-    "One assigned player stays inside the red square to cleanse auto-attack stacks. Everyone else exits; a player with prohibited debuffs must not zone."
+    "At the Equal cue (“All stand equal beneath the eyes of the Eternal.”), the assigned player stays inside the red square; everyone else exits. Do not enter with Magia Burn, Stasis or Sanctity active."
    ],
    [
     "Preparation",
@@ -3982,7 +3982,7 @@ const approvedUltraGuides={
    ],
    [
     "Regeneration",
-    "The Legion power cue starts a 10-second charge and Dage gains a 14-second healing effect. Apply and maintain Decay through the healing window, not just the charge; agree backup coverage. Each player death restores 500,000 HP."
+    "“I possess the full power of the Legion at my disposal.” starts a 10-second charge and Dage gains a 14-second healing effect. Apply and maintain Decay through the healing window, not just the charge; agree backup coverage. Each player death restores 500,000 HP."
    ]
   ],
   "variants": [
@@ -4153,15 +4153,15 @@ const approvedUltraGuides={
   "shared": [
    [
     "Crystal pairs",
-    "Shaman + Lord of Order take the right crystal; Legion Revenant + StoneCrusher take the left in this source example. Alternate Focus within each pair on the crystal warning. Balance crystal HP and destroy them close together (aim for within five seconds)."
+    "Shaman + Lord of Order take the right crystal; Legion Revenant + StoneCrusher take the left in this source example. Alternate Focus within each pair on “The Grace Crystal prepares a defense shattering attack!” Balance crystal HP and destroy them close together (aim for within five seconds)."
    ],
    [
     "Break the guard",
-    "When Gramiel attempts to drain your power, attack him to break the guard, then return to the crystals. Do not apply Decay to Gramiel during the crystal phase; it increases his damage."
+    "On the drain-power warning, attack Gramiel until his guard breaks, then return to the crystals. Do not apply Decay to Gramiel during the crystal phase; it increases his damage."
    ],
    [
     "After crystals",
-    "After the crystal transition, follow the agreed four-player taunt rotation (two auto attacks per turn in the community example). Watch the auras and phase cues; do not blindly repeat if the attack order changes."
+    "After the crystal transition, agree the four-player taunt order before attacking (community example: Shaman → LoO → SC → LR, two auto attacks per turn). Watch the auras and phase cues; do not blindly repeat if the attack order changes."
    ],
    [
     "HP checkpoints",
@@ -5973,7 +5973,7 @@ function appendConsolidatedSpeakerChart(root,variant,cls){
  const all=guideDisclosure('Full team timing reference');
  all.append(guideTimingTable(['#','Event','Assigned','Skill cue'],teamRows));panel.append(all);root.append(panel);
 }
-const ultraMechanicAuditSources=Object.freeze({"ezrajal":"https://aqwwiki.wikidot.com/ultra-ezrajal-monster","warden":"https://aqwwiki.wikidot.com/ultra-warden-monster","engineer":"https://aqwwiki.wikidot.com/defense-drone","tyndarius":"https://nandixer.github.io/tyndarius/","drago":"https://sites.google.com/view/aqwg-net/ultra-bosses","darkon":"https://aqwwiki.wikidot.com/darkon-the-conductor","speaker":"https://aqw.app/monsters/ultraspeaker","kathool":"https://aqw.app/monsters/kathooldepths","drakath":"https://aqwwiki.wikidot.com/champion-drakath-monster","dage":"https://aqw.app/monsters/ultradage","nulgath":"https://aqw.app/monsters/ultranulgath","gramiel":"https://aqwwiki.wikidot.com/gramiel-the-graceful"});
+const ultraMechanicAuditSources=Object.freeze({"ezrajal":"https://aqwwiki.wikidot.com/ultra-ezrajal-monster","warden":"https://aqwwiki.wikidot.com/ultra-warden-monster","engineer":"https://aqwwiki.wikidot.com/defense-drone","tyndarius":"https://nandixer.github.io/tyndarius/","drago":"https://aqwwiki.wikidot.com/king-drago-monster","darkon":"https://aqwwiki.wikidot.com/darkon-the-conductor","speaker":"https://aqw.app/monsters/ultraspeaker","kathool":"https://aqw.app/monsters/kathooldepths","drakath":"https://aqwwiki.wikidot.com/champion-drakath-monster","dage":"https://aqw.app/monsters/ultradage","nulgath":"https://aqw.app/monsters/ultranulgath","gramiel":"https://aqwwiki.wikidot.com/gramiel-the-graceful"});
 function renderUltraDetail(b){
  const root=$('ultradetail');root.classList.toggle('hidden',!b);root.replaceChildren();if(!b)return;
  const evidence=approvedUltraGuides[b.id],profile=simplifiedProfiles[b.id];
@@ -6043,6 +6043,7 @@ function renderUltraDetail(b){
   details.append(node('p','Fixed = fixed for this strategy, not for the boss. Flexible = a documented alternative; other slots may constrain the choice.','muted tiny'));
   if(evidence.access){const access=node('p',evidence.access,'muted tiny');const link=node('a',' Location / requirements ↗');link.href=evidence.accessRef;link.target='_blank';link.rel='noopener noreferrer';access.append(link);details.append(access)}
   for(const [label,url] of variant.refs){const link=node('a',label+' ↗','muted tiny');link.href=url;link.target='_blank';link.rel='noopener noreferrer';details.append(link)}
+  if(exampleNames.includes('Lord of Order')){const note=node('p','Balance changes in August 2026 affected Lord of Order healing and mitigation. Older team examples need current-patch survivability checks.','muted tiny');const link=node('a','Official balance notes ↗','muted tiny');link.href='https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515';link.target='_blank';link.rel='noopener noreferrer';details.append(note,link)}
   if(ultraMechanicAuditSources[b.id]){const link=node('a','Encounter mechanics cross-check ↗','muted tiny');link.href=ultraMechanicAuditSources[b.id];link.target='_blank';link.rel='noopener noreferrer';details.append(link)}
   sequence.append(details);
  }
