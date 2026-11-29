@@ -6554,15 +6554,15 @@ function ultraSameTeam(a,b){
  return a.length===b.length&&a.map(ultraClassKey).sort().join('|')===b.map(ultraClassKey).sort().join('|');
 }
 function createUltraClassBrowser(boss,allNames,families,select,onPick,getFamily){
- const panel=guideDisclosure('Choose your class · '+allNames.length+' documented options');panel.classList.add('ultra-class-browser');panel.open=true;
+ const panel=guideDisclosure('Choose another class · '+allNames.length+' options');panel.classList.add('ultra-class-browser');panel.open=false;
  const filters=node('div',undefined,'ultra-class-filters'),search=node('input'),filter=node('select');
  search.type='search';search.placeholder='Search classes';search.setAttribute('aria-label','Search Ultra classes');
  filter.setAttribute('aria-label','Filter Ultra classes');for(const [v,label] of [['all','All classes'],['owned','Owned'],['missing','Not owned']])filter.append(new Option(label,v));
  filter.disabled=!current;filters.append(search,filter);panel.append(filters);
  const teams=node('div',undefined,'ultra-class-groups'),additional=node('div',undefined,'ultra-class-source-list');panel.append(teams);
- const source=ultraSourceClassOptions[boss];
+ const source={classes:(ultraWorkbookGroups[boss]?.ratings||[]).map(r=>({...r,tier:r.rating>=4?'Source recommended':r.rating===3?'Situational':'Low-rated in source'}))};
  panel.append(node('p','Class fit reflects source opinions by role, not tested performance.','muted tiny'));
- const extra=guideDisclosure('Other source suggestions · team not verified');extra.append(node('p','Source opinions by role, not confirmed substitutions or current-patch recommendations. Only classes above have a complete strategy in Companion.','muted tiny'),additional);panel.append(extra);
+ const extra=guideDisclosure('Other source suggestions · team not verified');extra.append(node('p','Source opinions by role, not confirmed substitutions or current-patch recommendations. Best Group entries without a complete matching strategy are marked separately.','muted tiny'),additional);panel.append(extra);
  function visible(name){return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(filter.value==='all'||(filter.value==='owned'&&ultraOwned(name))||(filter.value==='missing'&&!ultraOwned(name)))}
  function refresh(){
   teams.replaceChildren();additional.replaceChildren();
@@ -6573,9 +6573,9 @@ function createUltraClassBrowser(boss,allNames,families,select,onPick,getFamily)
    const label=!families.some(f=>f.variants.some(v=>classInExampleTeam(v.names,cls)))?'Best Group · strategy not documented':compatible?'Available in this strategy':'Available in other strategies';
    if(!groups.has(label))groups.set(label,[]);
    const btn=node('button',undefined,'ultra-class-browser-choice');btn.type='button';btn.dataset.class=cls;btn.setAttribute('aria-pressed',String(cls===select.value));
-   const fit=ultraSourceFit(boss,cls),fitText=node('small',fit.label,'ultra-source-fit');fitText.dataset.fit=fit.label;fitText.title=fit.detail;
+   const actual=source.classes.filter(r=>sameUltraClass(r.name,cls)),tiers=[...new Set(actual.map(r=>r.tier))],fit={label:tiers.length>1?'Varies by role':tiers[0]==='Source recommended'?'Recommended':tiers[0]==='Situational'?'Situational':tiers[0]==='Low-rated in source'?'Limited fit':'Not rated',detail:ultraExactStars(boss,cls).detail},fitText=node('small',fit.label,'ultra-source-fit');fitText.dataset.fit=fit.label;fitText.title=fit.detail;
    const stars=ultraExactStars(boss,cls),score=node('small',stars.label,'ultra-workbook-stars');score.title=stars.detail;btn.append(ultraPortrait(ultraClassArt(cls)),node('strong',cls),fitText,score,node('small',current?(ultraOwned(cls)?'Owned':'Not owned'):'Ownership unknown',current&&ultraOwned(cls)?'ultra-owned':'muted tiny'));
-   btn.title=slots.join(' / ')||'Documented team';btn.onclick=()=>{onPick(cls);teams.querySelectorAll('button').forEach(b=>{if(b.dataset.class===cls)b.focus()})};groups.get(label).push(btn);
+   btn.title=slots.join(' / ')||'Workbook class · exact team pending';btn.onclick=()=>{onPick(cls);teams.querySelectorAll('button').forEach(b=>{if(b.dataset.class===cls)b.focus()})};groups.get(label).push(btn);
   }
   for(const [label,buttons] of [...groups].sort((a,b)=>Number(a[0].includes('other'))-Number(b[0].includes('other')))){const section=node('section',undefined,'ultra-class-group');section.append(node('h4',label));const grid=node('div',undefined,'ultra-class-browser-grid');grid.append(...buttons);section.append(grid);teams.append(section);
   }
@@ -6609,14 +6609,9 @@ function renderUltraDetail(b){
  }
  summary.append(focus);
  const controls=node('section',undefined,'ultra-focus-card guide-v2-builder guide-v2-top-grid');
- const settings=node('div');
- const setup=node('div',undefined,'guide-v2-class guide-v2-inline-class');
- setup.append(node('h3','Your class'));
- const select=node('select',undefined,'ultra-role-select');select.setAttribute('aria-label','Your class');
- const rating=node('div',undefined,'ultra-selected-rating');setup.append(select,rating);
- const strategy=node('div',undefined,'guide-v2-builder-strategy');strategy.append(node('h3','Strategy'));
+ const select=node('select'); // Internal selection model; class cards are the only visible class selector.
  const strategySelect=node('select',undefined,'guide-v2-strategy-select');strategySelect.setAttribute('aria-label','Team strategy');
- const strategyStatic=node('div',undefined,'guide-v2-strategy-static');strategyStatic.hidden=true;const strategyWarning=node('div','Incompatible with your class','guide-v2-strategy-warning');strategyWarning.hidden=true;strategyWarning.setAttribute('role','status');strategy.append(strategySelect,strategyStatic,strategyWarning);settings.append(setup,strategy);
+ const strategyStatic=node('div',undefined,'guide-v2-strategy-static');strategyStatic.hidden=true;
  const party=node('section',undefined,'guide-v2-party');party.dataset.boss=b.id;
  const partyHead=node('div',undefined,'guide-v2-builder-partyhead');partyHead.append(node('h3','Active strategy team'));
  const copyTeam=makeCopyJoin('');copyTeam.classList.add('guide-v2-copy-team');partyHead.append(copyTeam);
@@ -6624,7 +6619,7 @@ function renderUltraDetail(b){
  party.append(partyHead,chips);
  const strategyPanel=node('section',undefined,'ultra-strategy-panel');strategyPanel.append(node('h4','Strategy'));const exactPick=node('select');exactPick.setAttribute('aria-label','Exact documented team');const exactLabel=node('label',undefined,'ultra-exact-picker');exactLabel.append(node('span','Team variant'),exactPick);const visibleWarning=node('p','Incompatible with your class. Choose a compatible class or strategy.','guide-v2-strategy-warning ultra-visible-strategy-warning');strategyPanel.append(strategySelect,strategyStatic,exactLabel,visibleWarning);
  const sourceGroup=ultraWorkbookGroups[b.id];
- const best=node('section',undefined,'ultra-best-group');const bestHead=node('div',undefined,'guide-v2-builder-partyhead');bestHead.append(node('h3','Team composition · Best Group'));const bestLink=node('a','Workbook ↗','tiny');bestLink.href=simplifiedGuideSource+'#gid='+sourceGroup.gid;bestLink.target='_blank';bestLink.rel='noopener noreferrer';bestHead.append(bestLink);best.append(bestHead,node('p','Select your class from the workbook’s recommended team. Ratings are the author’s opinions.','muted tiny'));const bestCards=node('div',undefined,'ultra-class-browser-grid ultra-best-group-grid');best.append(bestCards);const bestStatus=node('p',undefined,'muted tiny');best.append(bestStatus);
+ const best=node('section',undefined,'ultra-best-group');const bestHead=node('div',undefined,'guide-v2-builder-partyhead');bestHead.append(node('h3','Team composition · Best Group'));const bestLink=node('a','Workbook ↗','tiny');bestLink.href=simplifiedGuideSource+'#gid='+sourceGroup.gid;bestLink.target='_blank';bestLink.rel='noopener noreferrer';bestHead.append(bestLink);best.append(bestHead,node('p','Select your class from the workbook’s recommended team. Ratings are the author’s opinions.','muted tiny'));const bestCards=node('div',undefined,'ultra-class-browser-grid ultra-best-group-grid');best.append(bestCards);const bestStatus=node('p',undefined,'muted tiny');best.append(bestStatus);const bestCopy=makeCopyJoin(sourceGroup.team.join(' / '));bestCopy.querySelector('.ultra-copy-command').textContent='Copy Best Group';bestHead.append(bestCopy);
  controls.append(best);root.append(summary,controls);
  const allNames=[...new Set([...sourceGroup.team,...variants.flatMap(v=>v.names)])].sort((a,b)=>Number(ultraOwned(b))-Number(ultraOwned(a)));
  fillStrategyClasses(select,allNames,selectedUltraClasses.get(b.id),true);
@@ -6635,7 +6630,7 @@ function renderUltraDetail(b){
  let chosen=lineups.find(v=>v.id===savedStrategy)||bestVariant||lineups[0];
  if(!selectedUltraClasses.has(b.id))select.value=sourceGroup.team.find(ultraOwned)||sourceGroup.team[0];
  if(bestVariant&&!savedStrategy&&!classInExampleTeam(bestVariant.names,select.value))select.value=sourceGroup.team.find(ultraOwned)||sourceGroup.team[0];
- bestStatus.textContent=bestVariant?'Best Group has a documented Companion strategy.':'Best Group is source-listed, but its complete rotation is not documented here. Select an alternative strategy below for verified team assignments.';
+ bestStatus.textContent=bestVariant?'Best Group has a documented Companion strategy.':'Best Group is source-listed; complete rotation pending. Choose a documented alternative for source-backed assignments.';
  for(const name of sourceGroup.team){
   const card=node('button',undefined,'ultra-class-browser-choice ultra-best-class');card.type='button';card.dataset.class=name;const score=ultraExactStars(b.id,name);card.append(ultraPortrait(ultraClassArt(name)),node('strong',name),node('small',score.label,'ultra-workbook-stars'),node('small',current?(ultraOwned(name)?'Owned':'Not owned'):'Ownership unknown',current&&ultraOwned(name)?'ultra-owned':'muted tiny'));card.title=score.detail;
   card.onclick=()=>{select.value=name;selectedSlot=-1;bestOnly=!bestVariant;if(bestVariant)chosen=bestVariant;updateStrategy();card.focus()};bestCards.append(card);
@@ -6643,7 +6638,7 @@ function renderUltraDetail(b){
  let selectedSlot=-1;
  function ownSlotFor(v,cls){return sameUltraClass(v.slots[selectedSlot],cls)?selectedSlot:v.slots.findIndex(n=>sameUltraClass(n,cls))}
  function friendlyTeamName(v){return v.label.replace(/\bPCM\b/g,'Paladin Chronomancer').replace(/\bLoO\b/g,'Lord of Order').replace(/\bLR\b/g,'Legion Revenant').replace(/\bSC\b/g,'StoneCrusher').replace(/\bLDK\b/g,'Legion DoomKnight').replace(/\bVDK\b/g,'Verus DoomKnight').replace(/\bDPS\b/g,'Damage')}
- const loadout=node('section',undefined,'ultra-personal-loadout');const teamAndGear=node('div',undefined,'ultra-team-and-gear');teamAndGear.append(party,loadout);
+ const loadout=node('section',undefined,'ultra-personal-loadout');const teamAndGear=node('div',undefined,'ultra-team-and-gear');const activeTeam=guideDisclosure('Active strategy team');activeTeam.classList.add('ultra-active-team');activeTeam.append(party);teamAndGear.append(activeTeam,loadout);
  const critical=node('section',undefined,'ultra-focus-card ultra-critical-section');root.append(critical);
  const combat=node('button','Combat mode','smallbutton ultra-combat-toggle');combat.type='button';combat.setAttribute('aria-pressed','false');combat.onclick=()=>{const on=root.classList.toggle('ultra-combat-mode');combat.setAttribute('aria-pressed',String(on));combat.textContent=on?'Exit combat mode':'Combat mode'};actions.append(combat);
  const mechanics=node('div',undefined,'ultra-mechanics ultra-class-guide');
@@ -6657,19 +6652,18 @@ function renderUltraDetail(b){
   const matches=!bestOnly&&classInExampleTeam(exampleNames,cls);
   for(const card of bestCards.children)card.setAttribute('aria-pressed',String(sameUltraClass(card.dataset.class,cls)));
   selectedSlot=ownSlotFor(variant,cls);for(const chip of chips.querySelectorAll('.ultra-team-chip')){const mine=Number(chip.dataset.slot)===selectedSlot;chip.classList.toggle('is-you',mine);chip.querySelector('.guide-v2-you').hidden=!mine;chip.querySelector('.guide-v2-play-class').setAttribute('aria-pressed',String(mine));}
-  rating.replaceChildren(node('span',ultraOwned(cls)?'Class owned':items.length?'Not in imported inventory':'Import inventory to check ownership',ultraOwned(cls)?'ultra-owned':'muted'));
+
   roleName.textContent=cls;sequence.replaceChildren();
-  const personal=matches?variant.roles[cls]:null;
   browser.refresh();teamAndGear.hidden=bestOnly;appendUltraPersonalGear(loadout,b.id,variant,cls,matches);appendUltraCriticalCards(critical,b.id,variant,cls,matches,currentFamily()?.slotNames||[],selectedSlot);
   focus.replaceChildren(
    focusCard('TEAM GOAL',evidence.goal,'ultra-focus-good'),
    focusCard('AVOID',evidence.avoid,'ultra-focus-danger')
   );
   if(!matches&&!bestOnly)return;
-  if(bestOnly){critical.replaceChildren(node('h3','Your fight instructions · '+cls),node('p','The workbook Best Group is not matched to a complete reviewed strategy. Do not borrow the rotation of a different team. Choose a documented alternative below.','guide-v2-focus-role'));return}
+  if(bestOnly){critical.replaceChildren(node('h3','Your fight instructions · '+cls),node('p','The workbook Best Group has no complete matching rotation in Companion. Do not borrow a rotation from another team. Choose a documented alternative above for exact assignments.','guide-v2-focus-role'));const known=guideDisclosure('Workbook notes · confirm roles with your team');for(const tip of profile.tips||[]){const p=node('p');ultraExplainText(p,tip,b.id);known.append(p)}critical.append(known);return}
   const rows=node('div',undefined,'guide-v2-instruction-rows');
   for(const [label,tip] of evidence.shared)appendStrategyStep(rows,label,tip,b.id);
-  const shared=guideDisclosure('Shared mechanics & further explanation');shared.open=true;shared.append(rows);sequence.append(shared);
+  const shared=guideDisclosure('Shared mechanics & further explanation');shared.append(rows);sequence.append(shared);
   critical.append(mechanics);
   if(variant.note)sequence.append(node('p',variant.note,'muted tiny guide-v2-strategy-note'));
   if(matches&&Number.isInteger(variant.chart))appendConsolidatedSpeakerChart(sequence,variant,cls);
@@ -6689,11 +6683,12 @@ function renderUltraDetail(b){
   strategySelect.replaceChildren();
   if(!bestVariant)strategySelect.append(new Option('Best Group · rotation not documented','best-group-reference'));
   for(const f of families){const compatible=available.includes(f);const option=new Option(friendlyTeamName(f)+(compatible?'':' — Incompatible with your class'),f.id);option.className=compatible?'':'guide-v2-incompatible-option';option.dataset.variants=f.variants.map(t=>t.id).join(' ');strategySelect.append(option)}
-  strategySelect.value=bestOnly?'best-group-reference':family.id;strategySelect.disabled=families.length===1&&!!bestVariant;strategySelect.hidden=families.length===1&&!!bestVariant;strategyStatic.hidden=!strategySelect.hidden;strategyStatic.textContent=friendlyTeamName(family);strategyWarning.hidden=classInExampleTeam(v.names,select.value);
+  strategySelect.value=bestOnly?'best-group-reference':family.id;strategySelect.disabled=families.length===1&&!!bestVariant;strategySelect.hidden=families.length===1&&!!bestVariant;strategyStatic.hidden=!strategySelect.hidden;strategyStatic.textContent=friendlyTeamName(family);
   visibleWarning.hidden=bestOnly||classInExampleTeam(v.names,select.value);
 
   exactLabel.hidden=bestOnly||family.variants.length<=1;exactPick.replaceChildren();for(const candidate of family.variants)exactPick.append(new Option(candidate.label+' · '+candidate.slots.join(' / '),candidate.id));exactPick.value=v.id;exactPick.onchange=()=>{const next=family.variants.find(t=>t.id===exactPick.value);if(next){bestOnly=false;chosen=next;selectedSlot=-1;updateStrategy()}};
-  party.dataset.variantId=v.id;party.dataset.familyId=family.id;
+  const sameBest=ultraSameTeam(v.names,sourceGroup.team);activeTeam.querySelector('summary').textContent=sameBest?'Active team & documented substitutions':'Active team · alternative to Best Group';activeTeam.open=!sameBest;
+  party.dataset.variantId=v.id;party.dataset.familyId=family.id;controls.dataset.selectedClass=select.value;controls.dataset.bestGroupOnly=String(bestOnly);
   chips.replaceChildren();
   selectedSlot=ownSlotFor(v,select.value);
   for(const [index,name] of v.slots.entries()){
@@ -6702,7 +6697,7 @@ function renderUltraDetail(b){
    const meta=node('div',undefined,'guide-v2-slot-meta');meta.append(node('small',family.slotNames[index]||'Assigned class','guide-v2-slot-label'),node('small',slotNames.length>1?'Flexible':'Fixed','guide-v2-slot-kind'+(slotNames.length>1?' is-flexible':'')));chip.append(meta);
    const heading=node('span',undefined,'guide-v2-party-heading'),you=node('small','YOU','guide-v2-you');you.hidden=true;
    const play=node('button',name,'guide-v2-play-class');play.type='button';play.setAttribute('aria-label','Play as '+name+' (slot '+(index+1)+')');play.setAttribute('aria-pressed',String(mine));play.title='Select this class as yours';play.onclick=()=>{bestOnly=false;select.value=name;selectedSlot=index;updateStrategy();chips.querySelector('[data-slot="'+index+'"] .guide-v2-play-class')?.focus()};heading.append(play,you);chip.append(heading);const portrait=ultraPortrait(ultraClassArt(name),'Class','ultra-team-portrait');chip.prepend(portrait);
-   const role=v.roles[name];if(role)chip.append(node('span',role,'guide-v2-party-role'));else chip.append(node('span','Follow the shared fight instructions.','guide-v2-party-role'));
+   const role=v.roles[name];if(role)chip.append(node('span',role,'guide-v2-party-role'));else chip.append(node('span','Follow the shared fight instructions.','guide-v2-party-role'));chip.onclick=e=>{if(e.target.closest('button,select,option,a'))return;play.click()};
    const possible=family.variants.filter(t=>t.slots.every((n,i)=>i===index||n===v.slots[i]));
    if(new Set(possible.map(t=>t.slots[index])).size>1){
     const slotPick=node('select',undefined,'guide-v2-slot-select');slotPick.setAttribute('aria-label','Alternative class for slot '+(index+1));slotPick.dataset.slot=String(index);
@@ -6715,7 +6710,7 @@ function renderUltraDetail(b){
   updateRole();
  }
  strategySelect.onchange=()=>{if(strategySelect.value==='best-group-reference'){bestOnly=true;select.value=sourceGroup.team.find(n=>sameUltraClass(n,select.value))||sourceGroup.team.find(ultraOwned)||sourceGroup.team[0];updateStrategy();return}bestOnly=false;const f=families.find(t=>t.id===strategySelect.value);const next=f?.variants.find(v=>classInExampleTeam(v.names,select.value))||f?.variants[0];if(next){chosen=next;selectedSlot=-1;updateStrategy()}};
- select.onchange=()=>{bestOnly=false;selectedSlot=-1;if(!classInExampleTeam(chosen.names,select.value)){const f=families.find(t=>t.variants.some(v=>v.id===chosen.id));chosen=f?.variants.find(v=>classInExampleTeam(v.names,select.value))||chosen}updateStrategy()};updateStrategy();
+ updateStrategy();
 }
 $('ultrasearch').addEventListener('input',renderUltras);$('ultrafilter').addEventListener('change',renderUltras);$('bossguidesearch').addEventListener('input',renderUltraCatalog);$('bossguidecategory').addEventListener('change',renderUltraCatalog);
 
