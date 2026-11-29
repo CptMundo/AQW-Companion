@@ -53,28 +53,4 @@ async function main(){
  assert.ok(passed>=30,'Fewer than 30 real pages were verifiable');
  assert.ok(reported.every(slug=>!unavailable.some(x=>x.startsWith(slug+':'))),'A reported regression could not be fetched');
 }
-
-async function probeSkillArtwork(){
- const src=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),skills=JSON.parse(src.match(/const workbookSkillDetails=(.*?);\n/)[1]),insights=JSON.parse(src.match(/const workbookClassInsights=(.*?);\n/)[1]).drakath;
- const allowed=new Set(['aqwwiki.wikidot.com','aqwwiki.wdfiles.com','i.imgur.com','imgur.com','static.wikidot.com','www.aq.com','aq.com','game.aq.com','game4.aq.com']);
- const normalize=x=>String(x||'').split('?')[0].split('/').pop().toLowerCase();
- for(const [cls,rows] of Object.entries(skills)){
-  const slug=insights[cls].wiki,source=await fetchPage(slug);
-  if(source.error){console.log('AQW_SKILL_PROBE_ERROR',slug,source.error);continue}
-  const tags=[...source.html.matchAll(/<img\b[^>]*>/gi)].map(m=>{const attr=n=>m[0].match(new RegExp('\\b'+n+'\\s*=\\s*["\\x27]([^"\\x27]+)["\\x27]','i'))?.[1];return {src:attr('src'),alt:attr('alt'),title:attr('title')}});
-  for(const file of [...new Set(rows.map(r=>r[2]))]){
-   const match=tags.find(t=>[t.src,t.alt,t.title].some(x=>normalize(x)===normalize(file)));
-   if(!match?.src){console.log('AQW_SKILL_PROBE_MISSING',slug,file,JSON.stringify(tags.filter(t=>t.alt||t.title).map(t=>({src:t.src,alt:t.alt,title:t.title})).slice(0,50)));continue}
-   try{
-    const url=new URL(match.src.replace(/&amp;/g,'&'),origin+'/'+slug);url.protocol='https:';if(!allowed.has(url.hostname))throw Error('Unexpected image host');
-    console.log('AQW_SKILL_URL',JSON.stringify({file,slug,url:url.href}));
-    const resp=await fetch(url,{signal:AbortSignal.timeout(12000),headers:{'User-Agent':'AQW Companion public skill artwork audit','Referer':origin+'/'+slug}});
-    if(!resp.ok||!allowed.has(new URL(resp.url).hostname))throw Error('HTTP '+resp.status);
-    const bytes=Buffer.from(await resp.arrayBuffer());if(bytes.length>48000||bytes.length<24||bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('Not a bounded PNG');
-    console.log('AQW_SKILL_ASSET',JSON.stringify({file,slug,url:url.href,base64:bytes.toString('base64')}));
-   }catch(e){console.log('AQW_SKILL_PROBE_ERROR',slug,file,e.message)}
-  }
- }
-}
-probeSkillArtwork().catch(e=>console.log('AQW_SKILL_PROBE_ERROR',e.message)).then(main).catch(e=>{console.error(e);process.exitCode=1});
-
+main().catch(e=>{console.error(e);process.exitCode=1});
