@@ -525,7 +525,7 @@ assert.ok(html.includes("const publicEncounterLoadouts=false;"));
 assert.ok(!detail108.includes("ultra-focus-gear"),"Do not restore generic gear fallback");assert.ok(detail108.includes("appendUltraPersonalGear("),"Source-bound personal loadout is enabled");
 assert.ok(!bossDetail121.includes("ultra-focus-gear"));
 assert.ok(!bossDetail121.includes("profile.potions"));
-assert.ok(detail108.includes("Your class"));assert.ok(bossDetail121.includes("Class-specific responsibilities"));
+assert.ok(detail108.includes("Team composition · Best Group")&&detail108.includes("controls.dataset.selectedClass"));assert.ok(bossDetail121.includes("Class-specific responsibilities"));
 assert.ok(html.includes("if(tip.source!=='Community guide')body.append"));
 assert.ok(bossDetail121.includes("Simplified Bosses Guide — "));
 assert.ok(bossDetail121.includes("Wiki location"));
