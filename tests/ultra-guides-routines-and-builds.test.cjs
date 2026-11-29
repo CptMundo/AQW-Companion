@@ -1070,3 +1070,15 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(html.includes("mechanics.open=b.id==='speaker'"));
  assert.ok(ultraCSS.includes("object-fit:contain"));
  console.log('Visual Ultra presentation: default class portraits, boss art, equipment icons and compact fight details checked.');
+
+ // Compact guide: source ratings are role-specific, team selection remains exact, role preview is independent.
+ {const segment=html.slice(html.indexOf('function ultraSourceFit('),html.indexOf('function createUltraClassBrowser('));
+ const fit=vm.runInNewContext(segment+'\n ultraSourceFit', {ultraSourceClassOptions:{test:{classes:[{name:'A',role:'Support',tier:'Source recommended'},{name:'A',role:'Damage',tier:'Situational'},{name:'B',role:'Support',tier:'Source recommended'},{name:'C',role:'Damage',tier:'Low-rated in source'}]}},sameUltraClass:(a,b)=>a===b});
+ assert.equal(fit('test','A').label,'Varies by role');assert.equal(fit('test','B').label,'Recommended');assert.equal(fit('test','C').label,'Limited fit');assert.equal(fit('test','D').label,'Not rated');
+ assert.ok(fit('test','A').detail.includes('Damage: Situational'));
+ assert.ok(html.includes("exactPick.value=v.id"));
+ assert.ok(html.includes("family.variants.find(t=>t.id===exactPick.value)"));
+ assert.ok(html.includes("Viewing teammate only. Your selected class and loadout have not changed."));
+ assert.ok(html.includes("tab.onclick=()=>showRole(i)"));assert.ok(html.includes("guideDisclosure('Quick selectors')"));
+ assert.ok(ultraCSS.includes('.ultra-role-review'));assert.ok(ultraCSS.includes('.ultra-strategy-choice'));
+ console.log('Compact Ultra guide: source-fit distinctions, exact variant picker and independent role preview checked.');}

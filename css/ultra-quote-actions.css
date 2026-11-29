@@ -475,3 +475,87 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 #ultradetail .ultra-critical-section .guide-v2-focus-role{border-left:0}
 #ultradetail .ultra-personal-loadout .guide-v2-disclosure{margin:0}
 #ultradetail .ultra-consumable-icon svg{display:block;width:42px;height:42px;max-width:100%}
+
+/* Compact guide flow: strategy -> class -> team -> equipment -> fight. */
+#ultras #ultracards .ultracard{display:grid!important;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:8px;padding:7px 8px}
+#ultras #ultracards .ultra-sidebar-label{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere;text-align:left}
+#ultras #ultracards .ultra-sidebar-label strong{font-size:12px}
+#ultras #ultracards .ultra-sidebar-label small{font-size:10px}
+#ultras #ultracards .ultra-sidebar-portrait{position:relative;width:38px;height:42px;border-radius:7px;overflow:hidden;background:var(--panel2);display:grid;place-items:center}
+#ultras #ultracards .ultra-sidebar-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#ultras #ultracards .ultra-sidebar-portrait img.is-loaded{opacity:1}
+#ultras #ultracards .ultra-portrait-fallback[hidden]{display:none!important}
+#ultradetail .guide-v2-builder{gap:12px}
+#ultradetail .ultra-strategy-panel{display:grid;gap:8px;min-width:0;padding:2px 0 12px;border-bottom:1px solid var(--line)}
+#ultradetail .ultra-strategy-panel h4{margin:0!important;font-size:16px;text-align:left}
+#ultradetail .ultra-strategy-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px}
+#ultradetail .ultra-strategy-choice{display:grid;gap:5px;align-content:start;min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:11px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--txt)}
+#ultradetail .ultra-strategy-choice strong{font-size:14px}
+#ultradetail .ultra-strategy-choice small{font-size:11px;color:var(--muted)}
+#ultradetail .ultra-strategy-choice .ultra-owned{color:var(--green,#8ce6ac)}
+#ultradetail .ultra-strategy-choice[aria-pressed="true"]{border-color:var(--cyan);outline:1px solid var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,var(--panel2))}
+#ultradetail .ultra-exact-picker{display:grid;gap:5px;font-size:12px;color:var(--muted);min-width:0}
+#ultradetail .ultra-exact-picker select{width:100%;min-width:0;margin:0}
+#ultradetail .ultra-exact-picker[hidden],#ultradetail .ultra-visible-strategy-warning[hidden]{display:none!important}
+#ultradetail .ultra-visible-strategy-warning{margin:0}
+#ultradetail .ultra-class-browser{padding:0 0 12px;border-bottom:1px solid var(--line)}
+#ultradetail .ultra-class-browser>summary{font-size:16px;margin-bottom:5px}
+#ultradetail .ultra-class-browser>p{margin:4px 0;font-size:11px}
+#ultradetail .ultra-class-filters{margin:6px 0;gap:6px}
+#ultradetail .ultra-class-groups{gap:9px}
+#ultradetail .ultra-class-browser-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,116px),1fr));gap:7px}
+#ultradetail .ultra-class-browser-choice{min-height:0;padding:8px 5px;gap:4px;border-radius:9px}
+#ultradetail .ultra-class-browser-choice .ultra-portrait{height:76px;width:70px}
+#ultradetail .ultra-class-browser-choice strong{font-size:12px}
+#ultradetail .ultra-class-browser-choice[aria-pressed="true"]::after{content:"Selected";line-height:1.2}
+#ultradetail .ultra-source-fit{font-size:10px;color:var(--muted);font-weight:650}
+#ultradetail .ultra-source-fit[data-fit="Recommended"]{color:var(--green,#8ce6ac)}
+#ultradetail .ultra-source-fit[data-fit="Situational"],#ultradetail .ultra-source-fit[data-fit="Varies by role"]{color:var(--cyan)}
+#ultradetail .ultra-quick-selectors{margin:0;padding:7px 9px}
+#ultradetail .ultra-quick-selectors>summary{font-size:12px;color:var(--muted)}
+#ultradetail .ultra-quick-selectors .guide-v2-builder-controls{padding:8px 0 0;border-top:0}
+#ultradetail .guide-v2-builder .guide-v2-party{padding:0}
+#ultradetail .guide-v2-builder .guide-v2-party .ultra-team-chip{padding:8px;gap:4px 8px}
+#ultradetail .ultra-team-portrait{width:48px;height:56px}
+#ultradetail .ultra-personal-loadout{gap:8px}
+#ultradetail .ultra-personal-gear-cell{padding:9px;gap:5px}
+#ultradetail .ultra-personal-gear-cell strong{font-size:13px}
+#ultradetail .ultra-personal-consumables .ultra-personal-gear-cell{grid-template-columns:38px minmax(0,1fr);justify-items:start;align-items:center;text-align:left;column-gap:8px}
+#ultradetail .ultra-personal-consumables .ultra-consumable-icon{grid-row:1/6;width:36px;height:36px}
+#ultradetail .ultra-consumable-icon svg{width:32px;height:32px}
+#ultradetail .ultra-personal-consumables .ultra-personal-gear-cell>:not(.ultra-consumable-icon){grid-column:2}
+#ultradetail .ultra-role-review{display:grid;gap:9px;min-width:0}
+#ultradetail .ultra-role-review-tabs{display:flex;flex-wrap:wrap;align-content:start;gap:5px;min-width:0}
+#ultradetail .ultra-role-review-tab{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:var(--txt);padding:8px 10px;font-size:12px}
+#ultradetail .ultra-role-review-tab[aria-pressed="true"]{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,var(--panel2))}
+#ultradetail .ultra-role-review-work{display:grid;gap:8px;min-width:0;align-content:start}
+#ultradetail .ultra-role-review-label{font-size:11px;font-weight:650;color:var(--cyan)}
+#ultradetail .ultra-fight-during{min-width:0}
+#ultradetail .ultra-cue-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+#ultradetail .ultra-critical-card{padding:11px;gap:6px}
+#ultradetail .ultra-critical-signal{font-size:15px}
+#ultradetail .ultra-critical-card p{font-size:13px}
+#ultradetail .ultra-critical-timing{font-size:12px}
+#ultradetail.ultra-combat-mode .ultra-role-review{display:none!important}
+#ultradetail.ultra-combat-mode .ultra-cue-grid{grid-template-columns:minmax(0,1fr)}
+@container(min-width:650px){
+ #ultradetail .ultra-personal-gear-grid:not(.ultra-personal-consumables){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #ultradetail .ultra-role-review{grid-template-columns:minmax(130px,0.30fr) minmax(0,1fr)}
+ #ultradetail .ultra-role-review-tabs{display:grid}
+ #ultradetail .ultra-role-review-work{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ultradetail .ultra-cue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container(max-width:480px){
+ #ultradetail .ultra-personal-consumables{grid-template-columns:minmax(0,1fr)}
+ #ultradetail .ultra-class-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#ultradetail .ultra-team-and-gear{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
+#ultradetail .ultra-team-and-gear>.guide-v2-party{min-width:0;margin:0}
+#ultradetail .ultra-team-and-gear>.ultra-personal-loadout{border-top:1px solid var(--line);margin:0;padding:12px 0 0}
+@container(min-width:920px){
+ #ultradetail .ultra-team-and-gear{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+ #ultradetail .ultra-team-and-gear>.ultra-personal-loadout{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
+ #ultradetail .ultra-team-and-gear .ultra-personal-gear-grid:not(.ultra-personal-consumables){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ultradetail .ultra-team-and-gear .ultra-personal-consumables{grid-template-columns:minmax(0,1fr)}
+}
