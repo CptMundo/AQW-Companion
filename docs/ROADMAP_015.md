@@ -98,3 +98,8 @@ Reviewed 2026-11-28: official AQWorlds Boost Guide https://www.aq.com/Lore/Guide
 ### 0.15 A3 — Collections Tracker
 
 Add an Explore secondary view (no new primary navigation). Group only individually reviewed recipe outputs by existing source and map, never imply a complete shop; count typed exact snapshot matches, separate unknown and ambiguous, source links and Wishlist actions. Reuse badge library's read-only progress accessor; count distinct non-placeholder entries by category, observed Character Page vs manual owned separately, hunting and unconfirmed; badge capture is not assumed to match the active inventory character. Seasonal/event badges use recorded catalog date windows and announcement links, not live availability; no inferred return dates or current eligibility. Unverified windows require source confirmation. No new gameplay facts, storage, extension runtime or release bump. Next: release assurance, source audit, UI and backup regression, version synchronization only after owner approval. A1 passed 14/14; A2 initial browser selector was ambiguous after new loadout cards, corrected in 30b8f937089bb313e5493fead8f120afb660f75d; await corrected exact-head CI.
+
+
+### 0.15 B1 — Source quality
+
+See docs/RELEASE_ASSURANCE_015.md for verified scope and next steps. Baseline main d920f9ef0bbc708aa2de3750b532732d4706c91d. Rechecked the 42 reviewed merge outputs, VDK stages, stacking rules and two dated seasonal windows. Facing Vath access gate and Sin base level now explicit, public correction link and unknown snapshot state, strict reward syntax. B2: reliability/performance and browser/backup regression. B3: release/version/package audit only after blockers resolved and owner approval. No storage, extension runtime or release version change.

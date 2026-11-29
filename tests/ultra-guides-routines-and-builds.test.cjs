@@ -949,3 +949,18 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  const seasonal=api.seasonalBadges(catalog,progress,'2026-11-28');assert.equal(seasonal.length,2);assert.equal(seasonal[0].period,'Within recorded window — verify');assert.equal(seasonal[1].period,'No recorded dates');
  assert.equal(api.seasonalBadges(catalog,progress,'2026-12-01')[0].period,'After recorded window');
  console.log('Collections: partial merge coverage, typed stock, separate badge evidence, placeholders and dated windows passed.');}
+
+{const api=require('../js/merge-dependencies.js'),integrity=require('../js/recipe-integrity.js'),badges=require('../js/badge-catalog.js');
+ const forge=api.describe('Almighty Aluminum of Destiny',integrity);
+ assert.equal(forge.rows.length,3);assert.match(forge.accessNote,/Facing Vath/);
+ assert.match(api.recommend({name:forge.name},{integrity,stock:()=>100}).note,/Facing Vath/);
+ const route=api.farmingDestinations(api.combine([forge],()=>0),integrity);
+ assert.match(route.groups.find(g=>g.join==='/join dwarfhold').entries.find(r=>r.type==='goal').accessNote,/Facing Vath/);
+ assert.match(api.describe('Sin of the Abyss',integrity).accessNote,/base level 95/);
+ assert.equal(integrity.reviewedNames.length,42);
+ assert.match(badges.find(b=>b.id==='cp-332').announcement,/aqw-seasonalset-november-9037$/);
+ const rows=[{project:{name:'Example'},recommendation:{needs:[{item:'Test Material',missing:100}]}}];
+ const task=(id,reward)=>({id,name:id,freq:'daily',wiki:'https://aqwwiki.wikidot.com/test-quest',rewards:[reward]});
+ assert.deepEqual(api.recurringOpportunities(rows,[task('bad','Test Material ×1,,0'),task('bad2','Test Material ×1,00'),task('valid','Test Material ×1,000')],{isRecurring:()=>true}).map(r=>r.id),['valid']);
+ assert.ok(html.includes('id="aqwc-report-issue"'));assert.ok(html.includes('Ownership unknown — import a full snapshot'));
+ console.log('Release assurance: access gates, date link, explicit unknowns and reward syntax passed.');}
