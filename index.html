@@ -6708,7 +6708,7 @@ function renderUltraDetail(b){
    const heading=node('span',undefined,'guide-v2-party-heading'),you=node('small','YOU','guide-v2-you');you.hidden=true;
    const play=node('button',name,'guide-v2-play-class');play.type='button';play.setAttribute('aria-label','Play as '+name+' (slot '+(index+1)+')');play.setAttribute('aria-pressed',String(mine));play.title='Select this class as yours';play.onclick=()=>{select.value=name;selectedSlot=index;updateStrategy();chips.querySelector('[data-slot="'+index+'"] .guide-v2-play-class')?.focus()};heading.append(play,you);chip.append(heading);const portrait=ultraPortrait(ultraClassArt(name),'Class','ultra-team-portrait');chip.prepend(portrait);
    const score=ultraExactStars(b.id,name),stars=node('small',score.label,'ultra-workbook-stars');stars.title=score.detail;chip.append(stars,node('small',current?(ultraOwned(name)?'Owned':'Not owned'):'Ownership unknown',current&&ultraOwned(name)?'ultra-owned':'muted tiny'));
-   const role=bestOnly?null:v.roles[name];if(role)chip.append(node('span',role,'guide-v2-party-role'));else if(!bestOnly)chip.append(node('span','Follow the shared fight instructions.','guide-v2-party-role'));chip.onclick=e=>{if(e.target.closest('button,select,option,a'))return;play.click()};
+   const role=bestOnly?null:v.roles[name];if(role)chip.title=role;chip.onclick=e=>{if(e.target.closest('button,select,option,a'))return;play.click()};
    const possible=bestOnly?[]:family.variants.filter(t=>t.slots.every((n,i)=>i===index||n===v.slots[i]));
    if(new Set(possible.map(t=>t.slots[index])).size>1){
     const slotPick=node('select',undefined,'guide-v2-slot-select');slotPick.setAttribute('aria-label','Alternative class for slot '+(index+1));slotPick.dataset.slot=String(index);
