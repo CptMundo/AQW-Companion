@@ -247,6 +247,6 @@ assert.equal(api.upgradeGuidance(savedDrakath,make),false);assert.equal(savedDra
 const savedMog={name:mog1.name,id:"saved-mog",steps:[{id:"owned",kind:"owned",item:mog1.name,label:"Own "+mog1.name,status:"unknown"},{kind:"manual",label:"Acquisition route not yet in the catalog",status:"unknown"}]};
 assert.equal(api.upgradeGuidance(savedMog,make),true);assert.equal(savedMog.steps.find(s=>s.kind==="owned").id,"owned");assert.equal(api.upgradeGuidance(savedMog,make),false);
 assert.equal(api.sourceUrl("javascript:alert(1)"),null);
-assert.ok(html.includes("appendWishlistGuidance(card,project)"));
+assert.ok(html.includes("appendWishlistGuidance(card,project,delta)"));
 assert.ok(html.includes("observeWishlistCards(list)"));
 assert.ok(css.includes("grid-auto-flow:row dense"));
