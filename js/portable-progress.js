@@ -28,6 +28,10 @@ function clean(input,deps){
     if(d.latestAt!==null&&!date(d.latestAt))fail(field);
     result.discovery={newIds,latestIds,latestAt:d.latestAt};
    }
+   if(v.detectionDates!==undefined){
+    const allowed=new Set(matched);if(!obj(v.detectionDates)||Object.keys(v.detectionDates).length>matched.length)fail(field);
+    result.detectionDates=Object.fromEntries(Object.entries(v.detectionDates).map(([id,r])=>{if(!allowed.has(id)||!obj(r)||!date(r.at)||Date.parse(r.at)>Date.parse(v.capturedAt)||typeof r.exact!=='boolean')fail(field);return [id,{at:r.at,exact:r.exact}]}));
+   }
    out[field]=result;
   }
   if(field==='accountProgress'){
