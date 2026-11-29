@@ -682,3 +682,10 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 #ultradetail .ultra-consumable-column{border-left:1px solid var(--line);padding-left:14px}
 @container(max-width:620px){#ultradetail .ultra-gear-columns{grid-template-columns:minmax(0,1fr)}#ultradetail .ultra-consumable-column{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
 @media(max-width:600px){#ultradetail .ultra-gear-columns{grid-template-columns:minmax(0,1fr)}#ultradetail .ultra-consumable-column{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
+
+/* A single collapsed disclosure, after the full fight and equipment sections. */
+#ultradetail>.ultra-source-footer{margin:12px 0 0;min-width:0}
+#ultradetail>.ultra-source-footer .ultra-source-notes-section{display:grid;gap:6px;padding:10px 0;min-width:0;overflow-wrap:anywhere}
+#ultradetail>.ultra-source-footer .ultra-source-notes-section+.ultra-source-notes-section{border-top:1px solid var(--line)}
+#ultradetail>.ultra-source-footer .ultra-source-notes-section h4{margin:0!important;text-align:left;font-size:13px}
+#ultradetail>.ultra-source-footer .ultra-source-notes-section p{margin:0;line-height:1.5}
