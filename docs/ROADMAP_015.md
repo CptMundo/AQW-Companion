@@ -103,3 +103,6 @@ Add an Explore secondary view (no new primary navigation). Group only individual
 ### 0.15 B1 — Source quality
 
 See docs/RELEASE_ASSURANCE_015.md for verified scope and next steps. Baseline main d920f9ef0bbc708aa2de3750b532732d4706c91d. Rechecked the 42 reviewed merge outputs, VDK stages, stacking rules and two dated seasonal windows. Facing Vath access gate and Sin base level now explicit, public correction link and unknown snapshot state, strict reward syntax. B2: reliability/performance and browser/backup regression. B3: release/version/package audit only after blockers resolved and owner approval. No storage, extension runtime or release version change.
+
+### B2 — Stock evidence hardening
+Reviewed planning and Wishlist/Home completion distinguish valid counts from ambiguous identities and categories. Added regression cases for same-name Misc/Pet, duplicate IDs, malformed quantities and selected-snapshot isolation. This is a bounded reliability PR, not the full performance or browser QA pass. See RELEASE_ASSURANCE_015.md for remaining gates.

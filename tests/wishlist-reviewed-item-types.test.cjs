@@ -35,7 +35,7 @@ const oldGoal={id:"saved-abyss-goal",name:sword.name,type:"Misc",createdAt:"2026
 const untouched={id:"another-goal",name:"Custom Goal",type:"Other",steps:[{id:"manual",kind:"manual",label:"My own note",status:"done"}]};
 const unlocks=[oldGoal,untouched];
 let saved=0;
-const migrationSource=extract("function upgradeLegacyRecipes(){","function stepStatus(s)");
+const migrationSource=extract("function upgradeLegacyRecipes(){","function stepStatus(s,read=null)");
 const migrationContext={
  window:{AQWCRecipeIntegrity:recipes},
  unlocks,
