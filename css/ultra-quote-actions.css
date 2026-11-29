@@ -629,3 +629,56 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 #ultradetail>.ultra-team-and-gear>.ultra-personal-loadout{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;background:var(--panel)}
 #ultradetail.ultra-combat-mode>.ultra-team-and-gear{display:none!important}
 @media(max-width:600px){#ultradetail .ultra-class-source-group .ultra-class-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ultradetail .ultra-critical-section{padding:10px}}
+
+/* Owner refinement: live strategy above the team, ownership tint, calm combat hierarchy. */
+#ultradetail .ultra-team-strategy-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start;gap:12px;margin:2px 0 7px;min-width:0}
+#ultradetail .ultra-team-status{margin:0!important;padding:7px 0;line-height:1.5}
+#ultradetail .ultra-team-strategy-row .ultra-strategy-panel{padding:0;border:0;gap:4px;min-width:0;display:grid}
+#ultradetail .ultra-team-strategy-row .ultra-strategy-label{font-size:11px;color:var(--muted)}
+#ultradetail .ultra-team-strategy-row .guide-v2-strategy-select{font-size:12px;padding:7px 9px;max-width:100%}
+#ultradetail .ultra-team-strategy-row .ultra-exact-picker{min-width:0}
+#ultradetail .ultra-team-strategy-row .ultra-exact-picker select{font-size:12px;width:100%;min-width:0}
+#ultradetail :is(.ultra-team-chip,.ultra-class-browser-choice)[data-ownership="owned"]{--ownership-color:#69c68f;--ownership-bg:color-mix(in srgb,#2e9761 15%,var(--panel2));border-color:color-mix(in srgb,var(--ownership-color) 45%,var(--line));background:var(--ownership-bg)}
+#ultradetail :is(.ultra-team-chip,.ultra-class-browser-choice)[data-ownership="missing"]{--ownership-color:#ec929b;--ownership-bg:color-mix(in srgb,#b84b57 15%,var(--panel2));border-color:color-mix(in srgb,var(--ownership-color) 45%,var(--line));background:var(--ownership-bg)}
+#ultradetail :is(.ultra-team-chip,.ultra-class-browser-choice) .ultra-ownership-label{font-size:11px;font-weight:600;color:var(--ownership-color,var(--muted))}
+#ultradetail :is(.ultra-team-chip,.ultra-class-browser-choice):is(.is-you,[aria-pressed="true"]){outline:2px solid var(--cyan);outline-offset:-2px;border-color:var(--cyan)}
+#ultradetail .ultra-workbook-stars{color:#e5b956;font-size:13px;letter-spacing:.35px;font-weight:650}
+#ultradetail .ultra-critical-section{padding:16px;gap:0}
+#ultradetail .ultra-critical-section>h3{font-size:18px;line-height:1.35;padding-bottom:12px}
+#ultradetail .ultra-fight-setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;border-bottom:1px solid var(--line)}
+#ultradetail .ultra-critical-section .ultra-fight-setup :is(.ultra-fight-prep,.ultra-fight-during){border:0;padding:14px 0;line-height:1.55}
+#ultradetail .ultra-critical-section .ultra-fight-setup h4{font-size:15px;color:var(--txt);margin-bottom:7px!important}
+#ultradetail .ultra-critical-section .ultra-instruction-heading{font-size:16px;color:var(--txt);padding:17px 0 8px}
+#ultradetail .ultra-critical-section .ultra-critical-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:18px;border-bottom:1px solid var(--line);padding:13px 0}
+#ultradetail .ultra-cue-trigger{display:grid;align-content:start;gap:7px;min-width:0;border-left:3px solid var(--cue-color,var(--cyan));padding-left:11px}
+#ultradetail .ultra-critical-section .ultra-critical-head strong{font-size:12px;letter-spacing:.35px}
+#ultradetail .ultra-critical-section .ultra-critical-signal{font-size:16px;line-height:1.45;color:var(--txt)}
+#ultradetail .ultra-critical-section .ultra-critical-timing{font-size:12px;font-weight:600;color:var(--muted);text-align:left}
+#ultradetail .ultra-cue-body{display:grid;align-content:start;gap:5px;min-width:0}
+#ultradetail .ultra-critical-section .ultra-cue-body .ultra-cue-audience{font-size:12px;color:var(--muted)}
+#ultradetail .ultra-critical-section .ultra-cue-body .ultra-cue-response{font-size:15px;font-weight:600;line-height:1.55;color:var(--txt)}
+#ultradetail .ultra-critical-section .ultra-cue-body :is(.ultra-cue-why,.ultra-cue-team-reminder){font-size:13px;line-height:1.45;color:var(--muted)}
+#ultradetail .ultra-critical-section .ultra-role-step-body h4{font-size:14px;color:var(--txt)}
+#ultradetail .ultra-critical-section .ultra-role-step-body p{font-size:14px;line-height:1.6}
+#ultradetail.ultra-combat-mode .ultra-fight-setup{display:none!important}
+#ultradetail.ultra-combat-mode .ultra-critical-card{grid-template-columns:minmax(0,1fr);gap:8px}
+@container(max-width:620px){
+ #ultradetail .ultra-team-strategy-row,#ultradetail .ultra-fight-setup,#ultradetail .ultra-critical-section .ultra-critical-card{grid-template-columns:minmax(0,1fr);gap:8px}
+ #ultradetail .ultra-critical-section .ultra-fight-setup :is(.ultra-fight-prep,.ultra-fight-during){padding:9px 0}
+}
+@media(max-width:600px){
+ #ultradetail .ultra-team-strategy-row,#ultradetail .ultra-fight-setup,#ultradetail .ultra-critical-section .ultra-critical-card{grid-template-columns:minmax(0,1fr);gap:8px}
+ #ultradetail .ultra-critical-section{padding:11px}
+}
+
+/* Equipment and consumables share a row after the combat guide. */
+#ultradetail .ultra-gear-columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+#ultradetail .ultra-gear-columns>section{display:grid;gap:8px;min-width:0;align-content:start}
+#ultradetail .ultra-gear-columns h3{margin:0!important;text-align:left;font-size:15px}
+#ultradetail .ultra-enchant-column>p{margin:0;font-size:12px;line-height:1.45}
+#ultradetail .ultra-enchant-column>button{justify-self:start}
+#ultradetail .ultra-gear-columns .ultra-enchant-column .ultra-personal-gear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ultradetail .ultra-gear-columns .ultra-consumable-column .ultra-personal-consumables{grid-template-columns:minmax(0,1fr)}
+#ultradetail .ultra-consumable-column{border-left:1px solid var(--line);padding-left:14px}
+@container(max-width:620px){#ultradetail .ultra-gear-columns{grid-template-columns:minmax(0,1fr)}#ultradetail .ultra-consumable-column{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
+@media(max-width:600px){#ultradetail .ultra-gear-columns{grid-template-columns:minmax(0,1fr)}#ultradetail .ultra-consumable-column{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
