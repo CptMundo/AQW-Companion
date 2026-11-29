@@ -573,7 +573,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(homeTile.includes('makeCopyJoin(route.join)'));
  assert.ok(homeTile.includes("joinBox.classList.toggle('has-multiple',joins.length>1)"));
  assert.ok(!homeTile.includes('home-quest-extra-joins'));
- assert.ok(html.includes('css/site.css?v=162'),'Invalidate previously cached stylesheet');
+ assert.ok(html.includes('css/site.css?v=163'),'Invalidate previously cached stylesheet');
  assert.ok(html.includes("grid.dataset.frequency=freq"));
  console.log('Home quest gallery: shared artwork, copyable joins, accessible reversible completion and conflict guard verified.');
 }
@@ -1009,3 +1009,12 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.equal(api.createOwnershipContext([...rows,{...rows[0],slug:'duplicate'}],inv,true).get(rows[0]).state,'ambiguous');
  assert.equal(api.createOwnershipContext(rows,[{...inv[0],Bank:1}],true).get(rows[0]).matches[0].Bank,1);
  console.log('Boost Finder render-scoped evidence, same results and snapshot refresh passed.');}
+
+ // Home shows compact Wishlist progress and hides technical rank labels.
+ {assert.ok(html.includes('🎯 Your Wishlist'));
+ const home=html.slice(html.indexOf('function renderNextProjects(){'),html.indexOf('function openNextRoutine(t){'));
+ assert.ok(home.includes('steps complete'));assert.ok(home.includes("document.createElement('progress')"));
+ assert.ok(home.includes('Quests that help your Wishlist'));assert.ok(home.includes('section.open=expanded'));
+ assert.ok(!home.includes('home-next-metric'));assert.ok(!home.includes('Materials / gates'));
+ assert.ok(home.includes('projectStock(read,p)>0'));assert.ok(home.includes('b.stats.trackedPct-a.stats.trackedPct'));
+ console.log('Home Wishlist: compact checklist, plain next actions and optional quest recommendations passed.');}
