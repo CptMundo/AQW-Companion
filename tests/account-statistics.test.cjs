@@ -239,3 +239,7 @@ assert.ok(data.milestones.find(m=>m.id==="forge-all").goal===21);
  assert.ok(m.milestones.find(x=>x.id==='daily100').unlocked);assert.ok(m.milestones.find(x=>x.id==='badge50').unlocked);assert.ok(m.milestones.find(x=>x.id==='saga5').unlocked);assert.ok(m.milestones.find(x=>x.id==='forgew10').unlocked);
  assert.equal(new Set(m.milestones.map(x=>api.milestoneArtwork(x))).size,m.milestones.length);
  console.log('Quest history idempotency and new milestones verified.');}
+
+{const all=api.analyze({current:{items:[]},snapshots:[],forgeTotal:21,progress:{badges:0,sagas:0,maxed:0,age:0,routines:{daily:0,weekly:0,ultra:0},forge:{Weapon:{done:0,total:10},Cape:{done:0,total:5},Helm:{done:0,total:6}}}}).milestones;
+ for(const m of all)assert.ok(!api.milestoneRemaining(m).includes('remaining · '),'Missing explicit unit: '+m.id);
+ const gc=all.find(m=>m.id==='items3000');assert.equal(api.milestoneRemaining({...gc,value:2673}),'327 unique items remaining');assert.equal(api.milestoneRemaining({...gc,value:2999}),'1 unique item remaining');assert.equal(api.milestoneRemaining({id:'daily50',goal:50,value:45}),'5 more daily quest completions to record');assert.ok(html.includes("api.milestoneRemaining(next)"));assert.ok(html.includes("node('small',next.detail,'muted tiny')"));console.log('Home milestone units checked across every current milestone family.');}
