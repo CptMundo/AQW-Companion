@@ -317,7 +317,8 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
    The flexible select remains an independent, higher-layer control. */
 #ultradetail .guide-v2-builder .guide-v2-party .ultra-team-chip{position:relative;isolation:isolate;cursor:pointer}
 #ultradetail .guide-v2-builder .guide-v2-play-class{position:static!important;outline:none!important}
-#ultradetail .guide-v2-builder .guide-v2-play-class::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;cursor:pointer}
+/* Card background is handled by the explicit click handler; keep slot controls interactive. */
+#ultradetail .guide-v2-builder .guide-v2-play-class::after{content:none}
 #ultradetail .guide-v2-builder .guide-v2-play-class:hover{text-decoration:none;color:var(--txt)!important}
 #ultradetail .guide-v2-builder .ultra-team-chip:hover{border-color:var(--cyan)}
 #ultradetail .guide-v2-builder .ultra-team-chip:has(.guide-v2-play-class:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
