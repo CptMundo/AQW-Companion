@@ -583,3 +583,15 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 #ultradetail .ultra-team-and-gear .ultra-personal-consumables{grid-template-columns:repeat(3,minmax(0,1fr))}
 #ultradetail .ultra-team-chip{cursor:pointer}
 @media(max-width:600px){#ultradetail .ultra-team-and-gear .ultra-personal-gear-grid:not(.ultra-personal-consumables){grid-template-columns:repeat(2,minmax(0,1fr))}#ultradetail .ultra-team-and-gear .ultra-personal-consumables{grid-template-columns:minmax(0,1fr)}}
+
+/* Single live Team Composition: retain the compact illustrated source-team look. */
+#ultradetail .ultra-best-group .guide-v2-party{margin:0;min-width:0;display:grid;gap:7px}
+#ultradetail .guide-v2-builder .ultra-best-group .guide-v2-class-buttons{grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr))!important;gap:7px}
+#ultradetail .guide-v2-builder .ultra-best-group .ultra-team-chip{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:auto;gap:4px;padding:7px;justify-items:center!important;text-align:center!important;align-content:start}
+#ultradetail .ultra-best-group .ultra-team-chip>:not(.ultra-team-portrait){grid-column:1;min-width:0;width:100%;text-align:center!important}
+#ultradetail .ultra-best-group .ultra-team-portrait{grid-column:1;grid-row:auto;width:52px;height:64px;justify-self:center}
+#ultradetail .ultra-best-group .guide-v2-party-heading{justify-content:center!important;flex-wrap:wrap}
+#ultradetail .ultra-best-group .guide-v2-play-class{text-align:center;line-height:1.2}
+#ultradetail .ultra-best-group .guide-v2-slot-meta{font-size:10px;justify-content:center;flex-wrap:wrap;gap:3px}
+#ultradetail .ultra-best-group .guide-v2-slot-select{max-width:100%;font-size:11px}
+@media(max-width:600px){#ultradetail .guide-v2-builder .ultra-best-group .guide-v2-class-buttons{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
