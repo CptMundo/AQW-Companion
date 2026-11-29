@@ -6517,11 +6517,40 @@ const ultraPortraits=Object.freeze({
  'Chrono Commandant':['jAjACxO','chrono-commandant','Apus and ingomarelementary'],
  'Dragonslayer General':['edTGix4','dragonslayer-general-class-merge','Apus'],
  'Continuum Chronomancer':['hyZeN5c','continuum-chronomancer-class','Apus'],
- 'Legion DoomKnight':['PVSEyfY','legion-doomknight-class-merge-1','Apus and kittyDEMON']
+ 'Legion DoomKnight':['PVSEyfY','legion-doomknight-class-merge-1','Apus and kittyDEMON'],
+ "Legendary Hero":["3ep0TlE","legendary-hero-class","GuardMice, Respup and .Shadow//"],
+ "Hollowborn Vindicator":["MQiMvkj","hollowborn-vindicator","Apus and SinsAsSimon"],
+ "Arachnomancer":["KvHMFpv","arachnomancer-0-ac","Jenny1654321 and .Shadow//"],
+ "Martial Artist":["RjfHPrz","martial-artist-class","Apus and MiguelAlex"],
+ "Glaceran Warlord":["5I474Em","glaceran-warlord","Apus"],
+ "Master of Moglins":["aPThKia","master-of-moglins-class-1","Apus, Phantinel and Tris"],
+ "Scion of Flames":["dmMclaY","scion-of-flames-class","Apus"],
+ "Legion Paladin":["BNsVQ4n","legion-paladin-class","Apus, Valoroth and .Shadow//"],
+ "Immortal DarkCaster":["DeERdRC","immortal-dark-caster-class-0-ac","Apus"],
+ "Timeless DarkCaster":["cg1j9f8","timeless-dark-caster-0-ac","Apus"],
+ "Ultra OmniKnight":["https://aqwwiki.wdfiles.com/local--files/ultra-omniknight-ac/UOKm.png","ultra-omniknight-ac","Apus and Frozen"],
+ "Elemental Warrior":["4ZMfl4A","ultra-elemental-warrior","Amduscia, Apus, DanielsWorlds, Didaak and Molevolent (Ultra Elemental Warrior representative)"],
+ "Chaos Shaper":["czmH8sq","chaos-shaper-class","Frozen, rickyb20, SirBlackAxe, Superkeryu and Xia"],
+ "Phantom Chronomancer":["oqlTSKn","phantom-chronomancer-class","Apus"],
+ "Chaos Slayer":["VWVeOHO","chaos-slayer-berserker-0-ac","Amduscia, Apus and Frozen (Berserker representative)"],
+ "Unundead Goat":["AIBjMsx","unundead-goat","Apus"],
+ "Quantum Chronomancer":["lkgcvzY","quantum-chronomancer-class","Apus"],
+ "Yami no Ronin":["PezGr7e","yami-no-ronin-class","Apus, Malifor77, Taryth and Tux47"],
+ "Infinity Knight":["5TgCi6P","infinity-knight","Apus"],
+ "Guardian":["buyGrEE","guardian-class","Apus, Icetex and Taryth"],
+ "Sentinel":["YGxPQlD","sentinel","Amduscia, Matheew, Taryth and Xia"],
+ "Archivist of Time":["QvOCGAI","archivist-of-time","Apus"],
+ "Alpha Omega":["d0lvSFw","alpha-omega-non-legend","Dannyg64, Frozen, Maho the legend, ingomarelementary, Skit-Boy and Oblivious"],
+ "Master Ranger":["8qcmrPO","master-ranger","Darkfirekiller, Diablo 929, Dyzj__, Haileym1, L0re, Mieteor, OmfgRly, rickyb20, Tendou no Mazo, Warihime and Zoroua"],
+ "Rogue":["jMXLjzA","rogue","Ana_Maria, Ashley_1, Clyde E., Dragarr, Flamethrower, Garuda, Hansuke, In Shadow Waiting, Lily, map13, Ry Jin, Strongo9, SuperGuy 9000, Tester Reject, The Legendary Hero, Viking_Jorun, zenron the great and .Shadow//"],
+ "Dragonslayer":["HL03vzj","dragonslayer-class","cornfield10, Dragarr, Garuda, Gjier, Lily, snickerbar2029, tflo, Xia, Ziorac, Object and .Shadow//"],
+ "Chrono ShadowSlayer":["6WNSwai","chrono-shadowslayer-class","Apus"],
+ "Dragon Knight":["https://aqwwiki.wdfiles.com/local--files/chrono-dragonknight-armor/ChronoDragonknightM.png","chrono-dragonknight-class","Apus and Kareem (Chrono DragonKnight representative)"],
+ "BlazeBinder":["yIrEyCI","blaze-binder-merge","Apus and Tristyn"]
 });
 function ultraClassArt(name){
- const direct=ultraPortraits[name];
- if(direct)return {image:'https://i.imgur.com/'+direct[0]+'.png',source:'https://aqwwiki.wikidot.com/'+direct[1],credit:direct[2]};
+ const key=Object.keys(ultraPortraits).find(n=>sameUltraClass(n,name)),direct=key?ultraPortraits[key]:null;
+ if(direct)return {image:direct[0].startsWith('https://')?direct[0]:'https://i.imgur.com/'+direct[0]+'.png',source:'https://aqwwiki.wikidot.com/'+direct[1],credit:direct[2]};
  const found=WISHLIST_ART.find(x=>x.type==='Class'&&sameUltraClass(x.name.replace(/\s*\(Merge\)$/i,''),name));
  return found||null;
 }
