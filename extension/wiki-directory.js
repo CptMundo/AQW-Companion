@@ -249,6 +249,15 @@ function collectionChestEntries(content,origin){
  }
  return out;
 }
+// Exact artwork references from the corresponding Wiki item pages, not guessed from names.
+const chestArtReferences=Object.freeze({
+ 'icestorm-collection-chest-pet-2018':'msEMcOD',
+ 'twig-s-sweetest-dream-collection-2020':'r7rlXcE',
+ 'eternal-dragon-collection-chest-2020':'en0NNFh',
+ 'nulgath-2021-collection-chest':'LrtAQIq'
+});
+function reviewedChestArt(slug){return Object.hasOwn(chestArtReferences,slug)?['https://i.imgur.com/'+chestArtReferences[slug]+'.png']:[]}
+function chestArtEligible(card,now=Date.now()){return !card.hidden&&(card.dataset.state==='idle'||(card.dataset.state==='empty'&&Number(card.dataset.retryAt)<=now))}
 function styleCollectionChests(content){
  if(clean(document.getElementById('page-title')?.textContent)!=='List of all Collection Chests')return false;
  const rows=collectionChestEntries(content,location.origin);if(!rows.length)return false;
@@ -269,13 +278,29 @@ function styleCollectionChests(content){
  // At most 3 outstanding requests, not one burst for the entire list. Filter
  // changes keep the same DOM/cards and do not re-fetch successful previews.
  const api=globalThis.AQWCWikiMaterials,pending=new Set();let running=0;
- function drain(){while(running<3&&pending.size){const card=pending.values().next().value;pending.delete(card);if(card.hidden||card.dataset.state!=='idle')continue;running++;card.dataset.state='loading';const frame=card.querySelector('.aqwc-chest-art'),placeholder=frame.firstElementChild;
-  Promise.resolve().then(()=>api?.itemPreview?.(location.origin,card.dataset.slug)).then(urls=>{
-   const candidates=Array.isArray(urls)?urls:[];let i=0;
-   return new Promise(resolve=>{function tryNext(){if(i>=candidates.length){placeholder.textContent='Artwork unavailable';card.dataset.state='empty';resolve();return}const img=make('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';img.addEventListener('load',()=>{frame.replaceChildren(img);card.dataset.state='ready';resolve()},{once:true});img.addEventListener('error',tryNext,{once:true});img.src=candidates[i++]}tryNext()})
-  }).catch(()=>{placeholder.textContent='Artwork unavailable';card.dataset.state='empty'}).finally(()=>{running--;drain()})
+ function loadArt(frame,urls){
+  return new Promise(resolve=>{const candidates=[...new Set(urls)];let i=0;
+   function next(){if(i>=candidates.length){resolve(false);return}
+    const img=make('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';let settled=false;
+    const timer=setTimeout(()=>finish(false),8000);
+    function finish(ok){if(settled)return;settled=true;clearTimeout(timer);img.removeEventListener('load',loaded);img.removeEventListener('error',failed);if(ok){frame.replaceChildren(img);resolve(true)}else{img.removeAttribute('src');next()}}
+    function loaded(){finish(img.naturalWidth>0&&img.naturalHeight>0)}
+    function failed(){finish(false)}
+    img.addEventListener('load',loaded,{once:true});img.addEventListener('error',failed,{once:true});img.src=candidates[i++];
+   }next()
+  })
+ }
+ function drain(){while(running<3&&pending.size){const card=pending.values().next().value;pending.delete(card);if(!chestArtEligible(card))continue;running++;card.dataset.state='loading';const frame=card.querySelector('.aqwc-chest-art'),placeholder=frame.firstElementChild;
+  placeholder.textContent='Loading artwork…';
+  Promise.resolve().then(async()=>{
+   const known=reviewedChestArt(card.dataset.slug);
+   if(known.length&&await loadArt(frame,known))return true;
+   const urls=await api?.itemPreview?.(location.origin,card.dataset.slug);
+   return loadArt(frame,(Array.isArray(urls)?urls:[]).filter(u=>!known.includes(u)));
+  }).then(ok=>{if(ok){card.dataset.state='ready';return}throw Error('No artwork loaded')}).catch(()=>{placeholder.textContent='Artwork unavailable · hover to retry';card.dataset.state='empty';card.dataset.retryAt=String(Date.now()+15000)}).finally(()=>{running--;drain()})
  }}
- const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&!e.target.hidden&&e.target.dataset.state==='idle')pending.add(e.target);else if(!e.isIntersecting)pending.delete(e.target)}drain()},{rootMargin:'120px 0px'}):null;
+ function enqueue(card){if(chestArtEligible(card)){pending.add(card);drain()}}
+ const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&chestArtEligible(e.target))pending.add(e.target);else if(!e.isIntersecting)pending.delete(e.target)}drain()},{rootMargin:'120px 0px'}):null;
  for(const r of rows){
   const card=make('a','aqwc-chest-card');card.href=r.url;card.dataset.slug=new URL(r.url).pathname.replace(/^\/|\/$/g,'');card.dataset.state='idle';
   const frame=make('div','aqwc-chest-art'),placeholder=make('span','aqwc-chest-placeholder','Artwork preview');frame.append(placeholder);
@@ -283,8 +308,8 @@ function styleCollectionChests(content){
   const badges=make('div','aqwc-index-badges');badges.append(...coloredBadges(r.anchor,r.tags));if(badges.childNodes.length)meta.append(badges);
   card.append(frame,meta);grid.append(card);r.card=card;
   // A failed image never hides the entry; navigation is always available.
-  if(observer)observer.observe(card);else card.addEventListener('pointerenter',()=>{pending.add(card);drain()},{once:true});
-  card.addEventListener('focus',()=>{if(card.dataset.state==='idle'){pending.add(card);drain()}});
+  if(observer)observer.observe(card);
+  card.addEventListener('pointerenter',()=>enqueue(card));card.addEventListener('focus',()=>enqueue(card));
  }
  function render(){
   const list=sort.value==='reverse'?rows.slice().reverse():sort.value==='name'?rows.slice().sort((a,b)=>a.name.localeCompare(b.name)):rows;
@@ -536,6 +561,6 @@ function styleMonster(content){
  // Move original nodes together without cloning, so tab state, IDs and listeners stay intact.
  const details=document.createElement('div');details.className='aqwc-monster-details';details.append(...content.childNodes);content.append(details,wrap);content.classList.add('aqwc-monster-profile','aqwc-monster-split');
 }
-globalThis.AQWCDirectory=Object.freeze({indexKind,rowName,runs,entry,directoryEntries,collectionChestEntries,letter,mapSectionName,mapSections,tagLabels,nameTags,factionName,factionHeading,searchUrl,isMapOverviewSection,directoryPath,searchKey,matchesDirectory,paginationLinks,pageNumber,exactCandidates,lookupExactDirectory,readWikiHtml,categoryIconKey,categoryImageUrl,homepageIcons,categorySpriteIndex,addCategoryIcon,categorySubIcons,coalescedUpdate});
+globalThis.AQWCDirectory=Object.freeze({indexKind,rowName,runs,entry,directoryEntries,collectionChestEntries,reviewedChestArt,chestArtEligible,letter,mapSectionName,mapSections,tagLabels,nameTags,factionName,factionHeading,searchUrl,isMapOverviewSection,directoryPath,searchKey,matchesDirectory,paginationLinks,pageNumber,exactCandidates,lookupExactDirectory,readWikiHtml,categoryIconKey,categoryImageUrl,homepageIcons,categorySpriteIndex,addCategoryIcon,categorySubIcons,coalescedUpdate});
 if(typeof document!=='undefined'){try{init()}finally{globalThis.AQWCWikiBoot?.layoutReady()}}
 })();
