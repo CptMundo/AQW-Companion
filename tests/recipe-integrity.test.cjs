@@ -93,14 +93,14 @@ assert.ok(html.includes("AQWCRecipeIntegrity.sync(project,freshStep)"),"Manual s
 assert.ok(!html.includes("Starter checklist — complete recipe not independently verified"),"No repetitive unverified banners in Wishlist");
 assert.ok(!html.includes("Final merge checked against AQWWiki"),"No repetitive verification badges");
 assert.ok(html.includes("Recipe ingredients need updating"),"Only actionable recipe fixes surface a notice");
-assert.ok(html.includes("href=\"css/recipe-coverage.css\""));
-assert.ok(html.includes("src=\"js/recipe-integrity.js?v=2\""));
+assert.ok(html.includes("href=\"css/recipe-coverage.css?v=2\""));
+assert.ok(html.includes("src=\"js/recipe-integrity.js?v=3\""));
 assert.ok(html.includes("AQWCRecipeIntegrity?.reviewedNames"),"Reviewed recipe should remain searchable without community catalog");
 assert.ok(!html.includes("Source-reviewed final merge requirements"),"Do not clutter recipe details with verification badges");
 assert.ok(html.includes("section.append(node(\'h3\',\'Ingredients\'))"),"Recipe details use a short universal label");
 assert.ok(html.includes("Self-dependent quests are later stages"),"Reject self-dependent quest route as recipe");
 assert.ok(!html.includes("Verified merge ingredients")&&!html.includes("Verified final merge requirements"),"Unaudited recipes must not be labelled verified");
-const registryAt=html.indexOf('src="js/recipe-integrity.js?v=2"'),statsAt=html.search(/src="js\/account-statistics\.js\?v=\d+"/);assert.ok(registryAt>=0&&statsAt>registryAt,"Registry loads before app");
+const registryAt=html.indexOf('src="js/recipe-integrity.js?v=3"'),statsAt=html.search(/src="js\/account-statistics\.js\?v=\d+"/);assert.ok(registryAt>=0&&statsAt>registryAt,"Registry loads before app");
 assert.ok(css.includes(".recipe-coverage-line"));
 for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].entries())
  if(!m[1].includes("src=")&&m[2].trim())new vm.Script(m[2],{filename:"index-inline-"+i});
@@ -250,3 +250,5 @@ assert.equal(api.sourceUrl("javascript:alert(1)"),null);
 assert.ok(html.includes("appendWishlistGuidance(card,project,delta)"));
 assert.ok(html.includes("observeWishlistCards(list)"));
 assert.ok(css.includes("grid-auto-flow:row dense"));
+
+{const guide=api.getGuidance("Drakath the Eternal");assert.equal(guide.quest,"Eternal Drakath Set");assert.equal(guide.npc,"Hero");assert.equal(guide.source,"https://aqwwiki.wikidot.com/hero-s-quests");const start=html.indexOf("function wishlistUnlistedRequirements("),end=html.indexOf("function appendWishlistGuidance(",start);const vm=require("node:vm");const missing=vm.runInNewContext(html.slice(start,end)+"\nwishlistUnlistedRequirements",{normalizedName:s=>String(s||"").trim().toLowerCase()});const steps=api.guidanceRecipe(guide.name).steps;assert.equal(missing(guide,steps).length,0);assert.equal(missing(guide,steps.filter(s=>s.item!==guide.requirements[0])).length,1);assert.equal(missing(guide,[{kind:"manual",item:guide.requirements[0]}]).length,2);assert.equal(missing({...guide,community:true},steps).length,2);assert.equal(missing(api.getGuidance("Shaman"),[]).length,1);assert.ok(html.includes("field('Quest',info.quest);field('NPC',info.npc)"));console.log("Wishlist acquisition fields and exact duplicate possession requirements checked.");}
