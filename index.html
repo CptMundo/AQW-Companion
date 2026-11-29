@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/planner-routines.css?v=185">
 <link rel="stylesheet" href="css/recipe-coverage.css">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
-<link rel="stylesheet" href="css/ultra-quote-actions.css?v=138">
+<link rel="stylesheet" href="css/ultra-quote-actions.css?v=139">
 <link rel="stylesheet" href="css/badge-hunter.css?v=4">
 </head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo"><img src="assets/brand-logo.png" width="52" height="52" alt="AQW Companion Prometheus-inspired helmet logo"></div><div><h1>AQW Companion <span class="aqwc-stars-label" style="display:none">STARS</span> <span class="tag">BETA 0.13.10</span></h1><small>AdventureQuest Worlds Inventory & Farming · Created by CptMundo</small></div></div><div class="actions inventory-header-actions"><div class="inventory-tools" role="group" aria-label="Inventory tools"><a id="aqwc-get-extension" class="primary" href="extension/quick-start.html">🧩 Get extension</a><details class="inventory-advanced"><summary title="Advanced inventory options" aria-label="Advanced inventory options">⚙ <span>Options</span></summary><div class="inventory-advanced-menu"><div class="aqwc-theme-tools aqwc-options-theme"><label for="aqwc-site-theme" class="muted tiny">Theme</label><select id="aqwc-site-theme"><option value="companion">Companion</option><option value="dark">Dark Mode</option><option value="light">Light Mode</option><option value="cas">Cas B Neophyte</option><option value="stars">Stars</option></select></div><div class="aqwc-options-main"><a href="extension/quick-start.html">📘 Guide &amp; Download</a><a href="privacy.html">🔒 Privacy details</a><a href="https://github.com/CptMundo/AQW-Companion/issues/new" target="_blank" rel="noopener noreferrer" id="aqwc-report-issue" title="Public issue: do not include inventory exports, credentials or personal data">Report incorrect information ↗</a><button id="aqwc-tour-replay" type="button">✦ Quick tour</button></div><details id="aqwc-data-management" class="aqwc-data-management"><summary>📦 Data Management <span aria-hidden="true" class="aqwc-data-chevron">›</span></summary><div class="aqwc-data-actions"><button id="backup" title="Download backup">⬇ Download backup</button><label class="upload" title="Import JSON file">📂 Import JSON / Restore backup<input id="file" type="file" accept=".json,application/json" multiple></label><button id="aqwc-account-import" type="button" title="Import the Account Manager export and automatically sync the extension" disabled>📥 Import &amp; Sync</button><button id="aqwc-sync-inventory" type="button" disabled title="Send selected Companion snapshot to extension only">↻ Sync to extension</button><button id="clear" title="Clear local data">Clear local data…</button></div></details></div></details></div><div class="inventory-header-status"><span id="aqwc-sync-status" role="status" aria-live="polite" class="muted tiny">Extension not detected</span><span id="aqwc-account-status" role="status" aria-live="polite" class="muted tiny">Use Full Sync in the extension.</span></div></div></header><div id="aqwc-unified-progress-panel" class="notice" hidden style="margin:8px 0"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong id="aqwc-unified-progress-label" role="status" aria-live="polite">Sync in progress</strong><button id="aqwc-unified-progress-close" type="button" class="smallbutton" aria-label="Dismiss sync notification" title="Dismiss notification" style="flex:none;min-width:30px;padding:2px 8px;font-size:18px;line-height:1.2">×</button></div><progress id="aqwc-unified-progress" aria-label="Companion sync progress" max="1" style="display:block;width:100%;height:9px;accent-color:#59c3e8;margin-top:6px"></progress></div><div id="alert" class="alert"></div><details id="aqwc-public-panel" class="notice" hidden style="margin:8px 0"><summary id="aqwc-public-summary">Public Character Inventory</summary><p class="muted tiny">Separate public snapshot. Bank and unlisted items are unknown. Full account history and farming calculations remain unchanged.</p><input id="aqwc-public-search" type="search" placeholder="Search public inventory" aria-label="Search public inventory"><p id="aqwc-public-count" class="muted tiny"></p><p id="aqwc-public-active-source" class="muted tiny" role="status"></p><div id="aqwc-public-list" style="max-height:320px;overflow:auto"></div></details><div class="notice aqw-storage-diagnostics" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong id="inventory-storage-status" aria-live="polite">💾 Inventory: checking browser storage…</strong><button id="inventory-storage-diagnostic" class="smallbutton" type="button">📋 Copy storage diagnostic</button></div><div class="notice" id="aqwc-privacy-notice"><div><strong>🔒 Your game data stays in this browser.</strong> Inventory, Wishlist and progress are stored locally. Cookie-free visit statistics via Umami. <a href="privacy.html">Privacy details</a>. <a href="extension/quick-start.html">📘 Visual guide &amp; download ↗</a></div><button id="aqwc-privacy-notice-close" class="smallbutton" type="button" aria-label="Dismiss privacy notice" title="Dismiss privacy notice">×</button></div>
 <nav class="primarynav" aria-label="Main navigation"><button class="active" data-group="home">📊 Home</button><button data-group="projects">🎯 Wishlist</button><button data-group="planner">📅 Quest Tracker</button><button data-group="ultras">⚡ Ultras &amp; Bosses</button><button data-group="builds">⚒️ Builds &amp; Forge</button><button data-group="story">📖 Story</button><button data-group="badges">🏆 Badge Hunter</button><button data-group="explore">✨ Explore</button><button data-group="inventory">📦 Inventory</button></nav>
@@ -6451,10 +6451,8 @@ function appendUltraPersonalGear(root,boss,variant,cls,matches){
    const stock=reviewedStockIndex()(value,'Misc');card.append(node('small',stock===null?'Stock unknown':fmt(stock)+' in imported bag / bank','muted tiny'));
   }pot.append(card);
  }consumables.append(pot);
- const notes=guideDisclosure('Loadout source & notes');if(gear?.note)notes.append(node('p',gear.note,'muted tiny'));
- if(gear){const link=node('a',gear.source+' ↗','tiny');link.href=gear.url;link.target='_blank';link.rel='noopener noreferrer';notes.append(link)}
  const forge=node('button','Open Forge Tracker ↗','smallbutton');forge.type='button';forge.onclick=()=>selectTab('forge');enchants.append(forge);
- notes.append(node('p','Forge status is your manual tracker; stock is from your selected snapshot (including bank), not equipped gear. Missing slots and items are not silently substituted.','muted tiny'));root.append(notes);
+
 }
 function appendUltraCriticalCards(root,boss,variant,cls,matches,slotLabels=[],ownSlot=-1){
  root.replaceChildren(node('h3','Your fight instructions · '+cls));
@@ -6662,13 +6660,39 @@ function renderUltraDetail(b){
  const active=()=>chosen;
  const currentFamily=()=>families.find(f=>f.variants.some(v=>v.id===chosen.id));
  const browser=createUltraClassBrowser(b.id,allNames,families,select,cls=>{select.value=cls;selectedSlot=-1;if(bestOnly&&sourceGroup.team.some(n=>sameUltraClass(n,cls))){updateStrategy();return}const next=(classInExampleTeam(chosen.names,cls)?chosen:null)||currentFamily()?.variants.find(v=>classInExampleTeam(v.names,cls))||lineups.find(v=>classInExampleTeam(v.names,cls));bestOnly=!next&&sourceGroup.team.some(n=>sameUltraClass(n,cls));if(next)chosen=next;updateStrategy()},()=>bestOnly?sourceGroup.team:chosen.slots);controls.append(browser.panel);root.append(teamAndGear);
+ const sources=guideDisclosure('Sources & notes');sources.classList.add('ultra-full-sources','ultra-source-footer');root.append(sources);
+ function updateSources(variant,cls,matches){
+  // Preserve the user's disclosure state during selection, but replace stale source content.
+  sources.replaceChildren(node('summary','Sources & notes'));
+  if(bestOnly){
+   const section=node('section',undefined,'ultra-source-notes-section');section.append(node('h4','Strategy sources & notes'),node('p','Workbook Best Group reference only · no complete matching rotation or loadout documented.','muted tiny'));
+   const link=node('a','Simplified Bosses Guide · '+sourceGroup.sheet+' ↗','muted tiny');link.href=simplifiedGuideSource+'#gid='+sourceGroup.gid;link.target='_blank';link.rel='noopener noreferrer';section.append(link);sources.append(section);return;
+  }
+  const exampleNames=variant.names;
+  const details=node('section',undefined,'ultra-source-notes-section');details.append(node('h4','Strategy sources & notes'));
+  details.append(node('p','Source-documented team · community example, gameplay validation pending. '+(evidence.auditNote||''),'muted tiny'));
+  details.append(node('p','Fixed = fixed for this strategy, not for the boss. Flexible = a documented alternative; other slots may constrain the choice.','muted tiny'));
+  if(evidence.access){const access=node('p',evidence.access,'muted tiny');const link=node('a',' Location / requirements ↗');link.href=evidence.accessRef;link.target='_blank';link.rel='noopener noreferrer';access.append(link);details.append(access)}
+  for(const [label,url] of variant.refs){const link=node('a',label+' ↗','muted tiny');link.href=url;link.target='_blank';link.rel='noopener noreferrer';details.append(link)}
+  if(exampleNames.includes('Lord of Order')){const note=node('p','Balance changes in August 2026 affected Lord of Order healing and mitigation. Older team examples need current-patch survivability checks.','muted tiny');const link=node('a','Official balance notes ↗','muted tiny');link.href='https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515';link.target='_blank';link.rel='noopener noreferrer';details.append(note,link)}
+  if(ultraMechanicAuditSources[b.id]){const link=node('a','Encounter mechanics cross-check ↗','muted tiny');link.href=ultraMechanicAuditSources[b.id];link.target='_blank';link.rel='noopener noreferrer';details.append(link)}
+
+  sources.append(details);
+  const gearNotes=node('section',undefined,'ultra-source-notes-section');gearNotes.append(node('h4','Loadout sources & notes'));
+  if(!matches){gearNotes.append(node('p','Select a class in this team to see its matching loadout sources.','muted tiny'));sources.append(gearNotes);return}
+  const gear=ultraLoadoutFor(b.id,variant,cls);
+  if(gear?.note)gearNotes.append(node('p',gear.note,'muted tiny'));
+  if(gear){const link=node('a',gear.source+' ↗','tiny');link.href=gear.url;link.target='_blank';link.rel='noopener noreferrer';gearNotes.append(link)}
+  else gearNotes.append(node('p','No matching source loadout yet.','muted tiny'));
+  gearNotes.append(node('p','Forge status is your manual tracker; stock is from your selected snapshot (including bank), not equipped gear. Missing slots and items are not silently substituted.','muted tiny'));sources.append(gearNotes);
+ }
  function updateRole(){
   const variant=active(),exampleNames=variant.names,cls=select.value;selectedUltraClasses.set(b.id,cls);
   const matches=!bestOnly&&classInExampleTeam(exampleNames,cls);
   selectedSlot=bestOnly?sourceGroup.team.findIndex(n=>sameUltraClass(n,cls)):ownSlotFor(variant,cls);for(const chip of chips.querySelectorAll('.ultra-team-chip')){const mine=Number(chip.dataset.slot)===selectedSlot;chip.classList.toggle('is-you',mine);chip.querySelector('.guide-v2-you').hidden=!mine;chip.querySelector('.guide-v2-play-class').setAttribute('aria-pressed',String(mine));}
 
   roleName.textContent=cls;sequence.replaceChildren();
-  browser.refresh();teamAndGear.hidden=bestOnly;appendUltraPersonalGear(loadout,b.id,variant,cls,matches);appendUltraCriticalCards(critical,b.id,variant,cls,matches,currentFamily()?.slotNames||[],selectedSlot);
+  browser.refresh();teamAndGear.hidden=bestOnly;appendUltraPersonalGear(loadout,b.id,variant,cls,matches);updateSources(variant,cls,matches);appendUltraCriticalCards(critical,b.id,variant,cls,matches,currentFamily()?.slotNames||[],selectedSlot);
   focus.replaceChildren(
    focusCard('TEAM GOAL',evidence.goal,'ultra-focus-good'),
    focusCard('AVOID',evidence.avoid,'ultra-focus-danger')
@@ -6683,14 +6707,7 @@ function renderUltraDetail(b){
   critical.append(mechanics);
   if(variant.note)sequence.append(node('p',variant.note,'muted tiny guide-v2-strategy-note'));
   if(matches&&Number.isInteger(variant.chart))appendConsolidatedSpeakerChart(sequence,variant,cls);
-  const details=guideDisclosure('Sources & strategy notes');details.classList.add('ultra-full-sources');
-  details.append(node('p','Source-documented team · community example, gameplay validation pending. '+(evidence.auditNote||''),'muted tiny'));
-  details.append(node('p','Fixed = fixed for this strategy, not for the boss. Flexible = a documented alternative; other slots may constrain the choice.','muted tiny'));
-  if(evidence.access){const access=node('p',evidence.access,'muted tiny');const link=node('a',' Location / requirements ↗');link.href=evidence.accessRef;link.target='_blank';link.rel='noopener noreferrer';access.append(link);details.append(access)}
-  for(const [label,url] of variant.refs){const link=node('a',label+' ↗','muted tiny');link.href=url;link.target='_blank';link.rel='noopener noreferrer';details.append(link)}
-  if(exampleNames.includes('Lord of Order')){const note=node('p','Balance changes in August 2026 affected Lord of Order healing and mitigation. Older team examples need current-patch survivability checks.','muted tiny');const link=node('a','Official balance notes ↗','muted tiny');link.href='https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515';link.target='_blank';link.rel='noopener noreferrer';details.append(note,link)}
-  if(ultraMechanicAuditSources[b.id]){const link=node('a','Encounter mechanics cross-check ↗','muted tiny');link.href=ultraMechanicAuditSources[b.id];link.target='_blank';link.rel='noopener noreferrer';details.append(link)}
-  sequence.append(details);
+
  }
  function updateStrategy(){
   const v=active();selectedUltraStrategies.set(b.id,bestOnly?'best-group-reference':v.id);
