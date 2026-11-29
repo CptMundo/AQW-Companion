@@ -753,3 +753,16 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 .workbook-fight-view .workbook-slot-picker .workbook-class-card[data-source-rating="0"]{opacity:.7}
 .workbook-fight-view .workbook-slot-picker button:focus-visible,.workbook-fight-view button.workbook-role-placeholder:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
 @media(max-width:480px){.workbook-fight-view .workbook-slot-filters{grid-template-columns:minmax(0,1fr)}}
+
+/* Source-defined recommendations and responsibilities are distinct from ownership and ratings. */
+.workbook-fight-view .workbook-card-evidence{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-width:0;margin-top:4px;padding-top:6px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.workbook-fight-view .workbook-team-label{font-size:10px;font-weight:700;color:var(--muted)}
+.workbook-fight-view .workbook-team-label.is-flexible{color:var(--cyan)}
+.workbook-fight-view .workbook-strategy-label{font-weight:700;font-size:10px;color:#e5b956}
+.workbook-fight-view .workbook-role-note{font-size:11px;line-height:1.4;text-align:center}
+.workbook-fight-view .workbook-team-needs{display:grid;gap:8px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.workbook-fight-view .workbook-team-needs h3,.workbook-fight-view .workbook-team-needs p{margin:0!important}
+.workbook-fight-view .workbook-team-needs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:7px;min-width:0}
+.workbook-fight-view .workbook-team-need{display:grid;gap:4px;align-content:start;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px;min-width:0;overflow-wrap:anywhere}
+.workbook-fight-view .workbook-team-need small{line-height:1.45}
+.workbook-fight-view .workbook-source-conflict{overflow-wrap:anywhere}
