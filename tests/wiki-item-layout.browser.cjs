@@ -122,6 +122,31 @@ async function run(){
   await storyPage.setViewportSize({width:1024,height:900});await storyPage.locator('#story').evaluate(el=>{const panel=document.createElement('div');panel.className='story-gate-panel';panel.innerHTML='<div id="storyaccess"><div class="story-gate-row"><div class="story-gate-identity"><strong>Ultra Drago</strong><span>Mahapadma · Level 80+</span></div><div class="story-gate-actions"><button class="ultra-copy-join">/join ultradrago</button><a>Requirements</a></div><select><option>Not checked</option></select></div></div>';el.prepend(panel)});const gate=await storyPage.locator('.story-gate-row').evaluate(el=>({height:el.getBoundingClientRect().height,ys:[...el.children].map(c=>c.getBoundingClientRect().top+c.getBoundingClientRect().height/2)}));assert.ok(gate.height<65,'compact access row height '+gate.height);assert.ok(Math.max(...gate.ys)-Math.min(...gate.ys)<3,'access controls share one row');
   console.log('STORY_GRID_BROWSER_PASSED: 3 desktop, 2 tablet, 1 mobile, list override; compact access row');}finally{await storyPage.close()}
 
+  const monsterPage=await browser.newPage();
+  try{
+   await monsterPage.route('**/*',r=>r.request().isNavigationRequest()?r.fulfill({contentType:'text/html',body:'<!doctype html><html><head></head><body></body></html>'}):r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="240"><rect width="300" height="240" fill="teal"/></svg>'}));
+   await monsterPage.goto(origin+'/bananach-raven');
+   await monsterPage.setContent('<div id="main-content"><h1 id="page-title">Bananach Raven</h1><div id="breadcrumbs"><a href="/monsters">Monsters</a></div><div id="page-content"><div id="native-levels" class="yui-navset"><ul class="yui-nav"><li><button id="level64">Level 64</button></li><li><button id="level65">Level 65</button></li></ul><div class="yui-content"><div id="v64"><strong>Location:</strong> Castle Eblana<br><strong>Items Dropped:</strong><ul><li>Raven pet</li></ul></div><div id="v65" hidden><strong>Location:</strong> Naoise Grave<br><strong>Temporary Items Dropped:</strong><ul><li>Corvus Feather</li></ul><strong>Items Dropped:</strong><ul><li>Treasure Chest</li></ul></div></div></div><p><img id="monster-art" src="https://aqwwiki.wdfiles.com/local--files/bananach-raven/raven.png" width="300" height="240"></p><p>Thanks to Test.</p></div></div>');
+   await monsterPage.addStyleTag({content:'.yui-navset,.yui-content{width:100%}.yui-content{background:#123;padding:10px}.yui-content>div[hidden]{display:none!important}'});
+   await monsterPage.evaluate(()=>{window.originalTabs=document.querySelector('#native-levels');window.originalArt=document.querySelector('#monster-art');for(const id of ['64','65'])document.querySelector('#level'+id).addEventListener('click',()=>{document.querySelector('#v64').hidden=id!=='64';document.querySelector('#v65').hidden=id!=='65'});globalThis.chrome={runtime:{onMessage:{addListener(){}},sendMessage:(m,cb)=>cb({ok:true,appearance:{background:'companion'}}),getURL:x=>x},storage:{local:{get:(k,cb)=>cb({}),set(){}}}}});
+   await monsterPage.addScriptTag({path:path.join(root,'companion-theme.js')});
+   await monsterPage.addScriptTag({path:path.join(root,'wiki-materials.js')});
+   await monsterPage.addScriptTag({path:path.join(root,'wiki-theme.js')});
+   await monsterPage.addScriptTag({path:path.join(root,'wiki-directory.js')});
+   assert.equal(await monsterPage.locator('.aqwc-monster-split').count(),1);
+   for(const width of [1440,1100,700,390]){
+    await monsterPage.setViewportSize({width,height:900});
+    for(const level of ['64','65']){
+     await monsterPage.locator('#level'+level).click();
+     const result=await monsterPage.evaluate(()=>{const panel=document.querySelector('.yui-content').getBoundingClientRect(),art=document.querySelector('.aqwc-monster-art').getBoundingClientRect();return {original:document.querySelector('#native-levels')===window.originalTabs&&document.querySelector('#monster-art')===window.originalArt,columns:getComputedStyle(document.querySelector('.aqwc-monster-split')).gridTemplateColumns.split(' ').length,overlap:panel.left<art.right&&panel.right>art.left&&panel.top<art.bottom&&panel.bottom>art.top,overflow:document.documentElement.scrollWidth>innerWidth+2}});
+     assert.ok(result.original);assert.equal(result.overlap,false,'monster overlap '+width+' '+level);assert.equal(result.overflow,false,'monster overflow '+width);assert.equal(result.columns,width<=950?1:2);
+     assert.ok(await monsterPage.locator('#v'+level).isVisible());assert.ok(await monsterPage.locator('#monster-art').isVisible());
+    }
+   }
+   assert.ok(await monsterPage.locator('.aqwc-monster-art').getByText('Thanks to Test.').isVisible());
+   console.log('MONSTER_LAYOUT_BROWSER_PASSED: native level tabs and artwork never overlap across four viewport widths');
+  }finally{await monsterPage.close()}
+
   const successPage=await browser.newPage();
   try{
    await successPage.setContent('<section id="unlocks"><div id="unlocklist"><div class="unlockcard wishlist-completed-card">Completed goal</div><div class="unlockcard"><div class="unlockstep wishlist-step-complete">Completed step</div><div class="unlockstep">Pending</div></div></div></section><section id="planner" class="view active"><div id="planner-my-tasks"><div class="planner-quest-card task-card done">Complete quest</div><div class="planner-quest-card task-card">Pending quest</div></div></section><section id="badge-hunter"><div class="badge-hunter-card badge-owned">Owned badge</div></section><section id="story"><div id="storydetail"><article class="story-chapter-card state-done">Complete story</article></div></section><div id="account-progress-summary"><div class="account-progress-dashboard"><div class="account-progress-metrics">'+Array.from({length:5},()=>'<div class="account-progress-metric">Metric</div>').join('')+'</div><div class="account-progress-sections"><article class="account-progress-section">A</article><article class="account-progress-section">B</article></div></div></div>');
