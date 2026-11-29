@@ -21,7 +21,7 @@ const quote=guide.rows({
 assert.ok(quote.some(r=>r.quote==="You shall listen."&&r.text.includes("If assigned")));
 assert.ok(!html.includes("const caution=node('div','⚠ '+warning"),"Warning cards no longer rendered");
 assert.ok(!html.includes("vigil=node('div',undefined,'ultra-focus-timing')"),"No redundant Kathool quote callout card");
-assert.ok(html.includes("const personal=matches?variant.roles[cls]:null"),"Only source-gated personal rows render");
+assert.ok((html.includes("const matches=!bestOnly&&classInExampleTeam(exampleNames,cls)")&&html.includes("if(!matches&&!bestOnly)return")&&html.includes("variant.roles[cls]||")),"Only source-gated personal rows render");
 assert.ok(html.includes("ultra-role-mini-title"));
 assert.ok(html.includes("const publicEncounterLoadouts=false;"),"Do not present unverified class loadouts in encounter guides");
 assert.ok(html.includes("function ultraStrategyVariants"),"Keep unsupported substitutions out of active strategies");
@@ -165,7 +165,7 @@ assert.ok(!rating.children.some(x=>x.text.includes("Healer")),"Class change clea
 assert.ok(html.includes("fillStrategyClasses(select,allNames,selectedUltraClasses.get(b.id)"));
 assert.ok(html.includes("function ultraSuggestedGear(key,cls,profile,generic=null,encounter=null)"));
 assert.ok(html.includes("classInExampleTeam(exampleNames,cls)"));
-assert.ok(html.includes("const personal=matches?variant.roles[cls]:null"));
+assert.ok((html.includes("const matches=!bestOnly&&classInExampleTeam(exampleNames,cls)")&&html.includes("if(!matches&&!bestOnly)return")&&html.includes("variant.roles[cls]||")));
 assert.ok(html.includes("if(!variants.length)"),"Withhold unresolved strategies");
 assert.ok(!html.includes("Community workbook — suggested strategy"));
 assert.ok(!html.includes("Class suitability by role (community ratings)"));
@@ -525,7 +525,7 @@ assert.ok(html.includes("const publicEncounterLoadouts=false;"));
 assert.ok(!detail108.includes("ultra-focus-gear"),"Do not restore generic gear fallback");assert.ok(detail108.includes("appendUltraPersonalGear("),"Source-bound personal loadout is enabled");
 assert.ok(!bossDetail121.includes("ultra-focus-gear"));
 assert.ok(!bossDetail121.includes("profile.potions"));
-assert.ok(detail108.includes("Your class"));assert.ok(bossDetail121.includes("Class-specific responsibilities"));
+assert.ok(detail108.includes("Team composition · Best Group")&&detail108.includes("controls.dataset.selectedClass"));assert.ok(bossDetail121.includes("Class-specific responsibilities"));
 assert.ok(html.includes("if(tip.source!=='Community guide')body.append"));
 assert.ok(bossDetail121.includes("Simplified Bosses Guide — "));
 assert.ok(bossDetail121.includes("Wiki location"));
@@ -710,7 +710,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
 // Every displayed slot switch must lead to one exact source lineup and preserve every other slot.
 {let count=0;for(const id of Object.keys(compact.approvedUltraGuides)){const vs=compact.ultraStrategyVariants({id}),fs=compact.ultraTeamFamilies(id,vs);assert.equal(fs.flatMap(f=>f.variants).length,vs.length);for(const f of fs)for(const v of f.variants){count++;assert.deepEqual(Array.from(v.slots).sort(),Array.from(v.names).sort());for(const cls of new Set(v.names))for(let i=0;i<v.slots.length;i++)for(const next of compact.ultraSlotChoices(f,v,i,cls)){assert.ok(vs.some(x=>x.id===next.id));assert.ok(next.names.includes(cls));assert.ok(next.slots.every((n,j)=>j===i||n===v.slots[j]));}}}assert.equal(count,51);const w=compact.ultraTeamFamilies('warden',compact.ultraStrategyVariants({id:'warden'})).find(x=>x.id==='recovery-dps');const cw=w.variants.find(x=>x.id==='workbook');assert.ok(!compact.ultraSlotChoices(w,cw,2,'Lord of Order').some(x=>x.slots[2]==='ArchPaladin'));const ca=w.variants.find(x=>x.id==='hub');assert.ok(compact.ultraSlotChoices(w,ca,2,'Lord of Order').some(x=>x.slots[2]==='ArchPaladin'));console.log('Team builder: all exact lineups, no unsupported cross-product, dependent healer/DPS options checked.');}
 
-{const d=html.slice(html.indexOf('function renderUltraDetail(b)'),html.indexOf("$('ultrasearch').addEventListener"));assert.ok(d.includes('family.variants.filter(t=>t.slots.every((n,i)=>i===index||n===v.slots[i]))'));assert.ok(d.includes("strategyStatic.hidden=families.length!==1"));assert.ok(d.includes("guide-v2-incompatible-option"));assert.ok(!d.includes("option.disabled=!compatible"));assert.ok(d.includes("strategyWarning.hidden=classInExampleTeam"));assert.ok(!d.includes("select.value=next.slots[index]"));assert.ok(d.includes("Incompatible with your class"));assert.ok(ultraCSS.includes(".guide-v2-owned-group"));assert.ok(ultraCSS.includes(".guide-v2-not-owned-group"));assert.ok(d.includes("focusCard('TEAM GOAL'"));assert.ok(d.includes("focusCard('AVOID'"));assert.ok(html.includes("Before the fight"));assert.ok(html.includes("During the fight"));assert.ok(!d.includes('summary.append(access)'));}
+{const d=html.slice(html.indexOf('function renderUltraDetail(b)'),html.indexOf("$('ultrasearch').addEventListener"));assert.ok(d.includes('family.variants.filter(t=>t.slots.every((n,i)=>i===index||n===v.slots[i]))'));assert.ok(d.includes("strategyStatic.hidden=!strategySelect.hidden"));assert.ok(d.includes("guide-v2-incompatible-option"));assert.ok(!d.includes("option.disabled=!compatible"));assert.ok(d.includes("visibleWarning.hidden=bestOnly||classInExampleTeam"));assert.ok(!d.includes("select.value=next.slots[index]"));assert.ok(d.includes("Incompatible with your class"));assert.ok(ultraCSS.includes(".guide-v2-owned-group"));assert.ok(ultraCSS.includes(".guide-v2-not-owned-group"));assert.ok(d.includes("focusCard('TEAM GOAL'"));assert.ok(d.includes("focusCard('AVOID'"));assert.ok(html.includes("Before the fight"));assert.ok(html.includes("Your responsibility · "));assert.ok(!d.includes('summary.append(access)'));}
 
 // Boss quote coverage is explicit: exact quotes, uncertain community wording, or non-quote mechanic cues.
 {const a=html.indexOf('const approvedOtherBossGuides='),b=html.indexOf('\n};',a)+2;const g=JSON.parse(html.slice(a+'const approvedOtherBossGuides='.length,b));assert.equal(Object.keys(g).length,29);for(const [name,x] of Object.entries(g)){assert.ok(Array.isArray(x.cues),name);assert.equal(x.cueCoverage,x.cues.length?'reviewed-cues':'no-specific-cue-confirmed',name);for(const c of x.cues){assert.ok(['quote','event','source-cue'].includes(c.type),name);assert.ok(c.signal&&c.action&&c.who&&c.when&&c.fail&&/^https:\/\//.test(c.source),name)}}assert.equal(g['Void Xyfrag'].cues[0].signal,'BLEEEEEEEEEEEECCH');assert.equal(g['Void NerfKitten'].cues[0].signal,'Meow');assert.ok(g['Astral Empyrean'].cues[0].action.includes('DO NOT TAUNT'));assert.equal(g['Astral Empyrean'].cues[1].type,'event');assert.ok(g['Temple Shrine — Middle'].cues.some(c=>c.type==='source-cue'));assert.ok(html.includes('appendBossReactionCues(sharedSteps,guide,entry.name)'));console.log('All 29 reviewed Other Boss Guides have explicit cue coverage; quote and action metadata checked.');}
@@ -1067,7 +1067,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(html.includes("ultraPortrait(ultraClassArt(cls))"));
  assert.ok(html.includes("ultraPortrait(heroArt"));
  assert.ok(html.includes("ultraConsumableIcon(label,value)"));
- assert.ok(html.includes("mechanics.open=b.id==='speaker'"));
+ assert.ok(html.includes("appendConsolidatedSpeakerChart(sequence,variant,cls)"));
  assert.ok(ultraCSS.includes("object-fit:contain"));
  console.log('Visual Ultra presentation: default class portraits, boss art, equipment icons and compact fight details checked.');
 
@@ -1078,7 +1078,21 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(fit('test','A').detail.includes('Damage: Situational'));
  assert.ok(html.includes("exactPick.value=v.id"));
  assert.ok(html.includes("family.variants.find(t=>t.id===exactPick.value)"));
- assert.ok(html.includes("Viewing teammate only. Your selected class and loadout have not changed."));
- assert.ok(html.includes("tab.onclick=()=>showRole(i)"));assert.ok(html.includes("guideDisclosure('Quick selectors')"));
- assert.ok(ultraCSS.includes('.ultra-role-review'));assert.ok(ultraCSS.includes('.ultra-strategy-choice'));
- console.log('Compact Ultra guide: source-fit distinctions, exact variant picker and independent role preview checked.');}
+ assert.ok(!html.includes("Viewing teammate only. Your selected class and loadout have not changed."));
+ assert.ok(!html.includes("tab.onclick=()=>showRole(i)"));assert.ok(!html.includes("guideDisclosure('Quick selectors')"));
+ assert.ok(ultraCSS.includes('.ultra-best-group'));assert.ok(ultraCSS.includes('.ultra-workbook-stars'));
+ console.log('Compact Ultra guide: exact variant picker and selected-class instructions checked.');}
+
+// Re-read Best Group and exact workbook ratings. Source-only teams cannot borrow a different rotation.
+{const groupData=JSON.parse(html.match(/const ultraWorkbookGroups=(.*?);\n/)[1]);const ids=Object.keys(compact.approvedUltraGuides);assert.equal(Object.keys(groupData).length,12);
+ let rated=0,exact=0;for(const id of ids){const g=groupData[id];assert.equal(g.team.length,id==='kathool'?7:4);assert.equal(g.ratings.length,42);assert.equal(new Set(g.ratings.map(x=>x.name+'|'+x.role)).size,42);for(const r of g.ratings){assert.ok(r.name&&r.role&&Number.isInteger(r.rating)&&r.rating>=0&&r.rating<=5);rated++}
+ const team=g.team.slice().sort().join('|');if(compact.ultraStrategyVariants({id}).some(v=>v.names.slice().sort().join('|')===team))exact++}
+ assert.equal(rated,504);assert.equal(exact,9);
+ assert.deepEqual(groupData.kathool.team,['Lord of Order','Legion Revenant','Verus DoomKnight','StoneCrusher','ArchFiend','Glaceran Warlord','Arcana Invoker']);
+ assert.equal(groupData.kathool.ratings.find(x=>x.name==='StoneCrusher').rating,3);assert.equal(groupData.kathool.ratings.find(x=>x.name==='Legion Revenant').rating,5);
+ assert.deepEqual(groupData.speaker.team,['StoneCrusher','Legion Revenant','ArchPaladin','Guardian']);
+ assert.deepEqual(groupData.tyndarius.team,['Lord of Order','StoneCrusher','ArchPaladin','Chrono ShadowHunter']);
+ assert.deepEqual(groupData.drago.team,['StoneCrusher','Legion Revenant','ArchPaladin','Guardian']);
+ const detail=html.slice(html.indexOf('function renderUltraDetail(b)'),html.indexOf("$('ultrasearch').addEventListener"));
+ assert.ok(detail.includes("teamAndGear.hidden=bestOnly"));assert.ok(detail.includes("if(!matches&&!bestOnly)return"));assert.ok(detail.includes("Do not borrow a rotation from another team"));assert.ok(!detail.includes("ultra-guide-jumps"));assert.ok(detail.includes("controls.append(browser.panel,strategyPanel,teamAndGear)"));
+ console.log('Best Group first: 12 exact source lineups, 504 role ratings, 9 matched strategies and 3 source-only references checked.');}
