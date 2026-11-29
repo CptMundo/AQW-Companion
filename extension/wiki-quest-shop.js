@@ -208,7 +208,7 @@ function questCards(panel,content,title){
    if(!scope){body.textContent='Quest section not recognized. Select the original Wiki tab, then try again.';return}
    built=true;body.replaceChildren();const main=document.createElement('div'),aside=document.createElement('div');main.className='aqwc-quest-main';aside.className='aqwc-quest-aside';body.append(main,aside);
    const lists=questLists(scope);
-   const sourceRows=api?.acquisitionLines?.(scope)||[];
+   const sourceRows=api?.acquisitionLines?.(scope,{skipObsolete:true})||[];
    const intro=questIntro(sourceRows);
    if(intro.length){const section=document.createElement('div');section.className='aqwc-quest-block';const h=document.createElement('strong');h.textContent='Quest text';section.append(h);for(const line of intro){const row=document.createElement('div');row.className='aqwc-quest-objective';appendQuestText(row,line.text,(line.links||[]).map(a=>api.sourceLink(a,origin)).filter(Boolean));section.append(row)}main.append(section)}
    const beginnings=(api?.acquisitionLines?.(content)||[]).filter(x=>/^Quests? Begun From\s*:/i.test(x.text));if(beginnings.length===1){const row=document.createElement('div');row.className='aqwc-quest-block';appendQuestText(row,beginnings[0].text,(beginnings[0].links||[]).map(a=>api.sourceLink(a,origin)).filter(Boolean));main.append(row)}
@@ -256,7 +256,7 @@ function questCards(panel,content,title){
   tabButton.addEventListener('click',e=>{if(e.isTrusted)void openQuest().catch(()=>{body.textContent='Quest details could not be loaded. Show original Wiki content to continue.';built=false})});
  }
  const hideStyle=document.createElement('style');hideStyle.textContent='#page-content[hidden]{display:none!important}';(document.head||document.documentElement).append(hideStyle);
- const original=document.createElement('button');original.type='button';original.className='aqwc-original-toggle';content.hidden=false; // Keep the complete source visible until the player explicitly hides it.original.textContent=content.hidden?'▾ Show original Wiki content':'▴ Hide original Wiki content';original.setAttribute('aria-expanded',String(!content.hidden));panel.append(original);original.addEventListener('click',e=>{if(!e.isTrusted)return;content.hidden=!content.hidden;original.textContent=content.hidden?'▾ Show original Wiki content':'▴ Hide original Wiki content';original.setAttribute('aria-expanded',String(!content.hidden))});
+ const original=document.createElement('button');original.type='button';original.className='aqwc-original-toggle';content.hidden=false; /* Keep the complete source visible until the player explicitly hides it. */original.textContent=content.hidden?'▾ Show original Wiki content':'▴ Hide original Wiki content';original.setAttribute('aria-expanded',String(!content.hidden));panel.append(original);original.addEventListener('click',e=>{if(!e.isTrusted)return;content.hidden=!content.hidden;original.textContent=content.hidden?'▾ Show original Wiki content':'▴ Hide original Wiki content';original.setAttribute('aria-expanded',String(!content.hidden))});
  const initial=initialQuestIndex(displayed,location.hash);
  if(initial>=0)void openers[initial]().catch(()=>{content.hidden=false;original.textContent='▴ Hide original Wiki content';original.setAttribute('aria-expanded','true')});
  if(choices.length>100){const n=document.createElement('small');n.textContent='Showing first 100 quests; see Wiki for the rest.';panel.append(n)}
