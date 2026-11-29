@@ -345,7 +345,7 @@ assert.equal(completed,false);assert.equal(status.value,"all");assert.equal(togg
 const removePin114=tree109.find(n=>n.tag==="button"&&String(n.cls||"").includes("planner-pin-action is-pinned"));assert.ok(removePin114);assert.match(removePin114.title,/^Unpin /);removePin114.onclick();assert.equal(unpins,1);
 conflict={name:"Other weekly"};tree109=flatten109(renderCard(task109,true));
 assert.ok(tree109.find(n=>n.tag==="button"&&n.text==="✓").disabled);
-conflict=null;const addPin114=flatten109(renderCard(task109,false)).find(n=>n.tag==="button"&&String(n.cls||"").includes("planner-pin-action is-unpinned"));assert.ok(addPin114);assert.match(addPin114.title,/^Pin /);addPin114.onclick();assert.equal(pins,1);
+conflict=null;const addPin114=flatten109(renderCard(task109,false)).find(n=>n.tag==="button"&&String(n.cls||"").includes("planner-pin-action is-unpinned"));assert.ok(addPin114);assert.match(addPin114.title,/^Add quest: /);assert.equal(addPin114.text,"✓ Add quest");addPin114.onclick();assert.equal(pins,1);
 assert.ok(html.includes("const grid=node('div',undefined,'planner-quest-grid')"));
 assert.ok(plannerCSS.includes("max(235px,calc((100% - 44px)/5))"));
 assert.ok(plannerCSS.includes("#planner.view.active #planner-my-tasks{grid-template-columns:minmax(0,1fr)!important"));
@@ -378,6 +378,22 @@ console.log("Tracker 3.0 tiles: rewards, distinct joins, completion, undo, pin/u
  assert.ok(plannerCSS.includes('.planner-objective-check[aria-pressed="true"]'));
 }
 console.log("Manual objective checks: duplicate cards, undo, persistence, independent periods and completion guards passed.");
+{
+ const routes={multi:{npc:"NPC",targets:[["A","Drop A","/join boss"],["B","Drop B","/join extra"]]},single:{targets:[["A","Drop A","/join boss"]]}};
+ const api=vm.runInNewContext(plannerCardCode+"\n({taskCard,plannerFrontRoutes})",{node:makeNode,taskDone:()=>false,routineConflict:()=>null,taskRoutes:routes,taskCategories:()=>["General"],makeCopyJoin:join=>makeNode("button",join),taskPeriod:()=>"d:2026-11-29",unpinTask:()=>{},pinTask:()=>{},toggleTask:()=>{},$:()=>status});
+ const task={...task109,id:"multi",acceptJoin:"/join npc",join:"/join boss",targets:[]};
+ const card=api.taskCard(task,true),front=card.children.find(n=>n.cls==="planner-front-joins"),detail=card.children.find(n=>n.tag==="details"),actions=card.children.find(n=>n.cls==="planner-quest-actions");
+ const joins=n=>flatten109(n).filter(n=>n.tag==="button"&&typeof n.text==="string"&&n.text.startsWith("/join ")).map(n=>n.text);
+ assert.ok(card.children.indexOf(front)<card.children.indexOf(detail));assert.deepEqual(joins(front),["/join npc","/join boss"]);assert.deepEqual(joins(detail),["/join extra"]);assert.deepEqual(joins(actions),[]);
+ assert.equal(flatten109(detail).filter(n=>n.cls==="planner-objective-check").length,2);
+ const single=api.taskCard({...task,id:"single",join:"/join NPC",acceptJoin:"/join npc"},false);
+ assert.deepEqual(joins(single.children.find(n=>n.cls==="planner-front-joins")),["/join npc","/join boss"]);assert.deepEqual(joins(single.children.find(n=>n.tag==="details")),[]);
+ assert.deepEqual(Array.from(api.plannerFrontRoutes({id:"same",acceptJoin:"/join same",join:"/join SAME"},null).keys()),["/join same"]);
+ assert.equal(api.plannerFrontRoutes({id:"unknown",targets:["A /join one","B /join two"]},null).size,0,"do not invent primary route from multiple maps");
+ assert.equal(api.plannerFrontRoutes({id:"single-unknown",targets:["A /join one"]},null).size,1);
+ assert.ok(plannerCSS.includes(".planner-front-joins"));assert.ok(plannerCSS.includes(".planner-pin-action.is-unpinned::before{display:none}"));
+}
+console.log("Quest front routes: exact deduplication, distinct target maps, objective controls and no invented primary map passed.");
 
 assert.ok(plannerCSS.includes(".planner-quest-actions .planner-complete-action.is-complete"));
 assert.ok(html.includes("actions.append(action)"));
@@ -393,8 +409,8 @@ assert.equal(portrait.plannerArt({...boss110,name:"Unrelated quest",sourceName:"
 const portraitTree=flatten109(portrait.taskCard(boss110,true));
 assert.ok(portraitTree.some(n=>n.tag==="img"&&n.referrerPolicy==="no-referrer"));
 assert.ok(portraitTree.some(n=>n.cls==="planner-reward-preview"&&n.text==="Ezrajal Insignia ×1"));
-assert.ok(portraitTree.some(n=>n.cls==="planner-quest-actions"&&n.children.some(c=>c.text==="/join timeinn")));
-assert.ok(portraitTree.some(n=>n.tag==="details"&&flatten109(n).some(c=>c.text==="/join ultraezrajal")));
+const front110=portraitTree.find(n=>n.cls==="planner-front-joins");assert.deepEqual(flatten109(front110).filter(n=>n.tag==="button").map(n=>n.text),["/join timeinn","/join ultraezrajal"]);
+assert.ok(!portraitTree.some(n=>n.tag==="details"&&flatten109(n).some(c=>c.text==="/join ultraezrajal"||c.text==="/join timeinn")));
 assert.ok(html.includes('id="plannertotalcount"'));
 assert.ok(html.includes('data-planner-frequency="daily"'));
 assert.ok(html.includes('id="planner-my-categories"'));
