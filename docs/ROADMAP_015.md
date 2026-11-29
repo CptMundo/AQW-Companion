@@ -109,3 +109,6 @@ Reviewed planning and Wishlist/Home completion distinguish valid counts from amb
 
 ### B3 — Performance and final QA (bounded)
 Reuse ownership calculations within one Boost Finder redraw; verify identical synthetic calculation results and include reproducible benchmark. Extend browser checks for guest/empty/refresh, five themes and populated backup cancellation. B2 corrected head passed all 14 workflows. Await B3 exact-head CI and explicit owner merge of B1–B3; then separately audit release/version alignment and remaining manual/live gates. No new extension package or release bump.
+
+### Home Wishlist usability follow-up
+Owner feedback: What's Next status metrics and technical language are difficult to understand. Restore a compact Your Wishlist overview sorted by saved checklist progress (not actual farm completion), with visible step count, progress bar, one plain action and exact goal navigation. Keep reviewed stock evidence and underlying recommendations; collapse matching recurring quests by default. No changes to storage, recipe facts, extension or release version. Await browser checks and owner approval.
