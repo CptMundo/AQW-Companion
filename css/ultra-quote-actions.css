@@ -469,3 +469,9 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
  #ultradetail .ultra-personal-consumables .ultra-consumable-icon{grid-row:1/5;width:44px;height:44px}
  #ultradetail .ultra-personal-consumables .ultra-personal-gear-cell>:not(.ultra-consumable-icon){grid-column:2}
 }
+
+#ultradetail .ultra-class-guide>summary{cursor:pointer;font-weight:700;font-size:15px;padding:5px 0}
+#ultradetail .ultra-class-guide[open]>summary{margin-bottom:10px}
+#ultradetail .ultra-critical-section .guide-v2-focus-role{border-left:0}
+#ultradetail .ultra-personal-loadout .guide-v2-disclosure{margin:0}
+#ultradetail .ultra-consumable-icon svg{display:block;width:42px;height:42px;max-width:100%}
