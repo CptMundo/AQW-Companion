@@ -6577,25 +6577,24 @@ function createUltraClassBrowser(boss,allNames,families,select,onPick,getShownTe
  search.type='search';search.placeholder='Search classes';search.setAttribute('aria-label','Search Ultra classes');
  filter.setAttribute('aria-label','Filter Ultra classes');for(const [v,label] of [['all','All classes'],['owned','Owned'],['missing','Not owned']])filter.append(new Option(label,v));
  filter.disabled=!current;filters.append(search,filter);panel.append(filters);
- panel.append(node('p','Ratings are from the workbook. Only classes with a documented team can be selected.','muted tiny'));
+ panel.append(node('p','Class options, roles and ratings come only from Simplified Bosses Guide. Existing team examples are still under review.','muted tiny'));
  const additional=node('div',undefined,'ultra-class-source-list');panel.append(additional);
  const source=ultraWorkbookGroups[boss]?.ratings||[];
  function visible(name){return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(filter.value==='all'||(filter.value==='owned'&&ultraOwned(name))||(filter.value==='missing'&&!ultraOwned(name)))}
  function refresh(){
   additional.replaceChildren();
   const shown=getShownTeam(),documented=name=>allNames.find(n=>sameUltraClass(n,name)),rows=source.filter(x=>!shown.some(n=>sameUltraClass(n,x.name))&&visible(x.name));
-  for(const cls of allNames.filter(visible))if(!shown.some(n=>sameUltraClass(n,cls))&&!source.some(r=>sameUltraClass(r.name,cls)))rows.push({name:cls,role:'Other documented classes',rating:null});
-  const order=['Healer','Support','Endgame DPS','Chrono DPS','Early DPS','Other documented classes'];
+  const order=['Healer','Support','Endgame DPS','Chrono DPS','Early DPS'];
   for(const role of [...new Set(rows.map(x=>x.role))].sort((a,b)=>(order.includes(a)?order.indexOf(a):99)-(order.includes(b)?order.indexOf(b):99))){
    const section=node('section',undefined,'ultra-class-source-group');section.append(node('h4',role));
    const grid=node('div',undefined,'ultra-class-browser-grid');
    for(const x of rows.filter(x=>x.role===role).sort((a,b)=>(b.rating??-1)-(a.rating??-1)||a.name.localeCompare(b.name))){
-    const name=documented(x.name)||x.name,eligible=!!documented(x.name),card=node(eligible?'button':'div',undefined,'ultra-class-browser-choice ultra-class-source-row');
+    const name=documented(x.name)||x.name,eligible=!!documented(x.name),card=node(eligible?'button':'div',undefined,'ultra-class-browser-choice ultra-class-source-row');card.dataset.sourceClass=x.name;card.dataset.sourceRating=String(x.rating);
     card.dataset.class=name;card.dataset.role=role;
     if(eligible){card.type='button';card.setAttribute('aria-pressed',String(sameUltraClass(name,select.value)));card.onclick=()=>{onPick(name);additional.querySelector('button[data-class="'+CSS.escape(name)+'"]')?.focus()}}
     else card.classList.add('ultra-source-only');
     const score=node('small',ultraStarLabel(x.rating),'ultra-workbook-stars');score.title=x.rating===null?'No workbook rating':x.role+': '+x.rating+'/5';score.setAttribute('aria-label',score.title);
-    card.append(ultraPortrait(ultraClassArt(name)),node('strong',name),score,ultraCardOwnership(card,name),node('small',eligible?'Documented team':'Team not verified','muted tiny'));
+    card.append(ultraPortrait(ultraClassArt(name)),node('strong',name),score,ultraCardOwnership(card,name),node('small',eligible?'Team available · review pending':'Team not verified','muted tiny'));
     grid.append(card);
    }
    section.append(grid);additional.append(section);
@@ -6660,7 +6659,7 @@ function renderUltraDetail(b){
  const active=()=>chosen;
  const currentFamily=()=>families.find(f=>f.variants.some(v=>v.id===chosen.id));
  const browser=createUltraClassBrowser(b.id,allNames,families,select,cls=>{select.value=cls;selectedSlot=-1;if(bestOnly&&sourceGroup.team.some(n=>sameUltraClass(n,cls))){updateStrategy();return}const next=(classInExampleTeam(chosen.names,cls)?chosen:null)||currentFamily()?.variants.find(v=>classInExampleTeam(v.names,cls))||lineups.find(v=>classInExampleTeam(v.names,cls));bestOnly=!next&&sourceGroup.team.some(n=>sameUltraClass(n,cls));if(next)chosen=next;updateStrategy()},()=>bestOnly?sourceGroup.team:chosen.slots);controls.append(browser.panel);root.append(teamAndGear);
- const sources=guideDisclosure('Sources & notes');sources.classList.add('ultra-full-sources','ultra-source-footer');root.append(sources);
+ const sources=guideDisclosure('Sources & notes');sources.classList.add('ultra-full-sources','ultra-source-footer');sources.open=false;root.append(sources);
  function updateSources(variant,cls,matches){
   // Preserve the user's disclosure state during selection, but replace stale source content.
   sources.replaceChildren(node('summary','Sources & notes'));
