@@ -6469,6 +6469,7 @@ function appendUltraCriticalCards(root,boss,variant,cls,matches,slotLabels=[],ow
   if(member){
    during.append(node('small',(mine?'Your role · ':'Team role · ')+(slotLabels[index]||'Assigned class'),'ultra-role-review-label'));
    during.append(node('p',variant.roles[member]||'No individual assignment documented. Follow the shared fight instructions.'));
+   if(variant.slots.filter(n=>n===member).length>1)during.append(node('small','Shared class instructions; agree each duplicate slot’s assignment before pulling.','muted tiny'));
    if(!mine)during.append(node('small','Viewing teammate only. Your selected class and loadout have not changed.','muted tiny'));
    if(!mine&&boss==='speaker')during.append(node('small','Select this class in the team above to see its complete personal taunt & Zone chart.','muted tiny'));
   }else during.append(node('p','Incompatible with your class. Select a compatible class for personal instructions.'));
@@ -6572,7 +6573,7 @@ function createUltraClassBrowser(boss,allNames,families,select,onPick,getFamily)
   const list=(source?.classes||[]).filter(x=>!allNames.some(n=>sameUltraClass(n,x.name))&&visible(x.name));
   for(const role of [...new Set(list.map(x=>x.role))]){
    const section=node('div',undefined,'ultra-class-source-group');section.append(node('strong',role));
-   for(const x of list.filter(x=>x.role===role)){const row=node('div',undefined,'ultra-class-source-row');row.append(node('span',x.name),node('small',x.tier+(current?(ultraOwned(x.name)?' · Owned':' · Not owned'):'') ,'muted tiny'));section.append(row)}additional.append(section);
+   for(const x of list.filter(x=>x.role===role)){const row=node('div',undefined,'ultra-class-source-row');row.append(node('span',x.name),node('small',(x.tier==='Source recommended'?'Recommended':x.tier==='Low-rated in source'?'Limited fit':x.tier)+(current?(ultraOwned(x.name)?' · Owned':' · Not owned'):'') ,'muted tiny'));section.append(row)}additional.append(section);
   }
   if(!list.length)additional.append(node('p','No additional suggestions match.','muted tiny'));
   const link=node('a','Source class list ↗','tiny');link.href=simplifiedGuideSource;link.target='_blank';link.rel='noopener noreferrer';additional.append(link);
@@ -6621,7 +6622,7 @@ function renderUltraDetail(b){
  let selectedSlot=-1;
  function ownSlotFor(v,cls){return sameUltraClass(v.slots[selectedSlot],cls)?selectedSlot:v.slots.findIndex(n=>sameUltraClass(n,cls))}
  function friendlyTeamName(v){return v.label.replace(/\bPCM\b/g,'Paladin Chronomancer').replace(/\bLoO\b/g,'Lord of Order').replace(/\bLR\b/g,'Legion Revenant').replace(/\bSC\b/g,'StoneCrusher').replace(/\bLDK\b/g,'Legion DoomKnight').replace(/\bVDK\b/g,'Verus DoomKnight').replace(/\bDPS\b/g,'Damage')}
- const loadout=node('section',undefined,'ultra-focus-card ultra-personal-loadout');root.append(loadout);
+ const loadout=node('section',undefined,'ultra-personal-loadout');const teamAndGear=node('div',undefined,'ultra-team-and-gear');teamAndGear.append(party,loadout);controls.append(teamAndGear);
  const critical=node('section',undefined,'ultra-focus-card ultra-critical-section');root.append(critical);
  const combat=node('button','Combat mode','smallbutton ultra-combat-toggle');combat.type='button';combat.setAttribute('aria-pressed','false');combat.onclick=()=>{const on=root.classList.toggle('ultra-combat-mode');combat.setAttribute('aria-pressed',String(on));combat.textContent=on?'Exit combat mode':'Combat mode'};actions.append(combat);
  const mechanics=node('details',undefined,'ultra-focus-card ultra-mechanics ultra-class-guide');mechanics.open=b.id==='speaker';
@@ -6629,7 +6630,7 @@ function renderUltraDetail(b){
  const roleName=node('strong',undefined,'ultra-role-selected'),sequence=node('div',undefined,'ultra-flow-list');
  mechanics.append(roleName,sequence);root.append(mechanics);
  const jumps=node('nav',undefined,'ultra-guide-jumps');jumps.setAttribute('aria-label','Ultra guide sections');
- for(const [label,target] of [['Overview',summary],['Strategies',strategyPanel],['Classes',controls],['Team',party],['Loadout',loadout],['Fight',critical],['Instructions',mechanics]]){const jump=node('button',label,'smallbutton');jump.type='button';jump.onclick=()=>{if(target===mechanics)mechanics.open=true;target.scrollIntoView({block:'start'})};jumps.append(jump)}root.insertBefore(jumps,summary);
+ for(const [label,target] of [['Overview',summary],['Strategies',strategyPanel],['Classes',controls],['Team',party],['Loadout',loadout],['Fight',critical],['Instructions',mechanics]]){const jump=node('button',label,'smallbutton');jump.type='button';jump.onclick=()=>{if(target===mechanics)mechanics.open=true;const destination=label==='Classes'?controls.querySelector('.ultra-class-browser'):target;if(label==='Classes')destination.open=true;destination.scrollIntoView({block:'start'})};jumps.append(jump)}root.insertBefore(jumps,summary);
  const active=()=>chosen;
  const currentFamily=()=>families.find(f=>f.variants.some(v=>v.id===chosen.id));
  const browser=createUltraClassBrowser(b.id,allNames,families,select,cls=>{select.value=cls;selectedSlot=-1;if(!classInExampleTeam(chosen.names,cls))chosen=currentFamily()?.variants.find(v=>classInExampleTeam(v.names,cls))||lineups.find(v=>classInExampleTeam(v.names,cls))||chosen;updateStrategy()},currentFamily);controls.insertBefore(browser.panel,quick);
@@ -6669,7 +6670,7 @@ function renderUltraDetail(b){
   for(const f of families){const compatible=available.includes(f);const option=new Option(friendlyTeamName(f)+(compatible?'':' — Incompatible with your class'),f.id);option.className=compatible?'':'guide-v2-incompatible-option';option.dataset.variants=f.variants.map(t=>t.id).join(' ');strategySelect.append(option)}
   strategySelect.value=family.id;strategySelect.disabled=families.length===1;strategySelect.hidden=families.length===1;strategyStatic.hidden=families.length!==1;strategyStatic.textContent=friendlyTeamName(family);strategyWarning.hidden=classInExampleTeam(v.names,select.value);
   visibleWarning.hidden=classInExampleTeam(v.names,select.value);
-  strategyCards.replaceChildren();for(const option of families){const compatible=available.includes(option),card=node('button',undefined,'ultra-strategy-choice');card.type='button';card.dataset.family=option.id;card.setAttribute('aria-pressed',String(option.id===family.id));card.append(node('strong',friendlyTeamName(option)),node('small',option.variants.length+' documented team'+(option.variants.length===1?'':'s')),node('small',compatible?'Works with your class':'Choose a different class',compatible?'ultra-owned':'muted tiny'));card.onclick=()=>{const next=option.variants.find(t=>classInExampleTeam(t.names,select.value))||option.variants[0];chosen=next;selectedSlot=-1;updateStrategy();[...strategyCards.children].find(x=>x.dataset.family===option.id)?.focus()};strategyCards.append(card)}
+  strategyCards.replaceChildren();for(const option of families){const compatible=available.includes(option),card=node('button',undefined,'ultra-strategy-choice');card.type='button';card.dataset.family=option.id;card.setAttribute('aria-pressed',String(option.id===family.id));card.append(node('strong',friendlyTeamName(option)),node('small',option.variants.length+' documented team'+(option.variants.length===1?'':'s')),node('small',compatible?'Includes your class':'Choose a different class',compatible?'ultra-owned':'muted tiny'));card.onclick=()=>{const next=option.variants.find(t=>classInExampleTeam(t.names,select.value))||option.variants[0];chosen=next;selectedSlot=-1;updateStrategy();[...strategyCards.children].find(x=>x.dataset.family===option.id)?.focus()};strategyCards.append(card)}
   exactLabel.hidden=family.variants.length<=1;exactPick.replaceChildren();for(const candidate of family.variants)exactPick.append(new Option(candidate.label+' · '+candidate.slots.join(' / '),candidate.id));exactPick.value=v.id;exactPick.onchange=()=>{const next=family.variants.find(t=>t.id===exactPick.value);if(next){chosen=next;selectedSlot=-1;updateStrategy()}};
   party.dataset.variantId=v.id;party.dataset.familyId=family.id;
   chips.replaceChildren();
