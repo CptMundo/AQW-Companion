@@ -583,3 +583,49 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 #ultradetail .ultra-team-and-gear .ultra-personal-consumables{grid-template-columns:repeat(3,minmax(0,1fr))}
 #ultradetail .ultra-team-chip{cursor:pointer}
 @media(max-width:600px){#ultradetail .ultra-team-and-gear .ultra-personal-gear-grid:not(.ultra-personal-consumables){grid-template-columns:repeat(2,minmax(0,1fr))}#ultradetail .ultra-team-and-gear .ultra-personal-consumables{grid-template-columns:minmax(0,1fr)}}
+
+/* Single live Team Composition: retain the compact illustrated source-team look. */
+#ultradetail .ultra-best-group .guide-v2-party{margin:0;min-width:0;display:grid;gap:7px}
+#ultradetail .guide-v2-builder .ultra-best-group .guide-v2-class-buttons{grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr))!important;gap:7px}
+#ultradetail .guide-v2-builder .ultra-best-group .ultra-team-chip{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:auto;gap:4px;padding:7px;justify-items:center!important;text-align:center!important;align-content:start}
+#ultradetail .ultra-best-group .ultra-team-chip>:not(.ultra-team-portrait){grid-column:1;min-width:0;width:100%;text-align:center!important}
+#ultradetail .ultra-best-group .ultra-team-portrait{grid-column:1;grid-row:auto;width:52px;height:64px;justify-self:center}
+#ultradetail .ultra-best-group .guide-v2-party-heading{justify-content:center!important;flex-wrap:wrap}
+#ultradetail .ultra-best-group .guide-v2-play-class{text-align:center;line-height:1.2}
+#ultradetail .ultra-best-group .guide-v2-slot-meta{font-size:10px;justify-content:center;flex-wrap:wrap;gap:3px}
+#ultradetail .ultra-best-group .guide-v2-slot-select{max-width:100%;font-size:11px}
+@media(max-width:600px){#ultradetail .guide-v2-builder .ultra-best-group .guide-v2-class-buttons{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* One roster, one role-organized catalog, one readable combat guide. */
+#ultradetail .ultra-class-source-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#ultradetail .ultra-class-source-group{padding:0 0 10px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#ultradetail .ultra-class-source-group h4{margin:0 0 7px!important;text-align:left;font-size:13px}
+#ultradetail .ultra-class-source-group .ultra-class-browser-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr))}
+#ultradetail .ultra-class-source-row{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:7px;min-width:0;text-align:center;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:8px}
+#ultradetail .ultra-class-source-row.ultra-source-only{cursor:default}
+#ultradetail .ultra-class-source-row.ultra-source-only:hover{border-color:var(--line)}
+#ultradetail .ultra-class-source-row .ultra-portrait{width:52px;height:64px}
+#ultradetail .ultra-team-role{font-size:11px;font-weight:600;color:var(--muted)}
+#ultradetail .ultra-best-group .guide-v2-slot-meta{grid-row:auto}
+#ultradetail .ultra-best-group .guide-v2-play-class{font-size:12px}
+#ultradetail .ultra-best-group .guide-v2-party-heading{gap:3px}
+#ultradetail .ultra-critical-section{gap:0;padding:14px}
+#ultradetail .ultra-critical-section>h3{padding-bottom:10px;border-bottom:1px solid var(--line)}
+#ultradetail .ultra-critical-section :is(.ultra-fight-prep,.ultra-fight-during){padding:12px 0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#ultradetail .ultra-critical-section :is(.ultra-fight-prep,.ultra-fight-during) h4{color:var(--cyan);font-size:13px;margin:0 0 5px!important}
+#ultradetail .ultra-critical-section :is(.ultra-fight-prep,.ultra-fight-during) p{font-size:14px;margin:3px 0!important;line-height:1.55}
+#ultradetail .ultra-critical-section .ultra-instruction-heading{margin:0!important;padding:12px 0 5px;color:var(--cyan);font-size:13px;text-align:left}
+#ultradetail .ultra-critical-section .ultra-cue-grid{grid-template-columns:minmax(0,1fr);gap:0}
+#ultradetail .ultra-critical-section .ultra-critical-card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;gap:5px}
+#ultradetail .ultra-critical-section .ultra-critical-head{gap:8px;flex-wrap:wrap}
+#ultradetail .ultra-critical-section .ultra-critical-head strong{color:var(--cue-color,var(--cyan));font-size:13px}
+#ultradetail .ultra-critical-section .ultra-critical-signal{font-size:14px;line-height:1.45}
+#ultradetail .ultra-critical-section .ultra-critical-card p{font-size:14px;line-height:1.55}
+#ultradetail .ultra-critical-section .ultra-flow-list,#ultradetail .ultra-critical-section .guide-v2-instruction-rows{gap:0;min-width:0}
+#ultradetail .ultra-critical-section .ultra-role-step.guide-v2-step{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0}
+#ultradetail .ultra-critical-section .ultra-role-step-body p{font-size:14px;line-height:1.55}
+#ultradetail .ultra-critical-section .ultra-full-sources{margin-top:10px}
+#ultradetail>.ultra-team-and-gear{margin-top:12px}
+#ultradetail>.ultra-team-and-gear>.ultra-personal-loadout{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;background:var(--panel)}
+#ultradetail.ultra-combat-mode>.ultra-team-and-gear{display:none!important}
+@media(max-width:600px){#ultradetail .ultra-class-source-group .ultra-class-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ultradetail .ultra-critical-section{padding:10px}}

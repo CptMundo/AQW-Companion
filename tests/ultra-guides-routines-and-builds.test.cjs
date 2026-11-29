@@ -1064,7 +1064,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
 
  // Visual presentation must not silently fall back to the old text-only builder.
  assert.ok(html.includes("panel.open=true;"));
- assert.ok(html.includes("ultraPortrait(ultraClassArt(cls))"));
+ assert.ok(html.includes("ultraPortrait(ultraClassArt(name))"));
  assert.ok(html.includes("ultraPortrait(heroArt"));
  assert.ok(html.includes("ultraConsumableIcon(label,value)"));
  assert.ok(html.includes("appendConsolidatedSpeakerChart(sequence,variant,cls)"));
@@ -1094,5 +1094,5 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.deepEqual(groupData.tyndarius.team,['Lord of Order','StoneCrusher','ArchPaladin','Chrono ShadowHunter']);
  assert.deepEqual(groupData.drago.team,['StoneCrusher','Legion Revenant','ArchPaladin','Guardian']);
  const detail=html.slice(html.indexOf('function renderUltraDetail(b)'),html.indexOf("$('ultrasearch').addEventListener"));
- assert.ok(detail.includes("teamAndGear.hidden=bestOnly"));assert.ok(detail.includes("if(!matches&&!bestOnly)return"));assert.ok(detail.includes("Do not borrow a rotation from another team"));assert.ok(!detail.includes("ultra-guide-jumps"));assert.ok(detail.includes("controls.append(browser.panel,strategyPanel,teamAndGear)"));
+ assert.ok(detail.includes("teamAndGear.hidden=bestOnly"));assert.ok(detail.includes("const shownSlots=bestOnly?sourceGroup.team:v.slots"));assert.ok(detail.includes("makeCopyJoin(shownSlots.join(' / '))"));assert.ok(detail.includes("resetBest.onclick=()=>"));assert.ok(!detail.includes("activeTeam=guideDisclosure"));assert.ok(!detail.includes("bestCards"));assert.ok(detail.includes("if(!matches&&!bestOnly)return"));assert.ok(detail.includes("Do not borrow a rotation from another team"));assert.ok(!detail.includes("ultra-guide-jumps"));assert.ok(detail.includes("controls.append(browser.panel,strategyPanel);root.append(teamAndGear)"));assert.ok(detail.includes("root.append(critical)"));assert.ok(detail.includes("node('h4','Fight mechanics','ultra-instruction-heading')"));assert.ok(!detail.includes("guideDisclosure('Shared mechanics & further explanation')"));assert.ok(detail.includes("sourceGroup.ratings.filter(r=>sameUltraClass(r.name,name))"));
  console.log('Best Group first: 12 exact source lineups, 504 role ratings, 9 matched strategies and 3 source-only references checked.');}
