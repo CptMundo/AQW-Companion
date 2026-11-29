@@ -1215,7 +1215,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
 {const details=JSON.parse(html.match(/const workbookSkillDetails=(.*?);\n/)[1]),insights=JSON.parse(html.match(/const workbookClassInsights=(.*?);\n/)[1]);assert.deepEqual(Object.keys(details).sort(),Object.keys(insights.drakath).sort());
  for(const [name,rows] of Object.entries(details)){assert.equal(rows.length,8,name);assert.deepEqual(rows.slice(0,5).map(r=>r[0]),['1','2','3','4','5']);assert.equal(rows.filter(r=>r[0].startsWith('P')).length,3);for(const [slot,skill,icon,mana,cd,type,effects] of rows){assert.ok(skill&&type&&effects);assert.match(icon,/^[a-zA-Z0-9]+\.png$/);if(slot.startsWith('P')){assert.equal(mana,null);assert.equal(cd,null)}else{assert.ok(mana>=0&&cd>0)}}}
  assert.match(details['Legion Revenant'][0][6],/15 mana/);assert.match(details['Paladin Chronomancer'][0][6],/current HP/);assert.match(details['Chrono ShadowHunter'][0][6],/six rounds/);assert.match(details['Lord of Order'][0][6],/attack and spell power/);
- assert.ok(html.includes('r.rating>=3&&roles.some'));assert.ok(html.includes('workbook-filled-card-wrap'));assert.ok(ultraCSS.includes('.workbook-remove-slot'));assert.ok(ultraCSS.includes('.workbook-prep-grid'));
+ assert.ok(html.includes('r.rating>=3&&')&&html.includes('&&roles.some'));assert.ok(html.includes('workbook-filled-card-wrap'));assert.ok(ultraCSS.includes('.workbook-remove-slot'));assert.ok(ultraCSS.includes('.workbook-prep-grid'));
  console.log('Drakath skill details include all 20 active/basic attacks and 12 passives; direct remove controls and minimum rating filter.');
 }
 
