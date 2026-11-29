@@ -75,7 +75,7 @@ console.log('Startup distinguishes saved inventory, first visit and recovery err
 
 // Portable progress is a reviewed local module, not a remote or experimental script.
 new vm.Script(fs.readFileSync(path.join(__dirname,'../js/portable-progress.js'),'utf8'));
-assert.equal(scripts.filter(x=>x[1].includes('src="js/portable-progress.js?v=1"')).length,1);
+assert.equal(scripts.filter(x=>x[1].includes('src="js/portable-progress.js?v=2"')).length,1);
 
  // Only the exact reviewed local icon asset bundle is allowed.
 const skillArtScript=fs.readFileSync(path.join(__dirname,'../assets/drakath-skill-icons.js'),'utf8');
