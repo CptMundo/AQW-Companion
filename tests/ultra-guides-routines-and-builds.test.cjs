@@ -1018,3 +1018,20 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(!home.includes('home-next-metric'));assert.ok(!home.includes('Materials / gates'));
  assert.ok(home.includes('projectStock(read,p)>0'));assert.ok(home.includes('b.stats.trackedPct-a.stats.trackedPct'));
  console.log('Home Wishlist: compact checklist, plain next actions and optional quest recommendations passed.');}
+
+ // Audit 1: critical shared mechanics and roster preservation.
+ {const g=compact.approvedUltraGuides,shared=id=>g[id].shared.map(x=>x[1]).join(' ');
+ assert.match(shared('ezrajal'),/2 seconds.*6 seconds/);
+ assert.match(shared('warden'),/75,000 HP per threshold/);assert.match(shared('warden'),/Focus can redirect the 1-HP hit/);
+ assert.match(shared('engineer'),/2 seconds.*6 seconds/);
+ assert.match(shared('tyndarius'),/LoO does not taunt/);
+ assert.match(shared('drago'),/three minutes/);
+ assert.match(shared('darkon'),/90% max HP/);assert.match(shared('darkon'),/Decay cannot prevent the refill/);
+ assert.match(shared('speaker'),/Magia Burn, Stasis or Sanctity/);
+ assert.match(shared('kathool'),/All seven players/);assert.match(shared('kathool'),/taunting cannot intercept/);
+ assert.match(shared('dage'),/10-second charge.*14-second healing effect/);
+ assert.match(shared('nulgath'),/ignores taunt.*no text warning.*7 seconds/);
+ assert.match(shared('gramiel'),/right crystal.*left/);assert.match(shared('gramiel'),/Shaman → LoO → SC → LR/);
+ assert.ok(html.includes('Encounter mechanics cross-check'));
+ assert.ok(html.includes('Official balance notes'));
+ console.log('Ultra audit 1: reflection, Focus, phase thresholds, exact cue distinctions and provenance passed.');}
