@@ -378,20 +378,21 @@ async function main(){
   await page.locator('#plannersearch').fill('');
   // What's Next uses the same Home card and reviewed stage evidence.
   await go('home','overview');
-  const next=page.locator('#homeprojectslist');assert.ok(await page.getByRole('heading',{name:"🎯 What's Next?",exact:true}).isVisible());
+  const next=page.locator('#homeprojectslist');assert.ok(await page.getByRole('heading',{name:"🎯 Your Wishlist",exact:true}).isVisible());
   assert.ok(await next.locator('.home-next-project').count()>0);
-  const routine=next.locator('.home-next-routines');assert.ok(await routine.isVisible());
+  const routine=next.locator('.home-next-routines');assert.ok(await routine.isVisible());assert.equal(await routine.evaluate(e=>e.open),false);await routine.locator(':scope > summary').click();
   assert.ok(await routine.locator('.home-next-routine').count()<=3);
   assert.ok(await routine.getByRole('link',{name:'Quest source ↗'}).first().isVisible());
-  assert.equal(await next.locator('.home-next-metric').count(),4);
-  assert.ok(await next.locator('.home-next-status').first().isVisible());
+  assert.equal(await next.locator('.home-next-metric,.home-next-status').count(),0);
+  assert.ok(await next.locator('.home-wishlist-progress progress').first().isVisible());
+  assert.ok(await next.locator('.home-next-action-detail').first().isVisible());
   const nextQuestId=await routine.locator('.home-next-routine').first().getAttribute('data-quest-id');
   await routine.locator('.home-next-routine').first().getByRole('button',{name:'View quest ↗'}).click();
   assert.ok(await page.locator('#planner-discover').isVisible());
   assert.equal(await page.locator('#planner-suggestions .planner-quest-card:focus').getAttribute('data-quest-id'),nextQuestId);
   await page.locator('#plannersearch').fill('');
   await go('home','overview');
-  assert.ok(await next.getByText('Based on the selected full inventory & bank snapshot.',{exact:false}).isVisible());
+  assert.ok(await next.getByText('Your saved goals, sorted by checklist progress.',{exact:false}).isVisible());
   await page.setViewportSize({width:390,height:844});assert.ok(await next.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.setViewportSize({width:1360,height:1100});
   await next.locator('.home-next-project').first().getByRole('button',{name:'View goal ↗'}).click();assert.ok(await page.locator('#unlocks').isVisible());assert.equal(await page.locator('#unlocksearch').inputValue(),'');assert.ok(await page.locator('.unlockcard:focus').count());assert.ok(await page.locator('.unlockcard').count()>1);
   // Actual download -> fresh isolated profile -> restore, with synthetic progress only.
