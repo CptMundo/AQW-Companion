@@ -813,3 +813,18 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 .workbook-fight-view .workbook-prep-card ul{padding-left:17px;margin:0;display:grid;gap:5px;font-size:12px;line-height:1.5}
 .workbook-fight-view .workbook-prep-card p{margin:0!important;font-size:13px!important;line-height:1.5}
 @media(max-width:600px){#ultradetail.workbook-fight-view .ultra-critical-section .workbook-prep-grid,.workbook-fight-view .ultra-critical-section .workbook-prep-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* A lone restriction belongs in preparation, not a full-width overview card. */
+.workbook-fight-view .workbook-combat-restriction{display:none}
+.workbook-fight-view.ultra-combat-mode .workbook-combat-restriction{display:block;margin:4px 0;padding:5px 9px;border-left:3px solid #d6a950;font-size:12px;color:var(--txt)}
+.workbook-fight-view .workbook-team-needs{gap:5px;padding:7px 9px;margin-top:8px;border-radius:7px}
+.workbook-fight-view .workbook-team-needs-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.workbook-fight-view .workbook-team-needs-heading h3{font-size:13px!important}
+.workbook-fight-view .workbook-team-needs-heading a{font-size:10px}
+.workbook-fight-view .workbook-team-needs-grid{display:flex;flex-wrap:wrap;gap:5px 12px}
+.workbook-fight-view .workbook-team-need{flex:1 1 180px;display:block;padding:2px 0;background:none;border:0;border-radius:0;line-height:1.4}
+.workbook-fight-view .workbook-team-need strong{display:inline;font-size:11px;margin-right:5px;color:var(--cyan)}
+.workbook-fight-view .workbook-team-need strong::after{content:":"}
+.workbook-fight-view .workbook-team-need small{display:inline;font-size:11px;color:var(--muted)}
+.workbook-fight-view .workbook-skill-section-title{padding:8px 0 4px;font-size:13px;color:var(--cyan);border-bottom:1px solid var(--line)}
+.workbook-fight-view .workbook-skill-fallback[hidden]{display:none!important}
