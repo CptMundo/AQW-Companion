@@ -6693,7 +6693,7 @@ function renderUltraDetail(b){
   visibleWarning.hidden=bestOnly||classInExampleTeam(v.names,select.value);
 
   exactLabel.hidden=bestOnly||family.variants.length<=1;exactPick.replaceChildren();for(const candidate of family.variants)exactPick.append(new Option(candidate.label+' · '+candidate.slots.join(' / '),candidate.id));exactPick.value=v.id;exactPick.onchange=()=>{const next=family.variants.find(t=>t.id===exactPick.value);if(next){bestOnly=false;chosen=next;selectedSlot=-1;updateStrategy()}};
-  const sameBest=bestOnly||ultraSameTeam(v.names,sourceGroup.team);
+  const sameBest=bestOnly||v.id===bestVariant?.id;
   teamTitle.textContent=sameBest?'Team composition · Best Group':'Team composition · Selected strategy';
   bestStatus.textContent=bestOnly?'Workbook Best Group · complete rotation pending.':sameBest?'Workbook Best Group · select your class.':'Selected strategy · '+v.label+' · select your class.';
   bestLink.textContent=sameBest?'Workbook ↗':'Strategy source ↗';bestLink.href=sameBest?simplifiedGuideSource+'#gid='+sourceGroup.gid:v.refs[0][1];resetBest.hidden=sameBest;
