@@ -148,6 +148,12 @@ async function main(){
   assert.equal(await allUltraCards.count(),12);
   for(let i=0;i<12;i++){await allUltraCards.nth(i).click();const key=await detail.locator('.guide-v2-party').getAttribute('data-boss');await checkGroup(detail,ultra[key],key+' desktop')}
   await allUltraCards.filter({hasText:'Champion Drakath'}).click();assert.match(await detail.innerText(),/every 2m HP lost/i);assert.ok(!(await detail.innerText()).includes('2M HP · Meteor'));
+  {const pick=detail.locator('[aria-label="Strategy & Team"]'),team=detail.locator('.ultra-best-group-grid'),insight=detail.locator('.workbook-class-insights');await pick.selectOption('best');
+   for(let i=0;i<ultra.drakath.team.length;i++){await team.locator('button[data-slot="'+i+'"]').click();assert.equal(await insight.getAttribute('data-class'),ultra.drakath.team[i].cls);assert.equal(await insight.locator('.workbook-insight-group').count(),3);assert.equal(await insight.locator('details').evaluate(e=>e.open),false);await insight.locator('summary').click();assert.equal(await insight.locator('a').count(),2);}
+   await page.setViewportSize({width:390,height:844});assert.equal(await insight.evaluate(e=>e.scrollWidth<=e.clientWidth+3),true);await page.setViewportSize({width:1360,height:1100});
+   await pick.selectOption('recommended');await team.locator('button.workbook-role-placeholder').first().click();const chooser=detail.locator('.workbook-slot-picker');await chooser.locator('button[data-source-class="ArchPaladin"]').first().click();assert.match(await insight.innerText(),/not reviewed yet/);assert.equal(await insight.locator('.workbook-insight-group').count(),0);
+   await team.locator('button.workbook-filled-slot').first().click();await chooser.getByRole('button',{name:'Remove class from slot'}).click();await pick.selectOption('best');}
+
   await allUltraCards.filter({hasText:'God of the Depths'}).click();assert.match(await detail.innerText(),/You cannot resist/);
   const gearBounds=()=>detail.locator('.ultra-gear-columns').evaluate(e=>{const a=e.querySelector('.ultra-enchant-column').getBoundingClientRect(),b=e.querySelector('.ultra-consumable-column').getBoundingClientRect();return {a:a.left,b:b.left,r:a.right,t:a.top,u:b.top,d:a.bottom}});
   let geometry=await gearBounds();assert.ok(Math.abs(geometry.t-geometry.u)<3&&geometry.b>=geometry.r-1);
