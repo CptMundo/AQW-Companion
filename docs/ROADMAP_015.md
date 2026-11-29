@@ -106,3 +106,6 @@ See docs/RELEASE_ASSURANCE_015.md for verified scope and next steps. Baseline ma
 
 ### B2 — Stock evidence hardening
 Reviewed planning and Wishlist/Home completion distinguish valid counts from ambiguous identities and categories. Added regression cases for same-name Misc/Pet, duplicate IDs, malformed quantities and selected-snapshot isolation. This is a bounded reliability PR, not the full performance or browser QA pass. See RELEASE_ASSURANCE_015.md for remaining gates.
+
+### B3 — Performance and final QA (bounded)
+Reuse ownership calculations within one Boost Finder redraw; verify identical synthetic calculation results and include reproducible benchmark. Extend browser checks for guest/empty/refresh, five themes and populated backup cancellation. B2 corrected head passed all 14 workflows. Await B3 exact-head CI and explicit owner merge of B1–B3; then separately audit release/version alignment and remaining manual/live gates. No new extension package or release bump.
