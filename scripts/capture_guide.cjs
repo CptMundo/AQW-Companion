@@ -102,7 +102,7 @@ async function main(){
    }
   };
   await go('ultras','ultras');
-  const detail=page.locator('#ultradetail'),builder=detail.locator('.guide-v2-builder'),strategyPick=detail.getByRole('combobox',{name:'Strategy & Team',exact:true}),party=detail.locator('.guide-v2-party'),best=detail.locator('.ultra-best-group'),browse=detail.locator('.ultra-class-browser');
+  const detail=page.locator('#ultradetail'),builder=detail.locator('.guide-v2-builder'),strategyPick=detail.locator('[aria-label="Strategy & Team"]'),party=detail.locator('.guide-v2-party'),best=detail.locator('.ultra-best-group'),browse=detail.locator('.ultra-class-browser');
   const selected=()=>builder.getAttribute('data-selected-class');
   const displayedTeam=()=>party.locator('.ultra-team-chip').evaluateAll(es=>es.map(e=>e.dataset.cls));
   const sourceHtml=fs.readFileSync(path.join(root,'index.html'),'utf8'),sourceStart=sourceHtml.indexOf('const approvedUltraGuides='),sourceEnd=sourceHtml.indexOf('const approvedOtherBossGuides=',sourceStart),extraStart=sourceHtml.indexOf('const ultraExtraLineups='),extraEnd=sourceHtml.indexOf('function sourceOtherGuide(',extraStart);
