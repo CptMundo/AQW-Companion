@@ -6463,6 +6463,13 @@ function appendUltraCriticalCards(root,boss,variant,cls,matches,slotLabels=[],ow
  for(const step of variant.prep?.length?variant.prep:['Agree your role and check your equipment before pulling.']){const p=node('p');ultraExplainText(p,step,boss);prep.append(p)}
  const during=node('div',undefined,'ultra-fight-during guide-v2-focus-role');during.append(node('h4','Your responsibility · '+cls));
  const personal=node('p');ultraExplainText(personal,variant.roles[cls]||'No individual assignment documented. Follow the shared mechanics below and agree your role before pulling.',boss);during.append(personal);
+ if(boss==='engineer'&&variant.id==='workbook'){
+  const extra=cls==='Lord of Order'?'Buff before pulling; the workbook calls for skill 5 on Attack Drone while the damage players clear Defense Drone. Do not use this as permission to attack through reflection.':['Legion Revenant','Chrono ShadowHunter'].includes(cls)?'Focus Defense Drone first, stop damage during its Counter Attack, then switch to Attack Drone and finally Engineer. The boss is protected while the drones live.':'Buff before pulling and coordinate support with the group. The workbook does not specify a separate StoneCrusher skill sequence; follow the drone order and reflection cue.';
+  const p=node('p');ultraExplainText(p,extra,boss);during.append(p);
+ }
+ if(boss==='ezrajal'){
+  const p=node('p');ultraExplainText(p,'The Counter Attack rule applies to every class: stop damage on Counter Cast, then resume only after the reflection aura ends. Coordinate recovery for the heavy burst; no exact personal skill rotation is established for this team.',boss);during.append(p);
+ }
  if(boss==='kathool'){
   const extra=cls==='Verus DoomKnight'?'Focus and debuff the eyes; leave newly spawned tendrils to the assigned supports.':cls==='Arcana Invoker'?'Focus the eyes if assigned DPS; agree who clears tendrils before starting.':['Lord of Order','Legion Revenant','StoneCrusher'].includes(cls)?'Maintain support and clear newly spawned tendrils if assigned. The DPS and debuffing supports focus the eyes.':'Agree whether you are an eye debuffer or tendril support; the source does not specify an individual target for this class.';
   const p=node('p');ultraExplainText(p,extra+' Every player must use their own Vigil; do not rely on a teammate or taunt.',boss);during.append(p);
@@ -6660,7 +6667,9 @@ function renderUltraDetail(b){
    focusCard('AVOID',evidence.avoid,'ultra-focus-danger')
   );
   if(!matches&&!bestOnly)return;
-  if(bestOnly){critical.replaceChildren(node('h3','Your fight instructions · '+cls),node('p','The workbook Best Group has no complete matching rotation in Companion. Do not borrow a rotation from another team. Choose a documented alternative above for exact assignments.','guide-v2-focus-role'));const known=guideDisclosure('Workbook notes · confirm roles with your team');for(const tip of profile.tips||[]){const p=node('p');ultraExplainText(p,tip,b.id);known.append(p)}critical.append(known);return}
+  if(bestOnly){critical.replaceChildren(node('h3','Your fight instructions · '+cls),node('p','The workbook Best Group has no complete matching rotation in Companion. Do not borrow a rotation from another team. Choose a documented alternative above for exact assignments.','guide-v2-focus-role'));const known=guideDisclosure('Workbook notes · confirm roles with your team');known.open=true;
+ const partial=b.id==='drago'?(cls==='Legion Revenant'?'Workbook explicitly assigns LR to Bowmaster.':cls==='ArchPaladin'?'Workbook assigns AP to Executioner, but its loop partner LoO is not in the Best Group. Agree the missing assignment.':cls==='Guardian'?'Workbook DPS order is Bowmaster, Executioner, then Drago. No exact Guardian taunt assignment is given.':'The Best Group lists StoneCrusher, but the workbook does not give an exact SC rotation. Agree the support role.'):b.id==='tyndarius'?'Kill the orbs quickly. The workbook describes an LR orb-taunt option, but LR is absent from this Best Group; agree assignments before pulling.':'Truth and Listen must be assigned so the eligible Zone player can clear debuffs. The LoO-based timing chart does not apply unchanged to this SC lineup.';
+ const p=node('p');ultraExplainText(p,partial,b.id);known.append(p);for(const tip of profile.tips||[]){const p=node('p');ultraExplainText(p,tip,b.id);known.append(p)}critical.append(known);return}
   const rows=node('div',undefined,'guide-v2-instruction-rows');
   for(const [label,tip] of evidence.shared)appendStrategyStep(rows,label,tip,b.id);
   const shared=guideDisclosure('Shared mechanics & further explanation');shared.append(rows);sequence.append(shared);
