@@ -414,7 +414,24 @@ function badgeSyncDelta(previous,next){
  const newIds=[...new Set(next.ids.filter(id=>!old.has(id)))];
  return {newIds,latestIds:newIds.length?newIds:latestAt?validLatest:[],latestAt:newIds.length?next.capturedAt:latestAt};
 }
-const api={KEY,serverDay,availability,clean,update,opportunities,filterBadges,matchCapture,badgeSyncDelta,storyEvidence,storyHints,storyRules:STORY_BADGES,storyHintRules:STORY_HINTS,storyInventoryEvidence,storyItemRules:STORY_ITEM_RULES,storyBookRules:STORY_BOOK_RULES,storyBookSelection};
+// Legacy captures contain a cumulative positive ID set, but only the latest discovery date.
+// Preserve exact observation timestamps where known; otherwise retain an honest upper bound.
+function badgeDetectionDates(previous,next){
+ const validTime=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+ const result=new Map();
+ if(previous&&typeof previous.character==='string'&&previous.character.toLowerCase()===next.character.toLowerCase()&&validTime(previous.capturedAt)){
+  const bound=previous.capturedAt,latest=previous.discovery?.latestAt,latestIds=new Set(Array.isArray(previous.discovery?.latestIds)?previous.discovery.latestIds:[]);
+  for(const id of previous.ids||[]){const saved=Object.hasOwn(previous.detectionDates||{},id)?previous.detectionDates[id]:null;
+   if(saved&&validTime(saved.at)&&Date.parse(saved.at)<=Date.parse(bound)&&typeof saved.exact==='boolean')result.set(id,{at:saved.at,exact:saved.exact});
+   else if(latestIds.has(id)&&validTime(latest)&&Date.parse(latest)<=Date.parse(bound))result.set(id,{at:latest,exact:true});
+   else result.set(id,{at:bound,exact:false});
+  }
+ }
+ if(validTime(next.capturedAt))for(const id of next.ids||[])if(!result.has(id))result.set(id,{at:next.capturedAt,exact:true});
+ return Object.fromEntries(result);
+}
+function badgeDetectionLabel(record){if(!record||!Number.isFinite(Date.parse(record.at)))return '';return (record.exact?'First seen ':'Detected by ')+new Date(record.at).toLocaleDateString();}
+const api={KEY,serverDay,availability,clean,update,opportunities,filterBadges,matchCapture,badgeSyncDelta,badgeDetectionDates,badgeDetectionLabel,storyEvidence,storyHints,storyRules:STORY_BADGES,storyHintRules:STORY_HINTS,storyInventoryEvidence,storyItemRules:STORY_ITEM_RULES,storyBookRules:STORY_BOOK_RULES,storyBookSelection};
 if(typeof module==='object'&&module.exports){module.exports=api;return}
 root.AQWCBadgeHunter=api;
 const d=root.document, catalog=root.AQWCBadgeCatalog||[];
@@ -456,6 +473,7 @@ function render(){
  $('badge-hunter-progress').value=catalog.filter(b=>state[b.id]==='owned').length;$('badge-hunter-progress').max=Math.max(1,catalog.length);
  $('badge-hunter-message').textContent=storageOK?(capture?'Character Page: '+capture.character+' · '+capture.ids.length+' matched · Last import '+new Date(capture.capturedAt).toLocaleString()+' · '+capture.ambiguous+' ambiguous, '+capture.unknown+' unrecognized image references in latest scan. Not seen ≠ not owned.':'Manual tracking. Import a Character Page capture from the extension.'):'Local storage unavailable; changes may not be saved.';
  const availabilityFilter=$('badge-hunter-availability').value,tagFilter=$('badge-hunter-tag-filter').value;
+ const dates=capture?badgeDetectionDates(capture,capture):{};
  const result=filterBadges(catalog,state,$('badge-hunter-search').value,$('badge-hunter-category').value,$('badge-hunter-status').value,day).filter(b=>(availabilityFilter==='all'||b.kind===availabilityFilter||(availabilityFilter==='active'&&availability(b,day)==='Within announced dates'))&&(tagFilter==='all'||(b.tags||[]).includes(tagFilter)));
  $('badge-hunter-results').textContent='Showing '+Math.min(limit,result.length)+' of '+result.length+' matching badges · '+catalog.length+' total';
  $('badge-hunter-more').hidden=result.length<=limit;
@@ -477,7 +495,7 @@ function render(){
   if(b.join)detail.append(button(b.join+' ⧉',async e=>{const btn=e.currentTarget;try{await root.navigator.clipboard.writeText(b.join);btn.textContent='Copied ✓'}catch{btn.textContent=b.join+' (copy manually)'}}));
   const links=el('div',null,'badge-hunter-links');links.append(link(b.source,'Badge source ↗'));if(b.guideSource)links.append(link(b.guideSource,'Acquisition guide ↗'));if(b.categorySource)links.append(link(b.categorySource,'Category ↗'));if(b.announcement)links.append(link(b.announcement,'Official event ↗'));detail.append(links);card.append(detail);
   const control=el('select');control.setAttribute('aria-label','Progress for '+b.name);for(const [value,label] of [['unmarked','Not marked'],['tracked','Hunting'],['owned','Owned']]){const o=el('option',label);o.value=value;control.append(o)}
-  control.value=manual[b.id]||'unmarked';control.setAttribute('aria-label','Manual progress for '+b.name);control.addEventListener('change',()=>save(b.id,control.value));if(capture?.ids.includes(b.id)){card.append(el('p','✓ Seen on Character Page · '+capture.character,'muted tiny'));control.value='owned';control.disabled=true}else if(capture)card.append(el('p','Not observed in imported captures (not proof of absence).','muted tiny'));card.append(control);list.append(card);
+  control.value=manual[b.id]||'unmarked';control.setAttribute('aria-label','Manual progress for '+b.name);control.addEventListener('change',()=>save(b.id,control.value));if(capture?.ids.includes(b.id)){card.append(el('p','✓ Seen on Character Page · '+capture.character,'muted tiny'));const record=dates[b.id],label=badgeDetectionLabel(record);if(label){const observed=el('time',label,'muted tiny badge-detection-date');observed.dateTime=record.at;observed.title=record.exact?'First detection by Companion, not the in-game unlock date.':'Known to have been detected by this date; original first detection was not recorded.';card.append(observed)}control.value='owned';control.disabled=true}else if(capture)card.append(el('p','Not observed in imported captures (not proof of absence).','muted tiny'));card.append(control);list.append(card);
  }
  if(!result.length)list.append(el('p','No badges match these filters.','muted'));
  renderAlert();
@@ -499,6 +517,7 @@ function applyCapture(snapshot,ask=false){
  const count=next.ids.length;
  if(ask&&!confirm('Import '+count+' matched badges for '+next.character+'? '+next.ambiguous+' ambiguous and '+next.unknown+' unrecognized image references will not be marked owned. Your manual states are preserved.'))return {ok:false,saved:false,error:'Import cancelled'};
  next.discovery=badgeSyncDelta(capture,next);
+ next.detectionDates=badgeDetectionDates(capture,next);
  if(capture?.character.toLowerCase()===next.character.toLowerCase()){next.ids=[...new Set([...capture.ids,...next.ids])];next.storyGroups=[...new Set([...(Array.isArray(capture.storyGroups)?capture.storyGroups:[]),...next.storyGroups])].filter(x=>x==='champion-of-chaos');}
  root.localStorage.setItem(CAPTURE_KEY,JSON.stringify(next));
  try{render();root.dispatchEvent(new Event('aqwc-story-badges-changed'))}catch(err){return {ok:false,saved:true,error:'Badge data saved, but redraw failed: '+String(err?.message||err)}}
