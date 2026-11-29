@@ -6449,18 +6449,17 @@ function appendUltraPersonalGear(root,boss,variant,cls,matches){
    const stock=reviewedStockIndex()(value,'Misc');card.append(node('small',stock===null?'Stock unknown':fmt(stock)+' in imported bag / bank','muted tiny'));
   }pot.append(card);
  }root.append(pot);
- if(variant.prep?.length)root.append(node('p',variant.prep.join(' '),'ultra-personal-prep'));
- if(gear?.note)root.append(node('p',gear.note,'muted tiny'));
- if(gear){const link=node('a',gear.source+' ↗','tiny');link.href=gear.url;link.target='_blank';link.rel='noopener noreferrer';root.append(link)}
+ const notes=guideDisclosure('Loadout source & notes');if(gear?.note)notes.append(node('p',gear.note,'muted tiny'));
+ if(gear){const link=node('a',gear.source+' ↗','tiny');link.href=gear.url;link.target='_blank';link.rel='noopener noreferrer';notes.append(link)}
  const forge=node('button','Open Forge Tracker ↗','smallbutton');forge.type='button';forge.onclick=()=>selectTab('forge');root.append(forge);
- root.append(node('p','Forge status is your manual tracker; stock is from your selected snapshot (including bank), not equipped gear. Missing slots and items are not silently substituted.','muted tiny'));
+ notes.append(node('p','Forge status is your manual tracker; stock is from your selected snapshot (including bank), not equipped gear. Missing slots and items are not silently substituted.','muted tiny'));root.append(notes);
 }
 function appendUltraCriticalCards(root,boss,variant,cls,matches){
  root.replaceChildren(node('h3','Your fight instructions'));
  const reminder=node('div',undefined,'ultra-combat-reminder');reminder.append(node('strong',cls+' · '+variant.label),node('p',matches?(variant.roles[cls]||'Follow the shared instructions and the agreed team assignment.'):'Your class is not in this strategy. These are shared team instructions.'));
  root.append(reminder);
  const prep=node('div',undefined,'ultra-fight-prep');prep.append(node('h4','Before the fight'));for(const step of variant.prep?.length?variant.prep:['Agree your role and check your equipment before pulling.'])prep.append(node('p','• '+step));
- const during=node('div',undefined,'ultra-fight-during');during.append(node('h4','During the fight'),node('p',matches?(variant.roles[cls]||'Follow the agreed team assignment.'):'Select a compatible class for personal instructions.'));root.append(prep,during,node('h4','Critical reactions & timings','ultra-reactions-title'));
+ const during=node('div',undefined,'ultra-fight-during guide-v2-focus-role');during.append(node('h4','During the fight · '+cls),node('p',matches?(variant.roles[cls]||'Follow the agreed team assignment.'):'Incompatible with your class. Select a compatible class for personal instructions.'));root.append(prep,during,node('h4','Critical reactions & timings','ultra-reactions-title'));
  for(const [action,signal,who,timing,instruction,fail] of ultraCueRows(boss,variant)){
   const card=node('article',undefined,'ultra-critical-card');card.dataset.action=action;
   const top=node('div',undefined,'ultra-critical-head');top.append(node('strong',(/TAUNT|DECAY|SYNC/.test(action)?'◷ ':action==='STOP ATTACKING'||action==='DO NOT HEAL'||action==='CHECK PROTECTION'?'⚠ ':'')+action),node('span',timing,'ultra-critical-timing'));card.append(top,node('strong',signal,'ultra-critical-signal'),node('small',who,'muted tiny'),node('p',instruction),node('small','If missed: '+fail,'muted tiny'));root.append(card);
@@ -6473,7 +6472,14 @@ const ultraPortraits=Object.freeze({
  'ArchFiend':['4jCPcxA','archfiend-0-ac','Flitterifie, Shal and Sivedy'],
  'Shaman':['y1d1qWp','shaman','Diamon skull, L0re, Sam041 and SirBlackAxe'],
  'LightCaster':['zdCmRlN','lightcaster-class','Apus, Qloudy and Tris'],
- 'Chrono ShadowHunter':['6WNSwai','chrono-shadowslayer-armor','Apus (equivalent calendar armor)']
+ 'Chrono ShadowHunter':['6WNSwai','chrono-shadowslayer-armor','Apus (equivalent calendar armor)'],
+ 'Paladin Chronomancer':['cDPj0yY','paladin-chronomancer-armor','Apus (calendar armor)'],
+ 'Frostval Barbarian':['GkVr9PW','frostval-barbarian-ac','Ness860 and Tris'],
+ 'Great Thief':['0e4vRCb','great-thief','Apus'],
+ 'Chrono Commandant':['jAjACxO','chrono-commandant','Apus and ingomarelementary'],
+ 'Dragonslayer General':['edTGix4','dragonslayer-general-class-merge','Apus'],
+ 'Continuum Chronomancer':['hyZeN5c','continuum-chronomancer-class','Apus'],
+ 'Legion DoomKnight':['PVSEyfY','legion-doomknight-class-merge-1','Apus and kittyDEMON']
 });
 function ultraClassArt(name){
  const direct=ultraPortraits[name];
@@ -6492,11 +6498,23 @@ function ultraPortrait(art,fallbackType='Class',style=''){
  }return frame;
 }
 function ultraConsumableIcon(kind,value){
- const span=node('span',undefined,'ultra-consumable-icon');
- span.setAttribute('aria-hidden','true');
- // Local pictograms denote the slot, not exact item art.
- span.textContent=kind==='Tonic'?'⚗️':kind==='Elixir'?'🧪':/scroll|vigil/i.test(value||'')?'📜':'🧴';
- return span;
+ const span=node('span',undefined,'ultra-consumable-icon');span.setAttribute('aria-hidden','true');
+ // Original local pictograms denote the slot rather than claiming to be exact item art.
+ const scroll=/scroll|vigil/i.test(value||'');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('width','42');svg.setAttribute('height','42');
+ const shape=(tag,attrs)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);svg.append(el)};
+ if(scroll){
+  shape('path',{d:'M13 7H34Q41 7 37 14L33 16V35Q33 41 26 41H10Q4 41 7 34L12 31V14Q12 9 13 7Z',fill:'#e2c387',stroke:'#8b6335','stroke-width':'2'});
+  shape('path',{d:'M17 17H29M17 22H29M17 27H26',stroke:'#876238','stroke-width':'2','stroke-linecap':'round'});
+  shape('path',{d:'M10 34H27Q33 34 30 40M16 8Q20 13 13 15',fill:'none',stroke:'#997047','stroke-width':'2'});
+ }else{
+  const liquid=kind==='Tonic'?'#61c89c':kind==='Elixir'?'#a58be2':'#dc7b87';
+  shape('path',{d:kind==='Tonic'?'M18 7H30V17L40 35Q43 42 35 42H13Q5 42 8 35L18 17Z':'M18 7H30V17C43 22 44 40 34 42H14C4 40 5 22 18 17Z',fill:'#253b4e',stroke:'#a9c9da','stroke-width':'2'});
+  shape('path',{d:kind==='Tonic'?'M13 30Q24 35 35 30L39 37Q40 40 34 40H14Q8 40 10 36Z':'M10 29Q24 34 38 29Q42 39 33 40H15Q7 39 10 29Z',fill:liquid});
+  shape('rect',{x:'17',y:'4',width:'14',height:'6',rx:'2',fill:'#b38a63',stroke:'#876238'});
+  shape('path',{d:'M15 24L12 31',stroke:'#d5ecf1','stroke-width':'2','stroke-linecap':'round'});
+ }
+ span.append(svg);return span;
 }
 function createUltraClassBrowser(boss,allNames,families,select,onPick){
  const panel=guideDisclosure('Choose your class · '+allNames.length+' documented options');panel.classList.add('ultra-class-browser');panel.open=true;
@@ -6576,12 +6594,12 @@ function renderUltraDetail(b){
  const loadout=node('section',undefined,'ultra-focus-card ultra-personal-loadout');root.append(loadout);
  const critical=node('section',undefined,'ultra-focus-card ultra-critical-section');root.append(critical);
  const combat=node('button','Combat mode','smallbutton ultra-combat-toggle');combat.type='button';combat.setAttribute('aria-pressed','false');combat.onclick=()=>{const on=root.classList.toggle('ultra-combat-mode');combat.setAttribute('aria-pressed',String(on));combat.textContent=on?'Exit combat mode':'Combat mode'};actions.append(combat);
- const mechanics=node('section',undefined,'ultra-focus-card ultra-mechanics ultra-class-guide');
- const mechanicsTitle=node('h3','Fight instructions');mechanics.append(mechanicsTitle);
+ const mechanics=node('details',undefined,'ultra-focus-card ultra-mechanics ultra-class-guide');mechanics.open=b.id==='speaker';
+ const mechanicsTitle=node('summary','Full fight instructions & rotation');mechanics.append(mechanicsTitle);
  const roleName=node('strong',undefined,'ultra-role-selected'),sequence=node('div',undefined,'ultra-flow-list');
  mechanics.append(roleName,sequence);root.append(mechanics);
  const jumps=node('nav',undefined,'ultra-guide-jumps');jumps.setAttribute('aria-label','Ultra guide sections');
- for(const [label,target] of [['Overview',summary],['Team',controls],['Loadout',loadout],['Reactions',critical],['Instructions',mechanics]]){const jump=node('button',label,'smallbutton');jump.type='button';jump.onclick=()=>target.scrollIntoView({block:'start'});jumps.append(jump)}root.insertBefore(jumps,summary);
+ for(const [label,target] of [['Overview',summary],['Team',controls],['Loadout',loadout],['Reactions',critical],['Instructions',mechanics]]){const jump=node('button',label,'smallbutton');jump.type='button';jump.onclick=()=>{if(target===mechanics)mechanics.open=true;target.scrollIntoView({block:'start'})};jumps.append(jump)}root.insertBefore(jumps,summary);
  const active=()=>chosen;
  const browser=createUltraClassBrowser(b.id,allNames,families,select,cls=>{select.value=cls;selectedSlot=-1;if(!classInExampleTeam(chosen.names,cls))chosen=lineups.find(v=>classInExampleTeam(v.names,cls))||chosen;updateStrategy()});controls.insertBefore(browser.panel,settings);
  function updateRole(){
@@ -6592,12 +6610,9 @@ function renderUltraDetail(b){
   roleName.textContent=cls;sequence.replaceChildren();
   const personal=matches?variant.roles[cls]:null;
   browser.refresh();appendUltraPersonalGear(loadout,b.id,variant,cls,matches);appendUltraCriticalCards(critical,b.id,variant,cls,matches);
-  const first= evidence.shared[0];
   focus.replaceChildren(
    focusCard('TEAM GOAL',evidence.goal,'ultra-focus-good'),
-   focusCard('AVOID',evidence.avoid,'ultra-focus-danger'),
-   focusCard('YOUR ROLE · '+cls,matches?(personal||'No separate assignment documented. Follow the shared fight instructions.'):'Incompatible with your class. Select a class in this team to see its personal instructions.','guide-v2-focus-role'+(matches?'':' guide-v2-role-incompatible')),
-   focusCard(variant.prep?.length?'TEAM PREPARATION':first?'KEY MECHANIC · '+first[0]:'BEFORE THE FIGHT',variant.prep?.length?variant.prep.join(' '):first?first[1]:'Review the full fight instructions.','guide-v2-focus-prep')
+   focusCard('AVOID',evidence.avoid,'ultra-focus-danger')
   );
   const rows=node('div',undefined,'guide-v2-instruction-rows');
   if(variant.prep?.length)appendStrategyStep(rows,'Preparation & consumables',variant.prep.join(' '),b.id);
