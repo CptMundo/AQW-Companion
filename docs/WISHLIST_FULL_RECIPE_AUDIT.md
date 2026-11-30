@@ -305,3 +305,14 @@ Stacked on #304 (5387c828da6415e8f378cae5e2c6f0eb670473c4; 4/4 CI passed). Basel
 - https://aqwwiki.wikidot.com/aquella-s-quests lines 284–498: nine entries, source accessible again, Water Drop guaranteed per selected quest, equipment random; cleanup routes explicitly listed.
 - https://aqwwiki.wikidot.com/neighbeleen-s-quests lines 241–518: eight tickets; one-time story quests vs post-story grouped turn-ins, three separate groups; Magic Meadow or seasonal Magic MeaDerp.
 Selected source-confirmed routes are not exhaustive. Current in-game availability, full dependency chains, temporary vs permanent inventory IDs and alternate route coverage are not certified. 53 regression fixtures compare runtime to transcription. No extension or version changes. Await CI and artifact; no merge authorization. Reconcile stacked branches with main #298 before merge.
+
+
+## 2026-11-30 — Equipment batch 9: battlefield and crafting routes
+PRs #296, #297, #299–#305 merged in dependency order into main, final merge 509ca7ba6495896724fb119133683e1d9180255d. Last tested audit files verified identical on main and the 0.13.19 sync fix preserved. Baseline artifact 15364908782: 316 unverified priority rows, 334 direct and 433 method-reviewed. This independent branch is based on merged main. Added 37 exact priority names, seven direct turn-ins and 30 methods.
+Sources inspected:
+- https://aqwwiki.wikidot.com/athon-s-quests lines 359–521: 11 Battlefield rewards, random quest offers before Quetzal's power exhausted, separate random/selectable rewards and membership/rare tags.
+- https://aqwwiki.wikidot.com/brentan-s-quests lines 243–299, 525–640: nine rows, guaranteed Good Defender Badge yields and selectable Feast War rewards.
+- https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest lines 241–293: seven random weapon rewards; quest giver no longer obtainable, owner-only. Alternate Undead Weaponscrafter source not independently reviewed.
+- https://aqwwiki.wikidot.com/cysero-s-quests lines 1242–1301, 1585–1694, 2387–2413, 3358–3424: five rows, rare Artifact dailies, Deadmoor dailies and Mad Weaponsmith ownership, Soulflare quest item, Temporal Sock Fiber outputs.
+- https://aqwwiki.wikidot.com/warlic-s-quests lines 1191–1235, 3248–3295, 4956–5011: five entries, guaranteed vs random Mystic materials, historical Chaorrupted Gem, Steel Ingot membership yields.
+Rustclaw and Regina Vile pages returned redirect loops; deferred. Fowl Victory Character Page Badge is an achievement, not a normal inventory item; Rocket on your Back has same-label quest input and reward; both left pending for correct identity/ownership handling. Selected sources not exhaustive; no live game verification. Tests compare transcriptions with resolved routes. Expected priority remaining 279, pending exact-head artifact. No extension or version edits. New PR not merged.
