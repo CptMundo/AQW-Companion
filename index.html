@@ -1228,6 +1228,8 @@ function appendWishlistReviewedSource(card,project){
  const missing=recipe.steps.filter(s=>s.kind==='manual'?!project.steps.some(x=>x.kind==='manual'&&x.label===s.label):!project.steps.some(x=>x.kind===s.kind&&normalizedName(x.item)===normalizedName(s.item)&&Number(x.target||1)===Number(s.target||1)));
  const panel=node('details',undefined,'wishlist-acquisition');panel.append(node('summary',missing.length?'Reviewed route · checklist differs':'Reviewed direct route'));
  const link=node('a','Source: '+r.title);link.href=r.source;link.target='_blank';link.rel='noopener noreferrer';panel.append(link,node('p',r.note,'muted tiny'));
+ for(const stage of r.stages||[]){const part=node('details');part.append(node('summary',stage.name),node('p',stage.items.map(n=>n+' ×1').join(' · '),'muted tiny'));panel.append(part)}
+ for(const route of r.alternatives||[]){const part=node('details');part.append(node('summary',route.name),node('p',route.ingredients.map(([n,q])=>n+' ×'+q).join(' · '),'muted tiny'));panel.append(part)}
  if(missing.length){panel.append(node('p','Saved steps are preserved. Compare the verified direct route below before changing a customized checklist.','muted tiny'));for(const st of recipe.steps)panel.append(node('div',st.label,'tiny'))}
  card.append(panel)
 }

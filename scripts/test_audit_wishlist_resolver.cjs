@@ -36,7 +36,7 @@ const reviewedCases=[
  ['Skye Warden of the East',3,'Liquid Gold Solution',150],['Skye Warden of the West',3,'Solid Gold Alloy',36],['Skye Warden of the South',3,'Golden Catalyst',60],["Queen Iona's Royal Attire",2,"Skye's Lightning",60],["Nicto's Necronomicon",4,'Pristine Skull',66],["Klaatu's Necronomicon",4,'Sapphire Orb',113],['Ice-Ninth',3,'Ice Diamond',3],['Glaceran Attunement',4,'Necrotic Orb',2]
 ];
 for(const [name,count,item,n] of reviewedCases){const r=api.reviewed(name);assert.equal(r.steps.filter(s=>s.item).length,count);assert.equal(r.steps.find(s=>s.item===item).target,n);assert.ok(api.reviewedAcquisition(name).wiki.startsWith('https://aqwwiki.wikidot.com/'));assert.equal(runtime(db).getRecipe(name).source,r.source)}
-assert.equal(api.reviewed('Infinite Dark Caster (0 AC)'),null);assert.equal(api.reviewed('Infinite Dark Caster (AC)').steps.some(s=>s.item==='Bone Sigil'),false);assert.ok(api.reviewed('Infinite Dark Caster (AC)').steps.some(s=>s.label.includes('2,000 AC')));
+assert.ok(api.reviewed('Infinite Dark Caster (0 AC)').steps.some(s=>s.label.includes('Bone Sigil')));assert.equal(api.reviewed('Infinite Dark Caster (AC)').steps.some(s=>s.item==='Bone Sigil'),false);assert.ok(api.reviewed('Infinite Dark Caster (AC)').steps.some(s=>s.label.includes('2,000 AC')));
 assert.equal(api.reviewed('Giftbox (Armor)'),null);assert.ok(api.reviewed('Giftbox (Class)').steps.some(s=>s.label.includes('ClawSuit')));
 assert.equal(api.reviewed('Frost SpiritReaver (Armor)'),null);
 assert.equal(api.reviewed('Timeless Dark Caster (Quest)').steps.filter(s=>s.item).length,1);
@@ -44,3 +44,15 @@ const lichBaseline={name:'Lich',steps:[{label:'Collect 6,666 Bone Dust for the K
 const lichSaved={name:'Lich',steps:lichBaseline.steps.map(s=>({...s,status:'unknown'}))};assert.ok(api.upgradeLich(lichSaved,lichBaseline,s=>({...s,status:'unknown'})));assert.equal(lichSaved.steps.some(s=>s.item==='Bone Dust'),false);assert.equal(api.upgradeLich(lichSaved,lichBaseline,s=>s),false);
 const lichCustom={name:'Lich',steps:lichBaseline.steps.map(s=>({...s,status:'done'}))};assert.equal(api.upgradeLich(lichCustom,lichBaseline,s=>s),false);
 console.log('CLASS_DIRECT_REVIEW_BATCH1_PASSED');
+
+const batch3b=[['Chaos Avenger',6,'Fragment of Mount Doomskull',1300],['Arcana Invoker',1,"21 - The World's Voyage",1],['Hollowborn Vindicator',1,'Condensed Grace',4],['LightCaster (Class)',1,"Aranx's Pure Light",1],['Parallel Chaos Amulet',1,'Champion Drakath Insignia',20],['Fragments of the Lords A',6,"Escherion's Robe",1],['Fragments of the Lords B',6,'Xiang Chaos',1]];
+for(const [name,count,item,target] of batch3b){const recipe=runtime(db).getRecipe(name);assert.equal(recipe.steps.filter(s=>s.item).length,count);assert.equal(recipe.steps.find(s=>s.item===item).target,target)}
+assert.equal(api.reviewedData('Arcana Invoker').stages.flatMap(s=>s.items).length,22);
+assert.equal(api.reviewedData('Condensed Grace').alternatives.length,2);assert.equal(api.reviewedData('Condensed Grace').alternatives[1].ingredients.at(-1)[1],5);
+assert.equal(api.reviewedData('LightMage').alternatives.length,3);
+assert.equal(api.reviewed('Timeless Dark Caster (AC)').steps.some(s=>s.label.includes('2,000 AC')),true);
+assert.equal(api.reviewed('Timeless Dark Caster (0 AC)').steps.some(s=>s.label.includes('2,000 AC')),false);
+assert.equal(api.reviewed('Lord Of Order (AC)'),null);
+const oldCav={name:'Chaos Avenger',steps:[{label:'Reach level 80 (confirm manually)',kind:'manual'},{label:'Unlock Champion Drakath access (confirm story)',kind:'manual'},{label:'Champion Drakath Insignia stock (no final target claimed)',kind:'material',item:'Champion Drakath Insignia',target:1},{label:'Verify and finish the final Chaos Avenger quests',kind:'manual'}]};
+const savedCav={name:oldCav.name,steps:oldCav.steps.map(s=>({...s,status:'unknown'}))};assert.ok(api.upgradeLich(savedCav,oldCav,s=>({...s,status:'unknown'})));assert.equal(savedCav.steps.some(s=>s.item==='Champion Drakath Insignia'),false);
+console.log('CLASS_DIRECT_REVIEW_BATCH2_PASSED');
