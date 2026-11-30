@@ -114,28 +114,23 @@ function styleShop(content){
  if(!tables.length)return false;
  content.classList.add('aqwc-shop-profile');
  const api=globalThis.AQWCWikiMaterials;
- // Only inspect explicit shop location rows before the first merchandise table.
- // The existing map resolver verifies the location page and command; NPC links never become guessed commands.
- if(api?.acquisitionLines&&api?.joinControl){
-  let inLocations=false;const visited=new Set();
-  for(const row of api.acquisitionLines(content,{skipObsolete:true})){
-   if(/^Locations?\s*:/i.test(row.text))inLocations=true;
-   else if(!row.listDepth||/^(?:Notes?|Price|Name|Items?)\s*:/i.test(row.text))inLocations=false;
-   if(!inLocations)continue;
-   for(const a of row.links||[]){const x=api.sourceLink(a,location.origin);if(!x||visited.has(x.slug)||a.closest('table')||/\b(?:NPC|Shop|Merge)\b/i.test(x.name))continue;visited.add(x.slug);
-    const holder=document.createElement('span');holder.className='aqwc-shop-location-join';holder.style.cssText='display:inline-flex;vertical-align:middle;margin:2px 4px;max-width:100%';a.after(holder);api.joinControl(holder,x,location.origin);
-   }
-  }
- }
- // Keep original location text, nested NPC/location links and tags together.
+ // A location can be repeated under different NPCs. Preserve each original row,
+ // but only resolve its map link, not the preceding NPC link.
  const label=[...content.children].find(n=>n.matches('p,div,h3,strong')&&/^Locations?\s*:\s*$/i.test(clean(n.textContent))&&n.nextElementSibling?.matches('ul,ol'));
- if(label){const list=label.nextElementSibling;const card=document.createElement('section');card.className='aqwc-shop-locations-card';label.before(card);card.append(label,list);const style=document.createElement('style');style.textContent=`
- #page-content .aqwc-shop-locations-card>ul{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;gap:7px 12px!important;align-items:start;padding:0!important;margin:10px 0 0!important;list-style:none!important}
- #page-content .aqwc-shop-locations-card>ul>li{padding:9px 12px;min-width:0;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;background:var(--aqwc-theme-panel2,#1b3041);overflow-wrap:anywhere;list-style:none!important}
- #page-content .aqwc-shop-locations-card>ul>li:has(>ul){grid-column:1/-1}
- #page-content .aqwc-shop-locations-card>ul>li>ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:5px 12px;padding:8px 0 0 12px;margin:5px 0 0;border-top:1px solid var(--aqwc-theme-line,#38566d)}
- #page-content .aqwc-shop-locations-card li{line-height:1.6}
- #page-content .aqwc-shop-location-join{white-space:nowrap}
+ if(label){const list=label.nextElementSibling;const card=document.createElement('section');card.className='aqwc-shop-locations-card';label.before(card);card.append(label,list);
+  for(const group of [...list.children]){const nested=group.querySelector(':scope > ul,:scope > ol');if(!nested)continue;
+   const npc=[...group.childNodes].filter(n=>n!==nested);
+   for(const child of [...nested.children]){const prefix=document.createElement('div');prefix.className='aqwc-shop-npc-label';for(const n of npc)prefix.append(n.cloneNode(true));child.prepend(prefix);list.insertBefore(child,group)}
+   group.remove();
+  }
+  for(const row of list.children){const anchors=[...row.querySelectorAll('a[href]')].filter(a=>!a.closest('.aqwc-shop-npc-label')&&clean(a.textContent));const a=anchors.at(-1);const x=a&&api?.sourceLink(a,location.origin);if(!x||/\b(?:NPC|Shop|Merge)\b/i.test(x.name))continue;
+   const holder=document.createElement('div');holder.className='aqwc-shop-location-join';row.append(holder);api.joinControl(holder,x,location.origin);
+  }
+  const style=document.createElement('style');style.textContent=`
+ #page-content .aqwc-shop-locations-card>ul{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;gap:8px!important;align-items:stretch;padding:0!important;margin:10px 0 0!important;list-style:none!important}
+ #page-content .aqwc-shop-locations-card>ul>li{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 12px;min-width:0;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;background:var(--aqwc-theme-panel2,#1b3041);overflow-wrap:anywhere;list-style:none!important}
+ #page-content .aqwc-shop-locations-card .aqwc-shop-npc-label{font-size:11px;opacity:.85}
+ #page-content .aqwc-shop-locations-card .aqwc-shop-location-join{margin-top:auto;min-height:22px;white-space:nowrap}
  `;content.ownerDocument.head.append(style)}
  for(const table of tables){const box=document.createElement('div');box.className='aqwc-shop-workspace';table.before(box);box.append(table);
  const preview=document.createElement('aside');preview.className='aqwc-shop-preview';const title=document.createElement('h3');title.textContent='Item preview';const name=document.createElement('a');const status=document.createElement('div');status.className='aqwc-shop-preview-status';status.textContent='Hover over an item or focus its link to preview it.';const art=document.createElement('div');art.className='aqwc-shop-preview-art';preview.append(title,name,status,art);box.append(preview);
