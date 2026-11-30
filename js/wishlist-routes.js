@@ -20224,7 +20224,1245 @@ const equipmentBatch9=[
   ]
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9];
+// Batch 10: selected war, dragon, cryostorm, Hyonix and Etherstorm acquisition methods.
+const equipmentBatch10=[
+ {
+  "name": "Cursed Naval Blood Blade",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+  "kind": "quest-choice",
+  "title": "Bring Me the Bounty of the Black Veil!",
+  "ingredients": [],
+  "gates": [
+   "Complete Black Veil Courier Service",
+   "Historical rare Midnight War quest; Wiki notes turn-in buttons; confirm current access"
+  ],
+  "note": "Historical random reward, not guaranteed or currently obtainable by assumption.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Bring Me the Bounty of the Black Veil! (random)",
+    "ingredients": [
+     [
+      "Black Veil Bounty",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Lunar Wolf",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+  "kind": "quest-choice",
+  "title": "Bring Me the Bounty of the Black Veil!",
+  "ingredients": [],
+  "gates": [
+   "Complete Black Veil Courier Service",
+   "Historical rare Midnight War quest; Wiki notes turn-in buttons; confirm current access"
+  ],
+  "note": "Historical random reward, not guaranteed or currently obtainable by assumption.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Bring Me the Bounty of the Black Veil! (random)",
+    "ingredients": [
+     [
+      "Black Veil Bounty",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Lycan Shinobi",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+  "kind": "quest-choice",
+  "title": "Bring Me HUGE Bounties of the Black Veil!",
+  "ingredients": [],
+  "gates": [
+   "Complete Black Veil Courier Service",
+   "Historical rare Midnight War quest; Wiki notes turn-in buttons; confirm current access"
+  ],
+  "note": "Historical random reward; other NPC sources not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Bring Me HUGE Bounties of the Black Veil! (random)",
+    "ingredients": [
+     [
+      "HUGE Black Veil Bounty",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Lycan Shinobi Scarf",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+  "kind": "quest-choice",
+  "title": "Bring Me HUGE Bounties of the Black Veil!",
+  "ingredients": [],
+  "gates": [
+   "Complete Black Veil Courier Service",
+   "Historical rare Midnight War quest; Wiki notes turn-in buttons; confirm current access"
+  ],
+  "note": "Historical random reward; other NPC sources not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Bring Me HUGE Bounties of the Black Veil! (random)",
+    "ingredients": [
+     [
+      "HUGE Black Veil Bounty",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Lycan Spirit Katana",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+  "kind": "quest-choice",
+  "title": "Bring Me HUGE Bounties of the Black Veil!",
+  "ingredients": [],
+  "gates": [
+   "Complete Black Veil Courier Service",
+   "Historical rare Midnight War quest; Wiki notes turn-in buttons; confirm current access"
+  ],
+  "note": "Historical random reward; other NPC sources not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Bring Me HUGE Bounties of the Black Veil! (random)",
+    "ingredients": [
+     [
+      "HUGE Black Veil Bounty",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Spirit Of Shinobi",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+  "kind": "quest-choice",
+  "title": "Bring Me HUGE Bounties of the Black Veil!",
+  "ingredients": [],
+  "gates": [
+   "Complete Black Veil Courier Service",
+   "Historical rare Midnight War quest; Wiki notes turn-in buttons; confirm current access"
+  ],
+  "note": "Historical random reward; other NPC sources not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Bring Me HUGE Bounties of the Black Veil! (random)",
+    "ingredients": [
+     [
+      "HUGE Black Veil Bounty",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Cryostorm Warrior",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+  "kind": "quest-choice",
+  "title": "Cryostorm Tundra farming quests",
+  "ingredients": [],
+  "gates": [
+   "Complete Defeat Ultra Karok"
+  ],
+  "note": "Only these two variants list these cosmetics; other crystal farming variants do not.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Trade for Glacial Crystals (non-member, random)",
+    "ingredients": [
+     [
+      "Ice Chips",
+      5
+     ],
+     [
+      "Ice Wisps",
+      5
+     ],
+     [
+      "Ice Gems",
+      5
+     ],
+     [
+      "Ice Cores",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Trade for More Glacial Crystals (member only, random)",
+    "ingredients": [
+     [
+      "Frigid Exaltation Essence",
+      1
+     ],
+     [
+      "Arctic Fragments",
+      3
+     ],
+     [
+      "Polar Scales",
+      3
+     ],
+     [
+      "Ice Gems",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Cryostorm Warrior Hair",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+  "kind": "quest-choice",
+  "title": "Cryostorm Tundra farming quests",
+  "ingredients": [],
+  "gates": [
+   "Complete Defeat Ultra Karok"
+  ],
+  "note": "Only these two variants list these cosmetics; other crystal farming variants do not.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Trade for Glacial Crystals (non-member, random)",
+    "ingredients": [
+     [
+      "Ice Chips",
+      5
+     ],
+     [
+      "Ice Wisps",
+      5
+     ],
+     [
+      "Ice Gems",
+      5
+     ],
+     [
+      "Ice Cores",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Trade for More Glacial Crystals (member only, random)",
+    "ingredients": [
+     [
+      "Frigid Exaltation Essence",
+      1
+     ],
+     [
+      "Arctic Fragments",
+      3
+     ],
+     [
+      "Polar Scales",
+      3
+     ],
+     [
+      "Ice Gems",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Cryostorm Warrior Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+  "kind": "quest-choice",
+  "title": "Cryostorm Tundra farming quests",
+  "ingredients": [],
+  "gates": [
+   "Complete Defeat Ultra Karok"
+  ],
+  "note": "Only these two variants list these cosmetics; other crystal farming variants do not.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Trade for Glacial Crystals (non-member, random)",
+    "ingredients": [
+     [
+      "Ice Chips",
+      5
+     ],
+     [
+      "Ice Wisps",
+      5
+     ],
+     [
+      "Ice Gems",
+      5
+     ],
+     [
+      "Ice Cores",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Trade for More Glacial Crystals (member only, random)",
+    "ingredients": [
+     [
+      "Frigid Exaltation Essence",
+      1
+     ],
+     [
+      "Arctic Fragments",
+      3
+     ],
+     [
+      "Polar Scales",
+      3
+     ],
+     [
+      "Ice Gems",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Glaceran Gem",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+  "kind": "quest-choice",
+  "title": "Karok Vs Kezeroth! war quests",
+  "ingredients": [],
+  "gates": [
+   "Complete Take it Down"
+  ],
+  "note": "Each eligible turn-in grants both items; not a combined ingredient requirement.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Fight For Karok! (guaranteed one of each)",
+    "ingredients": [
+     [
+      "World Ender Medal",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "(Mega) Fight For Karok! (guaranteed one of each)",
+    "ingredients": [
+     [
+      "Mega World Ender Medal",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ice Shard (1)",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+  "kind": "quest-choice",
+  "title": "Karok Vs Kezeroth! war quests",
+  "ingredients": [],
+  "gates": [
+   "Complete Take it Down"
+  ],
+  "note": "Each eligible turn-in grants both items; not a combined ingredient requirement.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Fight For Karok! (guaranteed one of each)",
+    "ingredients": [
+     [
+      "World Ender Medal",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "(Mega) Fight For Karok! (guaranteed one of each)",
+    "ingredients": [
+     [
+      "Mega World Ender Medal",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dragon Scales",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Ashfall Camp",
+  "ingredients": [],
+  "gates": [
+   "Confirm quest access"
+  ],
+  "note": "Guaranteed five per completion; choose an eligible boss, not all three.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Infernus the Eight-Eyed (5 scales)",
+    "ingredients": [
+     [
+      "Infernus Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Blackrawk Magebane (5 scales)",
+    "ingredients": [
+     [
+      "Blackrawk Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Smoldur Blastfang (5 scales)",
+    "ingredients": [
+     [
+      "Smoldur Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DragonSlayer Trophy (Misc)",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Dragon Challenge",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding Dragon Challenge quests to unlock each daily"
+  ],
+  "note": "Earlier sequential quests also grant trophies (3–10 each); these are selected repeatable daily routes, not a complete chain or guaranteed access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Slay the Avatar of Desolich (daily, 20 trophies)",
+    "ingredients": [
+     [
+      "Desolich Slain",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Slay Desoloth (daily, 20 trophies)",
+    "ingredients": [
+     [
+      "Slay Desoloth",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Elemental Embers",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Fire Plane Invasion",
+  "ingredients": [],
+  "gates": [
+   "Confirm war quest access"
+  ],
+  "note": "Alternative turn-ins; one ember per eligible completion.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "War Medals (guaranteed 1)",
+    "ingredients": [
+     [
+      "War Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega War Medals (guaranteed 1)",
+    "ingredients": [
+     [
+      "Mega War Medal",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Gilded Claw",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Razorclaw quests",
+  "ingredients": [],
+  "gates": [
+   "Check quest-specific level and membership"
+  ],
+  "note": "Do not combine alternative costs; daily random rewards are not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Defeat the Dragon Thief (level 10, guaranteed 5)",
+    "ingredients": [
+     [
+      "Poisoned Claw",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Cryptbreaker Daily Challenge (member, daily, random)",
+    "ingredients": [
+     [
+      "Razorsharp Claw",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Razorclaw Daily Challenge (level 20, daily, random)",
+    "ingredients": [
+     [
+      "Razorsharp Claw",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Gilded Fang",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Razorclaw quests",
+  "ingredients": [],
+  "gates": [
+   "Check quest-specific level and membership"
+  ],
+  "note": "Do not combine alternative costs; daily random rewards are not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Defeat the Dragon Thief (level 10, random)",
+    "ingredients": [
+     [
+      "Poisoned Claw",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Cryptbreaker Daily Challenge (member, daily, random)",
+    "ingredients": [
+     [
+      "Razorsharp Claw",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Razorclaw Daily Challenge (level 20, daily, random)",
+    "ingredients": [
+     [
+      "Razorsharp Claw",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Prismatic Seams",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Timestream War",
+  "ingredients": [],
+  "gates": [
+   "Complete Dog Bites Back"
+  ],
+  "note": "Random drop from quest; no fixed number of attempts.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Timestream Medals (random 1)",
+    "ingredients": [
+     [
+      "Timestream Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Timestream Medals (random 1)",
+    "ingredients": [
+     [
+      "Mega Timestream Medal",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Facet of Hyonix",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aria-s-quests",
+  "kind": "quest-choice",
+  "title": "Hyonix story quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding Hyonix quests (level 60 earlier in chain)"
+  ],
+  "note": "Quest labels describe story objectives; random rewards, no fixed farm total or repeatability claim.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Abyssal Sea quest (random)",
+    "ingredients": [
+     [
+      "Abyssal Water",
+      14
+     ]
+    ]
+   },
+   {
+    "name": "Hyonix blood quest (random)",
+    "ingredients": [
+     [
+      "Blood of Hyonix",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Water Weaver Scythe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/aria-s-quests",
+  "kind": "quest-choice",
+  "title": "Hyonix story quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding Hyonix quests (level 60 earlier in chain)",
+   "Reward is member equipment"
+  ],
+  "note": "Quest labels describe story objectives; random rewards, no fixed farm total or repeatability claim.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Midnight Sea quest (random)",
+    "ingredients": [
+     [
+      "Midnight Spirits",
+      12
+     ]
+    ]
+   },
+   {
+    "name": "Hyonix blood quest (random)",
+    "ingredients": [
+     [
+      "Blood of Hyonix",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Water Weaver Staff",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/aria-s-quests",
+  "kind": "quest-choice",
+  "title": "Hyonix story quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding Hyonix quests (level 60 earlier in chain)",
+   "Reward is member equipment"
+  ],
+  "note": "Quest labels describe story objectives; random rewards, no fixed farm total or repeatability claim.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Sunlit Sea quest (random)",
+    "ingredients": [
+     [
+      "Sunlight Water",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Hyonix blood quest (random)",
+    "ingredients": [
+     [
+      "Blood of Hyonix",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Water Weaver Sword",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/aria-s-quests",
+  "kind": "quest-choice",
+  "title": "Hyonix story quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding Hyonix quests (level 60 earlier in chain)"
+  ],
+  "note": "Quest labels describe story objectives; random rewards, no fixed farm total or repeatability claim.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Hyonix treasure chest quest (random)",
+    "ingredients": [
+     [
+      "Pirate's Clue",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Hyonix blood quest (random)",
+    "ingredients": [
+     [
+      "Blood of Hyonix",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Water Weaver Swords",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/aria-s-quests",
+  "kind": "quest-choice",
+  "title": "Hyonix story quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding Hyonix quests (level 60 earlier in chain)"
+  ],
+  "note": "Quest labels describe story objectives; random rewards, no fixed farm total or repeatability claim.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Hyonix treasure chest quest (random)",
+    "ingredients": [
+     [
+      "Pirate's Clue",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Hyonix blood quest (random)",
+    "ingredients": [
+     [
+      "Blood of Hyonix",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Air Defender Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/hs-sakar-s-quests",
+  "kind": "quest-choice",
+  "title": "Etherstorm War quests",
+  "ingredients": [],
+  "gates": [
+   "Check access to the corresponding Good/Evil war map"
+  ],
+  "note": "Same ingredients for either quest, each grants all four corresponding alignment tokens; do not add costs or assume membership for the second quest.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Redeem the Ether-Creatures! (member, guaranteed 6 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Investigate the Ether-Taint! (guaranteed 3 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Earth Defender Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/hs-sakar-s-quests",
+  "kind": "quest-choice",
+  "title": "Etherstorm War quests",
+  "ingredients": [],
+  "gates": [
+   "Check access to the corresponding Good/Evil war map"
+  ],
+  "note": "Same ingredients for either quest, each grants all four corresponding alignment tokens; do not add costs or assume membership for the second quest.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Redeem the Ether-Creatures! (member, guaranteed 6 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Investigate the Ether-Taint! (guaranteed 3 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Fire Defender Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/hs-sakar-s-quests",
+  "kind": "quest-choice",
+  "title": "Etherstorm War quests",
+  "ingredients": [],
+  "gates": [
+   "Check access to the corresponding Good/Evil war map"
+  ],
+  "note": "Same ingredients for either quest, each grants all four corresponding alignment tokens; do not add costs or assume membership for the second quest.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Redeem the Ether-Creatures! (member, guaranteed 6 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Investigate the Ether-Taint! (guaranteed 3 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Water Defender Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/hs-sakar-s-quests",
+  "kind": "quest-choice",
+  "title": "Etherstorm War quests",
+  "ingredients": [],
+  "gates": [
+   "Check access to the corresponding Good/Evil war map"
+  ],
+  "note": "Same ingredients for either quest, each grants all four corresponding alignment tokens; do not add costs or assume membership for the second quest.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Redeem the Ether-Creatures! (member, guaranteed 6 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Investigate the Ether-Taint! (guaranteed 3 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dark Air Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dr-rader-s-quests",
+  "kind": "quest-choice",
+  "title": "Etherstorm War quests",
+  "ingredients": [],
+  "gates": [
+   "Check access to the corresponding Good/Evil war map"
+  ],
+  "note": "Same ingredients for either quest, each grants all four corresponding alignment tokens; do not add costs or assume membership for the second quest.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Slay the Ether-Creatures! (member, guaranteed 6 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Investigate the Ether-Taint! (guaranteed 3 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dark Earth Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dr-rader-s-quests",
+  "kind": "quest-choice",
+  "title": "Etherstorm War quests",
+  "ingredients": [],
+  "gates": [
+   "Check access to the corresponding Good/Evil war map"
+  ],
+  "note": "Same ingredients for either quest, each grants all four corresponding alignment tokens; do not add costs or assume membership for the second quest.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Slay the Ether-Creatures! (member, guaranteed 6 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Investigate the Ether-Taint! (guaranteed 3 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dark Fire Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dr-rader-s-quests",
+  "kind": "quest-choice",
+  "title": "Etherstorm War quests",
+  "ingredients": [],
+  "gates": [
+   "Check access to the corresponding Good/Evil war map"
+  ],
+  "note": "Same ingredients for either quest, each grants all four corresponding alignment tokens; do not add costs or assume membership for the second quest.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Slay the Ether-Creatures! (member, guaranteed 6 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Investigate the Ether-Taint! (guaranteed 3 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dark Water Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dr-rader-s-quests",
+  "kind": "quest-choice",
+  "title": "Etherstorm War quests",
+  "ingredients": [],
+  "gates": [
+   "Check access to the corresponding Good/Evil war map"
+  ],
+  "note": "Same ingredients for either quest, each grants all four corresponding alignment tokens; do not add costs or assume membership for the second quest.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Slay the Ether-Creatures! (member, guaranteed 6 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Investigate the Ether-Taint! (guaranteed 3 of each)",
+    "ingredients": [
+     [
+      "Twisted Emu Feather",
+      3
+     ],
+     [
+      "Twisted Pelican Feather",
+      3
+     ],
+     [
+      "Twisted Hummingbird Feather",
+      3
+     ],
+     [
+      "Twisted Phoenix Feather",
+      3
+     ]
+    ]
+   }
+  ]
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
