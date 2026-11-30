@@ -10116,7 +10116,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10150,7 +10150,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10184,7 +10184,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10218,7 +10218,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10252,7 +10252,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10286,7 +10286,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10320,7 +10320,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10354,7 +10354,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10388,7 +10388,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10422,7 +10422,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10452,11 +10452,11 @@ const equipmentBatch5=[
    "Choose an eligible route",
    "Wheel and Assistant rewards are random; repeat as needed"
   ],
-  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist. Wiki item page: Unidentified 13 (The Contract of Nulgath), https://aqwwiki.wikidot.com/the-contract-of-nulgath. The separate raw catalog row Unidentified 13 is not silently merged.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10503,7 +10503,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10537,7 +10537,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10571,7 +10571,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10605,7 +10605,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10639,7 +10639,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10674,7 +10674,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10708,7 +10708,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10742,7 +10742,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10776,7 +10776,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10810,7 +10810,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10844,7 +10844,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10878,7 +10878,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10912,7 +10912,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10946,7 +10946,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -10980,7 +10980,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11014,7 +11014,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11048,7 +11048,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11082,7 +11082,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11142,11 +11142,11 @@ const equipmentBatch5=[
    "Repeat until the listed reward drops",
    "Membership required for this reward"
   ],
-  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed.",
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11168,11 +11168,11 @@ const equipmentBatch5=[
    "Repeat until the listed reward drops",
    "Membership required for this reward"
   ],
-  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed.",
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11193,11 +11193,11 @@ const equipmentBatch5=[
    "Reach Level 10",
    "Repeat until the listed reward drops"
   ],
-  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed.",
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11218,11 +11218,11 @@ const equipmentBatch5=[
    "Reach Level 10",
    "Repeat until the listed reward drops"
   ],
-  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed.",
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11253,11 +11253,11 @@ const equipmentBatch5=[
    "Repeat until the listed reward drops",
    "Membership required for this reward"
   ],
-  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed.",
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11278,11 +11278,11 @@ const equipmentBatch5=[
    "Reach Level 10",
    "Repeat until the listed reward drops"
   ],
-  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed.",
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11303,11 +11303,11 @@ const equipmentBatch5=[
    "Reach Level 10",
    "Repeat until the listed reward drops"
   ],
-  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed.",
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11327,7 +11327,7 @@ const equipmentBatch5=[
   "gates": [
    "Repeat until the listed reward drops"
   ],
-  "note": "Per-attempt price, not a guaranteed acquisition.",
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
@@ -11351,7 +11351,7 @@ const equipmentBatch5=[
   "gates": [
    "Repeat until the listed reward drops"
   ],
-  "note": "Per-attempt price, not a guaranteed acquisition.",
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
@@ -11375,7 +11375,7 @@ const equipmentBatch5=[
   "gates": [
    "Repeat until the listed reward drops"
   ],
-  "note": "Per-attempt price, not a guaranteed acquisition.",
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
@@ -11399,7 +11399,7 @@ const equipmentBatch5=[
   "gates": [
    "Repeat until the listed reward drops"
   ],
-  "note": "Per-attempt price, not a guaranteed acquisition.",
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
@@ -11423,7 +11423,7 @@ const equipmentBatch5=[
   "gates": [
    "Repeat until the listed reward drops"
   ],
-  "note": "Per-attempt price, not a guaranteed acquisition.",
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
   "checked": "2026-11-30",
   "alternatives": [
    {
@@ -11451,7 +11451,7 @@ const equipmentBatch5=[
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Supplies to spin The Wheel of Chance (one attempt)",
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
     "ingredients": [
      [
       "Relic of Chaos",
@@ -11547,8 +11547,8 @@ const equipmentBatch5=[
   "title": "Bamboozle vs Drudgen — one listed route",
   "ingredients": [],
   "gates": [
-   "Own Crag & Bamboozle",
-   "Complete Dragonslayer Reward",
+   "For this route: own Crag & Bamboozle",
+   "For this route: complete Dragonslayer Reward",
    "Choose this quest or obtain the relic from other sources"
   ],
   "note": "This quest guarantees one Relic of Chaos. It is not a mandatory paid-pet route.",
@@ -11598,9 +11598,9 @@ const equipmentBatch5=[
   "title": "The Refreshing Deal — one listed route",
   "ingredients": [],
   "gates": [
-   "Own Crag & Bamboozle",
-   "Complete Dragonslayer Reward",
-   "Have Purified Claymore of Destiny in inventory",
+   "For this route: own Crag & Bamboozle",
+   "For this route: complete Dragonslayer Reward",
+   "For this route: have Purified Claymore of Destiny in inventory",
    "Choose Totem of Nulgath"
   ],
   "note": "Three Totems per turn-in. Other acquisition routes exist; no mandatory paid-pet route.",
@@ -12222,7 +12222,7 @@ const equipmentBatch5=[
    "Complete Contract With the Abyss",
    "Membership required"
   ],
-  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate Unidentified 13 variant. Direct turn-in only.",
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
   "checked": "2026-11-30"
  },
  {
@@ -12265,7 +12265,7 @@ const equipmentBatch5=[
    "Complete Contract With the Abyss",
    "Membership required"
   ],
-  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate Unidentified 13 variant. Direct turn-in only.",
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
   "checked": "2026-11-30"
  },
  {
@@ -12308,7 +12308,7 @@ const equipmentBatch5=[
    "Complete Contract With the Abyss",
    "Membership required"
   ],
-  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate Unidentified 13 variant. Direct turn-in only.",
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
   "checked": "2026-11-30"
  },
  {
@@ -12346,7 +12346,7 @@ const equipmentBatch5=[
   "gates": [
    "Complete Contract With the Abyss"
   ],
-  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate Unidentified 13 variant. Direct turn-in only.",
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
   "checked": "2026-11-30"
  },
  {
@@ -12388,7 +12388,7 @@ const equipmentBatch5=[
   "gates": [
    "Complete Contract With the Abyss"
   ],
-  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate Unidentified 13 variant. Direct turn-in only.",
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
   "checked": "2026-11-30"
  },
  {
@@ -12430,7 +12430,7 @@ const equipmentBatch5=[
   "gates": [
    "Complete Contract With the Abyss"
   ],
-  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate Unidentified 13 variant. Direct turn-in only.",
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
   "checked": "2026-11-30"
  },
  {
