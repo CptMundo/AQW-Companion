@@ -41,7 +41,7 @@ assert.ok(siteCss.includes("#forge .forge-tracker-items"),"Forge CSS was lost du
 const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 assert.equal(scripts.filter(x=>!x[1].includes("src=")).length,1,"main inline application is preserved");
 assert.ok(!scripts.some(x=>/combat-engine|damage-simulator/.test(x[1])),"retired Damage Simulator scripts stay removed");
-assert.ok(scripts.filter(x=>x[1].includes("src=")).every(x=>/badge-catalog\.js|badge-hunter\.js|src="js\/onboarding\.js\?v=1"|src="js\/account-progress\.js\?v=2"|umami-analytics\.js|account-statistics\.js|src="js\/portable-progress\.js\?v=2"|recipe-integrity\.js|src="js\/quest-dependencies\.js\?v=1"|src="js\/merge-dependencies\.js\?v=10"|ultra-quote-actions\.js|wishlist-finds\.js|meta-class-builds\.js|ultra-guide-rows\.js|routine-library\.js|stack-alerts\.js|src="extension\/wishlist-link\.js\?v=126"|src="extension\/wiki-boosts\.js\?v=51"|src="js\/boost-finder\.js\?v=6"|src="js\/collections\.js\?v=1"|src="extension\/companion-theme\.js\?v=55"|src="js\/site-theme\.js\?v=2"|src="assets\/drakath-skill-icons\.js\?v=1"/.test(x[1])),"only reviewed local scripts may load");
+assert.ok(scripts.filter(x=>x[1].includes("src=")).every(x=>/badge-catalog\.js|badge-hunter\.js|src="js\/onboarding\.js\?v=1"|src="js\/account-progress\.js\?v=2"|umami-analytics\.js|account-statistics\.js|src="js\/portable-progress\.js\?v=2"|src="js\/wishlist-routes\.js\?v=1"|recipe-integrity\.js|src="js\/quest-dependencies\.js\?v=1"|src="js\/merge-dependencies\.js\?v=10"|ultra-quote-actions\.js|wishlist-finds\.js|meta-class-builds\.js|ultra-guide-rows\.js|routine-library\.js|stack-alerts\.js|src="extension\/wishlist-link\.js\?v=126"|src="extension\/wiki-boosts\.js\?v=51"|src="js\/boost-finder\.js\?v=6"|src="js\/collections\.js\?v=1"|src="extension\/companion-theme\.js\?v=55"|src="js\/site-theme\.js\?v=2"|src="assets\/drakath-skill-icons\.js\?v=1"/.test(x[1])),"only reviewed local scripts may load");
 for(const [index,script] of scripts.entries())if(script[2].trim())new vm.Script(script[2],{filename:"index:inline-"+index});
 assert.ok(html.includes("activateTab('overview')"),"home default navigation preserved");
 console.log("Navigation smoke passed: all primary sections, Forge and Account Statistics views; simulator removed.");
@@ -84,3 +84,7 @@ assert.match(skillArtScript,/^\/\/[^\n]*\n\/\/[^\n]*\nglobalThis\.AQW_DRAKATH_SK
 const artMatch=skillArtScript.match(/Object\.freeze\((\{[^\n]+\})\);/);
 const skillArt=JSON.parse(artMatch[1]);assert.equal(Object.keys(skillArt).length,24);
 for(const asset of Object.values(skillArt)){assert.match(asset.data,/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/);assert.match(asset.source,/^https:\/\/aqwwiki\.wdfiles\.com\/local--files\/classes-skills\/[A-Za-z0-9]+\.png$/)}
+
+// Exact local Wishlist route module; no external script permission added.
+new vm.Script(fs.readFileSync(path.join(__dirname,'../js/wishlist-routes.js'),'utf8'));
+assert.equal(scripts.filter(x=>x[1].includes('src="js/wishlist-routes.js?v=1"')).length,1);
