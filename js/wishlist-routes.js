@@ -17087,7 +17087,1877 @@ const equipmentBatch7=[
   ]
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7];
+const equipmentBatch8=[
+ {
+  "name": "Alpha Hunter Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either keychip quest; not a guaranteed exchange.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "EbilCorp Keychip",
+    "ingredients": [
+     [
+      "EbilCorp Keychip",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Elite EbilCorp Keychip",
+    "ingredients": [
+     [
+      "Elite EbilCorp Keychip",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Hunter Hood",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either keychip quest; not a guaranteed exchange.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "EbilCorp Keychip",
+    "ingredients": [
+     [
+      "EbilCorp Keychip",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Elite EbilCorp Keychip",
+    "ingredients": [
+     [
+      "Elite EbilCorp Keychip",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Hunter Hood + Hair",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either keychip quest; not a guaranteed exchange.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "EbilCorp Keychip",
+    "ingredients": [
+     [
+      "EbilCorp Keychip",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Elite EbilCorp Keychip",
+    "ingredients": [
+     [
+      "Elite EbilCorp Keychip",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Hunter Hood + Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either keychip quest; not a guaranteed exchange.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "EbilCorp Keychip",
+    "ingredients": [
+     [
+      "EbilCorp Keychip",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Elite EbilCorp Keychip",
+    "ingredients": [
+     [
+      "Elite EbilCorp Keychip",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Rogue Hat",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either keychip quest; not a guaranteed exchange.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "EbilCorp Keychip",
+    "ingredients": [
+     [
+      "EbilCorp Keychip",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Elite EbilCorp Keychip",
+    "ingredients": [
+     [
+      "Elite EbilCorp Keychip",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Rogue Hat + Mask",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either keychip quest; not a guaranteed exchange.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "EbilCorp Keychip",
+    "ingredients": [
+     [
+      "EbilCorp Keychip",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Elite EbilCorp Keychip",
+    "ingredients": [
+     [
+      "Elite EbilCorp Keychip",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Rogue Hood + Hair",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either keychip quest; not a guaranteed exchange.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "EbilCorp Keychip",
+    "ingredients": [
+     [
+      "EbilCorp Keychip",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Elite EbilCorp Keychip",
+    "ingredients": [
+     [
+      "Elite EbilCorp Keychip",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Rogue Hood + Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either keychip quest; not a guaranteed exchange.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "EbilCorp Keychip",
+    "ingredients": [
+     [
+      "EbilCorp Keychip",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Elite EbilCorp Keychip",
+    "ingredients": [
+     [
+      "Elite EbilCorp Keychip",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Rogue Knife",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either keychip quest; not a guaranteed exchange.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "EbilCorp Keychip",
+    "ingredients": [
+     [
+      "EbilCorp Keychip",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Elite EbilCorp Keychip",
+    "ingredients": [
+     [
+      "Elite EbilCorp Keychip",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Hunter",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either device quest. Historical war unlock was 25%.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Ebil eWatches — complete either keychip quest",
+    "ingredients": [
+     [
+      "eWatch",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Ebil ePhones — complete either keychip quest",
+    "ingredients": [
+     [
+      "ePhone",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Hunter Rifle",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either device quest. Historical war unlock was 25%.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Ebil eWatches — complete either keychip quest",
+    "ingredients": [
+     [
+      "eWatch",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Ebil ePhones — complete either keychip quest",
+    "ingredients": [
+     [
+      "ePhone",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Rogue",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either device quest. Historical war unlock was 25%.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Ebil eWatches — complete either keychip quest",
+    "ingredients": [
+     [
+      "eWatch",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Ebil ePhones — complete either keychip quest",
+    "ingredients": [
+     [
+      "ePhone",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Alpha Rogue Knives",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilly — Black Friday War",
+  "ingredients": [],
+  "gates": [
+   "Historical Black Friday War quest; verify availability",
+   "Repeat until the item drops"
+  ],
+  "note": "Random reward from either device quest. Historical war unlock was 25%.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Ebil eWatches — complete either keychip quest",
+    "ingredients": [
+     [
+      "eWatch",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Ebil ePhones — complete either keychip quest",
+    "ingredients": [
+     [
+      "ePhone",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Rage Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+  "kind": "legacy",
+  "title": "Rage Medal Turn-in",
+  "ingredients": [],
+  "gates": [
+   "Rare historical reward; verify availability"
+  ],
+  "note": "The quest requires ten temporary Rage Medals and yields the rare inventory Rage Medal. Identical displayed names do not establish inventory identity; no self-referential material checklist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Historical turn-in (temporary quest drop)",
+    "ingredients": [
+     [
+      "Rage Medal",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Astice's Claw",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — Astice",
+  "ingredients": [],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Two guaranteed claws per completion; access in game not verified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Broken Claw turn-in (2 claws; member)",
+    "ingredients": [
+     [
+      "Broken Claw",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Beleen's Gratitude",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — sea quests",
+  "ingredients": [],
+  "gates": [
+   "Confirm access to the selected quest"
+  ],
+  "note": "Selected guaranteed routes, not an exhaustive list. The combined reward grants both currencies.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Fishwing and MerSiren turn-in (2 of each currency)",
+    "ingredients": [
+     [
+      "Fishwing Defeated",
+      6
+     ],
+     [
+      "MerSiren Defeated",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Water Elemental turn-in (1 gratitude)",
+    "ingredients": [
+     [
+      "Water Elemental Defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Fishwing turn-in (1 gratitude)",
+    "ingredients": [
+     [
+      "Fishwing Shooed",
+      13
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Townspeople's Affection",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — sea quests",
+  "ingredients": [],
+  "gates": [
+   "Confirm access to the selected quest"
+  ],
+  "note": "Selected guaranteed routes, not an exhaustive list. The combined reward grants both currencies.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Fishwing and MerSiren turn-in (2 of each currency)",
+    "ingredients": [
+     [
+      "Fishwing Defeated",
+      6
+     ],
+     [
+      "MerSiren Defeated",
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Carnaval Invitation",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — Carnaval",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Each listed quest grants one item. Sequential quests have separate unlock requirements; do not sum them as a recipe for one material.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Party Crashers",
+    "ingredients": [
+     [
+      "Party Crashers Crushed",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Party Poopers",
+    "ingredients": [
+     [
+      "Party Poopers Pooped",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Carnaval Supplies",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — Carnaval",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Each listed quest grants one item. Sequential quests have separate unlock requirements; do not sum them as a recipe for one material.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Chickencow Meat",
+    "ingredients": [
+     [
+      "Chickencow Meat",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Purple Slime Juice",
+    "ingredients": [
+     [
+      "Purple Slime Juice",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Spotlights",
+    "ingredients": [
+     [
+      "Spotlights Acquired",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Costume Material",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — Carnaval",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Each listed quest grants one item. Sequential quests have separate unlock requirements; do not sum them as a recipe for one material.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Spidersilk",
+    "ingredients": [
+     [
+      "Spidersilk Collected",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Body Paint",
+    "ingredients": [
+     [
+      "Body Paint",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Glamorous Material",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — Carnaval",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Each listed quest grants one item. Sequential quests have separate unlock requirements; do not sum them as a recipe for one material.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Feathers",
+    "ingredients": [
+     [
+      "Feathers Plucked",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Jewels",
+    "ingredients": [
+     [
+      "Shiny Jewels",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Glitter",
+    "ingredients": [
+     [
+      "Glitter Gained",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Festa da Ferocious",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — Carnaval Floats",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability"
+  ],
+  "note": "One attempt; random reward.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Float construction (random reward)",
+    "ingredients": [
+     [
+      "Festive Feathers",
+      5
+     ],
+     [
+      "Float Thingumajigs",
+      3
+     ],
+     [
+      "Terra Tree Wood",
+      5
+     ],
+     [
+      "White Streamers",
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Fuchsia Dye",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — dye quests",
+  "ingredients": [],
+  "gates": [
+   "Check quest access"
+  ],
+  "note": "Guaranteed yields for selected routes; alternatives not summed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Flower collection (8 dyes)",
+    "ingredients": [
+     [
+      "Fandango Flower",
+      5
+     ],
+     [
+      "Lotus Flower",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Pigment and flowers (25 dyes; member)",
+    "ingredients": [
+     [
+      "Carmine Pigment",
+      4
+     ],
+     [
+      "Cerise Flower",
+      3
+     ],
+     [
+      "Anthurium Flower",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Garnet and Spinel (50 dyes; member)",
+    "ingredients": [
+     [
+      "Garnet Gem",
+      2
+     ],
+     [
+      "Spinel Gem",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Sparkles",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+  "kind": "quest-choice",
+  "title": "Beleen — Hero's Heart Day",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability"
+  ],
+  "note": "Selected confirmed quests. Some rewards are selectable; The Purest Gifts guarantees three Sparkles.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Cerise Gift Box (choose 3 Sparkles)",
+    "ingredients": [
+     [
+      "Cerise Box Found",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Ruby Gift Box (choose 3 Sparkles)",
+    "ingredients": [
+     [
+      "Ruby Box Found",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Purest Gifts (3 guaranteed)",
+    "ingredients": [
+     [
+      "Stolen Gem Found",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Aura of Awe",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+  "kind": "quest",
+  "title": "Evolution of Awe",
+  "ingredients": [
+   [
+    "Evolution of Awe",
+    13
+   ]
+  ],
+  "gates": [
+   "Complete Find the Runes!"
+  ],
+  "note": "Direct reward; no claim about all monster drop rates.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Breastplate Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+  "kind": "quest",
+  "title": "Breastplate of Awe fragment quest",
+  "ingredients": [
+   [
+    "Breastplate Shard",
+    10
+   ]
+  ],
+  "gates": [
+   "Choose one eligible pass route: Legendary Awe Pass (member), Guardian Awe Pass (level 35, Blade of Awe rank 5), or Armor of Awe Pass (level 55, rank 10)"
+  ],
+  "note": "Identical direct shard cost across the listed pass variants; yields one fragment. Relic crafting is a separate stage.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cape Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+  "kind": "quest",
+  "title": "Cape of Awe fragment quest",
+  "ingredients": [
+   [
+    "Cape Shard",
+    1
+   ]
+  ],
+  "gates": [
+   "Choose one eligible pass route: Legendary Awe Pass (member), Guardian Awe Pass (level 35, Blade of Awe rank 5), or Armor of Awe Pass (level 55, rank 10)"
+  ],
+  "note": "Identical direct shard cost across the listed pass variants; yields one fragment. Relic crafting is a separate stage.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Gauntlet Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+  "kind": "quest",
+  "title": "Gauntlet of Awe fragment quest",
+  "ingredients": [
+   [
+    "Gauntlet Shard",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose one eligible pass route: Legendary Awe Pass (member), Guardian Awe Pass (level 35, Blade of Awe rank 5), or Armor of Awe Pass (level 55, rank 10)"
+  ],
+  "note": "Identical direct shard cost across the listed pass variants; yields one fragment. Relic crafting is a separate stage.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Greaves Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+  "kind": "quest",
+  "title": "Greaves of Awe fragment quest",
+  "ingredients": [
+   [
+    "Greaves Shard",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose one eligible pass route: Legendary Awe Pass (member), Guardian Awe Pass (level 35, Blade of Awe rank 5), or Armor of Awe Pass (level 55, rank 10)"
+  ],
+  "note": "Identical direct shard cost across the listed pass variants; yields one fragment. Relic crafting is a separate stage.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Helm Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+  "kind": "quest",
+  "title": "Helm of Awe fragment quest",
+  "ingredients": [
+   [
+    "Helm Shard",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose one eligible pass route: Legendary Awe Pass (member), Guardian Awe Pass (level 35, Blade of Awe rank 5), or Armor of Awe Pass (level 55, rank 10)"
+  ],
+  "note": "Identical direct shard cost across the listed pass variants; yields one fragment. Relic crafting is a separate stage.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pauldron Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+  "kind": "quest",
+  "title": "Pauldron of Awe fragment quest",
+  "ingredients": [
+   [
+    "Pauldron Shard",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose one eligible pass route: Legendary Awe Pass (member), Guardian Awe Pass (level 35, Blade of Awe rank 5), or Armor of Awe Pass (level 55, rank 10)"
+  ],
+  "note": "Identical direct shard cost across the listed pass variants; yields one fragment. Relic crafting is a separate stage.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vambrace Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+  "kind": "quest",
+  "title": "Vambrace of Awe fragment quest",
+  "ingredients": [
+   [
+    "Vambrace Shard",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose one eligible pass route: Legendary Awe Pass (member), Guardian Awe Pass (level 35, Blade of Awe rank 5), or Armor of Awe Pass (level 55, rank 10)"
+  ],
+  "note": "Identical direct shard cost across the listed pass variants; yields one fragment. Relic crafting is a separate stage.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Crimson Silk",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Victor Matsuri",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quests as required"
+  ],
+  "note": "Selected listed routes; guaranteed and random rewards explicitly distinguished. Other routes not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "In Kuzunoha's Image (random)",
+    "ingredients": [
+     [
+      "Sunny Fox Tail",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Embodiment of Scarlet (random)",
+    "ingredients": [
+     [
+      "Bloodsoaked Omamori",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Kanmu Heishi (one of each silk guaranteed)",
+    "ingredients": [
+     [
+      "Agehachou Crest",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Onihitokuchi (guaranteed Crimson)",
+    "ingredients": [
+     [
+      "Broken Oni Horn",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Midnight Silk",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Victor Matsuri",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quests as required"
+  ],
+  "note": "Selected listed routes; guaranteed and random rewards explicitly distinguished. Other routes not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "In Kuzunoha's Image (random)",
+    "ingredients": [
+     [
+      "Sunny Fox Tail",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Embodiment of Scarlet (random)",
+    "ingredients": [
+     [
+      "Bloodsoaked Omamori",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Kanmu Heishi (one of each silk guaranteed)",
+    "ingredients": [
+     [
+      "Agehachou Crest",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Tsukihime (guaranteed Midnight)",
+    "ingredients": [
+     [
+      "Sunrise Amulet",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Jade Silk",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Victor Matsuri",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quests as required"
+  ],
+  "note": "Selected listed routes; guaranteed and random rewards explicitly distinguished. Other routes not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "In Kuzunoha's Image (random)",
+    "ingredients": [
+     [
+      "Sunny Fox Tail",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Embodiment of Scarlet (random)",
+    "ingredients": [
+     [
+      "Bloodsoaked Omamori",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Kanmu Heishi (one of each silk guaranteed)",
+    "ingredients": [
+     [
+      "Agehachou Crest",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Miko's Blessing",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Empress — Lunar New Year",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Variable reward quantity for the first quest; other yields guaranteed per listed completion.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Powder and spirits (2, 3 or 5 blessings)",
+    "ingredients": [
+     [
+      "Funa-Yurei Powder",
+      8
+     ],
+     [
+      "Kappa Spirits",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Elixir (1 blessing)",
+    "ingredients": [
+     [
+      "Xiandan Elixir",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Oni charm (3 blessings)",
+    "ingredients": [
+     [
+      "Oni's Charm",
+      14
+     ]
+    ]
+   },
+   {
+    "name": "Shadow Menpo (6 blessings)",
+    "ingredients": [
+     [
+      "Shadow Menpo",
+      21
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Aquella's Water Pumper",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+  "kind": "quest-choice",
+  "title": "Aquella — Solar Festival",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Random reward from both cleanup quests; selected confirmed routes only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Aloe Gel cleanup (random reward)",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Clean Rag cleanup (random reward; complete previous quest)",
+    "ingredients": [
+     [
+      "Clean Rag",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ceremonial Temple Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+  "kind": "quest-choice",
+  "title": "Aquella — Solar Festival",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Random reward from both cleanup quests; selected confirmed routes only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Aloe Gel cleanup (random reward)",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Clean Rag cleanup (random reward; complete previous quest)",
+    "ingredients": [
+     [
+      "Clean Rag",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ceremonial Temple Outfit",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+  "kind": "quest-choice",
+  "title": "Aquella — Solar Festival",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Random reward from both cleanup quests; selected confirmed routes only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Aloe Gel cleanup (random reward)",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Clean Rag cleanup (random reward; complete previous quest)",
+    "ingredients": [
+     [
+      "Clean Rag",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dual Ceremonial Temple Blades",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+  "kind": "quest-choice",
+  "title": "Aquella — Solar Festival",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Random reward from both cleanup quests; selected confirmed routes only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Aloe Gel cleanup (random reward)",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Clean Rag cleanup (random reward; complete previous quest)",
+    "ingredients": [
+     [
+      "Clean Rag",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ravine Temple Hair",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+  "kind": "quest-choice",
+  "title": "Aquella — Solar Festival",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Random reward from both cleanup quests; selected confirmed routes only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Aloe Gel cleanup (random reward)",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Clean Rag cleanup (random reward; complete previous quest)",
+    "ingredients": [
+     [
+      "Clean Rag",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ravine Temple Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+  "kind": "quest-choice",
+  "title": "Aquella — Solar Festival",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Random reward from both cleanup quests; selected confirmed routes only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Aloe Gel cleanup (random reward)",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Clean Rag cleanup (random reward; complete previous quest)",
+    "ingredients": [
+     [
+      "Clean Rag",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Sheathed Temple Blade",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+  "kind": "quest-choice",
+  "title": "Aquella — Solar Festival",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Random reward from both cleanup quests; selected confirmed routes only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Aloe Gel cleanup (random reward)",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Clean Rag cleanup (random reward; complete previous quest)",
+    "ingredients": [
+     [
+      "Clean Rag",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Horc Slime Dumper",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+  "kind": "quest-choice",
+  "title": "Aquella — Solar Festival",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Listed random reward; no guaranteed acquisition.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Water Gun recovery (random reward)",
+    "ingredients": [
+     [
+      "Water Gun",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Water Drop",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+  "kind": "quest-choice",
+  "title": "Aquella — Solar Festival",
+  "ingredients": [],
+  "gates": [
+   "Seasonal event; verify availability",
+   "Complete preceding quests as required"
+  ],
+  "note": "Each selected route guarantees one Water Drop. Quest access may differ.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mega Solar Sploosh",
+    "ingredients": [
+     [
+      "Mega Solar Sploosh",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Water Balloon",
+    "ingredients": [
+     [
+      "Water Balloon",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Aloe Gel",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Water Gun",
+    "ingredients": [
+     [
+      "Water Gun",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Solar Flair",
+    "ingredients": [
+     [
+      "Solar Flair Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Cleanup Aloe Gel",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Cleanup Clean Rag",
+    "ingredients": [
+     [
+      "Clean Rag",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Furry Ticket",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+  "kind": "quest-choice",
+  "title": "NeighBeleen — Pony vs Pony",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding story quests as required",
+   "Verify April Fools event access"
+  ],
+  "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Initial story quest (1 ticket)",
+    "ingredients": [
+     [
+      "Furball",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Cutest Furbabies (complete The Pearly Gaits; 1 of each listed ticket)",
+    "ingredients": [
+     [
+      "Furball",
+      1
+     ],
+     [
+      "Slobber Ball",
+      1
+     ],
+     [
+      "Foxy Floof",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Slobber Ticket",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+  "kind": "quest-choice",
+  "title": "NeighBeleen — Pony vs Pony",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding story quests as required",
+   "Verify April Fools event access"
+  ],
+  "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Initial story quest (1 ticket)",
+    "ingredients": [
+     [
+      "Slobber Ball",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Cutest Furbabies (complete The Pearly Gaits; 1 of each listed ticket)",
+    "ingredients": [
+     [
+      "Furball",
+      1
+     ],
+     [
+      "Slobber Ball",
+      1
+     ],
+     [
+      "Foxy Floof",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Floofy Ticket",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+  "kind": "quest-choice",
+  "title": "NeighBeleen — Pony vs Pony",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding story quests as required",
+   "Verify April Fools event access"
+  ],
+  "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Initial story quest (1 ticket)",
+    "ingredients": [
+     [
+      "Foxy Floof",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Cutest Furbabies (complete The Pearly Gaits; 1 of each listed ticket)",
+    "ingredients": [
+     [
+      "Furball",
+      1
+     ],
+     [
+      "Slobber Ball",
+      1
+     ],
+     [
+      "Foxy Floof",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Fancy Ticket",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+  "kind": "quest-choice",
+  "title": "NeighBeleen — Pony vs Pony",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding story quests as required",
+   "Verify April Fools event access"
+  ],
+  "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Initial story quest (1 ticket)",
+    "ingredients": [
+     [
+      "Fancy Feather",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Forest Friends Forever (complete The Pearly Gaits; 1 of each listed ticket)",
+    "ingredients": [
+     [
+      "Fancy Feather",
+      1
+     ],
+     [
+      "Gold Carrot",
+      1
+     ],
+     [
+      "Toadstool",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hoppy Ticket",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+  "kind": "quest-choice",
+  "title": "NeighBeleen — Pony vs Pony",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding story quests as required",
+   "Verify April Fools event access"
+  ],
+  "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Initial story quest (1 ticket)",
+    "ingredients": [
+     [
+      "Gold Carrot",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Forest Friends Forever (complete The Pearly Gaits; 1 of each listed ticket)",
+    "ingredients": [
+     [
+      "Fancy Feather",
+      1
+     ],
+     [
+      "Gold Carrot",
+      1
+     ],
+     [
+      "Toadstool",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Mushy Ticket",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+  "kind": "quest-choice",
+  "title": "NeighBeleen — Pony vs Pony",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding story quests as required",
+   "Verify April Fools event access"
+  ],
+  "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Initial story quest (1 ticket)",
+    "ingredients": [
+     [
+      "Toadstool",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Forest Friends Forever (complete The Pearly Gaits; 1 of each listed ticket)",
+    "ingredients": [
+     [
+      "Fancy Feather",
+      1
+     ],
+     [
+      "Gold Carrot",
+      1
+     ],
+     [
+      "Toadstool",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Bony Ticket",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+  "kind": "quest-choice",
+  "title": "NeighBeleen — Pony vs Pony",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding story quests as required",
+   "Verify April Fools event access"
+  ],
+  "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Initial story quest (1 ticket)",
+    "ingredients": [
+     [
+      "Skeleton Key",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Super Spooky Stuff (complete The Pearly Gaits; 1 of each listed ticket)",
+    "ingredients": [
+     [
+      "Skeleton Key",
+      1
+     ],
+     [
+      "The MANE Culprit",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Pwny Ticket",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+  "kind": "quest-choice",
+  "title": "NeighBeleen — Pony vs Pony",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding story quests as required",
+   "Verify April Fools event access"
+  ],
+  "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Initial story quest (1 ticket)",
+    "ingredients": [
+     [
+      "The MANE Culprit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Super Spooky Stuff (complete The Pearly Gaits; 1 of each listed ticket)",
+    "ingredients": [
+     [
+      "Skeleton Key",
+      1
+     ],
+     [
+      "The MANE Culprit",
+      1
+     ]
+    ]
+   }
+  ]
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
