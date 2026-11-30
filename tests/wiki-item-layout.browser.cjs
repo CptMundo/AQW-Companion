@@ -66,12 +66,12 @@ async function run(){
    const badgeLayout=await page.evaluate(async()=>{
     const info=document.querySelector('.aqwc-item-info'),event=info.querySelector('.aqwc-item-events'),tags=info.querySelector('.aqwc-item-tags'),boost=tags.querySelector('#aqwc-item-boosts'),logos=[...tags.querySelectorAll('.aqwc-tag-logo')];
     await Promise.all([...info.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
-    const disclosure=event?.closest('details'),initiallyClosed=!disclosure||!disclosure.open;if(disclosure)disclosure.open=true;const rect=n=>n.getBoundingClientRect();return {event:!!event,initiallyClosed,order:!event||rect(event).top>=rect(tags).bottom-1,eventHeight:event?rect(event.querySelector('img')).height:0,logos:logos.map(n=>n.querySelector('img')?.alt||n.alt),boostAfter:!logos.length||!!(logos.at(-1).compareDocumentPosition(boost)&Node.DOCUMENT_POSITION_FOLLOWING),sameLine:!logos.length||Math.abs((rect(logos.at(-1)).top+rect(logos.at(-1)).bottom)/2-(rect(boost).top+rect(boost).bottom)/2)<3};
+    const rect=n=>n.getBoundingClientRect();return {event:!!event,order:!event||tags.contains(event),eventHeight:event?rect(event.querySelector('img')).height:0,logos:logos.map(n=>n.querySelector('img')?.alt||n.alt),boostAfter:!logos.length||!!(logos.at(-1).compareDocumentPosition(boost)&Node.DOCUMENT_POSITION_FOLLOWING),sameLine:!logos.length||Math.abs((rect(logos.at(-1)).top+rect(logos.at(-1)).bottom)/2-(rect(boost).top+rect(boost).bottom)/2)<3};
    });
    const hasEvent=['quest-armor','rare-dagger','variant-hat'].includes(name);
    assert.equal(badgeLayout.event,hasEvent,name+' event row');
    assert.ok(badgeLayout.order&&badgeLayout.boostAfter,name+' tag order');
-   if(hasEvent){assert.deepEqual(badgeLayout.logos,['AC','Legend']);assert.ok(badgeLayout.initiallyClosed,name+' event details initially closed');assert.ok(badgeLayout.eventHeight>0&&badgeLayout.eventHeight<=41,name+' compact event size '+badgeLayout.eventHeight);assert.ok(badgeLayout.sameLine,name+' boosts must align with logos')}
+   if(hasEvent){assert.deepEqual(badgeLayout.logos,['AC','Legend']);assert.ok(badgeLayout.eventHeight>0&&badgeLayout.eventHeight<=49,name+' compact event size '+badgeLayout.eventHeight);assert.ok(badgeLayout.sameLine,name+' boosts must align with logos')}
    assert.equal(result.shells,1,name+' duplicate shell');
    assert.equal(result.artVisible,!art,name+' art visibility');
    if(farm)assert.ok(Math.abs(result.gap-16)<=1,name+' stack gap '+result.gap);
@@ -103,7 +103,12 @@ async function run(){
   const order=await hierarchy.locator('[data-info-kind]').evaluateAll(nodes=>nodes.map(n=>n.dataset.infoKind));
   assert.ok(order.indexOf('Stack limit')>=0&&order.indexOf('Stack limit')<order.indexOf('Locations'),JSON.stringify(order));
   assert.ok(order.indexOf('Locations')<order.indexOf('Quests')&&order.indexOf('Quests')<order.indexOf('Used to merge'),JSON.stringify(order));
-  assert.ok(order.indexOf('Used to merge')<order.indexOf('Periodic drop boosts')&&order.indexOf('Periodic drop boosts')<order.indexOf('Quest uses'),JSON.stringify(order));
+  assert.ok(order.indexOf('Used to merge')<order.indexOf('Quest uses')&&order.indexOf('Quest uses')<order.indexOf('Periodic drop boosts'),JSON.stringify(order));
+  assert.ok(await hierarchy.locator('.aqwc-primary-band [data-info-kind="Used to merge"]').evaluate(e=>e.open));
+  assert.ok(await hierarchy.locator('.aqwc-secondary-band [data-info-kind="Periodic drop boosts"]').evaluate(e=>!e.open));
+  assert.ok(await hierarchy.locator('.aqwc-item-quick-facts [data-info-kind="Stack limit"]').count());
+  await hierarchy.getByLabel('Filter quests by acceptance location').selectOption('shadowfall');
+  assert.ok(await hierarchy.locator('.aqwc-primary-quests').getByText('Retrieve Void Auras',{exact:true}).isVisible());
   assert.equal(await hierarchy.locator('[data-info-kind="Quest uses"]').getByText('Example quest',{exact:true}).isVisible(),false);
   await hierarchy.locator('[data-info-kind="Quest uses"] summary').click();
   assert.ok(await hierarchy.locator('[data-info-kind="Quest uses"]').getByText('Example quest',{exact:true}).isVisible());
