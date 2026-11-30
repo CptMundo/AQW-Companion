@@ -1,0 +1,31 @@
+name: Browser performance baseline
+on:
+  pull_request:
+    paths:
+      - 'scripts/benchmark_browser.cjs'
+      - '.github/workflows/browser-performance.yml'
+      - 'index.html'
+      - 'js/**'
+      - 'css/**'
+      - 'data/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/benchmark_browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-performance-baseline
+          path: artifacts/browser-performance.json
+          if-no-files-found: error
+          retention-days: 14
