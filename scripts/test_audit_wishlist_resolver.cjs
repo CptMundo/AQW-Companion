@@ -30,3 +30,17 @@ console.log('WISHLIST_ROUTE_RESOLUTION_PASSED');
 
 assert.equal(api.select('Other item','Misc',{complete:'community-merge',wiki:source,ingredients:[['Token A',2]],questRoutes:[{source,quest:'Unparsed alternate',ingredients:[]}]},null).steps[0].target,2);
 assert.equal(api.select('Other item','Misc',{complete:'community-merge',wiki:source,ingredients:[['Token A',2]],cleanupMergeRoutes:[{source,ingredients:[['Token A',1],['Token A',3]]}]},null),null);
+
+const reviewedCases=[
+ ['ArchMage',6,'Elemental Binding',250],['Dragon of Time',4,"Icewing's Laurel",30],['Legion Revenant',3,"Revenant's Spellscroll",20],['Lich',3,"Nicto's Necronomicon",1],['Frost SpiritReaver (Class)',2,'Glaceran Attunement',15],['Timeless Dark Caster (Quest)',1,'Bone Sigil',1],
+ ['Skye Warden of the East',3,'Liquid Gold Solution',150],['Skye Warden of the West',3,'Solid Gold Alloy',36],['Skye Warden of the South',3,'Golden Catalyst',60],["Queen Iona's Royal Attire",2,"Skye's Lightning",60],["Nicto's Necronomicon",4,'Pristine Skull',66],["Klaatu's Necronomicon",4,'Sapphire Orb',113],['Ice-Ninth',3,'Ice Diamond',3],['Glaceran Attunement',4,'Necrotic Orb',2]
+];
+for(const [name,count,item,n] of reviewedCases){const r=api.reviewed(name);assert.equal(r.steps.filter(s=>s.item).length,count);assert.equal(r.steps.find(s=>s.item===item).target,n);assert.ok(api.reviewedAcquisition(name).wiki.startsWith('https://aqwwiki.wikidot.com/'));assert.equal(runtime(db).getRecipe(name).source,r.source)}
+assert.equal(api.reviewed('Infinite Dark Caster (0 AC)'),null);assert.equal(api.reviewed('Infinite Dark Caster (AC)').steps.some(s=>s.item==='Bone Sigil'),false);assert.ok(api.reviewed('Infinite Dark Caster (AC)').steps.some(s=>s.label.includes('2,000 AC')));
+assert.equal(api.reviewed('Giftbox (Armor)'),null);assert.ok(api.reviewed('Giftbox (Class)').steps.some(s=>s.label.includes('ClawSuit')));
+assert.equal(api.reviewed('Frost SpiritReaver (Armor)'),null);
+assert.equal(api.reviewed('Timeless Dark Caster (Quest)').steps.filter(s=>s.item).length,1);
+const lichBaseline={name:'Lich',steps:[{label:'Collect 6,666 Bone Dust for the Klaatu path',kind:'material',item:'Bone Dust',target:6666},{label:'Verify Klaatu, Verata and Nicto quest paths',kind:'manual'},{label:'Complete remaining Lich unlock requirements',kind:'manual'}]};
+const lichSaved={name:'Lich',steps:lichBaseline.steps.map(s=>({...s,status:'unknown'}))};assert.ok(api.upgradeLich(lichSaved,lichBaseline,s=>({...s,status:'unknown'})));assert.equal(lichSaved.steps.some(s=>s.item==='Bone Dust'),false);assert.equal(api.upgradeLich(lichSaved,lichBaseline,s=>s),false);
+const lichCustom={name:'Lich',steps:lichBaseline.steps.map(s=>({...s,status:'done'}))};assert.equal(api.upgradeLich(lichCustom,lichBaseline,s=>s),false);
+console.log('CLASS_DIRECT_REVIEW_BATCH1_PASSED');
