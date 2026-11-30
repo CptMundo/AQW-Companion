@@ -797,3 +797,18 @@ for(const [name,slug,ingredients] of priorityBatch24Expected){
 }
 assert.ok(api.reviewedData("Brute Cutters").note.includes("Source conflict disclosed"));
 console.log('PRIORITY_BATCH24_PASSED '+priorityBatch24Expected.length);
+
+// Batch 25: alternatives remain separate and historical access is not implied.
+const priorityBatch25Expected=[["Anti-Au Crystals","phione-s-quests","quest-choice",4],["Enchanted Gauntlet Leather","phione-s-quests","quest-choice",4],["Bronze Arena Coin","bryce-platinum-s-quests","legacy",2],["Silver Arena Coin","bryce-platinum-s-quests","legacy",2],["Gold Arena Coin","bryce-platinum-s-quests","legacy",3],["VIP Coin","bryce-platinum-s-quests","quest-choice",3]];
+const priorityRuntime25=runtime(db);
+for(const [name,slug,kind,n] of priorityBatch25Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);assert.equal(row.kind,kind,name);assert.deepEqual(row.ingredients,[],name);assert.equal(row.alternatives.length,n,name);assert.equal(api.reviewedNames.filter(x=>x===name).length,1,name);
+ const p=priorityRuntime25.getRecipe(name);assert.ok(p,name);assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),[],name);
+}
+assert.deepEqual(api.reviewedData("Anti-Au Crystals").alternatives[2].ingredients,[["Crystal Crew Shards",8],["Pirate Pistols",8]]);
+assert.ok(api.reviewedData("Enchanted Gauntlet Leather").alternatives[2].name.includes("random"));
+assert.ok(api.reviewedData("Bronze Arena Coin").gates[0].includes("Historical rare"));
+assert.deepEqual(api.reviewedData("Silver Arena Coin").alternatives[1].ingredients,[["Sushi!!!",13],["Special Energy Drink",3]]);
+assert.deepEqual(api.reviewedData("Gold Arena Coin").alternatives[2].ingredients,[["Ink Vial",3]]);
+assert.ok(api.reviewedData("VIP Coin").gates[0].includes("Bryce's Lucky Coin"));
+console.log('PRIORITY_BATCH25_PASSED '+priorityBatch25Expected.length);

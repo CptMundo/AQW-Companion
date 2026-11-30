@@ -120,7 +120,7 @@ assert.ok(html.includes('id="stack-alert-list"'));
 assert.ok(html.includes('id="home-stack-card"'));
 assert.ok(html.includes('id="stack-cap-save"'));
 assert.ok(html.includes('id="stack-cap-clear"'));
-assert.ok(html.includes('src="js/stack-alerts.js?v=141"'));
+assert.ok(html.includes('src="js/stack-alerts.js?v=142"'));
 assert.ok(html.includes('href="css/stack-alerts.css?v=140"'));
 assert.ok(html.includes("renderUnlocks();renderStackAlerts();showUnlockSuggestions()"),"Alerts refresh with inventory snapshots");
 assert.ok(html.includes("initStackAlerts();"));
@@ -201,3 +201,12 @@ assert.ok(css.includes("#unlocks #unlocklist .wishlist-completion-remove"));
  assert.ok(html.includes('AQW_Unclassified_Materials.json'));
  assert.ok(html.includes("filter(r=>r.status==='unknown').map(r=>({name:r.name,quantity:r.quantity,acTagged:r.acTagged}))"));
 }
+
+// Final source recheck: each new explicit cap must resolve at its boundary.
+for(const [name,cap] of [["Dage the Evil Insignia",1000],["Champion Drakath Insignia",1000],["Avatar Tyndarius Insignia",1000],["Darkon Insignia",1000],["King Drago Insignia",1000],["Roentgenium of Nulgath",25],["Trace of Chaos",130],["Revenant's Spellscroll",20],["Exalted Crown",11],["Conquest Wreath",7],["Loyal Spirit Orb",10000],["Bright Aura",10000],["Dark Spirit Orb",65000],["Barium of Doom",4],["Arcana's Debris",80],["VIP Coin",100]]){
+ assert.equal(caps.get(name).cap,cap,name);
+ const at=api.analyze([item(250,name,cap,0,{Type:"Item"})]);
+ assert.equal(at.maxed,1,name);assert.equal(at.alerts[0].sourceUrl,caps.get(name).url,name);
+ assert.equal(api.analyze([item(250,name,cap-1)]).maxed,0,name);
+}
+assert.equal(api.knownCaps.length,41);
