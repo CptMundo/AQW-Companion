@@ -129,7 +129,7 @@
    if(/^\d[\d,]*(?:\.\d+)?\s*(?:ACs?|Gold)(?:\s*\([^)]{1,60}\))?$/i.test(v))prices.push(v);
   };
   for(const row of rows){
-   const t=text(row.text);if(/^Notes?\s*:/i.test(t))break;
+   const t=text(row.text);if(/^(?:Notes?|Skills)\s*:/i.test(t))break;
    const m=t.match(/^(Locations?|Price|Description|Sellback|Rarity|Base Damage|Weapon Damage|Stat Model|Special Effects|Type|Level|Stack|Quantity)\s*:\s*(.*)$/i);
    if(m){
     active=m[1].toLowerCase();const v=m[2];
