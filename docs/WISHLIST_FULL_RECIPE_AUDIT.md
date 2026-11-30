@@ -354,3 +354,19 @@ Baseline PR #308 exact head 850371acf186af288c165281a4212d04467321b7, 4/4 CI suc
 - https://aqwwiki.wikidot.com/keelia-s-quests lines 243–404: three weekly laurel tiers; level 25–49, 50–74 and 75+; 10/15/20 per eligible quest; Legend variants separate and same yield.
 
 Phione quest page redirect loop; individual pages https://aqwwiki.wikidot.com/anti-au-crystals, https://aqwwiki.wikidot.com/crystallized-crowbar, https://aqwwiki.wikidot.com/enchanted-gauntlet-leather confirm acquisition names but not quest costs. Three items remain pending rather than mark those costs verified. Selected routes only, no recursive chain or live access certification. Tests compare runtime to transcribed evidence. No extension changes.
+
+## Priority equipment batch 13 — seasonal, dragon and Nation quest routes (2026-11-30)
+
+Baseline PR #309 exact head f45d42ce4804ed15a80e3c8892e7604c31bf91a4, all four CI workflows successful. Artifact 15368979270 SHA-256 verified locally: bec87b2cb290944305f72c12be09c74fe060bd83e25fccd3168a6fbf1670c10e. Exact queue: 212 priority unverified, 341 direct, 530 methods, 47,753 unverified, 48,624 total. All 19 distinct names matched baseline priority rows. One direct recipe (Twisted Monkey Paw), 18 reviewed methods; expected 193 priority, 342 direct, 548 methods, 47,734 unverified pending exact-head CI report.
+
+Sources directly inspected:
+- https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests lines 2260–2315, 2746–2902, 3963–4014 (3 names): 13 distinct quest objectives, one-time boss reward, standard and member variant yields; seasonal access not assumed.
+- https://aqwwiki.wikidot.com/robert-parker-s-quests lines 241–272 (3 names): three same-labelled objectives from distinct monsters, random rewards, Robert Hat member reward. Aggregate quantity only in descriptive method, not fixed inventory checklist.
+- https://aqwwiki.wikidot.com/lady-celestia-s-quests lines 555–689, 787–836 (3 names): separate sigil and bone yields, level 50 for the Nerites route.
+- https://aqwwiki.wikidot.com/zhoom-s-quests lines 780–832, 1056–1108 (2 names): distinct Anqa quests, random vs guaranteed Memory.
+- https://aqwwiki.wikidot.com/jadzia-s-quests lines 243–449, 661–721 (2 names): sequential access and level 70 gate, variable Blood From the Void quantities.
+- https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests lines 415–475, 952–1007 (2 names): different standard/member exchanges and yields.
+- https://aqwwiki.wikidot.com/dirtlicker-s-quests lines 556–589 (2 names): ArchToken XI possession gate, both currencies guaranteed in selected exchange, extra reagents random; Deleuze alternative not reviewed.
+- https://aqwwiki.wikidot.com/baoyu-lin-s-quests lines 317–415 (2 names): seasonal sequence and previous quest gates.
+
+Selected routes only, not all alternative sources, live access, or full dependency trees. Tests compare source transcription and runtime. No extension changes. Prior deferred identity and redirect cases remain pending.

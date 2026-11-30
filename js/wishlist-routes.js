@@ -23068,7 +23068,831 @@ const equipmentBatch12=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12];
+// Batch 13: selected seasonal, Nation and dragon quest routes.
+const equipmentBatch13=[
+ {
+  "name": "Heart of Steel",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests",
+  "kind": "quest-choice",
+  "title": "Return to Sender",
+  "ingredients": [],
+  "gates": [
+   "Complete Does Your Heart Quiver?; check event access"
+  ],
+  "alternatives": [
+   {
+    "name": "Return to Sender (1)",
+    "ingredients": [
+     [
+      "Zio's Discount Chocolate",
+      1
+     ],
+     [
+      "Vaioh's Snugglegram",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Return to Sender (Legend; 2)",
+    "ingredients": [
+     [
+      "Zio's Discount Chocolate",
+      1
+     ],
+     [
+      "Vaioh's Snugglegram",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed per eligible completion; variants not cumulative.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nightmare Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests",
+  "kind": "quest-choice",
+  "title": "Nightmare War",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; complete Lighten the Despair; check war meter access and prior quests"
+  ],
+  "alternatives": [
+   {
+    "name": "Murderbug Medal (1)",
+    "ingredients": [
+     [
+      "Murderbug Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Murderbug Medal (1)",
+    "ingredients": [
+     [
+      "Mega Murderbug Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Elemental Medal (1)",
+    "ingredients": [
+     [
+      "Elemental Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Elemental Medal (1)",
+    "ingredients": [
+     [
+      "Mega Elemental Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Fire Tornado (25, once only; 100% war meter)",
+    "ingredients": [
+     [
+      "THIS YEAR Slain",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "War meter turn-in access after Fire Tornado per Wiki; one-time boss reward separate from medal turn-ins.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Twisted Monkey Paw",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests",
+  "kind": "quest",
+  "title": "Creepy Undead Monkey Quest",
+  "ingredients": [
+   [
+    "Good Soldier's Face",
+    1
+   ],
+   [
+    "Evil Soldier's Skull",
+    1
+   ],
+   [
+    "Whablobble Tongue",
+    1
+   ],
+   [
+    "Minx Fairy Wings",
+    1
+   ],
+   [
+    "Evil Con Corny",
+    1
+   ],
+   [
+    "Lemurphant's Peanuts",
+    1
+   ],
+   [
+    "Fresh Gorilla Paw",
+    1
+   ],
+   [
+    "Chickencow Head",
+    1
+   ],
+   [
+    "Scoria Serpent Charmer",
+    1
+   ],
+   [
+    "Grief's Tears",
+    1
+   ],
+   [
+    "Kathool… All of him",
+    1
+   ],
+   [
+    "Bananas in pajamas",
+    1
+   ],
+   [
+    "Candy from a Sweetish Fish",
+    1
+   ]
+  ],
+  "gates": [
+   "Seasonal Dark Carnival; check access"
+  ],
+  "alternatives": [],
+  "note": "Guaranteed listed paw reward; extra monkey cosmetics are random; selected quest only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Henry Hat",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/robert-parker-s-quests",
+  "kind": "quest-choice",
+  "title": "Juice on the Loose!",
+  "ingredients": [],
+  "gates": [
+   "Check Saloon quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Juice on the Loose! (random)",
+    "ingredients": [
+     [
+      "Pint of Moglinberry Juice",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Three separately sourced objectives with identical names: one each from Cyclops Warlord, Warden Elfis and Big Jack Sprat. No fungible inventory or fixed reward assumption.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Poker Hand",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/robert-parker-s-quests",
+  "kind": "quest-choice",
+  "title": "Juice on the Loose!",
+  "ingredients": [],
+  "gates": [
+   "Check Saloon quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Juice on the Loose! (random)",
+    "ingredients": [
+     [
+      "Pint of Moglinberry Juice",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Three separately sourced objectives with identical names: one each from Cyclops Warlord, Warden Elfis and Big Jack Sprat. No fungible inventory or fixed reward assumption.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Robert Hat",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/robert-parker-s-quests",
+  "kind": "quest-choice",
+  "title": "Juice on the Loose!",
+  "ingredients": [],
+  "gates": [
+   "Check Saloon quest access",
+   "Member reward"
+  ],
+  "alternatives": [
+   {
+    "name": "Juice on the Loose! (random)",
+    "ingredients": [
+     [
+      "Pint of Moglinberry Juice",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Three separately sourced objectives with identical names: one each from Cyclops Warlord, Warden Elfis and Big Jack Sprat. No fungible inventory or fixed reward assumption.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Icy Bone",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilight of Winter",
+  "ingredients": [],
+  "gates": [
+   "Seasonal Skades Pass; check access"
+  ],
+  "alternatives": [
+   {
+    "name": "Twilight of Winter (1)",
+    "ingredients": [
+     [
+      "Permafrost Ice",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Twilight of Winter (Legend; 2)",
+    "ingredients": [
+     [
+      "Permafrost Ice",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed yields.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pirate Remains",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+  "kind": "quest-choice",
+  "title": "Ashray",
+  "ingredients": [],
+  "gates": [
+   "Check Ashray quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Sanity Filter (1)",
+    "ingredients": [
+     [
+      "Brine Bucket",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Canned Ashray Delicacies (1)",
+    "ingredients": [
+     [
+      "Glowing Eel Liver",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Dragon of the Depths (10; level 50)",
+    "ingredients": [
+     [
+      "Nerites Shell Shard",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Choose eligible route. Secure the Egg rewards a different item.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Termina Sigil",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+  "kind": "quest-choice",
+  "title": "Termina Temple",
+  "ingredients": [],
+  "gates": [
+   "Check Termina Temple access"
+  ],
+  "alternatives": [
+   {
+    "name": "Good Company (2)",
+    "ingredients": [
+     [
+      "Defender Sparred With",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "The Sky Opens (1)",
+    "ingredients": [
+     [
+      "Dragon Notified",
+      8
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed sigils; random extra equipment is separate.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "A Memory",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/zhoom-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow Duat",
+  "ingredients": [],
+  "gates": [
+   "Complete Rite of Apophis"
+  ],
+  "alternatives": [
+   {
+    "name": "Shadow Duat Medal (random 1)",
+    "ingredients": [
+     [
+      "Shadow Duat Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Shadow Duat Medal (guaranteed 1)",
+    "ingredients": [
+     [
+      "Mega Shadow Duat Medal",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "First route random, second guaranteed; check war access.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Anqa's Feather",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/zhoom-s-quests",
+  "kind": "quest-choice",
+  "title": "Anqa quests",
+  "ingredients": [],
+  "gates": [
+   "Check Sunset Dunes or Sunset Ridge access"
+  ],
+  "alternatives": [
+   {
+    "name": "Anqa al-Mughrib (1)",
+    "ingredients": [
+     [
+      "Immortal Ashes",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Immortal Firebird (1)",
+    "ingredients": [
+     [
+      "Anqa's Ashes",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Separate monsters and quest objectives.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Abyssal Lore Scrap",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/jadzia-s-quests",
+  "kind": "quest-choice",
+  "title": "Tercessuinotlim",
+  "ingredients": [],
+  "gates": [
+   "Complete prior quests for later routes; Room for Improvement requires The Wanderer's Words and level 70"
+  ],
+  "alternatives": [
+   {
+    "name": "Starting off Small (1)",
+    "ingredients": [
+     [
+      "Makai Captured",
+      15
+     ],
+     [
+      "Chaorrupted Mutation",
+      5
+     ],
+     [
+      "RedDeath Mutation",
+      5
+     ],
+     [
+      "Wraith Mutation",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Those Who Don't Learn... (1)",
+    "ingredients": [
+     [
+      "Revontheus Reviewed",
+      1
+     ],
+     [
+      "Bloodfiend Browbeaten",
+      20
+     ],
+     [
+      "Dreadfiend Disciplined",
+      20
+     ],
+     [
+      "Dilligas Demoted",
+      1
+     ],
+     [
+      "Klunk Kriticized",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Chibification Nation (1)",
+    "ingredients": [
+     [
+      "Insanely Pink Energy",
+      1
+     ],
+     [
+      "Fluffy Pink Energy",
+      7
+     ],
+     [
+      "Cutsey Pink Energy",
+      8
+     ],
+     [
+      "Slimy Pink Energy",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "A Little Fiendly Sparring (1)",
+    "ingredients": [
+     [
+      "Dirtlicker's Dignity Decimated",
+      1
+     ],
+     [
+      "Death's Head Demolished",
+      1
+     ],
+     [
+      "Shadowblaster Shamed",
+      10
+     ],
+     [
+      "Skew Straightened Out",
+      1
+     ],
+     [
+      "Crag and Bamboozle Cowering",
+      1
+     ],
+     [
+      "Grimlord Left Groveling",
+      1
+     ],
+     [
+      "Void Warrior Vanquished",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Working Shard, or Shardly Working? (1)",
+    "ingredients": [
+     [
+      "Dirtlicker's Shard Shaving",
+      3
+     ],
+     [
+      "Nulgath's Shard Shaving",
+      3
+     ],
+     [
+      "Roguefiend Crystal Shaving",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Room for Improvement (5; level 70)",
+    "ingredients": [
+     [
+      "Archfiend Analysis",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Sequential unlocks; no assumption of immediate access to every route.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Blood From the Void",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/jadzia-s-quests",
+  "kind": "quest-choice",
+  "title": "Obey Yourself, or be Commanded",
+  "ingredients": [],
+  "gates": [
+   "Complete The Swordmaiden"
+  ],
+  "alternatives": [
+   {
+    "name": "Obey Yourself, or be Commanded (random 1, 2, 4, 8)",
+    "ingredients": [
+     [
+      "Rodeleros' Blade Shard",
+      1
+     ],
+     [
+      "Vigneron's Chalice",
+      1
+     ],
+     [
+      "Casimir's Pinky",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Obey Yourself, or be Commanded (Legend; random 2, 4, 8, 16)",
+    "ingredients": [
+     [
+      "Rodeleros' Blade Shard",
+      1
+     ],
+     [
+      "Vigneron's Chalice",
+      1
+     ],
+     [
+      "Casimir's Pinky",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Listed random amounts; no fixed number of attempts.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Aiwass Diamond",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+  "kind": "quest-choice",
+  "title": "Al vel Legis",
+  "ingredients": [],
+  "gates": [
+   "Complete Ipsissimus"
+  ],
+  "alternatives": [
+   {
+    "name": "Al vel Legis (1)",
+    "ingredients": [
+     [
+      "Sal Alembroth",
+      1
+     ],
+     [
+      "Milk of Sulfur",
+      1
+     ],
+     [
+      "Aeon Dream",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Al vel Legis (Legend; 2)",
+    "ingredients": [
+     [
+      "Sal Alembroth",
+      1
+     ],
+     [
+      "Milk of Sulfur",
+      1
+     ],
+     [
+      "Aeon Dream",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed yields, separate variants.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Doom Sigil",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+  "kind": "quest-choice",
+  "title": "Doom Sigil farming",
+  "ingredients": [],
+  "gates": [
+   "Complete Destroy Dethrix"
+  ],
+  "alternatives": [
+   {
+    "name": "Siphon the Power (Farming; 1)",
+    "ingredients": [
+     [
+      "Life Force",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Juice for a Tonic (Farming; Legend; 2)",
+    "ingredients": [
+     [
+      "Imp Slain",
+      8
+     ]
+    ]
+   }
+  ],
+  "note": "Different costs and yields.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Archfiend's Favor",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dirtlicker-s-quests",
+  "kind": "quest-choice",
+  "title": "Arch Portal — TR8T0R quest",
+  "ingredients": [],
+  "gates": [
+   "Own ArchToken XI"
+  ],
+  "alternatives": [
+   {
+    "name": "Arch Portal TR8T0R turn-in (2 of each)",
+    "ingredients": [
+     [
+      "Fiend Seal",
+      15
+     ],
+     [
+      "Emblem of Nulgath",
+      1
+     ],
+     [
+      "Defeat the TR8T0R",
+      15
+     ]
+    ]
+   }
+  ],
+  "note": "Selected guaranteed exchange; bonus Nation reagents random. Emblem explicitly listed under Items Required. Other sources, including Deleuze, not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nulgath's Approval",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dirtlicker-s-quests",
+  "kind": "quest-choice",
+  "title": "Arch Portal — TR8T0R quest",
+  "ingredients": [],
+  "gates": [
+   "Own ArchToken XI"
+  ],
+  "alternatives": [
+   {
+    "name": "Arch Portal TR8T0R turn-in (2 of each)",
+    "ingredients": [
+     [
+      "Fiend Seal",
+      15
+     ],
+     [
+      "Emblem of Nulgath",
+      1
+     ],
+     [
+      "Defeat the TR8T0R",
+      15
+     ]
+    ]
+   }
+  ],
+  "note": "Selected guaranteed exchange; bonus Nation reagents random. Emblem explicitly listed under Items Required. Other sources, including Deleuze, not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Baoyu's Red Envelope",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests",
+  "kind": "quest-choice",
+  "title": "Yokai Hunt",
+  "ingredients": [],
+  "gates": [
+   "Seasonal Yokai Hunt; complete Elixir of the Moon and preceding quests"
+  ],
+  "alternatives": [
+   {
+    "name": "Art of Resilience (1)",
+    "ingredients": [
+     [
+      "Plum Blossoms",
+      25
+     ]
+    ]
+   },
+   {
+    "name": "Lucky Red (1)",
+    "ingredients": [
+     [
+      "Merdraconian Coins",
+      15
+     ],
+     [
+      "Lobthulu's Gold Bar",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Sequential unlocks; no repeatability assumption.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Baoyu's Flaming Envelope",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests",
+  "kind": "quest-choice",
+  "title": "Yokai Hunt",
+  "ingredients": [],
+  "gates": [
+   "Seasonal Yokai Hunt; complete Elixir of the Moon and preceding quests"
+  ],
+  "alternatives": [
+   {
+    "name": "Palm Soot (1)",
+    "ingredients": [
+     [
+      "Burning Charcoal",
+      30
+     ]
+    ]
+   },
+   {
+    "name": "Hong of the West (1)",
+    "ingredients": [
+     [
+      "Smoldur's Scale",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Sequential unlocks; no repeatability assumption.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
