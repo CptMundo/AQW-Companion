@@ -6320,7 +6320,1454 @@ const equipmentBatch2=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2];
+const equipmentBatch3=[
+ {
+  "name": "Ancient Wanderer's Scarab Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ancient Wanderer's Scimitar",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ancient Wanderer's Spine Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Apocryphal Destroyer's Mutation",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ArachnoFury Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Arena Guard Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    2
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Begemmed Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Blade Of The Mount",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    10
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "BloodShield Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    10
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Bloodbiter Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    10
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Bunny Popsicle",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cyber Samurai Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    8
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cyber Samurai Katana",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    7
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Danger's Edge",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Desoloth's Doom",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Doom Dragon Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Doom Lilith Katana +5",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Doom O-dokuro Blade +5",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Doom Ophidian Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Doom Phoenix Blade +5",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dread Captain's Cutlass (Merge)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Edge of Light",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fiend's BladeMaster Katana",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Flaming Moose Katana",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fluid Chaos's Sword",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Frozen Fire Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    7
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ghost Strizer of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Gilded Heartbreaker Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    10
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Honorable Koi Ningyo Tachi",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Infernal Warlord's Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Kogane no Ha",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    6
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Kogane no Katana",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    8
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Midnight Masquerade Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Monster Priestess' Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    20
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nebula Paladin's Breaker",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Oohyllab Destroyer's Curse",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Painsaw of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Polar Royalty Rapier",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Rabid Spring Rockstar's Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Royal Broadsword",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sandsea Strider Khopesh",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Slayer of Beasts Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Solo Ship Captain's Cutlass",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sorcerer's Shadow Spell Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    10
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Stained Glass Faerie's Claymore",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sword of the Forsaken",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Thronetaker's Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    17
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "TigerClaw Talon",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Trislayer Blade of Doom +5",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Underworld Sword",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Underworld Sword of Loyalty",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Pirate Destroyer's Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Pirate's Cutlass",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Warlock's Mystic Sigil Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Snuggle Berserker Axe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Claw of Despair",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Rabid Spring Rockstar's Axes",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Snowy Lotus Gauntlets",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    20
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Tiger's Fang Gauntlet",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    20
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Tiger's Fang Gauntlets",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    20
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Underworld Mecha Ghoul's Cannon",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Listed direct exchange, not a claim that Wheel of Doom or other acquisition routes are unavailable. Individual alternative routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "DoomSquire Weapon Kit",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/vayle-s-quests",
+  "kind": "quest",
+  "title": "DoomSquire Weapon Kit",
+  "ingredients": [
+   [
+    "Iron Hammer",
+    1
+   ],
+   [
+    "War Mummy Wrap",
+    1
+   ],
+   [
+    "Noob Blade Oil",
+    1
+   ],
+   [
+    "Bronze Brush",
+    1
+   ],
+   [
+    "Burlap Cloth",
+    4
+   ],
+   [
+    "Elemental Stone Sharpener",
+    1
+   ],
+   [
+    "Dark Makai Lacquer Finish",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete any Metal of Doom quest"
+  ],
+  "note": "Direct turn-in; previous forge quest is an access gate.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "DoomSoldier Weapon Kit",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/vayle-s-quests",
+  "kind": "quest",
+  "title": "DoomSoldier Weapon Kit",
+  "ingredients": [
+   [
+    "Stone Hammer",
+    1
+   ],
+   [
+    "Superior Blade Oil",
+    1
+   ],
+   [
+    "Leatherwing Hide",
+    10
+   ],
+   [
+    "Silver Brush",
+    1
+   ],
+   [
+    "Leather Case",
+    1
+   ],
+   [
+    "Shadowstone Sharpener",
+    1
+   ],
+   [
+    "Shadow Lacquer Finish",
+    1
+   ],
+   [
+    "Copper Awl",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete DoomSquire Weapon Kit quest"
+  ],
+  "note": "Previous kit quest completion is not a consumed kit.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "DoomKnight Weapon Kit",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/vayle-s-quests",
+  "kind": "quest",
+  "title": "DoomKnight Weapon Kit",
+  "ingredients": [
+   [
+    "Grumpy Warhammer",
+    1
+   ],
+   [
+    "No. 1337 Blade Oil",
+    1
+   ],
+   [
+    "Gold Brush",
+    1
+   ],
+   [
+    "Non-abrasive Power Powder",
+    1
+   ],
+   [
+    "ShadowDragon Hide",
+    3
+   ],
+   [
+    "Moganth's Stone Sharpener",
+    1
+   ],
+   [
+    "Doom Lacquer Finish",
+    1
+   ],
+   [
+    "Dark Wyvern Hide Travel Case",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete DoomSoldier Weapon Kit quest"
+  ],
+  "note": "Direct turn-in only; bonus orbs and auras are random rewards, not ingredients.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Daimyo Armor",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/vayle-s-quests",
+  "kind": "quest",
+  "title": "Dark Armored Daimyo",
+  "ingredients": [
+   [
+    "Heart of Darkness",
+    15
+   ],
+   [
+    "Shadow Essence",
+    4
+   ],
+   [
+    "Black Metal Armor",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct current quest turn-in; distinct from Souls of the Destroyed for Legion Daimyo Armor.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Experimental Dark Item",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/vayle-s-quests",
+  "kind": "quest",
+  "title": "Sepulchure's Armor",
+  "ingredients": [
+   [
+    "DoomKnight Hood",
+    1
+   ],
+   [
+    "Dark Spirit Orb",
+    40
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct reward from initial armor quest.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sepulchure's DoomKnight Armor",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/vayle-s-quests",
+  "kind": "quest",
+  "title": "Summoning Sepulchure's Armor",
+  "ingredients": [
+   [
+    "Corrupt Spirit Orb",
+    250
+   ],
+   [
+    "Ominous Aura",
+    125
+   ],
+   [
+    "Diabolical Aura",
+    75
+   ],
+   [
+    "Doom Aura",
+    1
+   ],
+   [
+    "Dark Spirit Orb",
+    500
+   ],
+   [
+    "Experimental Dark Item",
+    1
+   ],
+   [
+    "Heart of Darkness",
+    1
+   ],
+   [
+    "DoomKnight Weapon Kit",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete ONE Pinpoint the Pieces quest"
+  ],
+  "note": "Final turn-in; earlier unlock stages separate. No requirement to own all six necrotic weapons.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Doom Aura",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/doom-aura",
+  "kind": "quest-choice",
+  "title": "Random quest reward",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Choose an eligible quest and repeat until Doom Aura drops"
+  ],
+  "note": "Not guaranteed after one turn-in. Each Pinpoint route requires completing DoomKnight Weapon Kit quest and possessing the corresponding Necrotic weapon; Gravelyn's Loyal Retainer requires the eligible Shadowscythe Follower pet.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Pinpoint the Pieces with Necrotic Bow (random reward)",
+    "ingredients": [
+     [
+      "DoomKnight Armor Piece",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Pinpoint the Pieces with Necrotic Mace (random reward)",
+    "ingredients": [
+     [
+      "DoomKnight Armor Piece",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Pinpoint the Pieces with Necrotic Scythe (random reward)",
+    "ingredients": [
+     [
+      "DoomKnight Armor Piece",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Pinpoint the Pieces with Necrotic Broadsword (random reward)",
+    "ingredients": [
+     [
+      "DoomKnight Armor Piece",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Pinpoint the Pieces with Necrotic Shade Blade (random reward)",
+    "ingredients": [
+     [
+      "DoomKnight Armor Piece",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Pinpoint the Pieces with Necrotic Daggers (random reward)",
+    "ingredients": [
+     [
+      "DoomKnight Armor Piece",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Gravelyn's Loyal Retainer (random reward)",
+    "ingredients": [
+     [
+      "Defeat 1st Lord",
+      1
+     ],
+     [
+      "Defeat 2nd Lord",
+      1
+     ],
+     [
+      "Defeat 3rd Lord",
+      1
+     ],
+     [
+      "Defeat 4th Lord",
+      1
+     ],
+     [
+      "Defeat 5th Lord",
+      1
+     ],
+     [
+      "Defeat 6th Lord",
+      1
+     ],
+     [
+      "Defeat 7th Lord",
+      1
+     ],
+     [
+      "Defeat 8th Lord",
+      1
+     ],
+     [
+      "Defeat 9th Lord",
+      1
+     ],
+     [
+      "Defeat 10th Lord",
+      1
+     ]
+    ]
+   }
+  ]
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
