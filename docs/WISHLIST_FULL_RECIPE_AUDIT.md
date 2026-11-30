@@ -445,3 +445,24 @@ Source evidence inspected directly this turn (all URLs under https://aqwwiki.wik
 - mirror-drakath-s-quests 480–594 (two selected routes; omit contradictory variants); moonwrath-s-quests 253–289; kylokos-quests 725–765; holothurian-s-quests 273–345; iamus-quests 271–380 (two Linen and two Glowstone routes); inevitabilis-quests 253–287; lady-elodie-clere-s-quests 253–289; juvania-s-quests 603–644; elissa-keelhaul-s-quests 478–529.
 
 Quality exclusions: Guard's Key and Key to Valhalla share objective/output labels; defer identity resolution. Bachius page redirect loop. Defend Castle appears as minigame link, not an inventory reward; defer structural fix. Chaos Defender Badge: omit Grimspawn Blade variant (narrative 10 vs explicit 7). Dungeon Token: omit Paladin Totem (3 vs 5) and Shadow Serpent Scythe/Fang discrepancies rather than assuming. Remaining selected routes are not full dependency chains or independently tested in live game. Tests verify runtime and transcription; no extension changes, no merge.
+
+## Priority batch 19 — endgame recipes and quest currencies (2026-11-30)
+
+Baseline #315 head 72503b31ad17ee68937d1cdadd7df6d8a8ec4b08; four workflows successful. Artifact 15374746281 SHA-256 locally verified 1dd92f8415b07e38df35515ead887d4a68e93832468c870263f37bfb2ebbb856. Exact queue: 48,624 rows, 344 direct-source-match, 621 method-source-reviewed, 47,659 unverified, 118 priority unverified. 15 exact baseline priority names, three direct and 12 methods. Projected 103 priority, 347 direct, 633 methods, 47,644 unverified pending exact-head artifact.
+
+Sources directly inspected (all under https://aqwwiki.wikidot.com/):
+- captain-rhubarb-s-quests 243–335: Dark Corsair random rewards from two seasonal quests.
+- arctikiller-s-quests 651–730: Fame Token 1 or 5; Super Death prerequisite.
+- blizzy-s-quests 1289–1395: Grief Medal four yields, previous quest and historical war gates, final quest once only.
+- iaste-s-quests 241–373: Militia Merit; four rank-10 routes and separately listed recruitment quest.
+- skew-s-quests 495–537: Nation Defender Medal 5 standard or 3 mega badges, one medal.
+- mysterious-johnson-s-quests 317–379: three Odd Coin routes; explicit count of one teddy.
+- realm-gem-quests 241–381: shared limit of one quest per day, sequential unlocks.
+- hero-s-quests 299–441: Reality Shard five methods; Drakath the Eternal has two equipment possession requirements, five consumed ingredients. Do not add the equipment to the material checklist.
+- crulon-s-quests 390–552,1368–1414: selected later Unseen Essence methods, two Meresankh gem variants.
+- vokun-s-quests 241–349: four Unitas Fragment methods.
+- kairos-quests 797–886: three Tachyon Core Piece random pools, blue weapon route requires orange weapon.
+- sin-of-the-abyss 243–258: exact Sin of Revontheus (Sword) identity, level 95 equip requirement.
+- void-crystal-b 243–254 and void-highlord-merge-shop 264–267: two Elders' Blood, exact linked name, item and shop agree.
+
+Deferred: Mercury Elixir has identical objective/output label; Galanoth birthday, Mog O'Rahilly, Jackery Tombstone and Darkon's Debris page redirect failures; HypeFiend merge page 404. Selected methods only, not exhaustive alternatives, live availability, or recursive chains. Regression fixtures compare runtime to source transcription. No extension changes or merge.
