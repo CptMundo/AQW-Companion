@@ -26214,7 +26214,1358 @@ const equipmentBatch17=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17];
+// Batch 18: expanded source-reviewed currency routes.
+const equipmentBatch18=[
+ {
+  "name": "Lorekeeper Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dedara-s-quests",
+  "kind": "quest-choice",
+  "title": "Dedara — dragon tests",
+  "ingredients": [],
+  "gates": [
+   "Level 20 for the ArchFiend DragonLord route"
+  ],
+  "alternatives": [
+   {
+    "name": "Red Dragon test (7)",
+    "ingredients": [
+     [
+      "Flame Test Complete",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Onyx Lava Dragon test (20)",
+    "ingredients": [
+     [
+      "Lava Test Complete",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "ArchFiend DragonLord challenge (50)",
+    "ingredients": [
+     [
+      "Void Draconian Defeated",
+      10
+     ],
+     [
+      "ArchFiend DragonLord Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaotic Bookmark",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/loremaster-anka-s-quests",
+  "kind": "quest-choice",
+  "title": "Chaos research",
+  "ingredients": [],
+  "gates": [
+   "Check Chaos Librarium quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Koalion study (2)",
+    "ingredients": [
+     [
+      "Chaotic Koalion Lore",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Violet Slime study (2)",
+    "ingredients": [
+     [
+      "Violet Slime Lore",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Chaos Sprites study (2)",
+    "ingredients": [
+     [
+      "Chaos Sprites Lore",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Plague Spreader study (2)",
+    "ingredients": [
+     [
+      "Plague Spreader Lore",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Toxic Bile study (2)",
+    "ingredients": [
+     [
+      "Toxic Bile Lore",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Ravenous Parasite study (2)",
+    "ingredients": [
+     [
+      "Ravenous Parasite Lore",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Seed Stalker study (2)",
+    "ingredients": [
+     [
+      "Seed Stalker Lore",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Tentacled Darkblood study (2)",
+    "ingredients": [
+     [
+      "Tentacled Darkblood Lore",
+      4
+     ]
+    ]
+   }
+  ],
+  "note": "Selected study quests; descriptive labels, no assumption of repeatability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Frozen Tower Merge Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lorentz-s-quests",
+  "kind": "quest-choice",
+  "title": "Frozen Tower",
+  "ingredients": [],
+  "gates": [
+   "Check Lorentz quest access; Syrrus routes require FrostSpawn General Takedown"
+  ],
+  "alternatives": [
+   {
+    "name": "Lorentz — warm the shelter (2)",
+    "ingredients": [
+     [
+      "Monster Slain",
+      10
+     ],
+     [
+      "Heart of Fire Found",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Lorentz — Ice Wolf hunt (1)",
+    "ingredients": [
+     [
+      "Ice Wolf Slain",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Lorentz — Frostwyrm hunt (3)",
+    "ingredients": [
+     [
+      "Frostwyrm scales",
+      10
+     ],
+     [
+      "Rotten Ice Core",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Syrrus — Arctic Eel hunt (1)",
+    "ingredients": [
+     [
+      "Quicker Silver",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Syrrus — Frost General hunt (1)",
+    "ingredients": [
+     [
+      "Karok's orb",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Syrrus — Flame of Courage (1)",
+    "ingredients": [
+     [
+      "Spark of Courage",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Syrrus evidence: https://aqwwiki.wikidot.com/syrrus-quests lines 1252–1326. Descriptive labels; selected alternatives.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Forge Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/general-phyrz-s-quests",
+  "kind": "quest-choice",
+  "title": "Firestorm Onslaught",
+  "ingredients": [],
+  "gates": [
+   "Phyrz routes require preceding quests; confirm Caustus quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Phyrz — Tiger trial (1 + possible 3)",
+    "ingredients": [
+     [
+      "Tiger defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Phyrz — Cavalry trial (1 + possible 3)",
+    "ingredients": [
+     [
+      "Cavalry defeated",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Phyrz — Major trial (1 + possible 3)",
+    "ingredients": [
+     [
+      "Major defeated",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Phyrz — Blazebinder trial (1 + possible 3)",
+    "ingredients": [
+     [
+      "Blazebinder defeated",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Phyrz — General trial (1 + possible 3)",
+    "ingredients": [
+     [
+      "General defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Caustus — Blazebinder trial (1 + possible 3)",
+    "ingredients": [
+     [
+      "Defeated Blazebinder",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Caustus — Knight trial (1 + possible 3)",
+    "ingredients": [
+     [
+      "Defeated Knight",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "One guaranteed plus separate random bonus; Caustus source https://aqwwiki.wikidot.com/high-adept-caustus-quests lines 278–332.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Good Soul",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/issik-the-vile-s-quests",
+  "kind": "quest-choice",
+  "title": "Frostfang war — golem hunts",
+  "ingredients": [],
+  "gates": [
+   "Seasonal Frostval; complete Defeat Frostfang (Evil)"
+  ],
+  "alternatives": [
+   {
+    "name": "Ice Golem hunt (10 + possible 10)",
+    "ingredients": [
+     [
+      "Ice golem Defeated",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Frost Golem hunt (10 + possible 10)",
+    "ingredients": [
+     [
+      "Frost Golem Defeated",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "Selected post-story routes; random bonus not guaranteed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Evil Soul",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/yorumi-eienyuki-s-quests",
+  "kind": "quest-choice",
+  "title": "Frostfang war — golem hunts",
+  "ingredients": [],
+  "gates": [
+   "Seasonal Frostval; complete Defeat Frostfang (Good)"
+  ],
+  "alternatives": [
+   {
+    "name": "Ice Golem hunt (10 + possible 10)",
+    "ingredients": [
+     [
+      "Ice golem Defeated",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Frost Golem hunt (10 + possible 10)",
+    "ingredients": [
+     [
+      "Frost Golem Defeated",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "Selected post-story routes; random bonus not guaranteed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Legion Defender Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/commander-rand-s-quests",
+  "kind": "quest-choice",
+  "title": "Nation war",
+  "ingredients": [],
+  "gates": [
+   "Check war quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Nation Badge turn-in (1)",
+    "ingredients": [
+     [
+      "Nation Badge",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Nation Badge turn-in (1)",
+    "ingredients": [
+     [
+      "Mega Nation Badge",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Hun'Gar Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/general-hun-gar-s-quests",
+  "kind": "quest-choice",
+  "title": "Death Pit PvP",
+  "ingredients": [],
+  "gates": [
+   "Complete Pax Defeated; later quests require previous quest"
+  ],
+  "alternatives": [
+   {
+    "name": "Do You Even Brawl (once only; 1)",
+    "ingredients": [
+     [
+      "Death Pit Token",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Flex For Hun'Gar (1)",
+    "ingredients": [
+     [
+      "Death Pit Token",
+      15
+     ]
+    ]
+   },
+   {
+    "name": "Pummel For Hun'Gar (1)",
+    "ingredients": [
+     [
+      "Brawler Token",
+      3
+     ],
+     [
+      "Restorer Token",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Destroy For Hun'Gar (1)",
+    "ingredients": [
+     [
+      "Death Pit Victory (Captain Defeat)",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Four sequential unlocks; not independent access.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Scrap Metal (2)",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bido-s-quests",
+  "kind": "quest-choice",
+  "title": "Bido birthday quests",
+  "ingredients": [],
+  "gates": [
+   "Seasonal birthday event; check access"
+  ],
+  "alternatives": [
+   {
+    "name": "Hide and Seek (guaranteed 1)",
+    "ingredients": [
+     [
+      "Hidden Giftbox",
+      5
+     ],
+     [
+      "Decorated Box",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Debt Collection (random 3)",
+    "ingredients": [
+     [
+      "Broken Piggy Bank",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected routes, random bonus separate.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Soul Sand",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/vulcar-s-quest",
+  "kind": "quest",
+  "title": "Another One Bites the Dust!",
+  "ingredients": [
+   [
+    "Bone Dust",
+    333
+   ],
+   [
+    "Dage's Favor",
+    400
+   ],
+   [
+    "Dark Token",
+    80
+   ]
+  ],
+  "gates": [
+   "Level 65"
+  ],
+  "alternatives": [],
+  "note": "One guaranteed reward; direct quest turn-in, not the full Legion Bonefire chain.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Glowball",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/voltabolt-s-quests",
+  "kind": "quest-choice",
+  "title": "Frankenwerepire",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; complete What's Up, Doc?; Ultra variant member"
+  ],
+  "alternatives": [
+   {
+    "name": "Survive Frankenwerepire (1 plus one of 2 or 3)",
+    "ingredients": [
+     [
+      "Defeat Frankenwerepire",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Survive Ultra Frankenwerepire (1 plus one of 3 or 4)",
+    "ingredients": [
+     [
+      "Defeat Ultra Frankenwerepire",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed base plus one variable extra reward.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Grim Skull",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/sally-s-quests",
+  "kind": "quest-choice",
+  "title": "GrimTea",
+  "ingredients": [],
+  "gates": [
+   "Own Grim Necromancer (Armor); complete Big Mean Meanie Pants; second route member"
+  ],
+  "alternatives": [
+   {
+    "name": "Soft and Cuddly (4)",
+    "ingredients": [
+     [
+      "Grizzly Bear Captured",
+      3
+     ],
+     [
+      "Polar Bear Captured",
+      3
+     ],
+     [
+      "Eclipsed One Captured",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Big Brute Guard (10)",
+    "ingredients": [
+     [
+      "Undead Raxgore's Helmet",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected reward routes; not the class turn-in.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Giant Dakka Fang",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/wraith-s-quests",
+  "kind": "quest-choice",
+  "title": "Titan Hollow",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding dungeon quests; bonus routes member and once-only"
+  ],
+  "alternatives": [
+   {
+    "name": "DRAGON vs TITAN Rematch! (1)",
+    "ingredients": [
+     [
+      "Drayko's Medallion",
+      1
+     ],
+     [
+      "Dakka Defeated… again",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Chia Warrior bonus (1)",
+    "ingredients": [
+     [
+      "Chia Warrior's stolen Fang",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Epic Drop bonus (1)",
+    "ingredients": [
+     [
+      "Epically Dirty Fang",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Widowmaker bonus (1)",
+    "ingredients": [
+     [
+      "Weeping Widowmaker's Tear",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Repeat dungeon route distinct from one-time bonuses; no fixed drop rate assumed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Especially Unbroken Skull",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/vordred-s-quests",
+  "kind": "quest-choice",
+  "title": "Warundead skull quests",
+  "ingredients": [],
+  "gates": [
+   "Check access; second variant member"
+  ],
+  "alternatives": [
+   {
+    "name": "Standard (5)",
+    "ingredients": [
+     [
+      "Unbroken Skulls",
+      100
+     ],
+     [
+      "Summon Lich's Orb",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Legend (10)",
+    "ingredients": [
+     [
+      "Unbroken Skulls",
+      100
+     ],
+     [
+      "Summon Lich's Orb",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos Defender Badge",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/khaollater-s-quests",
+  "kind": "quest-choice",
+  "title": "Infernal invasion",
+  "ingredients": [],
+  "gates": [
+   "Check quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Infernal Goblin hunt (3)",
+    "ingredients": [
+     [
+      "Infernal Ears",
+      9
+     ]
+    ]
+   }
+  ],
+  "note": "Selected unambiguous guaranteed route. Omitted member Grimspawn Blade route because narrative says 10 horns and Items Required says 7; confirm in game.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Glowing Pumpkinseed",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/clara-s-quests",
+  "kind": "quest-choice",
+  "title": "CruxShip and CruxVIP",
+  "ingredients": [],
+  "gates": [
+   "Check event access; CruxVIP routes member"
+  ],
+  "alternatives": [
+   {
+    "name": "Gather the Gold Debns (1)",
+    "ingredients": [
+     [
+      "Debns Gathered",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Gather the Gold Debns — VIP (1)",
+    "ingredients": [
+     [
+      "Debns Gathered",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "ULTRA Pumpkinseed Farming Quest (random 2, 5, 10)",
+    "ingredients": [
+     [
+      "Otherworld Sigil",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed normal rewards; ultra random.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dwarven Alloy",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/gole-den-s-quests",
+  "kind": "quest-choice",
+  "title": "Dwarfhold Keep",
+  "ingredients": [],
+  "gates": [
+   "Complete Dwarfhold Chaos Saga"
+  ],
+  "alternatives": [
+   {
+    "name": "Pocketed Moonlight (1)",
+    "ingredients": [
+     [
+      "Moonlight Shard",
+      20
+     ]
+    ]
+   },
+   {
+    "name": "Tunnel Vision (1)",
+    "ingredients": [
+     [
+      "Ultra Scorpion Tail",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dwarven Metal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bro-nez-ty-tanium-s-quests",
+  "kind": "quest-choice",
+  "title": "Dwarfhold Keep",
+  "ingredients": [],
+  "gates": [
+   "Complete Dwarfhold Chaos Saga"
+  ],
+  "alternatives": [
+   {
+    "name": "Rolling Veins (1)",
+    "ingredients": [
+     [
+      "Gem Core",
+      5
+     ],
+     [
+      "Worm Innards",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "No Business (1)",
+    "ingredients": [
+     [
+      "Broken Drow Blade",
+      5
+     ],
+     [
+      "Chaos Wing",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vegetable Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/gardenquest-announcer-s-quests",
+  "kind": "quest-choice",
+  "title": "GardenQuest",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; later quests require previous quest"
+  ],
+  "alternatives": [
+   {
+    "name": "BATTLE: Broccoli vs Hero (1)",
+    "ingredients": [
+     [
+      "Roasted Broccoli",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "BATTLE: Radish vs Hero (1)",
+    "ingredients": [
+     [
+      "Grated Radish",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "BATTLE: Karrot vs Hero (1)",
+    "ingredients": [
+     [
+      "Boiled Karrot",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "BATTLE: Vegetable Prince vs Hero (1)",
+    "ingredients": [
+     [
+      "Pulverized Prince",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "BATTLE: SUPER Vegetable Prince vs Hero (1)",
+    "ingredients": [
+     [
+      "Super Slain",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Sequential gates; no badge treated as inventory.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Bounty Hunter Dubloon",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lolosia-s-quests",
+  "kind": "quest-choice",
+  "title": "Dreadrock bounties",
+  "ingredients": [],
+  "gates": [
+   "Check bounty board quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Cryptbreaker bounty (4)",
+    "ingredients": [
+     [
+      "Cryptbreaker's Head",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Jon S'Nooooooo bounty (3)",
+    "ingredients": [
+     [
+      "Jon S'Nooooooo Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Desoloth Warrior Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/x-dir-s-quests",
+  "kind": "quest-choice",
+  "title": "Desoloth allegiance",
+  "ingredients": [],
+  "gates": [
+   "Check Etherstorm War Desoloth access; Dragon Sacrifice for Desoloth! requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Dragon Sacrifice for Desoloth! (Legend; 24)",
+    "ingredients": [
+     [
+      "Water Dragon Tears",
+      3
+     ],
+     [
+      "Fire Dragon Flames",
+      3
+     ],
+     [
+      "Air Dragon Breaths",
+      3
+     ],
+     [
+      "Earth Dragon Claws",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Defend Your Master! (12)",
+    "ingredients": [
+     [
+      "Water Dragon Tears",
+      3
+     ],
+     [
+      "Fire Dragon Flames",
+      3
+     ],
+     [
+      "Air Dragon Breaths",
+      3
+     ],
+     [
+      "Earth Dragon Claws",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Separate documented variants; confirm eligibility before farming.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dungeon Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/mirror-drakath-s-quests",
+  "kind": "quest-choice",
+  "title": "Dark Dungeon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Best vs The Beast for later quests; member variants identified"
+  ],
+  "alternatives": [
+   {
+    "name": "Purify darkness (2)",
+    "ingredients": [
+     [
+      "Painadin's Overlord Axe",
+      1
+     ],
+     [
+      "Grim Widow Mandible",
+      5
+     ],
+     [
+      "Evil Moglin Chainsaw",
+      8
+     ],
+     [
+      "Fire Leech Heart",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Undead hunt (Legend; 2)",
+    "ingredients": [
+     [
+      "Minion Weapon",
+      8
+     ],
+     [
+      "Paladin Helm",
+      5
+     ],
+     [
+      "Fiend Claw",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Omitted two contradictory variants: Paladin Totem quantity (3 versus 5) and Shadow Serpent Scythe versus Fang. Remaining selected routes have explicit requirements. Descriptive titles.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Druid Fabric",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/moonwrath-s-quests",
+  "kind": "quest-choice",
+  "title": "Arcangrove",
+  "ingredients": [],
+  "gates": [
+   "Check Moonwrath access"
+  ],
+  "alternatives": [
+   {
+    "name": "Arcane thread (1)",
+    "ingredients": [
+     [
+      "Spool of Arcane Thread",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Gorillaphant tusks (1)",
+    "ingredients": [
+     [
+      "Gorillaphant Tusk",
+      6
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Delta Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/kylokos-quests",
+  "kind": "quest-choice",
+  "title": "White Tiger constellation",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding story quests"
+  ],
+  "alternatives": [
+   {
+    "name": "Long Starshard (1)",
+    "ingredients": [
+     [
+      "Long Starshard",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Spirit Energy (1)",
+    "ingredients": [
+     [
+      "Spirit Energy",
+      15
+     ]
+    ]
+   }
+  ],
+  "note": "Selected sequential routes; no repeatability claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sea Creature Membrane",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/holothurian-s-quests",
+  "kind": "quest-choice",
+  "title": "Sunken City",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; complete prior quest for Mutualism"
+  ],
+  "alternatives": [
+   {
+    "name": "Amensalism (1)",
+    "ingredients": [
+     [
+      "Blubber Ball",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Mutualism (1)",
+    "ingredients": [
+     [
+      "Merdrathoolian Eye",
+      12
+     ]
+    ]
+   }
+  ],
+  "note": "Symbiogenesis rewards Oxidized Steel, not this item.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Underworld Linen",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/iamus-quests",
+  "kind": "quest-choice",
+  "title": "Legion Library",
+  "ingredients": [],
+  "gates": [
+   "Complete Catch-Up Work for Underworld Judicial System"
+  ],
+  "alternatives": [
+   {
+    "name": "Catch-Up Work (1)",
+    "ingredients": [
+     [
+      "Legionnaire's Account",
+      21
+     ]
+    ]
+   },
+   {
+    "name": "Underworld Judicial System (3)",
+    "ingredients": [
+     [
+      "Aeacus' Marrow",
+      1
+     ],
+     [
+      "Minos' Scylla",
+      1
+     ],
+     [
+      "Rhadamanthys' Asterion",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Two sequential guaranteed quest rewards; no assumption of immediate access.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Eternal Scale",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/inevitabilis-quests",
+  "kind": "quest-choice",
+  "title": "Inevitabilis studies",
+  "ingredients": [],
+  "gates": [
+   "Check quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Constants study (1)",
+    "ingredients": [
+     [
+      "Death's Shroud",
+      2
+     ],
+     [
+      "Kathool Sucker",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Unique creatures study (2)",
+    "ingredients": [
+     [
+      "Manticore Stinger",
+      3
+     ],
+     [
+      "Attempt's Essence",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Elodie's Trinket",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lady-elodie-clere-s-quests",
+  "kind": "quest-choice",
+  "title": "Greenguard diplomacy",
+  "ingredients": [],
+  "gates": [
+   "Check quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Yokai supplies (1)",
+    "ingredients": [
+     [
+      "Bamboo Stalk",
+      7
+     ],
+     [
+      "Dried Reishi",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Sandsea defense (1)",
+    "ingredients": [
+     [
+      "Sandshark Fin",
+      7
+     ],
+     [
+      "Robber Apprehended",
+      7
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Depths Scale",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/juvania-s-quests",
+  "kind": "quest-choice",
+  "title": "Elodea Temple",
+  "ingredients": [],
+  "gates": [
+   "Check quest access; second variant member"
+  ],
+  "alternatives": [
+   {
+    "name": "Study Child of the Depths (1)",
+    "ingredients": [
+     [
+      "Goldfish's Wish",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Study Child of the Depths (Legend; 2)",
+    "ingredients": [
+     [
+      "Goldfish's Wish",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "River Glowstone",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/iamus-quests",
+  "kind": "quest-choice",
+  "title": "Legion Library",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quests in sequence"
+  ],
+  "alternatives": [
+   {
+    "name": "Dry Dog Food (1)",
+    "ingredients": [
+     [
+      "Cerberus Pup Collar",
+      15
+     ]
+    ]
+   },
+   {
+    "name": "Hydra-olics (3)",
+    "ingredients": [
+     [
+      "Hydra Head",
+      9
+     ]
+    ]
+   }
+  ],
+  "note": "Selected sequential rewards.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Enchanted Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/elissa-keelhaul-s-quests",
+  "kind": "quest-choice",
+  "title": "HighSeas",
+  "ingredients": [],
+  "gates": [
+   "Complete The Captain Wants a Word; Kraken route member"
+  ],
+  "alternatives": [
+   {
+    "name": "Pirate trophies (4)",
+    "ingredients": [
+     [
+      "Merdraconian Defeated",
+      5
+     ],
+     [
+      "Anglerfish Defeated",
+      5
+     ],
+     [
+      "Nessie Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Chaos Kraken (10)",
+    "ingredients": [
+     [
+      "Chaos Kraken Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected documented routes only; confirm quest access; no full chain or fastest-route claim.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;

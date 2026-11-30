@@ -588,3 +588,32 @@ assert.equal(api.reviewedData('Pirate Mage Token').alternatives.length,6);
 assert.ok(api.reviewedData('Pirate Mage Token').gates[0].includes('Pirate Booty XV'));
 assert.ok(api.reviewedData('Pirate Mage Token').alternatives.every(a=>a.ingredients.every(([item])=>item!=='Pirate Booty XV')));
 console.log('PRIORITY_BATCH17_PASSED '+priorityBatch17Expected.length);
+
+// Expanded priority batch 18 — selected documented routes, one direct recipe.
+const priorityBatch18Expected=[["dedara-s-quests","Lorekeeper Token"],["loremaster-anka-s-quests","Chaotic Bookmark"],["lorentz-s-quests","Frozen Tower Merge Token"],["general-phyrz-s-quests","Forge Token"],["issik-the-vile-s-quests","Good Soul"],["yorumi-eienyuki-s-quests","Evil Soul"],["commander-rand-s-quests","Legion Defender Medal"],["general-hun-gar-s-quests","Hun'Gar Medal"],["bido-s-quests","Scrap Metal (2)"],["vulcar-s-quest","Soul Sand"],["voltabolt-s-quests","Glowball"],["sally-s-quests","Grim Skull"],["wraith-s-quests","Giant Dakka Fang"],["vordred-s-quests","Especially Unbroken Skull"],["khaollater-s-quests","Chaos Defender Badge"],["clara-s-quests","Glowing Pumpkinseed"],["gole-den-s-quests","Dwarven Alloy"],["bro-nez-ty-tanium-s-quests","Dwarven Metal"],["gardenquest-announcer-s-quests","Vegetable Token"],["lolosia-s-quests","Bounty Hunter Dubloon"],["x-dir-s-quests","Desoloth Warrior Token"],["mirror-drakath-s-quests","Dungeon Token"],["moonwrath-s-quests","Druid Fabric"],["kylokos-quests","Delta Fragment"],["holothurian-s-quests","Sea Creature Membrane"],["iamus-quests","Underworld Linen"],["inevitabilis-quests","Eternal Scale"],["lady-elodie-clere-s-quests","Elodie's Trinket"],["juvania-s-quests","Depths Scale"],["iamus-quests","River Glowstone"],["elissa-keelhaul-s-quests","Enchanted Token"]];
+assert.equal(priorityBatch18Expected.length,31);
+const expandedRuntime18=runtime(db);
+for(const [slug,name] of priorityBatch18Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);
+ const ingredients=name==='Soul Sand'?[['Bone Dust',333],["Dage's Favor",400],['Dark Token',80]]:[];
+ assert.equal(row.kind,ingredients.length?'quest':'quest-choice',name);assert.deepEqual(row.ingredients,ingredients,name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=expandedRuntime18.getRecipe(name);assert.ok(p,name);assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),ingredients,name);
+ if(!ingredients.length)assert.ok(row.alternatives.length,name);
+}
+assert.ok(api.reviewedData('Soul Sand').gates.includes('Level 65'));
+assert.deepEqual(api.reviewedData('Lorekeeper Token').alternatives[2].ingredients,[['Void Draconian Defeated',10],['ArchFiend DragonLord Defeated',1]]);
+assert.equal(api.reviewedData('Frozen Tower Merge Token').alternatives.length,6);
+assert.ok(api.reviewedData('Forge Token').alternatives.every(a=>a.name.includes('possible 3')));
+assert.ok(api.reviewedData('Good Soul').gates[0].includes('(Evil)'));
+assert.ok(api.reviewedData('Evil Soul').gates[0].includes('(Good)'));
+assert.equal(api.reviewedData('Chaos Defender Badge').alternatives.length,1);
+assert.equal(api.reviewedData('Dungeon Token').alternatives.length,2);
+assert.ok(api.reviewedData('Dungeon Token').note.includes('3 versus 5'));
+assert.ok(api.reviewedData('Desoloth Warrior Token').alternatives[0].name.includes('Legend; 24'));
+assert.equal(api.reviewedData('Vegetable Token').alternatives.length,5);
+assert.deepEqual(api.reviewedData('Underworld Linen').alternatives[1].ingredients,[["Aeacus' Marrow",1],["Minos' Scylla",1],["Rhadamanthys' Asterion",1]]);
+assert.deepEqual(api.reviewedData('River Glowstone').alternatives.map(a=>a.ingredients),[[['Cerberus Pup Collar',15]],[['Hydra Head',9]]]);
+assert.ok(api.reviewedData('Glowing Pumpkinseed').alternatives[2].name.includes('random'));
+assert.deepEqual(api.reviewedData('Enchanted Token').alternatives[1].ingredients,[['Chaos Kraken Defeated',1]]);
+console.log('PRIORITY_BATCH18_PASSED '+priorityBatch18Expected.length);
