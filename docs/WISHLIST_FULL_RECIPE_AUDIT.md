@@ -469,3 +469,17 @@ Deferred: Mercury Elixir has identical objective/output label; Galanoth birthday
 
 ### Batch 19 follow-up — resolver precedence and possession regression (2026-11-30)
 Original #316 head f5861c5f4e6745bcbc7befccc65bc022a1ea1691: 3/4 CI; Wishlist full resolver audit failed run 46413661384, job 141830755380. The authoritative recipe-integrity module precedes wishlist-routes; Drakath's two possession steps were counted as consumed inputs in the audit, and two merge ingredient labels differed from linked Wiki identities. Reopened Hero's Quests (lines 412–429), Sin of the Abyss (243–253), Void Crystal B (243–250). Keep the two owned/trackable gates, mark them requirementKind=possess in guidanceRecipe, and report them separately as possessionSteps in the audit. Update authoritative recipe ingredient labels to Sin of Revontheus (Sword) and Elders' Blood. Existing stock normalization supports both aliases; no migration of customized saved steps attempted. New regressions assert both five consumed inputs and two retained owned gates; exact-head CI pending. No merge.
+
+
+### Priority Batch 20 — 2026-11-30
+Baseline: corrected Batch 19 audit on 17b76efa73f11696f506f4447c283d65dfe00f05, workflow 46420010985, artifact 15378660862 (SHA256 c5ee6db34e5bef192d98ac897c6faeec5cbffa73eb2140c10ebc8154f7d57b6e): 347 direct, 633 method, 47,644 unverified, 103 priority, zero direct mismatch. Batch 20 adds nine priority rows (one direct merge, eight quest methods). Expected 348 direct, 641 method, 47,635 unverified, 94 priority pending exact-head audit. Sources individually inspected:
+- Divina Voluntas — https://aqwwiki.wikidot.com/aranx-s-quests lines 2589–2637: regular 1, daily 5; horns differ.
+- Pristine Skull — https://aqwwiki.wikidot.com/grimskull-noxus-quests lines 301–350: 15 Colossal Vordred's Skull per turn-in; standard 1, Legend 2. Rare badge route not certified.
+- Skye's Lightning — https://aqwwiki.wikidot.com/felix-taylor-s-quests lines 566–621: 15 Frozen Bolt; standard 1, historical badge 3.
+- ShadowFlame War Medal — https://aqwwiki.wikidot.com/drakath-s-quests lines 915–1026: 5 Shadow Medal => 1, 3 Mega Shadow Medal => 2, Goldun + 30 Minion Quelled => 10. Separate prerequisites.
+- Scroll of Cure Petrification — https://aqwwiki.wikidot.com/scroll-of-cure-petrification lines 241–254: 1 Basilisk's Scale + 1 Scroll of Magic Inversion.
+- Village's Grace — https://aqwwiki.wikidot.com/yiren-s-quests lines 243–293: random reward, no guaranteed yield.
+- Yang's Favor — https://aqwwiki.wikidot.com/yang-s-quests lines 241–363: five separate methods.
+- Sobekemsaph's Hieroglyph — https://aqwwiki.wikidot.com/djeba-s-quests lines 241–290: two methods, different objectives.
+- Thronekeeper's Rune — https://aqwwiki.wikidot.com/richard-vaughn-s-quests lines 450–498: standard 1, Legend 2, one Black Armorial Fleur.
+Deferred Bright Blade of Destiny because Blade of Destiny (2) identity remains ambiguous; Rand, Black Voucher and Shi Wa Lam redirects did not establish reliable new routes. No invented recipes, no merge, no extension change. Batch 19 also received narrowly scoped legacy alias sync fixes and regression tests, preserving saved IDs/status. No live-game verification.
