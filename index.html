@@ -589,7 +589,7 @@ function findCount(name){return items.filter(x=>x.Name.toLowerCase()===name.trim
  let record=node('button','+ Record used / turned in','smallbutton');record.onclick=()=>{let n=Number(amount.value);if(!Number.isSafeInteger(n)||n<=0){message('Enter a positive whole amount.');return}if(!confirm('Confirm '+fmt(n)+' '+g.name+' were actually consumed or turned in. Refresh your inventory export after spending to avoid double-counting stale stock.'))return;g.committed=committed+n;saveGoals();renderGoals()};
  let undo=node('button','Edit total used','smallbutton');undo.onclick=()=>{let raw=prompt('Confirmed total already consumed / turned in for '+g.name,committed);if(raw===null)return;let n=Number(raw);if(!Number.isSafeInteger(n)||n<0){message('Enter a non-negative whole number.');return}g.committed=n;saveGoals();renderGoals()};
  controls.append(amount,record,undo);outer.append(controls,node('small','Only record confirmed consumption. Re-import a NEW inventory snapshot after turn-ins; the app cannot infer historical spending from current stock.','muted tiny'));box.append(outer)})}
-function renderHistory(){let box=$('historylist');box.replaceChildren();if(!snapshots.length){box.append(node('p','No imported snapshots.','muted'));return}snapshots.slice().reverse().forEach(s=>{let row=node('div',undefined,'historyitem'),left=node('div');left.append(node('strong',s.fileName),node('div',`${dateFmt(s.exportedAt)} · ${fmt(s.items.length)} records`,'muted'));let b=node('button',s.uid===current?.uid?'✓ Active':'Open','smallbutton');b.disabled=s.uid===current?.uid;b.addEventListener('click',()=>{current=s;items=s.items;saveActiveSnapshotId(s.uid);renderAll()});row.append(left,b);box.append(row)})}
+function renderHistory(){let box=$('historylist');box.replaceChildren();if(!snapshots.length){box.append(node('p','No imported snapshots.','muted'));return}snapshots.slice().reverse().forEach(s=>{let row=node('div',undefined,'historyitem'),left=node('div');left.append(node('strong',s.fileName),node('div',`${dateFmt(s.exportedAt)} · ${fmt(s.items.length)} records`,'muted'));let b=node('button',s.uid===current?.uid?'✓ Active':'Open','smallbutton');b.disabled=s.uid===current?.uid;b.addEventListener('click',()=>{if(inventoryImportBusy){message('Inventory import running.','error');return}current=s;items=s.items;saveActiveSnapshotId(s.uid);try{saveInventoryRecoveryCopy(s);inventoryStorageMode=db?'IndexedDB + recovery copy':'Recovery copy only';inventoryStorageError=''}catch(error){inventoryStorageError=String(error.message||error)}renderAll();updateInventoryStorageStatus()});row.append(left,b);box.append(row)})}
 function renderSelects(){for(let id of ['oldselect','newselect']){$(id).replaceChildren(...snapshots.map(s=>new Option(`${safeDate(s.exportedAt)} · ${s.fileName}`,s.uid)))}if(snapshots.length>=2){$('oldselect').value=snapshots.at(-2).uid;$('newselect').value=snapshots.at(-1).uid}}
 function inventoryQuantityChanges(previous,latest){
  const totals=rows=>{const map=new Map();for(const item of rows){const id=String(item.ID),entry=map.get(id)||{name:item.Name,count:0};entry.count+=Number(item.Count)||0;map.set(id,entry)}return map};
@@ -8134,7 +8134,32 @@ renderUltras();renderPlanner();$('homeplanner').onclick=()=>selectTab('planner')
  try{data.progressV1=window.AQWCPortableProgress.collect(localStorage,portableProgressDeps())}
  catch(error){if(!confirm('Some progress could not be validated for export: '+error.message+' Download a legacy inventory / Wishlist / tracker backup without the additional progress fields instead?'))return;message('Legacy backup only: additional progress was not exported. Keep your existing browser data.','error')}
  saveDownload(data,'AQW_Companion_Backup.json');
-};$('clear').onclick=async()=>{if(!confirm('Delete ALL snapshots, goals, unlock projects, planner tasks and story statuses stored in this browser? Create a backup first.'))return;try{if(db)await txn('readwrite',s=>s.clear());snapshots=[];current=null;goals=[];unlocks=[];localStorage.removeItem('aqw-companion-goals');localStorage.removeItem('aqw-companion-unlocks');storyStatuses={};saveStory();pinnedTasks=[];taskChecks={};localStorage.removeItem(plannerKey);renderPlanner();renderAll()}catch(e){message(e.message)}};
+};$('clear').onclick=async()=>{
+ if(inventoryImportBusy){message('Inventory import running. Try again after it finishes.','error');return}
+ if(!confirm('Delete ALL snapshots, recovery copy, goals, unlock projects, planner tasks and story statuses stored in this browser? Create a backup first. Other progress (badges, Forge and settings) is kept.'))return;
+ inventoryImportBusy=true;
+ try{
+  await clearInventoryData();
+  renderPlanner();renderAll();updateInventoryStorageStatus();
+  message('Local inventory and listed progress cleared.','success');
+ }catch(e){message(e.message,'error')}finally{inventoryImportBusy=false}
+};
+function clearInventoryData(){
+ const keys=[ACTIVE_SNAPSHOT_KEY,INVENTORY_RECOVERY_KEY,'aqw-companion-goals','aqw-companion-unlocks','aqw-companion-story',plannerKey];
+ return (async()=>{
+  const before=keys.map(k=>[k,localStorage.getItem(k)]),removed=[];
+  try{
+   for(const k of keys){localStorage.removeItem(k);removed.push(k)}
+   if(db)await txn('readwrite',s=>s.clear());
+  }catch(error){
+   let rollbackFailed=false;
+   for(const [k,v] of before.filter(([k])=>removed.includes(k)).reverse())try{if(v!==null)localStorage.setItem(k,v)}catch{rollbackFailed=true}
+   throw Error('Clear failed. '+(rollbackFailed?'Some local fields may have changed; retain your backup.':'Local fields restored.')+' '+error.message);
+  }
+  snapshots=[];current=null;items=[];goals=[];unlocks=[];storyStatuses={};pinnedTasks=[];taskChecks={};inventoryStorageMode=db?'IndexedDB':'IndexedDB unavailable';inventoryStorageError='';
+ })();
+}
+
 
 const enhancementHelp={
  Valiance:'Forge weapon: balanced stats and offensive buffs.',
