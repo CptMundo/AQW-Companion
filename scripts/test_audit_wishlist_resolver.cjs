@@ -706,3 +706,31 @@ assert.deepEqual(api.reviewedData('Pristine Deepsea Pearl').alternatives[0].ingr
 assert.equal(api.reviewedData('Sluagh Bell').alternatives.length,4);
 assert.ok(api.reviewedData('Undine Base Scrip').alternatives.every(a=>a.name.includes('random')));
 console.log('PRIORITY_BATCH21_PASSED '+priorityBatch21Expected.length);
+
+
+ // Batch 22 — selected closeout sources and exact merge.
+const priorityBatch22Expected=[["Love Hurts (Sword)","mia-s-quests",2],["Lunar Fragment","yue-huang-s-quests",4],["Sword and Scroll Badge","arlen-s-quests",14],["Venomous Rose","yulgar-s-quests",5],["Shadowscythe Templar","darkness-quests",2],["Ruby Focus Stone","benet-s-quests",3],["Sapphires (1)","constantin-s-quests",5],["Stories of the Forest","aelfred-s-quests",3],["The Seekers of Chaos (AC)","the-seekers-of-chaos-ac",0]];
+const priorityRuntime22=runtime(db);
+const seekersInputs22=[["The Seekers of Chaos (Legend)",1],["Transmutation Dye",1]];
+for(const [name,slug,n] of priorityBatch22Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);
+ const ingredients=n?[]:seekersInputs22;
+ assert.equal(row.kind,n?'quest-choice':'merge',name);
+ assert.deepEqual(row.ingredients,ingredients,name);assert.equal(row.alternatives.length,n,name);
+ assert.equal(api.reviewedNames.filter(x=>x===name).length,1,name);
+ const p=priorityRuntime22.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),ingredients,name);
+}
+assert.deepEqual(api.reviewedData("Love Hurts (Sword)").alternatives[0].ingredients,[["Scared Wood",10],["Fine Stone",15]]);
+assert.ok(api.reviewedData("Love Hurts (Sword)").gates[0].includes("Good Rank 9"));
+assert.deepEqual(api.reviewedData("Lunar Fragment").alternatives[3].ingredients,[["Sparkling Water",9],["Boiling Water",9]]);
+const studies22=api.reviewedData("Sword and Scroll Badge").alternatives;
+assert.equal(studies22.length,14);assert.ok(studies22.every(a=>a.ingredients[0][1]===4&&a.ingredients[1][1]===1));
+assert.ok(studies22.find(a=>a.name.includes("Mage")).name.includes("3; level 50"));
+assert.deepEqual(api.reviewedData("Venomous Rose").alternatives[4].ingredients,[["Leviathan's Tendril",3]]);
+assert.deepEqual(api.reviewedData("Shadowscythe Templar").alternatives.map(a=>a.ingredients),[[["Life Energy",6]],[["Arcane Energy",6]]]);
+assert.ok(api.reviewedData("Shadowscythe Templar").alternatives.every(a=>a.name.includes("choose armor")));
+assert.deepEqual(api.reviewedData("Ruby Focus Stone").alternatives[2].ingredients,[["Lighting Bolt",5],["Set of Scorpion Eyes",5],["Jars of Mummy Glue",10]]);
+assert.ok(api.reviewedData("Sapphires (1)").alternatives.every(a=>a.name.includes("random")));
+assert.ok(api.reviewedData("Stories of the Forest").alternatives.every(a=>JSON.stringify(a.ingredients)===JSON.stringify([["Stolen Storybook",3]])));
+console.log('PRIORITY_BATCH22_PASSED '+priorityBatch22Expected.length);
