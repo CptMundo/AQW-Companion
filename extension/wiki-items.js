@@ -98,6 +98,16 @@
   return;
  }
  if(ui?.styleItem)ui.styleItem(content,host);else if(!aligned)mountStatus();
+ // The main article now carries primary acquisition. Keep supplementary sources
+ // and verified map commands accessible without a second giant open list.
+ const sourceGuide=card.querySelector('.aqwc-source-guide'),mainInfo=content.querySelector('.aqwc-item-info');
+ if(sourceGuide&&mainInfo?.querySelector('[data-info-kind="Locations"],[data-info-kind="Location"]')){
+  const disclosure=document.createElement('details');disclosure.className='aqwc-source-guide-disclosure';const label=document.createElement('summary');label.textContent='Acquisition details & /join';label.style.cssText='cursor:pointer;font-weight:700;padding:8px 0;color:var(--aqwc-theme-cyan,#91dfff)';
+  // Keep it open if the article failed to extract quests which the guide has.
+  const guideQuests=[...sourceGuide.querySelectorAll('.aqwc-source-label')].some(n=>n.textContent==='Quest rewards');
+  disclosure.open=guideQuests&&!mainInfo.querySelector('.aqwc-primary-quests');
+  sourceGuide.before(disclosure);disclosure.append(label,sourceGuide);
+ }
 
  const stock=document.createElement('small');stock.className='aqwc-meta';stock.hidden=true;card.append(stock);
  const assistant=document.createElement('section');assistant.className='aqwc-section aqwc-insights';assistant.hidden=true;
