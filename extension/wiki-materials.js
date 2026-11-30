@@ -401,8 +401,10 @@
   // N/A pet or house routes are not map commands. Never infer from monster locations.
   if(slug==='gem-of-nulgath'){
    const name=clean(quest.name).toLowerCase();
-   if(['tendurrr-the-assistant-s-quests','gemstone-of-nulgath-s-quests','drudgen-the-assistant-s-quests','bamboozle-s-quests','oblivion-blade-of-nulgath-s-quests'].includes(quest.slug))return [pet];
+   if(['tendurrr-the-assistant-s-quests','gemstone-of-nulgath-s-quests','drudgen-the-assistant-s-quests','bamboozle-s-quests','oblivion-blade-of-nulgath-s-quests','astral-orb-pet-s-quest','crimson-orb-pet-s-quest','voidcaster-orb-pet-s-quest','bounty-hunter-s-drone-pet-s-quests','nulgath-s-birthday-gift-s-quest','mini-king-klunk-s-quests','nulgath-larvae-s-quests','bounty-hunter-blade-pet-s-quests','ceremonial-void-blade-of-nulgath-s-quests'].includes(quest.slug))return [pet];
    if(quest.slug==='enchanted-nulgath-nation-house-s-quests')return [house];
+   if(quest.slug==='dirtlicker-s-quests'&&name==='proof of recruitment')return [map('Arch Portal','arch-portal')];
+   if(quest.slug==='memory-of-nulgath-s-quests'&&name==='wrong turn at voidbuquerque')return [map('Originul','originul')];
    if(quest.slug==='swindle-bilk-s-to-go-hut-s-quests')return [pet];
    if(quest.slug==='swindle-bilk-s-quests'&&name==="swindle's return policy")return [tercess,pet];
    if(quest.slug==='swindle-bilk-s-quests'&&name==="swindle's bonus deal")return [pet];
@@ -414,7 +416,7 @@
    if(quest.slug==='axeros-quests'&&clean(quest.name).toLowerCase()==='first class entertainment')return [map('Legion Arena','legion-arena')];
    if(quest.slug==='rogath-s-quests')return [map('Evil War','evil-war-location'),map('Evil War Dage','evil-war-dage')];
    if(quest.slug==='dage-the-evil-s-champion-quests')return [map('8-Bit Battleon Town','8-bit-battleon-town'),map("Dage's House",'dage-s-house'),map('Dark Birthday','dark-birthday'),map('Legion Castle','legion-castle'),map('Underworld','underworld')];
-   if(['shogun-paragon-pet-s-quests','shogun-dage-pet-s-quests','hollowborn-paragon-quest-pet-s-quests','paragon-ringbearer-s-quests'].includes(quest.slug))return [pet];
+   if(['shogun-paragon-pet-s-quests','shogun-dage-pet-s-quests','hollowborn-paragon-quest-pet-s-quests','paragon-ringbearer-s-quests','arcane-paragon-pet-s-quests','ascended-paragon-pet-s-quests','bright-paragon-pet-s-quests','festive-paragon-dracolich-rider-s-quests','hardcore-paragon-pet-s-quests','holiday-paragon-pet-s-quests','legion-soulseeker-pet-s-quest','mounted-paragon-pet-s-quests','paragon-dreadnaught-pet-s-quests','paragon-fiend-quest-pet-s-quests','paragon-pet-s-quests','thanatos-paragon-pet-s-quests','uw3017-pet-s-quests'].includes(quest.slug))return [pet];
   }
   if(slug==='legion-token'){
    // Explicit Quest Location headers on /gresk-s-quests and /sirenia-s-quests.
