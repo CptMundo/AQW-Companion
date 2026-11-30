@@ -211,7 +211,59 @@ function storyChoices(content,api){
  return out;
 }
 function storyReward(text){const m=clean(text).match(/^([\d,]+)\s+(Gold|Exp|XP|Rep\s*:\s*.+)$/i);return m?{value:m[1],label:/^exp$/i.test(m[2])?'XP':m[2]}:null}
+// Quest-local badges: only explicit access/cadence evidence before reward lists.
+function questStatusBadges(scope){
+ if(!scope)return [];
+ const flags=new Set();
+ const stop=[...scope.querySelectorAll('p,strong,b,div')].find(n=>/^(?:Items Required|Rewards|Items Rewarded|Items)\s*:\s*$/i.test(clean(n.textContent)));
+ const before=n=>!stop||!!(n.compareDocumentPosition(stop)&4);
+ for(const img of scope.querySelectorAll('img')){
+  if(!before(img)||img.closest('ul,ol,del,s,strike,.collapsible-block-content'))continue;
+  const alt=clean(img.getAttribute('alt')),title=clean(img.getAttribute('title'));
+  const src=(img.getAttribute('src')||'').split(/[?#]/)[0];
+  if(/^(?:legend|legend only|member only|membership required)$/i.test(alt)||/^(?:legend|legend only|member only|membership required)$/i.test(title)||/\/local--files\/image-tags\/(?:legend|legendonly|legend-only)\.(?:png|gif|jpe?g|webp)$/i.test(src))flags.add('legend');
+ }
+ const rows=globalThis.AQWCWikiMaterials?.acquisitionLines?.(scope,{skipObsolete:true})||[];
+ for(const row of questIntro(rows)){
+  const line=clean(row.text);
+  if(/^(?:Note\s*:\s*)?(?:This quest (?:is (?:a )?Legend(?:-only| only)?(?: quest)?|requires (?:an active )?(?:membership|Legend(?: membership)?)|can only be (?:accepted|completed) by (?:Legends|members)))[.!]?$/i.test(line))flags.add('legend');
+  for(const [key,period,adj] of [['daily','day','daily'],['weekly','week','weekly'],['monthly','month','monthly']]){
+   const cadence=new RegExp('^(?:Notes?\\s*:\\s*)?(?:This quest (?:can (?:only )?be (?:completed|turned in|accepted) (?:only )?once (?:per|a|each) '+period+'|is (?:a )?'+adj+'(?: quest)?)|'+adj+' quest)[.!]?$','i');
+   if(cadence.test(line))flags.add(key);
+  }
+ }
+ // Requirements often excluded from questIntro: read only explicit local access statements.
+ for(const n of scope.querySelectorAll('p')){
+  if(!before(n)||n.closest('ul,ol,del,s,strike,.collapsible-block-content'))continue;
+  if(/^Requirements?\s*:\s*(?:Legend(?: only| membership)?|(?:active )?membership(?: required)?|Must be (?:a )?(?:Legend|member))[.!]?$/i.test(clean(n.textContent)))flags.add('legend');
+ }
+ return ['legend','daily','weekly','monthly'].filter(k=>flags.has(k));
+}
+const questBadgeLabels={legend:['♛','Legend'],daily:['◷','Daily'],weekly:['▦','Weekly'],monthly:['▣','Monthly']};
+function appendQuestBadges(node,name,flags){
+ const label=document.createElement('span');label.className='aqwc-quest-status-name';label.textContent=name;node.replaceChildren(label);
+ if(!flags.length)return;
+ const badges=document.createElement('span');badges.className='aqwc-quest-status-badges';
+ for(const key of flags){const badge=document.createElement('span');badge.className='aqwc-quest-status-badge';badge.dataset.status=key;const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent=questBadgeLabels[key][0];badge.append(icon,document.createTextNode(questBadgeLabels[key][1]));badges.append(badge)}
+ node.append(badges);
+}
+
 function questCards(panel,content,title){
+ const badgeStyle=document.createElement('style');badgeStyle.textContent=`
+ .aqwc-quest-top .aqwc-quest-choice,.aqwc-quest-top .aqwc-selected-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;height:auto}
+ .aqwc-quest-status-name{min-width:0;flex:1 1 90px;overflow-wrap:anywhere;text-align:left}
+ .aqwc-quest-status-badges{display:inline-flex;flex:0 1 auto;flex-wrap:wrap;gap:4px;align-items:center;max-width:100%}
+ .aqwc-quest-status-badge{display:inline-flex;align-items:center;gap:4px;border:1px solid currentColor;border-radius:5px;padding:2px 6px;font:700 10px/1.25 system-ui;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap}
+ .aqwc-quest-status-badge[data-status="legend"]{color:#e3bcff;background:#382044}
+ .aqwc-quest-status-badge[data-status="daily"]{color:#94e3ff;background:#163b50}
+ .aqwc-quest-status-badge[data-status="weekly"]{color:#ffe09c;background:#403320}
+ .aqwc-quest-status-badge[data-status="monthly"]{color:#96efc9;background:#173a35}
+ :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="legend"]{color:#69318c;background:#f3e5fc}
+ :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="daily"]{color:#135b78;background:#e2f4fa}
+ :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="weekly"]{color:#76500b;background:#fff1d4}
+ :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="monthly"]{color:#17654b;background:#def5ea}
+ `;panel.append(badgeStyle);
+
  const pilot=isStoryPilot(location.pathname);
  const source=location.pathname.replace(/^\/|\/$/g,'');
  const link=document.createElement('a');link.href='https://cptmundo.github.io/AQW-Companion/#aqwc-pinned-quests';link.target='_blank';link.rel='noopener noreferrer';link.textContent='View pinned quests ↗';link.className='aqwc-quest-link';panel.append(link);
@@ -291,16 +343,18 @@ function questCards(panel,content,title){
  let active=null,activeButton=null;
  for(const [choiceIndex,choice] of displayed.entries()){
   const {name,tab}=choice;
+  const questSource=pilot?choice.scope:tab?questScope(content,[tab],name):content;
+  const flags=questStatusBadges(questSource);
   if(pilot&&!storyGroups.has(choice.group)){const group=document.createElement('details');group.className='aqwc-story-group';const heading=document.createElement('summary'),label=document.createElement('span'),items=document.createElement('div');label.textContent=choice.meta.location?.text||'Quest group';if(choice.meta.npc){const npc=document.createElement('small');npc.textContent=choice.meta.npc.text;label.append(npc)}heading.append(label);items.className='aqwc-story-group-list';group.append(heading,items);cards.append(group);storyGroups.set(choice.group,{group,items})}
-  const tabButton=document.createElement('button');tabButton.type='button';tabButton.className='aqwc-quest-choice';tabButton.textContent=name;if(pilot)tabButton.setAttribute('aria-label',name);tabButton.setAttribute('aria-pressed','false');if(pilot){storyGroups.get(choice.group).items.append(tabButton);storyButtons.push(tabButton)}else cards.append(tabButton);
-  const detail=document.createElement('section');detail.className='aqwc-quest-card';detail.hidden=true;const summary=document.createElement('strong');summary.className='aqwc-selected-heading';summary.textContent=name;detail.append(summary);const body=document.createElement('div');body.className='aqwc-quest-body';detail.append(body);selected.append(detail);
+  const tabButton=document.createElement('button');tabButton.type='button';tabButton.className='aqwc-quest-choice';appendQuestBadges(tabButton,name,flags);tabButton.setAttribute('aria-label',name+(flags.length?' — '+flags.map(k=>questBadgeLabels[k][1]).join(', '):''));tabButton.setAttribute('aria-pressed','false');if(pilot){storyGroups.get(choice.group).items.append(tabButton);storyButtons.push(tabButton)}else cards.append(tabButton);
+  const detail=document.createElement('section');detail.className='aqwc-quest-card';detail.hidden=true;const summary=document.createElement('strong');summary.className='aqwc-selected-heading';appendQuestBadges(summary,name,flags);detail.append(summary);const body=document.createElement('div');body.className='aqwc-quest-body';detail.append(body);selected.append(detail);
   let built=false;
   async function openQuest(){
    if(active===detail&&built)return;
    if(active){active.hidden=true;activeButton.setAttribute('aria-pressed','false')}
    active=detail;activeButton=tabButton;detail.hidden=false;tabButton.setAttribute('aria-pressed','true');activeIndex=choiceIndex;if(pilot){if(tabButton.hidden){search.value='';search.dispatchEvent(new Event('input'))}for(const [key,entry] of storyGroups){if(key===choice.group)entry.group.open=true;else if(!clean(search.value))entry.group.open=false}previous.disabled=choiceIndex===0;next.disabled=choiceIndex===displayed.length-1;previous.textContent=previous.disabled?'‹ Previous quest':'‹ '+displayed[choiceIndex-1].name;next.textContent=next.disabled?'Next quest ›':displayed[choiceIndex+1].name+' ›';navStatus.textContent=(choiceIndex+1)+' / '+displayed.length;}
    if(built)return;
-   const scope=pilot?choice.scope:tab?questScope(content,[tab],name):content;
+   const scope=questSource;
    if(!scope){body.textContent='Quest section not recognized. Select the original Wiki tab, then try again.';return}
    built=true;body.replaceChildren();const main=document.createElement('div'),aside=document.createElement('div');main.className='aqwc-quest-main';aside.className='aqwc-quest-aside';body.append(main,aside);
    const lists=questLists(scope);
@@ -403,6 +457,6 @@ function init(){
  }
  void checkShop();
 }
-globalThis.AQWCQuestShop=Object.freeze({pageKind,quantity,questQuantity,linkedRow,shopCosts,collect,labels,questScope,questLists,questIntro,questLocationLinks,initialQuestIndex,isStoryPilot,storyMeta,storyChoices,storyReward});
+globalThis.AQWCQuestShop=Object.freeze({pageKind,quantity,questQuantity,linkedRow,shopCosts,collect,labels,questScope,questLists,questIntro,questLocationLinks,initialQuestIndex,isStoryPilot,storyMeta,storyChoices,storyReward,questStatusBadges});
 if(typeof document!=='undefined')init();
 })();
