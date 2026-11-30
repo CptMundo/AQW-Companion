@@ -30419,7 +30419,282 @@ const equipmentBatch24=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23,...equipmentBatch24];
+// Batch 25: selected source-reviewed quest routes; preserve historical access restrictions.
+const equipmentBatch25=[
+ {
+  "name": "Anti-Au Crystals",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+  "kind": "quest-choice",
+  "title": "Getting the Gauntlet (random 10)",
+  "ingredients": [],
+  "gates": [
+   "Complete Shipwreck story for repeat routes (Lobthulu Claw required); Golden Guys requires Legend; Getting the Gauntlet requires Powder Flask"
+  ],
+  "alternatives": [
+   {
+    "name": "Getting the Gauntlet (random 10)",
+    "ingredients": [
+     [
+      "Snatched Material",
+      12
+     ]
+    ]
+   },
+   {
+    "name": "Evaporating Enemy Angles (random 10)",
+    "ingredients": [
+     [
+      "Lifeless Water",
+      14
+     ]
+    ]
+   },
+   {
+    "name": "Nubar's Numbskulls (5)",
+    "ingredients": [
+     [
+      "Crystal Crew Shards",
+      8
+     ],
+     [
+      "Pirate Pistols",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Golden Guys (Legend; choose 15)",
+    "ingredients": [
+     [
+      "Boiled Lobster",
+      3
+     ],
+     [
+      "Knocked-out Nubar",
+      4
+     ]
+    ]
+   }
+  ],
+  "note": "Selected story/repeat routes, random rewards not guaranteed; choose one reward on Golden Guys.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Enchanted Gauntlet Leather",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+  "kind": "quest-choice",
+  "title": "Getting the Gauntlet (1 plus possible 5)",
+  "ingredients": [],
+  "gates": [
+   "Complete Shipwreck story for repeat routes (Lobthulu Claw required); Golden Guys requires Legend; Getting the Gauntlet requires Powder Flask"
+  ],
+  "alternatives": [
+   {
+    "name": "Getting the Gauntlet (1 plus possible 5)",
+    "ingredients": [
+     [
+      "Snatched Material",
+      12
+     ]
+    ]
+   },
+   {
+    "name": "Evaporating Enemy Angles (5)",
+    "ingredients": [
+     [
+      "Lifeless Water",
+      14
+     ]
+    ]
+   },
+   {
+    "name": "Nubar's Numbskulls (random 10)",
+    "ingredients": [
+     [
+      "Crystal Crew Shards",
+      8
+     ],
+     [
+      "Pirate Pistols",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Golden Guys (Legend; choose 15)",
+    "ingredients": [
+     [
+      "Boiled Lobster",
+      3
+     ],
+     [
+      "Knocked-out Nubar",
+      4
+     ]
+    ]
+   }
+  ],
+  "note": "The story quest grants one plus possible bonus; alternate quests are distinct, not cumulative.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Bronze Arena Coin",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bryce-platinum-s-quests",
+  "kind": "legacy",
+  "title": "As the Crow Flyers (historical; 1)",
+  "ingredients": [],
+  "gates": [
+   "Historical rare Arena Line concert quests; not currently farmable unless event access is restored"
+  ],
+  "alternatives": [
+   {
+    "name": "As the Crow Flyers (historical; 1)",
+    "ingredients": [
+     [
+      "Concert Flyer",
+      13
+     ]
+    ]
+   },
+   {
+    "name": "Juice It! (historical; 2)",
+    "ingredients": [
+     [
+      "More Juice",
+      6
+     ]
+    ]
+   }
+  ],
+  "note": "Source marks Arena Line section rare; individual item page unavailable. Do not imply current access.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Silver Arena Coin",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bryce-platinum-s-quests",
+  "kind": "legacy",
+  "title": "Wake 'em Up! (historical; 1)",
+  "ingredients": [],
+  "gates": [
+   "Historical rare Arena Line concert quests; not currently farmable unless event access is restored"
+  ],
+  "alternatives": [
+   {
+    "name": "Wake 'em Up! (historical; 1)",
+    "ingredients": [
+     [
+      "Ready to Dance",
+      13
+     ]
+    ]
+   },
+   {
+    "name": "Snack Attack (historical; 3)",
+    "ingredients": [
+     [
+      "Sushi!!!",
+      13
+     ],
+     [
+      "Special Energy Drink",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Source marks Arena Line section rare; individual item page redirects. Do not imply current access.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Gold Arena Coin",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bryce-platinum-s-quests",
+  "kind": "legacy",
+  "title": "Get Wired (historical; 1)",
+  "ingredients": [],
+  "gates": [
+   "Historical rare Arena Line concert quests; not currently farmable unless event access is restored"
+  ],
+  "alternatives": [
+   {
+    "name": "Get Wired (historical; 1)",
+    "ingredients": [
+     [
+      "Silver Wire",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "No Bootlegging Allowed (historical; 1)",
+    "ingredients": [
+     [
+      "Pirate Slain",
+      13
+     ]
+    ]
+   },
+   {
+    "name": "Get Inked (historical; 3)",
+    "ingredients": [
+     [
+      "Ink Vial",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Source marks Arena Line section rare; individual item page redirects. Do not imply current access.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "VIP Coin",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bryce-platinum-s-quests",
+  "kind": "quest-choice",
+  "title": "Get the Merch (1)",
+  "ingredients": [],
+  "gates": [
+   "Pseudo-rare access; Get the Merch and Grunge Grind require Bryce's Lucky Coin; More Killer Punch is rare"
+  ],
+  "alternatives": [
+   {
+    "name": "Get the Merch (1)",
+    "ingredients": [
+     [
+      "Stolen Merch",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Grunge Grind (1)",
+    "ingredients": [
+     [
+      "Stragglers Cleared",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "More Killer Punch (historical; 1)",
+    "ingredients": [
+     [
+      "Toxic Ooze",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Source item page confirms all three reward quests and restricted access; no current access assumed.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23,...equipmentBatch24,...equipmentBatch25];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
