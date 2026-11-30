@@ -138,3 +138,31 @@ assert.ok(api.reviewedAcquisition('Pirate').methods[0].details.includes('Map Fra
 assert.ok(api.reviewedAcquisition('MechaJouster').methods[0].details.includes('Energy Orb ×1'));
 assert.ok(api.reviewedAcquisition('PaladinSlayer').methods[0].details.includes('Left Half of PaladinSlayer Class ×1'));
 assert.equal(api.reviewed('Pirate').steps.some(s=>s.item==='Map Fragment'),false);
+
+const {compareSource,isClass}=require('./audit_wishlist_resolver.cjs');
+assert.equal(isClass('Class'),true);assert.equal(isClass('classes'),true);assert.equal(isClass('class armors'),false);
+const lightEvidence=evidence.filter(e=>e.source==='https://aqwwiki.wikidot.com/light-merge');
+assert.equal(lightEvidence.length,21);
+assert.ok(!lightEvidence.some(e=>e.name==='Bright Blade of Destiny'));
+const lightRuntime=runtime(db);
+for(const e of lightEvidence){
+ const p=lightRuntime.getRecipe(e.name);assert.ok(p,e.name);
+ const actual=p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]);
+ assert.deepEqual(compareSource(actual,e),{missing:[],different:[],extra:[]},e.name);
+}
+const orbEvidence=lightEvidence.find(e=>e.name==='Daggers of Destiny');
+assert.notEqual(compareSource([['Basic Weapon Kit',1],['Almighty Aluminum of Destiny',1],['Spirit Orb (Pet)',50]],orbEvidence).missing.length,0);
+const equipmentExpected=[
+ ['Armored Daimyo Battlepet',[['Golden Daimyo Armor',1],['Daimyo (Pet)',1]]],
+ ...['Twig','Twilly','Zorbak'].map(n=>[n+' MoglinRider Daimyo',[[n+' Puppy Saddle',1],['Daimyo (Pet)',1]]]),
+ ['Golden Daimyo Armor',[['Golden Scarab (Pet)',1],['Heart of Flame',15],['Black Metal Armor',1]]],
+ ...['Twig','Twilly','Zorbak'].map(n=>[n+' Puppy Saddle',[['Undead Head',10]]]),
+ ['Daimyo (Pet)',[]],['Sin of Revontheus (Sword)',[['Nulgath Insignia',5]]]
+];
+for(const [name,expected] of equipmentExpected){const row=api.reviewedData(name);assert.ok(row,name);assert.deepEqual(row.ingredients,expected,name);
+ const p=lightRuntime.getRecipe(name);assert.ok(p,name);assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),expected,name);}
+assert.equal(api.reviewedData('Sin of Revontheus (Pet)'),null);
+assert.ok(api.reviewedData('Daimyo (Pet)').gates.includes('Listed price: 620 Gold'));
+assert.ok(api.reviewedData('Twilly Puppy Saddle').gates.includes('Choose Twilly Puppy Saddle as reward'));
+assert.equal(api.reviewed('Twilly Puppy Saddle').steps.some(s=>s.item==='Daimyo (Pet)'),false);
+console.log('EQUIPMENT_BATCH1_PASSED '+equipmentExpected.length+'; DIRECT_LIGHT_MERGE_EVIDENCE_PASSED '+lightEvidence.length);
