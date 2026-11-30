@@ -316,3 +316,15 @@ Sources inspected:
 - https://aqwwiki.wikidot.com/cysero-s-quests lines 1242–1301, 1585–1694, 2387–2413, 3358–3424: five rows, rare Artifact dailies, Deadmoor dailies and Mad Weaponsmith ownership, Soulflare quest item, Temporal Sock Fiber outputs.
 - https://aqwwiki.wikidot.com/warlic-s-quests lines 1191–1235, 3248–3295, 4956–5011: five entries, guaranteed vs random Mystic materials, historical Chaorrupted Gem, Steel Ingot membership yields.
 Rustclaw and Regina Vile pages returned redirect loops; deferred. Fowl Victory Character Page Badge is an achievement, not a normal inventory item; Rocket on your Back has same-label quest input and reward; both left pending for correct identity/ownership handling. Selected sources not exhaustive; no live game verification. Tests compare transcriptions with resolved routes. Expected priority remaining 279, pending exact-head artifact. No extension or version edits. New PR not merged.
+
+## Priority equipment batch 10 — selected war and elemental quest methods (2026-11-30)
+
+Baseline PR #306 exact head 90a01a803087e3f5ba20856f360d554e882bd401, artifact 15368361023: 279 priority unverified, 341 direct, 463 method, 281 classes; all four workflows successful. This batch adds 30 exact-name priority method records, no direct recipes. Expected 249 remaining priority, 493 methods pending exact-head report.
+
+- Flintfang (6): https://aqwwiki.wikidot.com/flintfang-s-quests lines 391–451; rare Midnight War access and two separate random pools.
+- Abel (5): https://aqwwiki.wikidot.com/abel-s-quests lines 513–659, 690–749; Cryostorm cosmetics only in normal basic and member advanced random pools; two guaranteed war currency variants.
+- Galanoth (6): https://aqwwiki.wikidot.com/galanoth-s-quests lines 514–607, 610–948, 1173–1245, 2906–2971, 3679–3734; daily trophy gates, alternate guaranteed scales/embers, random seams/fang and conditional claw yields.
+- Aria (5): https://aqwwiki.wikidot.com/aria-s-quests lines 2793–2968; story-specific random rewards, level 60 chain gate, member equipment distinction. Descriptive quest labels, not exact titles; repeatability not established.
+- Hs'Sakar (4): https://aqwwiki.wikidot.com/hs-sakar-s-quests lines 437–504; Dr'Rader (4): https://aqwwiki.wikidot.com/dr-rader-s-quests lines 476–544; two eligible turn-ins yield 6 (member) or 3 of each alignment-specific token. Shared inputs not summed across alternatives.
+
+Bonnie Blood and Bryce Platinum quest pages returned redirect loops; no new records counted from those sources. Rustclaw/Regina Vile unresolved from previous batch. Selected methods only, not comprehensive acquisition alternatives, in-game access or recursive dependency certification. Runtime regression fixtures test transcription and avoid fixed checklists for random or alternative rewards. No extension changes. 
