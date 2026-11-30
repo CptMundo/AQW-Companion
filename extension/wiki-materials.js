@@ -86,7 +86,8 @@
    if(node.nodeType===3){value+=node.textContent||'';return}
    if(node.nodeType!==1)return;
    const tag=node.tagName;if(['SCRIPT','STYLE','IMG','IFRAME'].includes(tag)||skipObsolete&&['S','STRIKE','DEL'].includes(tag))return;
-   if(node.matches?.('#breadcrumbs,.breadcrumbs,.breadcrumb,.page-tags,.page-rate-widget-box'))return;
+   if(node.matches?.('#breadcrumbs,.breadcrumbs,.breadcrumb,.page-tags,.page-rate-widget-box,.collapsible-block-unfolded-link'))return;
+   if(node.matches?.('.collapsible-block-folded')){const label=clean(node.textContent);if(/^\s*[+−-]?\s*Reward from the following quests\s*:?$/i.test(label)){flush();rows.push({text:'Reward from the following quests:',links:[],listDepth});}return}
    if(tag==='BR'||tag==='HR'){flush();return}
    if(tag==='A'){value+=node.textContent||'';links.push(node);return}
    const block=['P','DIV','LI','UL','OL','H1','H2','H3','H4','H5','TABLE','TR','TD'].includes(tag);if(block)flush();
@@ -198,7 +199,7 @@
   const joins=[...new Set([...text.matchAll(/\/join\s+([a-z0-9-]{1,60})\b/gi)].map(m=>m[1].toLowerCase()))];
   return names.length===1&&joins.includes(names[0])?names[0]:null;
  }
- const verifiedMaps=Object.freeze({'luna-cove':'lunacove','shadowfall':'shadowfall','battleodium':'battleodium','yulgar-s-inn':'yulgar','titan-attack':'titanattack','mermaid-sushi':'mermaidsushi'});
+ const verifiedMaps=Object.freeze({'luna-cove':'lunacove','shadowfall':'shadowfall','battleodium':'battleodium','yulgar-s-inn':'yulgar','titan-attack':'titanattack','mermaid-sushi':'mermaidsushi','frozen-lair':'frozenlair','dreadrock-citadel':'dreadrock','dark-birthday':'darkbirthday','underworld':'underworld'});
  const mapCache=new Map(),mapPending=new Map();let mapRequests=0,mapQueue=Promise.resolve();
  async function verifyMap(origin,slug){
   if(mapCache.has(slug))return mapCache.get(slug);
@@ -395,6 +396,12 @@
  }
  // Explicit reviewed acceptance locations, not monster farming maps. Never infer a quest-to-map relationship merely from co-occurrence on an item page.
  function questAcceptanceMaps(slug,quest){
+  if(slug==='legion-token'){
+   // Explicit Quest Location headers on /gresk-s-quests and /sirenia-s-quests.
+   if(quest.slug==='gresk-s-quests'&&clean(quest.name).toLowerCase()==='legion loyalty rewarded')return [{name:'ShadowBlast Arena',slug:'shadowblast-arena',join:'shadowblast'}];
+   if(quest.slug==='sirenia-s-quests'&&['undead champion recruitment','undead champion soul trapping'].includes(clean(quest.name).toLowerCase()))return [{name:'Dreadrock Citadel',slug:'dreadrock-citadel',join:'dreadrock'}];
+   return [];
+  }
   if(slug!=='void-aura')return [];
   const name=clean(quest.name).toLowerCase();
   const shadow={name:'Shadowfall',slug:'shadowfall',join:'shadowfall'},yulgar={name:"Yulgar’s Inn",slug:'yulgar-s-inn',join:'yulgar'};
