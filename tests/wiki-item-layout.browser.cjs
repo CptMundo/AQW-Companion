@@ -87,6 +87,28 @@ async function run(){
   const classInfo=page.locator('.aqwc-item-info');for(const phrase of ['Revenant (Location)','Legion Fealty 4','57%, 1.5 speed','Recommended enhancement: Wizard.','Offensive Caster','Regains mana from hits.'])assert.ok(await classInfo.getByText(phrase,{exact:false}).first().isVisible(),phrase);
   assert.ok(!(await classInfo.innerText()).includes('Different skill description.'));
   console.log('CLASS_METADATA_BROWSER_PASSED');
+  // Regression: real screenshot feedback requires primary acquisition above usage,
+  // without large empty grid cells or hiding useful quest links on first load.
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(origin+'/void-aura');
+  await page.setContent('<div id="page-title">Void Aura</div><div id="page-content"><p><strong>Locations:</strong></p><ul><li><a href="/shadowfall">Shadowfall</a></li><li><a href="/yulgar-s-inn">Yulgar\'s Inn</a></li></ul><p><strong>Price:</strong> N/A</p><ul><li>Reward from the following quests:<ul><li><a href="/braeus-quests#1">Retrieve Void Auras</a></li><li><a href="/braeus-quests#2">Gathering Unstable Essences</a></li></ul></li></ul><p><strong>Description:</strong> Required to create the Necrotic Sword of Doom.<br><strong>Notes:</strong></p><ul><li>Stacks up to 7,500.</li><li>Used in the following quests:<ul><li><a href="/example-quests">Example quest</a></li></ul></li><li>When equipped, this item provides an example bonus.</li><li>Used to merge:<ul><li><a href="/example-weapon">Example weapon</a></li></ul></li><li>Drop quantities are periodically boosted for a limited time from the following quests:<ul><li><a href="/braeus-quests#1">Retrieve Void Auras</a></li></ul></li><li>An ordinary note.</li></ul></div>');
+  await page.evaluate(()=>{globalThis.chrome={runtime:{getManifest:()=>({version:'test'}),getURL:()=>'/boost-index.json'}}});
+  for(const name of ['companion-theme.js','bridge.js','wiki-materials.js'])await page.addScriptTag({path:path.join(root,name)});
+  await page.evaluate(()=>AQWCWikiUI.styleItem(document.querySelector('#page-content')));
+  const hierarchy=page.locator('.aqwc-item-info');
+  assert.ok(await hierarchy.locator('.aqwc-primary-quests').getByText('Retrieve Void Auras',{exact:true}).isVisible());
+  assert.ok(await hierarchy.locator('[data-info-kind="Equipment bonus"]').isVisible());
+  assert.equal(await hierarchy.locator('[data-info-kind="Equipment bonus"]').evaluate(e=>e.tagName),'SECTION');
+  assert.equal(await hierarchy.locator('[data-info-kind="Notes"]').evaluate(e=>e.tagName),'SECTION');
+  const order=await hierarchy.locator('[data-info-kind]').evaluateAll(nodes=>nodes.map(n=>n.dataset.infoKind));
+  assert.ok(order.indexOf('Stack limit')>=0&&order.indexOf('Stack limit')<order.indexOf('Locations'),JSON.stringify(order));
+  assert.ok(order.indexOf('Locations')<order.indexOf('Quests')&&order.indexOf('Quests')<order.indexOf('Used to merge'),JSON.stringify(order));
+  assert.ok(order.indexOf('Used to merge')<order.indexOf('Periodic drop boosts')&&order.indexOf('Periodic drop boosts')<order.indexOf('Quest uses'),JSON.stringify(order));
+  assert.equal(await hierarchy.locator('[data-info-kind="Quest uses"]').getByText('Example quest',{exact:true}).isVisible(),false);
+  await hierarchy.locator('[data-info-kind="Quest uses"] summary').click();
+  assert.ok(await hierarchy.locator('[data-info-kind="Quest uses"]').getByText('Example quest',{exact:true}).isVisible());
+  assert.ok(await page.locator('.aqwc-native-details').count());
+  console.log('ITEM_INFORMATION_HIERARCHY_PASSED');
   // Full item entry-point fixture with a synced snapshot and contextual response.
   await page.setViewportSize({width:1440,height:900});await page.goto(origin+'/example-sword');
   await page.setContent('<div id="page-title">Example Sword</div><div id="breadcrumbs"><a href="/items">Items</a> <a href="/swords">Swords</a></div><div id="page-content">'+basic+'<p>'+pic('art')+'</p><ul><li>Also see:<ul><li><a href="/related-sword">Related Sword</a></li></ul></li></ul></div>');
