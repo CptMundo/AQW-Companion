@@ -31128,7 +31128,929 @@ const equipmentBatch26=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23,...equipmentBatch24,...equipmentBatch25,...equipmentBatch26];
+// Batch 27: source-linked priority closeout; selected methods, no false self-inputs.
+const equipmentBatch27=[
+ {
+  "name": "Darkon's Debris 66 Halo Horns Bang",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/darkon-s-merge",
+  "kind": "merge",
+  "title": "Darkon's Merge",
+  "ingredients": [
+   [
+    "Darkon's Instant Noodle",
+    1
+   ],
+   [
+    "Darkon's Debris 66 Halo Bang",
+    1
+   ],
+   [
+    "Darkon's Debris 66 Horns Bang",
+    1
+   ]
+  ],
+  "gates": [
+   "Confirm Darkon's Merge access"
+  ],
+  "alternatives": [],
+  "note": "Shop row 316–318 confirms three inputs; item page has dangling x1 without item name. Never consume the output itself.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Flaming Toxic Top Hat + Mask",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/legendary-naval-top-hats",
+  "kind": "merge",
+  "title": "Legendary Naval Top Hats",
+  "ingredients": [
+   [
+    "Flaming Toxic Top Hat",
+    1
+   ],
+   [
+    "Toxic Gas Mask",
+    1
+   ]
+  ],
+  "gates": [
+   "Legend membership"
+  ],
+  "alternatives": [],
+  "note": "Item and shop both specify one of each; imported quantities 2 each are incorrect.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ancient Sigil",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/angelina-rayder-s-quests",
+  "kind": "quest-choice",
+  "title": "Quest for the Jade Monkey (random 1 or 10)",
+  "ingredients": [],
+  "gates": [],
+  "alternatives": [
+   {
+    "name": "Quest for the Jade Monkey (random 1 or 10)",
+    "ingredients": [
+     [
+      "Jade Shard",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Hunt for the Silver Snakes (random 1 or 10)",
+    "ingredients": [
+     [
+      "Silver Fang",
+      5
+     ],
+     [
+      "Silver Scale",
+      7
+     ]
+    ]
+   }
+  ],
+  "note": "Separate random rewards; not a guaranteed quantity.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Black Voucher",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/pre-black-friday-quests",
+  "kind": "legacy",
+  "title": "Cut in Line (historical; 3)",
+  "ingredients": [],
+  "gates": [
+   "Source marks quests rare; do not assume current event access"
+  ],
+  "alternatives": [
+   {
+    "name": "Cut in Line (historical; 3)",
+    "ingredients": [
+     [
+      "Shadow",
+      5
+     ],
+     [
+      "Coal",
+      5
+     ],
+     [
+      "Doorbuster Mace",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "VIP: Cut in Line (historical; Legend; 5)",
+    "ingredients": [
+     [
+      "Shadow",
+      5
+     ],
+     [
+      "Coal",
+      5
+     ],
+     [
+      "Doorbuster Mace",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Historical reward routes only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Bloodtusk Ravine Music Download",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bachius-quests",
+  "kind": "quest-choice",
+  "title": "Trolls of War",
+  "ingredients": [],
+  "gates": [],
+  "alternatives": [
+   {
+    "name": "Trolls of War",
+    "ingredients": [
+     [
+      "Drum Leather",
+      7
+     ],
+     [
+      "Talon Rattles",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Gentle Muse, Breathe Life into my Art!",
+    "ingredients": [
+     [
+      "Uncured Harp Strings",
+      15
+     ]
+    ]
+   }
+  ],
+  "note": "Music download reward, not a merge.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Crystallized Crowbar",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+  "kind": "quest-choice",
+  "title": "Crystallized Crew — defeat Gilded Crystal Undead for the temporary crowbar objective",
+  "ingredients": [],
+  "gates": [],
+  "alternatives": [
+   {
+    "name": "Crystallized Crew — defeat Gilded Crystal Undead for the temporary crowbar objective",
+    "ingredients": []
+   }
+  ],
+  "note": "Item page confirms permanent reward; same-name quest objective is not a pre-existing permanent item requirement.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dragon Talon",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-birthday-quests",
+  "kind": "quest-choice",
+  "title": "Dragon Tail Trophies (1)",
+  "ingredients": [],
+  "gates": [
+   "Seasonal birthday event"
+  ],
+  "alternatives": [
+   {
+    "name": "Dragon Tail Trophies (1)",
+    "ingredients": [
+     [
+      "Dragon Tail Trophy",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Dragon Head Trophies (Legend; 2)",
+    "ingredients": [
+     [
+      "Dragon Head Trophy",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "Separate normal and member routes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dragonbone Key",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/zorbak-s-quests",
+  "kind": "quest-choice",
+  "title": "Zorbak's Secret Quest: NOT FOR YOU — Big Jack Sprat (Level 5 Version 2) temporary key drop",
+  "ingredients": [],
+  "gates": [],
+  "alternatives": [
+   {
+    "name": "Zorbak's Secret Quest: NOT FOR YOU — Big Jack Sprat (Level 5 Version 2) temporary key drop",
+    "ingredients": []
+   }
+  ],
+  "note": "Permanent quest reward unlocks Dead Dragon map; same-name objective not an existing inventory item.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Guard's Key",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/final-s-quests",
+  "kind": "quest-choice",
+  "title": "Second lock quest — Fortress Guard temporary key drop",
+  "ingredients": [],
+  "gates": [
+   "Requires Nova Badge 8.0; source lists it in Items Required"
+  ],
+  "alternatives": [
+   {
+    "name": "Second lock quest — Fortress Guard temporary key drop",
+    "ingredients": [
+     [
+      "Nova Badge 8.0",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guard's Key objective is distinct from permanent reward. Check source for progression.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Hollow Essence",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/shadowslayer-d-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadowslayer D — collect 9 temporary Hollow Essence from Sentient Hollow; reward 1 permanent Hollow Essence",
+  "ingredients": [],
+  "gates": [],
+  "alternatives": [
+   {
+    "name": "Shadowslayer D — collect 9 temporary Hollow Essence from Sentient Hollow; reward 1 permanent Hollow Essence",
+    "ingredients": []
+   }
+  ],
+  "note": "Temporary objective stack limit 90 is not the permanent material cap.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Key to Valhalla",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/ulfgar-geirsson-s-quests",
+  "kind": "quest-choice",
+  "title": "A Key Discovery: King with the Key — Frost King temporary key drop",
+  "ingredients": [],
+  "gates": [],
+  "alternatives": [
+   {
+    "name": "A Key Discovery: King with the Key — Frost King temporary key drop",
+    "ingredients": []
+   }
+  ],
+  "note": "Permanent quest reward unlocks Thor's Day Shop.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Lucky Clover",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/mog-o-rahilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Standard daily (1)",
+  "ingredients": [],
+  "gates": [
+   "Good Luck Day seasonal; daily; not eligible after Reclaim the Research that day; special route requires original Leprechaun"
+  ],
+  "alternatives": [
+   {
+    "name": "Standard daily (1)",
+    "ingredients": [
+     [
+      "Clover Leaves",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Leprechaun daily (3 in reward list)",
+    "ingredients": [
+     [
+      "Clover Leaves",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Special dialogue says 2 but explicit reward list says 3; use reward list and verify in-game.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Rainbow Shard",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/mog-o-rahilly-s-quests",
+  "kind": "quest-choice",
+  "title": "Standard exchange (1)",
+  "ingredients": [],
+  "gates": [
+   "Good Luck Day seasonal; cheaper route requires original Leprechaun"
+  ],
+  "alternatives": [
+   {
+    "name": "Standard exchange (1)",
+    "ingredients": [
+     [
+      "Prismatic Rainbow Fur",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Leprechaun exchange (1)",
+    "ingredients": [
+     [
+      "Prismatic Rainbow Fur",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Separate exchange methods.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Mercury Elixir",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dark-loremaster-s-quests",
+  "kind": "quest-choice",
+  "title": "Mercury Elixir — The Lost temporary drop",
+  "ingredients": [],
+  "gates": [],
+  "alternatives": [
+   {
+    "name": "Mercury Elixir — The Lost temporary drop",
+    "ingredients": []
+   }
+  ],
+  "note": "Permanent reward is used to merge Void Lodestone; not self-consuming.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Obliterator Droid's Generator",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/ae-25-s-quests",
+  "kind": "quest-choice",
+  "title": "Droid Astern (1)",
+  "ingredients": [],
+  "gates": [
+   "Seasonal May the 4th; complete Batten Down the Hatches"
+  ],
+  "alternatives": [
+   {
+    "name": "Droid Astern (1)",
+    "ingredients": [
+     [
+      "Obliterator Droid Obliterated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Droid Astern (Legend; 2)",
+    "ingredients": [
+     [
+      "Obliterator Droid Obliterated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Temporary boss objective; distinct free and member reward amounts.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Platinum Root",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/goblin-forest-warrior-pet-s-quest",
+  "kind": "quest-choice",
+  "title": "Goblin Forest Warrior Pet quest (random)",
+  "ingredients": [],
+  "gates": [
+   "Legend/pseudo-rare quest access; appropriate pet needed"
+  ],
+  "alternatives": [
+   {
+    "name": "Goblin Forest Warrior Pet quest (random)",
+    "ingredients": [
+     [
+      "Dire Pelt",
+      5
+     ],
+     [
+      "Vial of Blood",
+      3
+     ],
+     [
+      "Vial of Sweat",
+      3
+     ],
+     [
+      "Vial of Tears",
+      3
+     ],
+     [
+      "Legacy Vitae",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Goblin Wolf-Rider Pet quest (random)",
+    "ingredients": [
+     [
+      "Marsh Grass",
+      7
+     ],
+     [
+      "Wolf Pelts",
+      3
+     ],
+     [
+      "Chaos Gem",
+      5
+     ],
+     [
+      "Perfect Chaotic Fang",
+      4
+     ]
+    ]
+   }
+  ],
+  "note": "Second source https://aqwwiki.wikidot.com/goblin-wolf-rider-pet-s-quest; Platinum Root random, not guaranteed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Rand's Approval",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/rand-s-quests",
+  "kind": "quest-choice",
+  "title": "Hypnosis Caves (1)",
+  "ingredients": [],
+  "gates": [
+   "Dark Birthday seasonal; confirm stage access"
+  ],
+  "alternatives": [
+   {
+    "name": "Hypnosis Caves (1)",
+    "ingredients": [
+     [
+      "Makai Sanguin",
+      6
+     ],
+     [
+      "Fiend Melanc",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Concussion Strengthener (1)",
+    "ingredients": [
+     [
+      "Biosynthetic Binder",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Abyssal Spiral (1)",
+    "ingredients": [
+     [
+      "Beast's Abyss Ether",
+      4
+     ],
+     [
+      "Guard's Abyss Coleric",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Languish in Limbo (2)",
+    "ingredients": [
+     [
+      "Limbo Guard Ethos",
+      10
+     ],
+     [
+      "Luxuria Guard Ethos",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Drowned in Lethe (3)",
+    "ingredients": [
+     [
+      "Wrath Ethos",
+      1
+     ],
+     [
+      "Violence Ethos",
+      1
+     ],
+     [
+      "Treachery Ethos",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Reward rates transcribed from explicit listings; not additive requirements.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Rocket on your Back",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+  "kind": "quest-choice",
+  "title": "ChronoSpan quest — click blue arrow on Screen 2 for temporary objective",
+  "ingredients": [],
+  "gates": [],
+  "alternatives": [
+   {
+    "name": "ChronoSpan quest — click blue arrow on Screen 2 for temporary objective",
+    "ingredients": []
+   }
+  ],
+  "note": "Reward cape is not required as permanent inventory item; source lines 3693–3704.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Shi Wa Lam's Blessing",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/shi-wa-lam-s-quests",
+  "kind": "quest-choice",
+  "title": "Act of Loyalty (1)",
+  "ingredients": [],
+  "gates": [
+   "Seasonal Yokai Hunt; complete Lady Suzhen; previous stage required"
+  ],
+  "alternatives": [
+   {
+    "name": "Act of Loyalty (1)",
+    "ingredients": [
+     [
+      "Shadow Samurai Spirit",
+      15
+     ]
+    ]
+   },
+   {
+    "name": "Natural Betrayal (3)",
+    "ingredients": [
+     [
+      "Zmey Alexandrite",
+      9
+     ],
+     [
+      "Kitsune Kinchaku",
+      9
+     ]
+    ]
+   },
+   {
+    "name": "Coming Conflict (4)",
+    "ingredients": [
+     [
+      "Spawn's Shade",
+      6
+     ]
+    ]
+   }
+  ],
+  "note": "Selected confirmed routes; Wartime Kaidan also lists random reward 1. Progression stages, not freely interchangeable.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "SkyGuard Diplomat",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/nhia-s-quests",
+  "kind": "quest-choice",
+  "title": "Looking for a Good Hero (choose armor; Good Rank 10)",
+  "ingredients": [],
+  "gates": [
+   "Legend membership; corresponding reputation Rank 10"
+  ],
+  "alternatives": [
+   {
+    "name": "Looking for a Good Hero (choose armor; Good Rank 10)",
+    "ingredients": [
+     [
+      "Uncle Alerted",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Don't Regret the Evil (choose armor; Evil Rank 10)",
+    "ingredients": [
+     [
+      "Child Threatened",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Choose reward, not guaranteed among all alternatives.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Synderes' Souvenir",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/synder-s-quests",
+  "kind": "quest-choice",
+  "title": "In the Forest of Good and Evil",
+  "ingredients": [],
+  "gates": [
+   "Concert quest access; confirm availability"
+  ],
+  "alternatives": [
+   {
+    "name": "In the Forest of Good and Evil",
+    "ingredients": [
+     [
+      "Bright Imp Slain",
+      5
+     ],
+     [
+      "Evil Elemental Slain",
+      5
+     ],
+     [
+      "Evil Imp Slain",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "To Be or Not to Be... Expendable",
+    "ingredients": [
+     [
+      "Sock Monkey Location",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Slay the Enemy Inside",
+    "ingredients": [
+     [
+      "Sock Monkey",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Synderes Souvenir Shop",
+    "ingredients": [
+     [
+      "Forest Denizen Slain",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Listed rewards are separate; no promise all are repeatable.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "TheWicked",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/rogath-s-quests",
+  "kind": "legacy",
+  "title": "Standard route (historical random)",
+  "ingredients": [],
+  "gates": [
+   "Complete Fail to the King; reward rare"
+  ],
+  "alternatives": [
+   {
+    "name": "Standard route (historical random)",
+    "ingredients": [
+     [
+      "Good Will",
+      3
+     ],
+     [
+      "Good Intentions",
+      5
+     ],
+     [
+      "Good Heart",
+      1
+     ],
+     [
+      "Good Idea",
+      5
+     ],
+     [
+      "Goodness",
+      20
+     ]
+    ]
+   },
+   {
+    "name": "Legend route (historical random)",
+    "ingredients": [
+     [
+      "Good Will",
+      3
+     ],
+     [
+      "Good Intentions",
+      5
+     ],
+     [
+      "Good Heart",
+      1
+     ],
+     [
+      "Good Idea",
+      5
+     ],
+     [
+      "Goodness",
+      20
+     ]
+    ]
+   }
+  ],
+  "note": "Use structured Items Required not contradictory dialogue; historical random reward.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Verick's ID",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/carnage-s-quests",
+  "kind": "quest-choice",
+  "title": "Click Verick in Swordhaven Sewer for temporary ID objective",
+  "ingredients": [],
+  "gates": [
+   "Requires Scroll Key in inventory"
+  ],
+  "alternatives": [
+   {
+    "name": "Click Verick in Swordhaven Sewer for temporary ID objective",
+    "ingredients": []
+   }
+  ],
+  "note": "Quest page confirms permanent reward; individual item page redirect loop.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Love Locked Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests",
+  "kind": "quest-choice",
+  "title": "A Fishy Frenzy (random 1 or 2)",
+  "ingredients": [],
+  "gates": [
+   "Seasonal Love Lockdown; sequential Heart Token progression"
+  ],
+  "alternatives": [
+   {
+    "name": "A Fishy Frenzy (random 1 or 2)",
+    "ingredients": [
+     [
+      "Sweeter Fish Swished",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Socktimus Prime (random 1 or 2)",
+    "ingredients": [
+     [
+      "Left Socktopus Socked",
+      1
+     ],
+     [
+      "Heart Token VIII",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected source-confirmed stages only; other story quests also offer random tokens. Not freely interchangeable or exhaustive.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Mayhem Key Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/jackery-tombstone-s-quests",
+  "kind": "quest-choice",
+  "title": "Floor 1 (1)",
+  "ingredients": [],
+  "gates": [
+   "Sequential dungeon floors; previous quest requirements; some once per login"
+  ],
+  "alternatives": [
+   {
+    "name": "Floor 1 (1)",
+    "ingredients": [
+     [
+      "Dire Muncher Munched",
+      12
+     ]
+    ]
+   },
+   {
+    "name": "Floor 6 (2; once per login)",
+    "ingredients": [
+     [
+      "Torches Placed",
+      8
+     ],
+     [
+      "Hulking Dire Wolf Hounded",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Floor 17 (5; once per login)",
+    "ingredients": [
+     [
+      "Kitty Pet",
+      1
+     ],
+     [
+      "Kitty KO'd",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected verified stages, not exhaustive. Temporary objectives and progression, not independent merge inputs.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Presents for Nastasia",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/jagger-s-quests",
+  "kind": "quest-choice",
+  "title": "Yes We Candle!",
+  "ingredients": [],
+  "gates": [
+   "Hero's Heart Day; previous quest completed at least once"
+  ],
+  "alternatives": [
+   {
+    "name": "Yes We Candle!",
+    "ingredients": [
+     [
+      "Fragrant Candle",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Clock Blocker",
+    "ingredients": [
+     [
+      "Broken Clock",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Mirror Image",
+    "ingredients": [
+     [
+      "Mirror Shard",
+      7
+     ]
+    ]
+   }
+  ],
+  "note": "Selected verified quest rewards; remaining stages not individually transcribed; no assumption of unrestricted repetition.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23,...equipmentBatch24,...equipmentBatch25,...equipmentBatch26,...equipmentBatch27];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
