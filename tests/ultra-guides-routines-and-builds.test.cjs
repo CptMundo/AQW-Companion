@@ -451,7 +451,7 @@ assert.ok(plannerCSS.includes('nav.tabs.subnav[aria-label="Section navigation"]:
 assert.ok(plannerCSS.includes('button[data-parent="planner"].group-visible:not([hidden]){display:inline-flex!important'));
 assert.ok(html.includes("$('planneropenhistory').onclick=()=>selectTab('planner-history')"));
 assert.ok(html.includes("$('plannerbackfromhistory').onclick=()=>selectTab('planner')"));
-const navMock=(dataset={},id='')=>({dataset,id,active:new Set(),classList:{toggle(k,v){if(v)this.owner.active.add(k);else this.owner.active.delete(k)}},addEventListener(k,fn){this[k]=fn}});
+const navMock=(dataset={},id='')=>({dataset,id,active:new Set(),classList:{toggle(k,v){if(v)this.owner.active.add(k);else this.owner.active.delete(k)}},addEventListener(k,fn){this[k]=fn},attrs:{},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]}});
 const navTabs=[navMock({tab:'planner',parent:'planner'}),navMock({tab:'planner-discover',parent:'planner'}),navMock({tab:'planner-history',parent:'planner'}),navMock({tab:'unlocks',parent:'projects'})];
 const navGroups=[navMock({group:'planner'}),navMock({group:'projects'})];
 const navViews=['overview','planner','planner-discover','planner-history','unlocks'].map(id=>navMock({},id));
