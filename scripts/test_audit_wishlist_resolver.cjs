@@ -396,3 +396,32 @@ assert.deepEqual(api.reviewedData('Dark Water Token').alternatives[0].ingredient
 assert.ok(api.reviewedData('Air Defender Token').alternatives[0].name.includes('guaranteed 6'));
 assert.ok(api.reviewedData('Air Defender Token').alternatives[1].name.includes('guaranteed 3'));
 console.log('PRIORITY_BATCH10_PASSED '+priorityBatch10Expected.length);
+
+ // Priority batch 11: source-transcribed method alternatives, never a summed checklist.
+const priorityBatch11Expected=[["Dark Caster's Tome","https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests"],["Eternal Legion Sword","https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests"],["Legion Overfiend Blade","https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests"],["Hollow Soul (Misc)","https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests"],["Dracolich Baby Dragon","https://aqwwiki.wikidot.com/death-s-quests"],["Dragon Defeated","https://aqwwiki.wikidot.com/death-s-quests"],["Frogzard Defeated","https://aqwwiki.wikidot.com/death-s-quests"],["Gorillaphant Defeated","https://aqwwiki.wikidot.com/death-s-quests"],["Essence of Wrath","https://aqwwiki.wikidot.com/virgil-s-quests"],["Essence of Violence","https://aqwwiki.wikidot.com/virgil-s-quests"],["Essence of Treachery","https://aqwwiki.wikidot.com/virgil-s-quests"],["Souls of Heresy","https://aqwwiki.wikidot.com/virgil-s-quests"],["Grace Orb","https://aqwwiki.wikidot.com/lae-s-quests"],["Vindicator Badge","https://aqwwiki.wikidot.com/lae-s-quests"],["Vindicator Crest","https://aqwwiki.wikidot.com/lae-s-quests"],["Hollowborn Oblivion Blade","https://aqwwiki.wikidot.com/lae-s-quests"],["Makai Bloodtaker","https://aqwwiki.wikidot.com/carnage-s-quests"],["Makai Eradicator","https://aqwwiki.wikidot.com/carnage-s-quests"],["Makai Savager","https://aqwwiki.wikidot.com/carnage-s-quests"],["Level 10+ Shop Token","https://aqwwiki.wikidot.com/the-ogre-s-quests"],["Level 30+ Shop Token","https://aqwwiki.wikidot.com/the-ogre-s-quests"],["Level 40+ Shop Token","https://aqwwiki.wikidot.com/the-ogre-s-quests"],["Level 50+ Shop Token","https://aqwwiki.wikidot.com/the-ogre-s-quests"]];
+assert.equal(priorityBatch11Expected.length,23);
+const paragonRuntime=runtime(db);
+for(const [name,source] of priorityBatch11Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,'quest-choice',name);assert.equal(row.source,source,name);assert.deepEqual(row.ingredients,[],name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=paragonRuntime.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),[],name);
+ assert.ok(row.alternatives.length,name);
+}
+assert.deepEqual(api.reviewedData("Dark Caster's Tome").alternatives[0].ingredients,[['Sullen Soul Retrieved',8],['Wrathful Soul Taken',10]]);
+assert.ok(api.reviewedData("Dark Caster's Tome").gates[0].includes('owner only'));
+assert.equal(api.reviewedData('Hollow Soul (Misc)').alternatives.length,2);
+assert.equal(api.reviewedData('Dracolich Baby Dragon').alternatives.length,2);
+assert.deepEqual(api.reviewedData('Dragon Defeated').alternatives[0].ingredients,[["Dreadhaven General's Soul Fragment",10],["Zakhvatchik's Soul Fragment",10],["Creel's Soul Fragment",10]]);
+assert.ok(api.reviewedData('Dragon Defeated').alternatives[1].name.includes('500,000'));
+assert.equal(api.reviewedData('Souls of Heresy').alternatives.length,3);
+assert.deepEqual(api.reviewedData('Vindicator Badge').alternatives[0].ingredients,[['Eagle Heart',8],['Boar Heart',8],['Vindicator Seal',1]]);
+const hob11=api.reviewedData('Hollowborn Oblivion Blade');
+assert.equal(hob11.alternatives.length,3);
+assert.equal(hob11.alternatives[0].ingredients.find(x=>x[0]==='Fresh Soul')[1],350);
+assert.equal(hob11.alternatives[1].ingredients.find(x=>x[0]==='Fresh Soul')[1],100);
+assert.deepEqual(hob11.alternatives[1].ingredients,hob11.alternatives[2].ingredients);
+assert.ok(hob11.alternatives.every(a=>a.ingredients.every(x=>!x[0].includes('Voucher of Nulgath'))));
+assert.deepEqual(api.reviewedData('Makai Savager').alternatives[0].ingredients,[['Mangled Makai',25]]);
+assert.ok(api.reviewedData('Level 50+ Shop Token').alternatives[3].name.includes('random 10'));
+console.log('PRIORITY_BATCH11_PASSED '+priorityBatch11Expected.length);
