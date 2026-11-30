@@ -416,3 +416,19 @@ Sources inspected:
 - https://aqwwiki.wikidot.com/adam1a1-s-quests lines 241–333: two currencies and three sequential quests.
 
 Hollow Essence deferred: Shadowslayer D page lines 255–267 uses identical objective/reward label, identity not resolved. Angelina Rayder page redirect loop, Ancient Sigil deferred. Selected methods only; no live availability, fastest route or recursive chain certification. Tests compare runtime with transcription, not fresh Wiki fetch. No extension changes.
+
+## Priority equipment batch 17 — quest currencies (2026-11-30)
+
+Baseline #313 exact head 814a6213bde5bbc0e2e8985cb6d99b089446f8ec; 4/4 CI passed. Artifact 15372393375 downloaded and locally SHA-256 verified f6d074b2967cb86bcbfeed8b0b901a1a714c6082852c4f5179c25e1118cac000. Exact queue: 48,624 rows, 343 direct-source-match, 583 method-source-reviewed, 47,698 unverified, 157 priority unverified (same three finding predicates). Eight exact names from that queue, all selected methods. Expected 149 priority, 591 methods, 343 direct, 47,690 unverified pending exact-head artifact.
+
+Sources inspected:
+- https://aqwwiki.wikidot.com/aleister-s-quests lines 377–439: Black Flame of Maleno, Argyria and Legend, variable random yields.
+- https://aqwwiki.wikidot.com/captain-stratos-quests lines 605–679: Charged Grenade, 4 vs 10 guaranteed, Gladius and some Jelly gate, descriptive quest labels; Evolved Grenadier gate belongs to armor reward.
+- https://aqwwiki.wikidot.com/kotaro-s-quests lines 294–389: Credits, two routes disabled after Get a Ticket.
+- https://aqwwiki.wikidot.com/ptahmun-s-quests lines 702–749: Crystal of Hatoth, selected once-only Human Guardian scouting reward; separate once-per-login pedestal objective shares output label, not converted into inventory ingredient.
+- https://aqwwiki.wikidot.com/madra-s-quests lines 778–840: Darkblood War Medal, 5 or 10 rewards; explicit Items Required says 2 mega medallions while narrative says 5; flag for in-game confirmation.
+- https://aqwwiki.wikidot.com/stellaria-s-quests lines 714–810, 838–903: five selected Deadtech War Medal routes with progression and one-time gates; not exhaustive.
+- https://aqwwiki.wikidot.com/draden-s-quests lines 241–301: two Phoenix Gate Token routes, member variant has different ingredients.
+- https://aqwwiki.wikidot.com/kervaal-s-quests lines 755–912: Pirate Mage Token, six alternatives, Pirate Booty XV possession gate and member variants.
+
+Scope: selected source-transcribed methods, not all alternatives, full dependency trees or live availability. Regression fixtures check runtime against transcribed evidence. No extension changes. No merge.
