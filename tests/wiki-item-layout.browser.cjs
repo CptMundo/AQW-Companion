@@ -181,6 +181,33 @@ async function run(){
    console.log('MONSTER_LAYOUT_BROWSER_PASSED: native level tabs and artwork never overlap across four viewport widths');
   }finally{await monsterPage.close()}
 
+  const questBadgesPage=await browser.newPage();
+  try{
+   await questBadgesPage.route('**/*',r=>r.request().isNavigationRequest()?r.fulfill({body:'<!doctype html><html><body></body></html>',contentType:'text/html'}):r.fulfill({status:404,body:''}));
+   await questBadgesPage.goto(origin+'/kieran-lathurna-s-quests');
+   await questBadgesPage.setContent('<main><h1 id="page-title">Kieran Lathurna’s Quests</h1><div id="breadcrumbs"><a href="/quests">Quests</a></div><div id="page-content"><div class="yui-navset"><ul class="yui-nav"><li><a href="#daily">Iona the Isolated</a></li><li><a href="#legend">Generational Tyranny</a></li><li><a href="#both">Both</a></li><li><a href="#normal">Ordinary Quest</a></li><li><a href="#weekly">Weekly quest</a></li><li><a href="#monthly">Monthly quest</a></li></ul><div class="yui-content"><div id="daily"><p><strong>Note:</strong> This quest can only be completed once per day.</p></div><div id="legend"><p><img src="/local--files/image-tags/legend.png"></p><p>Defeat Queen Iona.</p></div><div id="both"><p><img alt="Legend" src="/tag.png"></p><p>Note: This quest can only be completed once per day.</p></div><div id="normal"><p>Collect your daily reward from a merchant.</p><p><strong>Items:</strong></p><ul><li><img alt="Legend" src="/tag.png">Legend reward</li></ul></div><div id="weekly"><p>Note: This quest can only be completed once per week.</p></div><div id="monthly"><p>Note: This quest can only be completed once per month.</p></div></div></div></div></main>');
+   await questBadgesPage.evaluate(()=>{const attach=Element.prototype.attachShadow;Element.prototype.attachShadow=function(options){return attach.call(this,{...options,mode:'open'})};globalThis.chrome={runtime:{getManifest:()=>({version:'test'}),getURL:x=>x,sendMessage:(m,cb)=>cb?cb({ok:false}):Promise.resolve({ok:false})},storage:{local:{get:()=>Promise.resolve({})}}}});
+   for(const name of ['companion-theme.js','bridge.js','wiki-materials.js','wiki-quest-shop.js'])await questBadgesPage.addScriptTag({path:path.join(root,name)});
+   const host=questBadgesPage.locator('#aqwc-quest-shop'),buttons=host.locator('.aqwc-quest-choice'),expected=[['daily'],['legend'],['legend','daily'],[],['weekly'],['monthly']];
+   assert.equal(await buttons.count(),6);
+   for(let i=0;i<expected.length;i++){
+    const button=buttons.nth(i);
+    assert.deepEqual(await button.locator('.aqwc-quest-status-badge').evaluateAll(es=>es.map(e=>e.dataset.status)),expected[i]);
+    await button.click();
+    assert.deepEqual(await host.locator('.aqwc-quest-card:visible .aqwc-selected-heading .aqwc-quest-status-badge').evaluateAll(es=>es.map(e=>e.dataset.status)),expected[i]);
+   }
+   for(const mode of ['companion','dark','light','cas','stars']){
+    await questBadgesPage.evaluate(m=>document.documentElement.dataset.aqwcBackground=m,mode);
+    for(const width of [1440,700,390]){
+     await questBadgesPage.setViewportSize({width,height:900});await buttons.nth(2).click();
+     assert.ok(await buttons.nth(2).locator('[data-status="legend"]').isVisible());assert.ok(await buttons.nth(2).locator('[data-status="daily"]').isVisible());
+     assert.ok(await host.locator('.aqwc-quest-card:visible .aqwc-selected-heading').evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+    }
+   }
+   assert.ok(await questBadgesPage.locator('#page-content').isVisible());
+   console.log('QUEST_STATUS_BADGES_BROWSER_PASSED: individual, combined, negative reward case, four badges, five themes');
+  }finally{await questBadgesPage.close()}
+
   const storyNavigatorPage=await browser.newPage();
   try{
    await storyNavigatorPage.route('**/*',r=>r.request().isNavigationRequest()?r.fulfill({body:'<!doctype html><html><body></body></html>',contentType:'text/html'}):r.fulfill({status:404,body:''}));
