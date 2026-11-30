@@ -3093,7 +3093,361 @@ const massiveBatch2=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2];
+// Massive class review batch 3: exact direct exchanges and separately identified acquisition methods.
+const massiveBatch3=[
+ {
+  "name": "Classic Paladin (Class)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/classic-paladin-shop",
+  "kind": "merge",
+  "title": "Classic Paladin (Shop)",
+  "ingredients": [
+   [
+    "Rank 10 Healer Medal",
+    1
+   ],
+   [
+    "Rank 10 Warrior Medal",
+    1
+   ]
+  ],
+  "gates": [
+   "Aligned with Good",
+   "Membership required",
+   "Listed price: 0 AC"
+  ],
+  "note": "Direct turn-in only; earlier dependencies and live access not fully verified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Caster (Class)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+  "kind": "quest",
+  "title": "Obtain the Dark Caster Class",
+  "ingredients": [
+   [
+    "Legion Token",
+    200
+   ],
+   [
+    "Tasty Cookie",
+    1
+   ]
+  ],
+  "gates": [
+   "Have Classic Dark Caster in inventory",
+   "Choose Dark Caster (Class) as quest reward",
+   "Legacy prerequisite — original acquisition may no longer be available"
+  ],
+  "note": "Direct turn-in only; earlier dependencies and live access not fully verified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Enforcer",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/taravya-s-quests",
+  "kind": "quest",
+  "title": "ProtoSartorium Parts",
+  "ingredients": [
+   [
+    "ProtoSartorium Parts",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Taravya's prior quests through Mithril Man Batteries"
+  ],
+  "note": "Current Wiki quest lists one part and Enforcer reward; older official guide lists five parts and a different acquisition. Confirm in game.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Grim Necromancer (Class)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/sally-s-quests",
+  "kind": "quest",
+  "title": "One Small Step",
+  "ingredients": [
+   [
+    "Grim Skull (Misc)",
+    50
+   ]
+  ],
+  "gates": [
+   "Have Grim Necromancer (Armor) in inventory",
+   "Complete previous GrimTea quests through Big Mean Meanie Pants"
+  ],
+  "note": "Direct turn-in only; earlier dependencies and live access not fully verified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "HighSeas Commander",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/elissa-keelhaul-s-quests",
+  "kind": "quest",
+  "title": "The Next Step",
+  "ingredients": [
+   [
+    "Enchanted Token",
+    50
+   ]
+  ],
+  "gates": [
+   "Complete The Captain Wants a Word",
+   "Have Enchanted Pirate in inventory"
+  ],
+  "note": "Direct turn-in only; earlier dependencies and live access not fully verified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "SkyCharged Grenadier",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/captain-stratos-quests",
+  "kind": "quest",
+  "title": "Shocking Excitement",
+  "ingredients": [
+   [
+    "Charged Grenade",
+    50
+   ]
+  ],
+  "gates": [
+   "Complete Gladius and some Jelly",
+   "Have Evolved Grenadier armor in inventory"
+  ],
+  "note": "Direct turn-in only; earlier dependencies and live access not fully verified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Mystical Dark Caster",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/mystical-dark-caster",
+  "kind": "merge",
+  "title": "Arcane Caster Merge",
+  "ingredients": [
+   [
+    "Arcane Class Token",
+    1
+   ]
+  ],
+  "gates": [
+   "Eligible legacy item required to earn Arcane Class Token"
+  ],
+  "note": "Direct merge checked; access depends on a historical prerequisite. See Arcane Class Token quest alternatives.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Great Thief",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/great-thief",
+  "kind": "merge",
+  "title": "HeroPoints Merge",
+  "ingredients": [
+   [
+    "HeroPoint",
+    10
+   ]
+  ],
+  "gates": [
+   "HeroPoints require eligible promotional entitlement"
+  ],
+  "note": "Direct merge checked; historical Spend Ten HeroPoints quest also listed as rare, not an additional requirement.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Empyrean Chronomancer",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/empyrean-chronomancer",
+  "kind": "quest-choice",
+  "title": "HeroPoints Merge / calendar and key shops",
+  "ingredients": [],
+  "gates": [
+   "Choose one eligible acquisition route"
+  ],
+  "note": "Do not sum alternative routes; calendar/key claim is listed at 0 AC and the merge costs five HeroPoints.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "HeroPoints Merge",
+    "ingredients": [
+     [
+      "HeroPoint",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Eligible 2018 Calendar or 2018 Timelock Key shop claim",
+    "ingredients": []
+   },
+   {
+    "name": "Immortal Chronomancer (Shop) — confirm eligibility",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "King's Echo",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/queen-victoria-alteon-s-quests",
+  "kind": "purchase",
+  "title": "Alteon's Gear — Termina Temple",
+  "ingredients": [],
+  "gates": [
+   "Reach level 80",
+   "Reach Good reputation Rank 10",
+   "Complete Tell-Tale Heart",
+   "Have Alteon's Reforged Armor in inventory",
+   "Have King Alteon's Crown in inventory",
+   "Have Royal Dragon Sword in inventory",
+   "Have Alden's Mace in inventory",
+   "Complete Echo of the King",
+   "Claim King's Echo from Alteon's Gear for 0 AC"
+  ],
+  "note": "Equipment is a possession gate, not a consumed recipe. Shop cross-check: https://aqwwiki.wikidot.com/alteon-s-gear .",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Evolved Shaman (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/evolved-shaman-ac",
+  "kind": "purchase",
+  "title": "Arcangrove Rep Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Listed purchase; verify current access and availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Acolyte",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/acolyte",
+  "kind": "purchase",
+  "title": "Juvania's Shop / Upgrade Shop",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Listed price: 0 AC"
+  ],
+  "note": "Listed purchase; verify current access and availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Warlord",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/warlord",
+  "kind": "purchase",
+  "title": "Thok's Shop / Upgrade Shop",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Listed price: 0 AC"
+  ],
+  "note": "Listed purchase; verify current access and availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sorcerer",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/arcana-s-shop",
+  "kind": "purchase",
+  "title": "Arcana's Shop",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Listed price: 0 AC"
+  ],
+  "note": "Listed purchase; verify current access and availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ChronoCommander",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chronocommander",
+  "kind": "legacy",
+  "title": "2014 Calendar — Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Eligible 2014 Calendar entitlement",
+   "Claim for 0 AC"
+  ],
+  "note": "Original account entitlement; not a free farm or proof of current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ChronoCorruptor",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chronocorruptor",
+  "kind": "legacy",
+  "title": "ChronoCorruptor Shop — Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Eligible ChronoCorruptor Shop entitlement",
+   "Claim for 0 AC"
+  ],
+  "note": "Original account entitlement; not a free farm or proof of current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "TimeKiller",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/timekiller",
+  "kind": "legacy",
+  "title": "2013 Calendar Shop — Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Eligible 2013 Calendar entitlement",
+   "Claim for 0 AC"
+  ],
+  "note": "Original account entitlement; not a free farm or proof of current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chronomancer",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chronomancer",
+  "kind": "legacy",
+  "title": "AE Calendar Shop — Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Eligible AE Calendar Shop entitlement",
+   "Claim for 0 AC"
+  ],
+  "note": "Original account entitlement; not a free farm or proof of current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Master of Moglins",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/dark-master-of-moglins",
+  "kind": "legacy",
+  "title": "12 Moglins Set / Master of Moglins Class — Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Eligible Book of Lore shop entitlement",
+   "Claim for 0 AC"
+  ],
+  "note": "Original account entitlement; not a free farm or proof of current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Master of Moglins (Class) (2)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/master-of-moglins-class-2",
+  "kind": "legacy",
+  "title": "Master of Moglins Class — Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Eligible 2018 Moglin Kickstarter entitlement",
+   "Claim for 0 AC"
+  ],
+  "note": "Original account entitlement; not a free farm or proof of current availability.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
