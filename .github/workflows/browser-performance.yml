@@ -8,6 +8,15 @@ on:
       - 'js/**'
       - 'css/**'
       - 'data/**'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/benchmark_browser.cjs'
+      - '.github/workflows/browser-performance.yml'
+      - 'index.html'
+      - 'js/**'
+      - 'css/**'
+      - 'data/**'
   workflow_dispatch:
 permissions:
   contents: read
