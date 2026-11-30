@@ -129,7 +129,14 @@ function styleShop(content){
  }
  // Keep original location text, nested NPC/location links and tags together.
  const label=[...content.children].find(n=>n.matches('p,div,h3,strong')&&/^Locations?\s*:\s*$/i.test(clean(n.textContent))&&n.nextElementSibling?.matches('ul,ol'));
- if(label){const list=label.nextElementSibling;const card=document.createElement('section');card.className='aqwc-shop-locations-card';card.style.cssText='border:1px solid var(--aqwc-theme-line,#38566d);border-radius:10px;background:var(--aqwc-theme-panel,#172128);padding:12px 15px;margin:12px 0';label.before(card);card.append(label,list)}
+ if(label){const list=label.nextElementSibling;const card=document.createElement('section');card.className='aqwc-shop-locations-card';label.before(card);card.append(label,list);const style=document.createElement('style');style.textContent=`
+ #page-content .aqwc-shop-locations-card>ul{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;gap:7px 12px!important;align-items:start;padding:0!important;margin:10px 0 0!important;list-style:none!important}
+ #page-content .aqwc-shop-locations-card>ul>li{padding:9px 12px;min-width:0;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;background:var(--aqwc-theme-panel2,#1b3041);overflow-wrap:anywhere;list-style:none!important}
+ #page-content .aqwc-shop-locations-card>ul>li:has(>ul){grid-column:1/-1}
+ #page-content .aqwc-shop-locations-card>ul>li>ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:5px 12px;padding:8px 0 0 12px;margin:5px 0 0;border-top:1px solid var(--aqwc-theme-line,#38566d)}
+ #page-content .aqwc-shop-locations-card li{line-height:1.6}
+ #page-content .aqwc-shop-location-join{white-space:nowrap}
+ `;content.ownerDocument.head.append(style)}
  for(const table of tables){const box=document.createElement('div');box.className='aqwc-shop-workspace';table.before(box);box.append(table);
  const preview=document.createElement('aside');preview.className='aqwc-shop-preview';const title=document.createElement('h3');title.textContent='Item preview';const name=document.createElement('a');const status=document.createElement('div');status.className='aqwc-shop-preview-status';status.textContent='Hover over an item or focus its link to preview it.';const art=document.createElement('div');art.className='aqwc-shop-preview-art';preview.append(title,name,status,art);box.append(preview);
  let revision=0,timer=null,active='';
@@ -548,7 +555,16 @@ function init(){
  if(!kind){if(styleReleaseMonth(content)||styleBoostIndex(content))return;if(styleHome(content)){paletteHome(content);return}if(styleCollectionChests(content)||styleSearch(content)||styleWars(content)||styleFactionV2(content)||styleShop(content))return;if(styleMap(content)){moveRoomGallery(content);mapNavigation(content);decorateMapCards(content);layoutRoomVariants(content);return}if(styleRegion(content))return;styleMonster(content);return}
  if(kind==='categories'){
   if(directoryPath(location.pathname)==='/weapons'&&styleWeapons(content))return;
-  const list=[...content.children].find(el=>el.tagName==='UL'&&el.children.length>=3);if(!list)return;content.classList.add('aqwc-directory','aqwc-category-index');list.classList.add('aqwc-category-grid');document.getElementById('main-content')?.classList.add('aqwc-directory-aligned');for(const li of list.children){const sub=li.querySelector('ul'),a=li.querySelector('a');if(!sub)li.classList.add('aqwc-category-leaf');if(sub&&sub.children.length>=6)li.classList.add('aqwc-category-wide');if(a){a.classList.add('aqwc-category-title');const key=categoryIconKey(a.getAttribute('href'),location.origin);addCategoryIcon(a,key)}}categorySubIcons(list);return;
+  const list=[...content.children].find(el=>el.tagName==='UL'&&el.children.length>=3);if(!list)return;content.classList.add('aqwc-directory','aqwc-category-index');list.classList.add('aqwc-category-grid');document.getElementById('main-content')?.classList.add('aqwc-directory-aligned');for(const li of list.children){const sub=li.querySelector('ul'),a=li.querySelector('a');if(!sub)li.classList.add('aqwc-category-leaf');if(sub&&sub.children.length>=6)li.classList.add('aqwc-category-wide');if(a){a.classList.add('aqwc-category-title');const key=categoryIconKey(a.getAttribute('href'),location.origin);addCategoryIcon(a,key)}}categorySubIcons(list);
+  const style=document.createElement('style');style.textContent=`
+  html #page-content.aqwc-category-index .aqwc-category-grid>li:not(.aqwc-category-wide){display:flex!important;flex-direction:column;align-items:center!important;justify-content:center;text-align:center;min-width:0;gap:8px;padding:14px 12px}
+  html #page-content.aqwc-category-index .aqwc-category-grid>li:not(.aqwc-category-wide)>.aqwc-category-title,html #page-content.aqwc-category-index .aqwc-category-grid>li:not(.aqwc-category-wide)>p>.aqwc-category-title{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;text-align:center;min-width:0}
+  html #page-content.aqwc-category-index .aqwc-category-grid>li:not(.aqwc-category-wide)>ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 10px;padding:0!important;margin:0!important;list-style:none!important}
+  html #page-content.aqwc-category-index .aqwc-category-grid>li:not(.aqwc-category-wide)>ul>li{list-style:none!important;margin:0;padding:0}
+  html #page-content.aqwc-category-index .aqwc-category-grid>li:not(.aqwc-category-wide):hover,html #page-content.aqwc-category-index .aqwc-category-grid>li:not(.aqwc-category-wide):focus-within{background:var(--aqwc-theme-hover,#263d50)!important;border-color:var(--aqwc-theme-cyan,#91dfff)!important}
+  html #page-content.aqwc-category-index .aqwc-category-grid>li :is(a,p,span):hover,html #page-content.aqwc-category-index .aqwc-category-grid>li :is(a,p,span):focus-visible{background-color:transparent!important;color:var(--aqwc-theme-cyan,#91dfff)!important}
+  html #page-content.aqwc-category-index .aqwc-category-grid>li a:focus-visible{outline:2px solid var(--aqwc-theme-focus,#87e4ff);outline-offset:2px}
+  `;content.ownerDocument.head.append(style);return;
  }
  const rows=directoryEntries(content,location.origin);if(!rows.length)return;
  const host=document.createElement('section');host.id='aqwc-directory-v2';host.style.display='none';host.setAttribute('aria-label','Wiki directory');
