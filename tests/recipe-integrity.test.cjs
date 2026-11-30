@@ -253,3 +253,13 @@ assert.ok(html.includes("observeWishlistCards(list)"));
 assert.ok(css.includes("grid-auto-flow:row dense"));
 
 {const guide=api.getGuidance("Drakath the Eternal");assert.equal(guide.quest,"Eternal Drakath Set");assert.equal(guide.npc,"Hero");assert.equal(guide.source,"https://aqwwiki.wikidot.com/hero-s-quests");const start=html.indexOf("function wishlistUnlistedRequirements("),end=html.indexOf("function appendWishlistGuidance(",start);const vm=require("node:vm");const missing=vm.runInNewContext(html.slice(start,end)+"\nwishlistUnlistedRequirements",{normalizedName:s=>String(s||"").trim().toLowerCase()});const steps=api.guidanceRecipe(guide.name).steps;assert.equal(missing(guide,steps).length,0);assert.equal(missing(guide,steps.filter(s=>s.item!==guide.requirements[0])).length,1);assert.equal(missing(guide,[{kind:"manual",item:guide.requirements[0]}]).length,2);assert.equal(missing({...guide,community:true},steps).length,2);assert.equal(missing(api.getGuidance("Shaman"),[]).length,1);assert.ok(html.includes("field('Quest',info.quest);field('NPC',info.npc)"));console.log("Wishlist acquisition fields and exact duplicate possession requirements checked.");}
+
+for(const [name,exact,legacy] of [["Sin of the Abyss","Sin of Revontheus (Sword)","Sin of Revontheus"],["Void Crystal B","Elders' Blood","Elder's Blood"]]){
+ const p={name,steps:api.getRecipe(name).steps.map((s,i)=>({...s,id:"alias-"+i,status:"done"}))};
+ const previous=p.steps.find(s=>s.item===exact),id=previous.id;
+ previous.item=legacy;previous.label=legacy+" ×"+previous.target;
+ assert.equal(api.sync(p,()=>{throw Error("existing alias must not duplicate")}).changed,true);
+ assert.equal(p.steps.find(s=>s.item===exact).id,id);assert.equal(p.steps.find(s=>s.item===exact).status,"done");
+ assert.equal(p.steps.some(s=>s.item===legacy),false);
+ assert.equal(api.sync(p,()=>{throw Error("idempotent")}).changed,false);
+}
