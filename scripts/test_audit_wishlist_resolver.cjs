@@ -62,7 +62,10 @@ const batch1Expected=[{"name":"Blaze Binder (Merge)","kind":"merge","ingredients
 for(const expected of batch1Expected){const actual=api.reviewedData(expected.name);assert.ok(actual,expected.name);assert.equal(actual.kind,expected.kind);assert.equal(actual.source,expected.source);assert.deepEqual(actual.ingredients,expected.ingredients);assert.deepEqual(actual.gates,expected.gates);assert.deepEqual(actual.alternatives||[],expected.alternatives);const p=runtime(db).getRecipe(expected.name);assert.ok(p,expected.name);assert.equal(p.source,expected.source);assert.deepEqual(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]),expected.ingredients);}
 assert.equal(api.reviewedData('Lord Of Order (Quest)'),null);
 assert.equal(api.reviewedData('ArchFiend (0 AC)'),null);
-assert.equal(api.reviewedData('Chronomancer'),null);
+assert.equal(api.reviewedData('Chronomancer').kind,'legacy');
+assert.equal(api.reviewedData('Chronomancer').source,'https://aqwwiki.wikidot.com/chronomancer');
+assert.notEqual(api.reviewedData('Chronomancer').source,api.reviewedData('Chronomancer Prime').source);
+assert.deepEqual(api.reviewedData('Chronomancer').ingredients,[]);
 assert.equal(api.reviewedData('Alpha DOOMmega').alternatives[0].ingredients[0][1],30);
 const methodGoal={name:'Lord Of Order (AC)',steps:[{kind:'owned',item:'Lord Of Order (AC)',label:'Own Lord Of Order (AC)',target:1,status:'unknown'}]};assert.ok(api.fill(methodGoal,api.reviewed(methodGoal.name),s=>({...s,status:'unknown'})));assert.equal(api.fill(methodGoal,api.reviewed(methodGoal.name),s=>s),false);
 console.log('MASSIVE_CLASS_AUDIT_BATCH1_PASSED '+batch1Expected.length);
