@@ -506,3 +506,21 @@ Directly inspected evidence, https://aqwwiki.wikidot.com/:
 - the-seekers-of-chaos-ac 243–249: two unnumbered merge inputs, interpreted as one each; linked Northpointe Dye Shop returned redirect loop, so no independent shop corroboration.
 
 Deferred this round: Verick's ID click objective/output share label (carnage-s-quests 402–425); synder-s-quests, nhia-s-quests, undead-pierced-helm, zombie-guardian, rest-in-war, flaming-toxic-top-hat-mask returned redirect loop; undead-egghead returned 502. Do not infer quantities from catalog or claim all remaining cases inspected. No live-game checks. No merge, no extension changes. Next: final priority closeout with unresolved queue, no forced verification.
+
+## Priority Batch 23 — event and owner-only quest rewards (2026-11-30)
+
+Baseline #319 head 26f9300778f45b24da888802e014068b6ba4a7c9, 4/4 workflows passed. Artifact 15382725432 verified locally SHA256 9f9c4dd0945565c88757760739a90d61c9929f1c9359aad7853e7c88b7202d3e. Exact report: 48,624 rows, 349 direct, 659 methods, 47,616 unverified, 75 priority. Ten exact priority entries reviewed (one direct turn-in and nine selected methods); expected 350 direct, 668 methods, 47,606 unverified and 65 priority pending exact-head report.
+
+Sources directly inspected:
+- https://aqwwiki.wikidot.com/blank-reflection-s-quests lines 745–846: Non-Melt Ice, three variants, random rewards and distinct membership/Dragonlord gate.
+- https://aqwwiki.wikidot.com/conn-s-quests lines 396–417,505–553: Opal Focus Stone two listed rewards, explicit ingredient lists.
+- https://aqwwiki.wikidot.com/pyralis-quests lines 543–635: Phedra Feather guaranteed base 1 plus possible 3, two routes; Ultra Tyndarius does not list the item.
+- https://aqwwiki.wikidot.com/yoshino-s-quests lines 241–318: Limited Event Coin daily 2, monthly 5, rare proofs and session restriction.
+- https://aqwwiki.wikidot.com/bright-paragon-pet-s-quests lines 241–358: Legion Token Pile random, separate guaranteed 20/50 Legion Tokens.
+- https://aqwwiki.wikidot.com/quinton-s-quest lines 241–266: Time Piece 2 for training 20 knights; selected route only.
+- https://aqwwiki.wikidot.com/dread-pirate-king-skull-s-quest lines 241–269: Eternal Skull Pirate Helm, owner gate and two objectives.
+- https://aqwwiki.wikidot.com/bonefire-warlord-s-wolf-pet-s-quest lines 241–269 and https://aqwwiki.wikidot.com/bonefire-wolf-pet-s-quest lines 241–270: Legion Retreat, one slain gladiator each, separate owner gates and badge.
+- https://aqwwiki.wikidot.com/nulgath-s-prize-quest-s-quest lines 241–302: Nulgath Larvae's Prize, five Dark Makai objectives, AC/0 AC pet owner variants.
+- https://aqwwiki.wikidot.com/platinum-twilly-s-gift-pet-s-quest lines 241–269: Golden Item of Digital Awesomeness, one unnumbered Lore's Champion Seal, level 50, once-only.
+
+Failed source access: ae-25-s-quests, akiba-guard-s-quests, goblin-forest-warrior-pet-s-quest, goblin-wolf-rider-pet-s-quest, pirate-king-skull-s-quest, chronin-s-quest, sir-timey-s-quests, sir-wimey-s-quests redirect; sora-to-hoshi-s-quests initial page opened but targeted retrieval timed out. No verified new entries from failed sources. Selected routes do not certify all alternatives or live access. User wants review completed before merge; 65 projected remaining not all inspected or resolved, no merge yet. No extension changes.
