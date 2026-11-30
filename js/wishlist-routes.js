@@ -4391,7 +4391,7 @@ const massiveBatch4=[
    "Own Legendary Naval Commander to access shop",
    "Listed price: 0 AC"
   ],
-  "note": "Source listing reviewed; historic offers, account eligibility, full prerequisites and current availability are not independently certified.",
+  "note": "Source listing reviewed; historic offers, account eligibility, full prerequisites and current availability are not independently certified. The compiled Kaiju Corsair chest quest is a separate candidate; its live source could not be reopened, so do not infer it is required for the 0 AC shop.",
   "checked": "2026-11-30"
  },
  {
@@ -4926,8 +4926,17 @@ const massiveBatch4=[
     "ingredients": []
    },
    {
-    "name": "Merge route (verify exact half item names in shop)",
-    "ingredients": []
+    "name": "PaladinSlayer Gear merge — eligible DoomWood and Chaos Mod Pack owners",
+    "ingredients": [
+     [
+      "Left Half of PaladinSlayer Class",
+      1
+     ],
+     [
+      "Right Half of PaladinSlayer Class",
+      1
+     ]
+    ]
    }
   ]
  },
@@ -4954,8 +4963,13 @@ const massiveBatch4=[
     ]
    },
    {
-    "name": "Unlock Jouster Class quest",
-    "ingredients": []
+    "name": "Quest to Unlock Jouster Class — own Jouster armor",
+    "ingredients": [
+     [
+      "Energy Orb",
+      1
+     ]
+    ]
    }
   ]
  },
@@ -4998,7 +5012,7 @@ function reviewed(name){const r=reviewedData(name);if(!r)return null;
  return {name:r.name,type:r.type,coverage:r.ingredients.length?'direct-source-reviewed':'source-reviewed-method',source:r.source,steps:[...gates,...materials,...finish,...(!r.ingredients.length?[{label:'Own '+r.name,kind:'owned',item:r.name,target:1,source:r.source}]:[])]}
 }
 function reviewedAcquisition(name){const r=reviewedData(name);if(!r)return null;
- return {name:r.name,type:r.type,origin:'reviewed-direct',wiki:r.source,complete:r.kind==='merge'?'final-merge':r.kind==='quest'?'questline':'method-only',ingredients:r.ingredients,methods:[{type:r.kind==='merge'?'Merge/Shop':r.kind==='purchase'?'Shop':r.kind==='legacy'?'Historical':r.kind==='drop'?'Mob Drop':'Quest Reward',title:r.title,url:r.source,details:[...r.gates,r.note].join(' · ')}]}
+ return {name:r.name,type:r.type,origin:'reviewed-direct',wiki:r.source,complete:r.kind==='merge'?'final-merge':r.kind==='quest'?'questline':'method-only',ingredients:r.ingredients,methods:[{type:r.kind==='merge'?'Merge/Shop':r.kind==='purchase'?'Shop':r.kind==='legacy'?'Historical':r.kind==='drop'?'Mob Drop':'Quest Reward',title:r.title,url:r.source,details:[...r.gates,r.note,...(r.alternatives||[]).map(a=>'Alternative (choose one eligible route): '+a.name+(a.ingredients?.length?' — '+a.ingredients.map(([item,count])=>item+' ×'+count).join(', '):''))].join(' · ')}]}
 }
 function routes(name,entry){
  const out=[];let unresolved=0,unresolvedMerge=0;
