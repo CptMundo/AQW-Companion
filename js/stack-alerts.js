@@ -52,7 +52,20 @@
   ["Dark Spirit Orb",65000,"dark-spirit-orb"],
   ["Barium of Doom",4,"barium-of-doom"],
   ["Arcana's Debris",80,"arcana-s-debris"],
-  ["VIP Coin",100,"vip-coin"]
+  ["VIP Coin",100,"vip-coin"],
+  // Batch 26: exact item-page stack statements, including 'Can stack up to x1000'.
+  ["Shadow Shield",500,"shadow-shield"],
+  ["Lothian's Lightning",100,"lothian-s-lightning"],
+  ["Void Remnant",500,"void-remnant"],
+  ["A Whisper",2000,"a-whisper"],
+  ["Flame-Forged Metal",500,"flame-forged-metal"],
+  ["Brilliant Aura",10000,"brilliant-aura"],
+  ["Cinders of a Champion",100,"cinders-of-a-champion"],
+  ["Prismatic Seams",2000,"prismatic-seams"],
+  ["Enchanted Scale",250,"enchanted-scale"],
+  ["Undead Essence",1000,"undead-essence"],
+  ["Bone Dust",10000,"bone-dust"],
+  ["Undead Energy",10000,"undead-energy"]
  ];
  const normalize=s=>String(s||"").trim().toLowerCase()
   .replace(/[’‘]/g,"'").replace(/^elders' blood$/,"elder's blood")
