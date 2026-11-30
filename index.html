@@ -87,7 +87,7 @@
 </section><section id="planner-history" class="view"><div class="card"><div class="planner-my-toolbar"><h3 class="sectiontitle">Task History</h3><button id="plannerbackfromhistory" class="smallbutton" type="button">← Daily / Weekly</button></div><div id="planner-task-history"></div></div></section><section id="compare" class="view"><div class="card"><h3 class="sectiontitle">Compare two snapshots</h3><p class="muted" style="font-size:13px">Import both snapshots into the same browser. Comparison uses <b>ID</b> and quantity; moving items between inventory and bank does not count as a new item.</p><div class="comparecontrols"><label>Older <select id="oldselect"></select></label><label>Newer <select id="newselect"></select></label><button id="comparebtn" class="primary">Compare</button></div><div id="compareresult" class="muted">Import at least two snapshots to get started.</div></div></section>
 <section id="history" class="view"><div class="card"><h3 class="sectiontitle">Local import history</h3><div id="historylist"></div><p class="muted" style="font-size:12px">Each imported file is validated and saved in your browser's IndexedDB. The Backup button downloads a JSON file you can import later to restore your data. Clear data removes snapshots, farming goals and unlock projects.</p></div></section><div class="foot">Created by <strong>CptMundo</strong> for the AQWorlds community · Unofficial fan project · Not affiliated with Artix Entertainment · v0.13.18 Beta</div></div>
 <div id="itemdetails" class="detailoverlay hidden" role="dialog" aria-modal="true" aria-label="Item acquisition details"><div class="detailpanel"><div class="detailhead"><div><small style="color:#7da5d1;font-weight:700">AQW COMPANION · ACQUISITION EXPLORER</small><h2 id="detailname"></h2></div><button type="button" class="smallbutton" id="closedetails" aria-label="Close details">✕ Close</button></div><div id="detailcontent"></div></div></div><aside id="aqwc-tour" class="aqwc-tour" role="region" aria-labelledby="aqwc-tour-title" hidden><div class="aqwc-tour-top"><span>QUICK TOUR <span id="aqwc-tour-count">1 / 6</span></span><button id="aqwc-tour-close" type="button" aria-label="Close quick tour">×</button></div><progress id="aqwc-tour-progress" aria-label="Tour progress" max="6" value="1"></progress><div class="aqwc-tour-content" aria-live="polite"><span id="aqwc-tour-icon" aria-hidden="true">📊</span><div><h3 id="aqwc-tour-title" tabindex="-1">Your adventure starts here</h3><p id="aqwc-tour-body"></p></div></div><div class="aqwc-tour-actions"><button id="aqwc-tour-skip" type="button">Skip tour</button><div><button id="aqwc-tour-back" type="button">Back</button><button id="aqwc-tour-next" type="button">Next →</button></div></div><a href="extension/quick-start.html" class="aqwc-tour-guide">Full visual guide ↗</a></aside><script src="js/meta-class-builds.js"></script>
-<script src="js/recipe-integrity.js?v=3"></script><script src="js/quest-dependencies.js?v=1"></script><script src="js/merge-dependencies.js?v=10"></script>
+<script src="js/wishlist-routes.js?v=1"></script><script src="js/recipe-integrity.js?v=3"></script><script src="js/quest-dependencies.js?v=1"></script><script src="js/merge-dependencies.js?v=10"></script>
 <script src="extension/wishlist-link.js?v=126"></script>
 <script src="extension/wiki-boosts.js?v=51"></script>
 <script src="js/boost-finder.js?v=6"></script><script src="js/collections.js?v=1"></script>
@@ -804,17 +804,10 @@ $('communityfiles').onchange=async e=>{const files=[...e.target.files||[]];if(!f
 $('clearcommunity').onclick=async()=>{if(!confirm('Clear the community item catalog? Your account snapshots and project lists will not be changed.'))return;communityItems.clear();communityAcquisition.clear();communityLocations.clear();communityMeta={};await saveCommunity();finishCommunityIndexes();message('Community catalog cleared. Personal inventory and projects were preserved.','success')};
 function getRecipe(name){name=canonicalItemName(name);const dependency=window.AQWCDependencies?.recipe(name);if(dependency)return dependency;if(isBlodProject(name))return {...blodRecipe,name};
  const reviewed=window.AQWCRecipeIntegrity?.getRecipe(name)||window.AQWCRecipeIntegrity?.guidanceRecipe(name);if(reviewed)return reviewed;
- const reference=acquisitionFor(name);
- // An explicitly listed merge takes precedence over a separate quest reward route.
- const merged=communityAcquisition.get(communityKey(name));
- if(merged?.complete==='community-merge'&&Array.isArray(merged.ingredients)&&merged.ingredients.length
-    &&merged.ingredients.every(([item,n])=>normalizedName(item)!==normalizedName(name)&&Number(n)>0))
-   return catalogToProject(merged);
- const curated=catalog.find(p=>normalizedName(p.name)===normalizedName(name));if(curated)return curated;
- const quest=communityProject(name);if(quest)return quest;
- // Do not collapse alternate quest routes into a single unchecked recipe.
- return !reference?.questRoutes?.length&&reference?.complete!=='community-quest'&&reference?.ingredients?.length&&reference.ingredients.every(([item,count])=>normalizedName(item)!==normalizedName(name)&&Number(count)>0)?catalogToProject(reference):null;
-} 
+ const api=window.AQWCWishlistRoutes,entry=communityAcquisition.get(communityKey(name)),reference=acquisitionFor(name);
+ const curated=catalog.find(p=>normalizedName(p.name)===normalizedName(name));
+ return api.select(name,communityItems.get(communityKey(name))?.type||entry?.type||reference?.type||curated?.type,entry||reference,curated);
+}
 function getSuggestions(q){
  const term=normalizedName(canonicalItemName(q));
  if(!term)return [];
@@ -864,7 +857,7 @@ const acquisitionCatalog = [
 {name:'Corrupt Spirit Orb',type:'Item',wiki:'https://aqwwiki.wikidot.com/vayle-s-quests',methods:[{type:'Quest Reward',title:'Pinpoint the Pieces with Necrotic Bow',join:'/join necropolis',npc:'Vayle',details:'25 Corrupt Spirit Orbs and 50 Dark Spirit Orbs per quest; requires Necrotic Bow of the Shadow and completed DoomKnight Weapon Kit.',url:'https://aqwwiki.wikidot.com/vayle-s-quests'}]},
 {name:'Experimental Dark Item',type:'Item',wiki:'https://aqwwiki.wikidot.com/vayle-s-quests',methods:[{type:'Quest Reward',title:"Sepulchure's Armor",join:'/join necropolis',npc:'Vayle',details:'Quest reward; check required DoomKnight Hood and Dark Spirit Orbs in the wiki.',url:'https://aqwwiki.wikidot.com/vayle-s-quests'}]}
 ];
-function acquisitionFor(name){const dependency=window.AQWCDependencies?.acquisition(name);if(dependency)return dependency;if(isBlodProject(name))return blodAcquisition;return window.AQWCRecipeIntegrity?.guidanceAcquisition(name)||window.AQWCRecipeIntegrity?.getAcquisition(name)||acquisitionCatalog.find(x=>normalizedName(x.name)===normalizedName(name))||communityAcquisition.get(communityKey(name))||null}
+function acquisitionFor(name){const dependency=window.AQWCDependencies?.acquisition(name);if(dependency)return dependency;if(isBlodProject(name))return blodAcquisition;return window.AQWCRecipeIntegrity?.guidanceAcquisition(name)||window.AQWCRecipeIntegrity?.getAcquisition(name)||window.AQWCWishlistRoutes?.reviewedAcquisition(name)||acquisitionCatalog.find(x=>normalizedName(x.name)===normalizedName(name))||communityAcquisition.get(communityKey(name))||null}
 function catalogToProject(entry){return {name:entry.name,type:entry.type||'Other',steps:(entry.ingredients||[]).map(([item,target])=>({label:`${item} ×${target}`,kind:target===1?'owned':'material',item,target}))}}
 // AQWWiki uses category suffixes like "(Sword)" and an alternate apostrophe in
 // "Elders' Blood". A player's exported inventory need not use those labels.
@@ -907,7 +900,7 @@ function projectStock(read,project){
  const type=canonicalWishlistType(project.name,project.type);
  return read(project.name,type==='Other'?undefined:type);
 }
-function freshStep(raw){return {id:crypto.randomUUID(),label:raw.label,kind:raw.kind||'manual',item:raw.item||'',target:raw.target||1,status:'unknown'}}
+function freshStep(raw){return {id:crypto.randomUUID(),label:raw.label,kind:raw.kind||'manual',item:raw.item||'',target:raw.target||1,status:'unknown',...(window.AQWCWishlistRoutes?.url(raw.source)?{source:raw.source}:{})}}
 // Source-reviewed recipe category takes precedence over stale community or manually
 // selected Wishlist metadata; never infer an item's category from its ingredients.
 function canonicalWishlistType(name,type){
@@ -938,6 +931,7 @@ function upgradeLegacyRecipes(){let changed=false;for(const p of unlocks){
  }
 
  const baseline=catalog.find(c=>normalizedName(c.name)===normalizedName(p.name));
+ if(window.AQWCWishlistRoutes?.fill(p,getRecipe(p.name),freshStep,baseline))changed=true;
  if(baseline&&((normalizedName(p.name)==='verus doomknight'&&p.steps.length===1&&p.steps[0].label==='Verify unlock questline on AQWWiki')||(normalizedName(p.name)==="king's echo"&&p.steps.length===2&&p.steps.some(x=>x.label==='Acquisition route not yet in the catalog')))){
  p.steps=baseline.steps.map(freshStep);p.type=baseline.type;changed=true;
  }
@@ -1227,6 +1221,16 @@ function appendSharedFarmQuest(box,quest){
  const actions=node('div',undefined,'methodbuttons'),open=node('button','View quest ↗','smallbutton');open.type='button';open.onclick=()=>{const t=taskCatalog.find(t=>routineCanonicalId(t.id)===quest.id);if(t)openNextRoutine(t)};actions.append(open);
  const source=node('a','Quest source ↗','tiny');source.href=quest.source;source.target='_blank';source.rel='noopener noreferrer';actions.append(source);line.append(actions);box.append(line);
 }
+function appendWishlistRouteChoices(card,project){
+ const api=window.AQWCWishlistRoutes;if(!api||window.AQWCDependencies?.matches(project.name)||isBlodProject(project.name)||window.AQWCRecipeIntegrity?.getRecipe(project.name)||window.AQWCRecipeIntegrity?.getGuidance(project.name)||api.reviewed(project.name))return;
+ const entry=communityAcquisition.get(communityKey(project.name)),info=api.routes(project.name,entry);
+ if(api.substantive(project,project.name)||!info.choices.length)return;
+ const baseline=catalog.find(c=>normalizedName(c.name)===normalizedName(project.name)),safe=api.untouched(project,baseline);
+ const panel=node('details',undefined,'wishlist-acquisition');panel.append(node('summary','Acquisition routes · '+info.choices.length+' catalog candidate(s)'));
+ panel.append(node('p','Community routes are not independently verified. Choose one route; do not combine requirements. '+(info.unresolved?'Some other routes lack reliable details. ':'')+(safe?'':'Existing custom steps or progress are preserved; review the source manually.'),'muted tiny'));
+ for(const r of info.choices){const row=node('div',undefined,'detail-method');const link=node('a',r.label);link.href=r.source;link.target='_blank';link.rel='noopener noreferrer';row.append(link,node('small',r.steps.filter(st=>st.item).map(st=>st.label).join(' · '),'muted tiny'));if(safe){const choose=node('button','Use this route','smallbutton');choose.type='button';choose.onclick=()=>{if(!confirm('Use this unverified catalog route for '+project.name+'?'))return;if(api.fill(project,api.project(project.name,project.type,r),freshStep,baseline)){saveUnlocks();renderUnlocks()}};row.append(choose)}panel.append(row)}
+ card.append(panel)
+}
 function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStockIndex():()=>null;const delta=wishlistDeltaReader(current,snapshots,reviewedStockIndex);const list=$('unlocklist');wishlistMasonryObserver?.disconnect();list.classList.remove('wishlist-masonry');list.replaceChildren();const columnCount=1;const columns=columnCount>1?Array.from({length:columnCount},()=>node('div',undefined,'unlock-column')):[];if(columns.length)list.append(...columns);const q=$('unlocksearch').value.toLowerCase().trim(),filter=$('unlockfilter').value;let projects=unlocks.filter(u=>u.name.toLowerCase().includes(q)).filter(u=>filter==='all'||(filter==='owned')===(projectStock(read,u)>0));if(!projects.length){let p=node('div',undefined,'placeholder');p.append(node('h2',unlocks.length?'No matching projects':'Start your first unlock project'),node('p','Click “Add starter projects” or create your own class, weapon or saga.'));list.append(p);return}for(const [projectIndex,project] of projects.entries()){const card=node('div',undefined,'unlockcard'),top=node('div',undefined,'unlockhead'),title=node('div');card.dataset.projectId=String(project.id);const heading=node('h3');heading.append(itemTypeNode(canonicalWishlistType(project.name,project.type)),document.createTextNode(' '+project.name));title.append(heading,node('small',itemTypeLabel(canonicalWishlistType(project.name,project.type)),'muted'));const rm=node('button','×','smallbutton wishlist-dismiss');rm.type='button';rm.title='Remove '+project.name+' from Wishlist';rm.setAttribute('aria-label','Remove '+project.name+' from Wishlist');rm.onclick=()=>{if(confirm('Remove this unlock project?')){unlocks=unlocks.filter(u=>u.id!==project.id);saveUnlocks();renderUnlocks()}};const identity=node('div',undefined,'wishlist-item-identity');identity.append(title,wishlistItemArt(project));top.append(identity,rm);card.append(top);
  if(projectStock(read,project)>0){
   card.classList.add('wishlist-completed-card');
@@ -1250,7 +1254,7 @@ function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStock
   };
   coverage.append(fix);card.append(coverage);
  }
- const browse=node('button','⌕ How to obtain','smallbutton');browse.onclick=()=>openItemDetails(project.name,project.id);card.append(browse);const integratedSteps=appendWishlistGuidance(card,project,delta)||new Set();
+ const browse=node('button','⌕ How to obtain','smallbutton');browse.onclick=()=>openItemDetails(project.name,project.id);card.append(browse);appendWishlistRouteChoices(card,project);const integratedSteps=appendWishlistGuidance(card,project,delta)||new Set();
  const matchedTasks=relevantProjectTasks(project);
  if(matchedTasks.length){const plannerActions=node('div',undefined,'project-planner');const pbtn=node('button','▣ Pin '+matchedTasks.length+' relevant daily / weekly task'+(matchedTasks.length>1?'s':''),'smallbutton');pbtn.onclick=()=>{let added=0;for(const t of matchedTasks){const existing=pinnedTasks.find(x=>x.id===t.id);if(!existing){pinnedTasks.push({...t,sourceProjects:[project.name]});added++}else{existing.sourceProjects=[...new Set([...(existing.sourceProjects||[]),project.name])] }}savePlanner();renderPlanner();message(added+' task(s) pinned from '+project.name+'. Review availability in game.')};plannerActions.append(pbtn);const go=node('button','Daily / Weekly ↗','smallbutton');go.onclick=()=>selectTab('planner');plannerActions.append(go);card.append(plannerActions)}
  if(project.parentName){const backrow=node('div',undefined,'recipecontext');backrow.append(node('span','↳ Sub-branch of '+project.parentName+' '));const back=node('button','← Back to '+project.parentName,'smallbutton');back.onclick=()=>{$('unlocksearch').value=project.parentName;$('unlockfilter').value='all';renderUnlocks();const target=$('unlocklist');target.scrollIntoView({behavior:'smooth',block:'start'})};backrow.append(back);card.append(backrow)}const stepRead=reviewedDependencyRoute(project.name)||window.AQWCDependencies?.matches(project.name)?read:null;const pr=projectProgress(project,stepRead);card.append(progressLabel('Checklist progress',pr.trackedPct,'overallbar'));card.append(node('div',`${pr.complete} / ${pr.trackedTotal} steps complete`,'muted tiny wishlist-progress-note'));const totalMaterials=new Map(),visitedBranches=new Set();
@@ -1409,7 +1413,7 @@ let lastDetailFocus=null;
 function addBranch(parentId,itemName){const parent=unlocks.find(p=>p.id===parentId);if(!parent){message('Open a project first to attach a sub-branch.');return}
  if(normalizedName(parent.name)===normalizedName(itemName)){message('A project cannot be its own sub-branch.');return}
  let child=unlocks.find(p=>normalizedName(p.name)===normalizedName(itemName));
- if(!child){const data=getRecipe(itemName);const item=items.find(x=>normalizedName(x.Name)===normalizedName(itemName));const t=data?.type||acquisitionFor(itemName)?.type||item?.Type||'Other';child=newProject(data||{name:itemName,type:t,steps:[{label:'Own '+itemName,kind:'owned',item:itemName}]});unlocks.push(child)}
+ if(!child){const data=getRecipe(itemName);const item=items.find(x=>normalizedName(x.Name)===normalizedName(itemName));const t=data?.type||acquisitionFor(itemName)?.type||item?.Type||'Other';child=newProject(data||{name:itemName,type:t,steps:[{label:'Own '+itemName,kind:'owned',item:itemName},{label:'Acquisition route not yet in the catalog',kind:'manual'}]});unlocks.push(child)}
  if(child.id===parent.id){message('Cannot link a project to itself.');return}
  child.parentName=parent.name;
  if(!parent.steps.some(st=>normalizedName(st.item)===normalizedName(itemName))){parent.steps.push(freshStep({label:'Obtain '+itemName,kind:'owned',item:itemName}))}
