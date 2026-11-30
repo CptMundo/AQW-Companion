@@ -120,7 +120,7 @@ assert.ok(html.includes('id="stack-alert-list"'));
 assert.ok(html.includes('id="home-stack-card"'));
 assert.ok(html.includes('id="stack-cap-save"'));
 assert.ok(html.includes('id="stack-cap-clear"'));
-assert.ok(html.includes('src="js/stack-alerts.js?v=144"'));
+assert.ok(html.includes('src="js/stack-alerts.js?v=145"'));
 assert.ok(html.includes('href="css/stack-alerts.css?v=140"'));
 assert.ok(html.includes("renderUnlocks();renderStackAlerts();showUnlockSuggestions()"),"Alerts refresh with inventory snapshots");
 assert.ok(html.includes("initStackAlerts();"));
@@ -209,7 +209,7 @@ for(const [name,cap] of [["Dage the Evil Insignia",1000],["Champion Drakath Insi
  assert.equal(at.maxed,1,name);assert.equal(at.alerts[0].sourceUrl,caps.get(name).url,name);
  assert.equal(api.analyze([item(250,name,cap-1)]).maxed,0,name);
 }
-assert.equal(api.knownCaps.length,53);
+assert.equal(api.knownCaps.length,61);
 
 for(const [name,cap] of [["Shadow Shield",500],["Lothian's Lightning",100],["Void Remnant",500],["A Whisper",2000],["Flame-Forged Metal",500],["Brilliant Aura",10000],["Cinders of a Champion",100],["Prismatic Seams",2000],["Enchanted Scale",250],["Undead Essence",1000],["Bone Dust",10000],["Undead Energy",10000]]){assert.equal(caps.get(name).cap,cap,name);assert.equal(api.analyze([item(260,name,cap)]).maxed,1,name);assert.equal(api.analyze([item(260,name,cap-1)]).maxed,0,name);}
 
@@ -217,3 +217,26 @@ for(const [name,cap] of [["Shadow Shield",500],["Lothian's Lightning",100],["Voi
 {const a=api.analyze([item(501,"Void Aura",4000,0,{Type:"Item"}),item(502,"Void Aura",4000,0,{Type:"Item"})]);assert.equal(a.maxed,0);assert.equal(a.near,0);assert.equal(a.unknown,1);}
 {const a=api.analyze([item(501,"Void Aura",7500,0,{Type:"Item"}),item(502,"Void Aura",1,1,{Type:"Armor"})]);assert.equal(a.alerts.length,0);assert.equal(a.unknown,2);}
 {const a=api.analyze([item(501,"Void Aura",7500,0,{Type:"Item"}),item(501,"Void Aura",100,1,{Type:"Item"})]);assert.equal(a.maxed,1);assert.equal(a.alerts[0].location,"Bag");}
+
+ // Explicit AQWWiki limits and unknown/conflicting evidence.
+ for(const [name,cap] of [["Malgor Insignia",1000],["Dage's Favor",5000],["Diamond Token of Dage",300],["Darkened Essence",12000],["Legion Combat Trophy",4000],["Combat Trophy",5000],["Chaorrupted Hourglass",31],["Aeacus Empowered",1000]]){
+  assert.equal(caps.get(name).cap,cap,name);
+  const full=api.analyze([item(601,name,cap,0,{Type:"Item"})]);
+  assert.equal(full.maxed,1,name);assert.equal(full.alerts[0].sourceUrl,caps.get(name).url);
+  assert.equal(api.analyze([item(601,name,cap-1)]).maxed,0,name);
+  assert.equal(api.analyze([item(601,name,Math.ceil(cap*.9))]).near,1,name);
+  assert.equal(api.analyze([item(601,name,Math.ceil(cap*.9)-1)]).alerts.length,0,name);
+ }
+ {
+ const a=item(602,"Void Aura",7500,0,{Type:"Item",MaxStack:7500});
+ const b={...a,MaxStack:9000};
+ for(const rows of [[a,b],[b,a],[{...a,MaxStackSize:9000}],[a,{...a,Count:100}]]){
+  const out=api.analyze(rows);assert.equal(out.alerts.length,0);assert.equal(out.unknown,1);
+ }
+ assert.equal(api.analyze([a,b],{"void aura":7500}).maxed,1);
+ assert.equal(api.analyze([a,{...a,Count:100}],{"void aura":7500}).unknown,1);
+ assert.equal(api.analyze([a,a]).maxed,1);
+ assert.equal(api.analyze([item(603,"Unknown consumable",4,0,{Type:"Use Item"})]).unknown,1);
+ assert.equal(api.analyze([item(603,"Known consumable",4,0,{Type:"Use Item",MaxStack:4})]).maxed,1);
+ }
+ assert.ok(html.includes("unknown or conflicting limit/quantity evidence"));

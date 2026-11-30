@@ -65,7 +65,16 @@
   ["Enchanted Scale",250,"enchanted-scale"],
   ["Undead Essence",1000,"undead-essence"],
   ["Bone Dust",10000,"bone-dust"],
-  ["Undead Energy",10000,"undead-energy"]
+  ["Undead Energy",10000,"undead-energy"],
+  // Explicit item-page caps checked 2026-11-30.
+  ["Malgor Insignia",1000,"malgor-insignia"],
+  ["Dage's Favor",5000,"dage-s-favor"],
+  ["Diamond Token of Dage",300,"diamond-token-of-dage"],
+  ["Darkened Essence",12000,"darkened-essence"],
+  ["Legion Combat Trophy",4000,"legion-combat-trophy"],
+  ["Combat Trophy",5000,"combat-trophy"],
+  ["Chaorrupted Hourglass",31,"chaorrupted-hourglass"],
+  ["Aeacus Empowered",1000,"aeacus-empowered"]
  ];
  const normalize=s=>String(s||"").trim().toLowerCase()
   .replace(/[’‘]/g,"'").replace(/^elders' blood$/,"elder's blood")
@@ -91,14 +100,15 @@
    if(!identities.has(key))identities.set(key,new Set());identities.get(key).add(identity);
    const rowKey=JSON.stringify([key,bank,identifier]);
    const previous=byRow.get(rowKey);
-   const cap=validCap(item.MaxStack??item.MaxStackSize??item.MaxQuantity);
-   if(!previous||qty>previous.qty)byRow.set(rowKey,{key,name:item.Name,bank,qty,cap,material:!item.Type||/(?:misc|resource|quest|material|consumable|^item$)/i.test(String(item.Type))});
+   const exportCaps=new Set([...(previous?.exportCaps||[]),...[item.MaxStack,item.MaxStackSize,item.MaxQuantity].map(validCap).filter(Boolean)]);
+   byRow.set(rowKey,{key,name:item.Name,bank,qty:Math.max(qty,previous?.qty??0),exportCaps,conflictingQuantity:!!previous&&(previous.conflictingQuantity||previous.qty!==qty),material:!item.Type||/(?:misc|resource|quest|material|consumable|^item$|^use item$)/i.test(String(item.Type))});
   }
   for(const item of byRow.values()){
    const gkey=item.key+"|"+item.bank;
    if(!group.has(gkey))group.set(gkey,{key:item.key,name:item.name,bank:item.bank,qty:0,exportCaps:new Set(),material:false});
    const row=group.get(gkey);row.qty+=item.qty;row.material=row.material||item.material;
-   if(item.cap)row.exportCaps.add(item.cap);
+   for(const cap of item.exportCaps)row.exportCaps.add(cap);
+   row.conflictingQuantity=row.conflictingQuantity||item.conflictingQuantity;
   }
   const alerts=[];let unknown=0,known=0;
   for(const row of group.values()){
@@ -109,7 +119,7 @@
    if(!row.material&&!wiki&&!manual)continue;
    // An ambiguous normalized name cannot safely inherit a name-level Wiki cap.
    // Do not sum or alert on different item identities, even in separate locations.
-   if(identities.get(row.key)?.size>1){unknown++;continue}
+   if(identities.get(row.key)?.size>1||row.conflictingQuantity||(!manual&&row.exportCaps.size>1)){unknown++;continue}
    const cap=manual??exportCap??wiki?.cap??null;
    if(!cap){if(row.material)unknown++;continue}
    known++;

@@ -39,3 +39,20 @@ Baseline main 0bc3dcb0b814e4d20f02727d4a90b5ed6c170a33, priority wishlist audit 
 
 ## PR330 — Backup and recovery integrity (2026-11-30)
 Stacked on PR329 exact head 27247ccbc98f011c4a73fb8700c67399c24f053f (15/15 green). Preflight legacy and portable sections together; confirm even legacy restores that replace progress. Reject malformed included sections rather than filtering them into empty replacements. Preserve existing valid Wishlist IDs, source and possession metadata; do not truncate step lists. Serialize all local progress fields, restrict writes to explicit known keys, compensate failed local writes or failed inventory transaction. Adopt progress in memory only after commit; rendering does not control persistence. Clear local inventory recovery and active selection as well as primary inventory and specified legacy progress, restore removed local keys if IndexedDB clear rejects, retain unrelated and portable settings. Selecting a history snapshot refreshes its recovery copy. No storage schema/version/extension changes in PR330 itself; inherited PR329 requires extension rebuild after merge. No guarantee of crash atomicity across localStorage and IndexedDB, multi-tab coordination, permanent browser quota or unavailable storage, or real-account restore yet. Legacy backups with unsupported or malformed included sections may be rejected; prior data is not intentionally erased. Keep external backups. Regression fixtures include cancellation, malformed planner, progress quota, IndexedDB rollback, clear/recovery, round-trip IDs/source and unrelated keys. No automatic merge.
+
+
+## PR331 — source-confirmed stack coverage and uncertain evidence (2026-11-30)
+
+Stacked on PR330 corrected head e96bf2b11f5dcf61a7e337d1c864bca809b6d707. PR330 initial visual workflow timed out because the legacy demo backup now requires explicit confirmation; both demo imports in capture_guide.cjs now assert the restore dialog and accept it. The production confirmation is unchanged; fresh/populated cancellation tests remain.
+
+Verified caps 53 → 61, from explicit individual AQWWiki item notes:
+- [Malgor Insignia](https://aqwwiki.wikidot.com/malgor-insignia) 1000 (line 249).
+- [Dage's Favor](https://aqwwiki.wikidot.com/dage-s-favor) 5000 (267).
+- [Diamond Token of Dage](https://aqwwiki.wikidot.com/diamond-token-of-dage) 300 (250).
+- [Darkened Essence](https://aqwwiki.wikidot.com/darkened-essence) 12000 (255).
+- [Legion Combat Trophy](https://aqwwiki.wikidot.com/legion-combat-trophy) 4000 (249).
+- [Combat Trophy](https://aqwwiki.wikidot.com/combat-trophy) 5000 (262).
+- [Chaorrupted Hourglass](https://aqwwiki.wikidot.com/chaorrupted-hourglass) 31 (249).
+- [Aeacus Empowered](https://aqwwiki.wikidot.com/aeacus-empowered) 1000 (254).
+
+No caps inferred from quest costs or pages without explicit notes, including Void Crystal A/B, Unidentified 13/34/35; inaccessible or misnamed candidate pages excluded. Existing 90% threshold and per-location accounting unchanged. Duplicate rows now retain all valid export-cap evidence; conflicting quantities suppress alerts rather than selecting the highest quantity as certain; conflicting exported cap values suppress alerts unless explicitly overridden by player limit. Manual override does not resolve uncertain quantity or identity. Use Item is recognized as a stack candidate. Alerts summary explicitly describes unknown/conflicting cap or quantity evidence. Cache revision 145. Tests cover boundaries, source URLs, order-independent duplicate conflicts, same-record conflicting cap fields, manual override and consumables. No automatic disposal, no full-catalog or live-account certification, no extension runtime/version change in PR331. No automatic merge; check all three exact heads first.

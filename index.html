@@ -91,7 +91,7 @@
 <script src="extension/wishlist-link.js?v=126"></script>
 <script src="extension/wiki-boosts.js?v=51"></script>
 <script src="js/boost-finder.js?v=6"></script><script src="js/collections.js?v=1"></script>
-<script src="js/stack-alerts.js?v=144"></script>
+<script src="js/stack-alerts.js?v=145"></script>
 <script src="js/ultra-quote-actions.js"></script>
 <script src="assets/drakath-skill-icons.js?v=1"></script>
 <script src="js/ultra-guide-rows.js"></script>
@@ -479,9 +479,9 @@ function renderStackAlerts(){
  summary.textContent=!current?'Import an inventory JSON to check your materials.':
    checked.checked===0?'No item stacks found in this export.':
    checked.alerts.length===0?'No confirmed full or near-full stacks in the '+checked.known+' materials with known limits. '+
-    (checked.unknown?checked.unknown+' other stacks have no confirmed limit.':''):
+    (checked.unknown?checked.unknown+' other stacks have unknown or conflicting limit/quantity evidence.':''):
    'Checked '+checked.known+' stack(s) with known limits. '+checked.unknown+
-    ' stack(s) lack a confirmed limit. Near limit means at least 90% of the known cap. Open any result to see where to use it.';
+    ' stack(s) have unknown or conflicting limit/quantity evidence. Near limit means at least 90% of the known cap. Open any result to see where to use it.';
  list.replaceChildren();
  if(!current||!checked.alerts.length)return;
  const watched=new Set(checked.alerts.map(x=>x.key));
