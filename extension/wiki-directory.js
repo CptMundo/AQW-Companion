@@ -123,14 +123,18 @@ function styleShop(content){
    for(const child of [...nested.children]){const prefix=document.createElement('div');prefix.className='aqwc-shop-npc-label';for(const n of npc)prefix.append(n.cloneNode(true));child.prepend(prefix);list.insertBefore(child,group)}
    group.remove();
   }
-  for(const row of list.children){const anchors=[...row.querySelectorAll('a[href]')].filter(a=>!a.closest('.aqwc-shop-npc-label')&&clean(a.textContent));const a=anchors.at(-1);const x=a&&api?.sourceLink(a,location.origin);if(!x||/\b(?:NPC|Shop|Merge)\b/i.test(x.name))continue;
+  for(const row of list.children){const anchors=[...row.querySelectorAll('a[href]')].filter(a=>!a.closest('.aqwc-shop-npc-label')&&clean(a.textContent));const a=anchors.at(-1);
+   if(anchors.length>1){const npc=anchors[0];npc.classList.add('aqwc-shop-npc-label');for(const node of [...row.childNodes])if(node.nodeType===3&&/^\s*[-–—]\s*$/.test(node.textContent))node.remove()}
+   const x=a&&api?.sourceLink(a,location.origin);if(!x||/\b(?:NPC|Shop|Merge)\b/i.test(x.name))continue;
    const holder=document.createElement('div');holder.className='aqwc-shop-location-join';row.append(holder);api.joinControl(holder,x,location.origin);
   }
   const style=document.createElement('style');style.textContent=`
- #page-content .aqwc-shop-locations-card>ul{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;gap:8px!important;align-items:stretch;padding:0!important;margin:10px 0 0!important;list-style:none!important}
- #page-content .aqwc-shop-locations-card>ul>li{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 12px;min-width:0;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;background:var(--aqwc-theme-panel2,#1b3041);overflow-wrap:anywhere;list-style:none!important}
- #page-content .aqwc-shop-locations-card .aqwc-shop-npc-label{font-size:11px;opacity:.85}
- #page-content .aqwc-shop-locations-card .aqwc-shop-location-join{margin-top:auto;min-height:22px;white-space:nowrap}
+ #page-content .aqwc-shop-locations-card>ul{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))!important;gap:5px!important;align-items:stretch;padding:0!important;margin:10px 0 0!important;list-style:none!important}
+ #page-content .aqwc-shop-locations-card>ul>li{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:5px 8px;min-width:0;line-height:1.3;font-size:12px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;background:var(--aqwc-theme-panel2,#1b3041);overflow-wrap:anywhere;list-style:none!important}
+ #page-content .aqwc-shop-locations-card{padding:8px 10px!important}
+ #page-content .aqwc-shop-locations-card .aqwc-shop-npc-label{font-size:10px;opacity:.85}
+ #page-content .aqwc-shop-locations-card .aqwc-shop-location-join .aqwc-copy-join{padding:2px 5px;font-size:10px}
+ #page-content .aqwc-shop-locations-card .aqwc-shop-location-join{margin-top:auto;min-height:0;white-space:nowrap}
  `;content.ownerDocument.head.append(style)}
  for(const table of tables){const box=document.createElement('div');box.className='aqwc-shop-workspace';table.before(box);box.append(table);
  const preview=document.createElement('aside');preview.className='aqwc-shop-preview';const title=document.createElement('h3');title.textContent='Item preview';const name=document.createElement('a');const status=document.createElement('div');status.className='aqwc-shop-preview-status';status.textContent='Hover over an item or focus its link to preview it.';const art=document.createElement('div');art.className='aqwc-shop-preview-art';preview.append(title,name,status,art);box.append(preview);
