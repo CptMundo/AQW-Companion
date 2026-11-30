@@ -11,11 +11,11 @@ const itemSteps=(ingredients,source)=>ingredients.map(([item,target])=>({label:i
 function reviewed(name){if(norm(name)!==norm(SOS.name))return null;return {name:SOS.name,type:SOS.type,coverage:'direct-source-reviewed',source:SOS.source,steps:[{label:'Reach level 80 (confirm in game)',kind:'manual',source:SOS.source},{label:'Reach Skye reputation Rank 10',kind:'manual',source:SOS.source},...itemSteps(SOS.ingredients,SOS.source)]}}
 function reviewedAcquisition(name){if(!reviewed(name))return null;return {name:SOS.name,type:SOS.type,origin:'reviewed-direct',wiki:SOS.source,complete:'final-merge',ingredients:SOS.ingredients.map(r=>[...r]),methods:[{type:'Merge/Shop',title:'Lothian Treasury — Queen Iona Challenge Fight',url:SOS.source,details:'Base level 80; Skye Rank 10 required. Direct merge only; prerequisite chains are not yet independently reviewed.'}]}}
 function routes(name,entry){
- const out=[];let unresolved=0;
+ const out=[];let unresolved=0,unresolvedMerge=0;
  function add(kind,label,source,ingredients,prereqs=[]){
-  const link=url(source),seen=new Set();
-  if(!link||!Array.isArray(ingredients)||!ingredients.length||ingredients.some(r=>!Array.isArray(r)||typeof r[0]!=='string'||!r[0].trim()||!Number.isSafeInteger(r[1])||r[1]<=0||key(r[0])===key(name)||seen.has(key(r[0]))||!seen.add(key(r[0])))){unresolved++;return}
-  if(!Array.isArray(prereqs)||prereqs.some(p=>!p||typeof p.label!=='string'||!p.label.trim()||(p.kind==='owned'&&(!p.name||key(p.name)===key(name))))){unresolved++;return}
+  const link=url(source),seen=new Set();const reject=()=>{unresolved++;if(kind==='merge')unresolvedMerge++};
+  if(!link||!Array.isArray(ingredients)||!ingredients.length||ingredients.some(r=>!Array.isArray(r)||typeof r[0]!=='string'||!r[0].trim()||!Number.isSafeInteger(r[1])||r[1]<=0||key(r[0])===key(name)||seen.has(key(r[0]))||!seen.add(key(r[0])))){reject();return}
+  if(!Array.isArray(prereqs)||prereqs.some(p=>!p||typeof p.label!=='string'||!p.label.trim()||(p.kind==='owned'&&(!p.name||key(p.name)===key(name))))){reject();return}
   const steps=[...prereqs.map(p=>({label:p.label,kind:p.kind==='owned'?'owned':'manual',item:p.kind==='owned'?p.name:'',target:1,source:link})),...itemSteps(ingredients,link)];
   if(kind==='quest')steps.push({label:'Complete '+label+' (confirm in game)',kind:'manual',source:link});
   else steps.push({label:'Confirm merge and access requirements on the Wiki',kind:'manual',source:link});
@@ -27,7 +27,7 @@ function routes(name,entry){
  for(const r of arr(entry?.cleanupMergeRoutes))add('merge','Merge shop',r?.source,r?.ingredients);
  for(const r of arr(entry?.questRoutes))add('quest',r?.quest||'Quest reward',r?.source,r?.ingredients,r?.prerequisites??[]);
  if(entry?.complete!=='community-quest'&&entry?.complete!=='community-merge'&&!out.length&&arr(entry?.ingredients).length&&!arr(entry?.questRoutes).length)add('merge','Listed ingredients',entry.wiki,entry.ingredients);
- return {choices:out,unresolved};
+ return {choices:out,unresolved,unresolvedMerge};
 }
 function project(name,type,route){return {name,type:type||'Other',coverage:'community-route-unverified',source:route.source,steps:route.steps.map(s=>({...s}))}}
 function substantive(p,name){return arr(p?.steps).some(s=>['material','owned'].includes(s?.kind)&&s.item&&key(s.item)!==key(name))}
@@ -35,7 +35,7 @@ function select(name,type,entry,curated){
  const verified=reviewed(name);if(verified)return verified;
  const info=routes(name,entry),merge=info.choices.filter(r=>r.kind==='merge');
  // Preserve the established explicit merge preference only when one distinct merge is known.
- if(merge.length===1&&entry?.complete==='community-merge'&&info.unresolved===0)return project(name,type,merge[0]);
+ if(merge.length===1&&entry?.complete==='community-merge'&&info.unresolvedMerge===0)return project(name,type,merge[0]);
  if(substantive(curated,name))return curated;
  if(info.choices.length===1&&info.unresolved===0)return project(name,type,info.choices[0]);
  // Retain curated notes, but never silently choose/union competing community routes.
