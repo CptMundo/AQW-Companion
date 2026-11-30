@@ -734,3 +734,46 @@ assert.deepEqual(api.reviewedData("Ruby Focus Stone").alternatives[2].ingredient
 assert.ok(api.reviewedData("Sapphires (1)").alternatives.every(a=>a.name.includes("random")));
 assert.ok(api.reviewedData("Stories of the Forest").alternatives.every(a=>JSON.stringify(a.ingredients)===JSON.stringify([["Stolen Storybook",3]])));
 console.log('PRIORITY_BATCH22_PASSED '+priorityBatch22Expected.length);
+
+
+// Batch 23: explicit event limits and owner-only reward routes.
+const priorityBatch23Expected=[["Non-Melt Ice","blank-reflection-s-quests",3],["Opal Focus Stone","conn-s-quests",2],["Phedra Feather","pyralis-quests",2],["Limited Event Coin","yoshino-s-quests",2],["Legion Token Pile","bright-paragon-pet-s-quests",2],["Time Piece","quinton-s-quest",1],["Eternal Skull Pirate Helm","dread-pirate-king-skull-s-quest",1],["Legion Retreat","bonefire-warlord-s-wolf-pet-s-quest",2],["Nulgath Larvae's Prize","nulgath-s-prize-quest-s-quest",2],["Golden Item of Digital Awesomeness","platinum-twilly-s-gift-pet-s-quest",0]];
+const priorityRuntime23=runtime(db);
+for(const [name,slug,n] of priorityBatch23Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);
+ const ingredients=n?[]:[["Lore's Champion Seal",1]];
+ assert.equal(row.kind,n?'quest-choice':'quest',name);
+ assert.deepEqual(row.ingredients,ingredients,name);assert.equal(row.alternatives.length,n,name);
+ assert.equal(api.reviewedNames.filter(x=>x===name).length,1,name);
+ const p=priorityRuntime23.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),ingredients,name);
+}
+assert.ok(api.reviewedData('Non-Melt Ice').alternatives.every(a=>a.name.includes('random')));
+assert.ok(api.reviewedData('Non-Melt Ice').gates[0].includes('Dragonlord'));
+assert.deepEqual(api.reviewedData('Opal Focus Stone').alternatives[0].ingredients,[['Slimey Staff',1]]);
+assert.deepEqual(api.reviewedData('Phedra Feather').alternatives.map(a=>a.ingredients),[[['Firestorm defeated',5]],[['Firestorm Army defeated',10]]]);
+assert.ok(api.reviewedData('Phedra Feather').alternatives.every(a=>a.name.includes('possible bonus 3')));
+assert.ok(api.reviewedData('Limited Event Coin').alternatives[0].name.includes('daily; 2'));
+assert.ok(api.reviewedData('Limited Event Coin').alternatives[1].name.includes('monthly; 5'));
+assert.ok(api.reviewedData('Legion Token Pile').alternatives.every(a=>a.name.includes('random pile')));
+assert.deepEqual(api.reviewedData('Time Piece').alternatives[0].ingredients,[['Pactagonal Knights Trained',20]]);
+assert.deepEqual(api.reviewedData('Eternal Skull Pirate Helm').alternatives[0].ingredients,[['Pirate Skull',1],['Ruby of DOOM',2]]);
+assert.ok(api.reviewedData('Legion Retreat').gates[0].includes('no longer obtainable'));
+assert.ok(api.reviewedData("Nulgath Larvae's Prize").alternatives.every(a=>JSON.stringify(a.ingredients)===JSON.stringify([['Dark Makai beaten up',5]])));
+assert.ok(api.reviewedData('Golden Item of Digital Awesomeness').gates[0].includes('once only'));
+console.log('PRIORITY_BATCH23_PASSED '+priorityBatch23Expected.length);
+
+
+// Batch 23 supplementary source-verified methods.
+const extraPriority23=[["Abyssal Fang","q-jadzia-q-s-quests","quest-choice",2],["Blood Testament Trophy","skoll-hook-s-quests","quest-choice",2],["Kaiju Slayer Staff","battle-omgzilla-s-quests","quest-choice",1],["Void of Nulgath (Rare)","nulgath-s-temporary-quests","legacy",2]];
+for(const [name,slug,kind,n] of extraPriority23){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);assert.equal(row.kind,kind,name);assert.deepEqual(row.ingredients,[],name);assert.equal(row.alternatives.length,n,name);
+ assert.equal(api.reviewedNames.filter(x=>x===name).length,1,name);
+ const p=priorityRuntime23.getRecipe(name);assert.ok(p,name);assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),[],name);
+}
+assert.deepEqual(api.reviewedData('Abyssal Fang').alternatives[0].ingredients,[['Double Iris',6],['Twisted Vision',6],['Voracious Appetite',1]]);
+assert.ok(api.reviewedData('Blood Testament Trophy').alternatives.every(a=>a.name.includes('random')));
+assert.deepEqual(api.reviewedData('Kaiju Slayer Staff').alternatives[0].ingredients,[['Bracken Kraken defeated',1]]);
+assert.ok(api.reviewedData('Void of Nulgath (Rare)').alternatives.every(a=>a.name.includes('removed')));
+assert.equal(priorityBatch23Expected.length+extraPriority23.length,14);
+console.log('PRIORITY_BATCH23_SUPPLEMENT_PASSED '+extraPriority23.length);
