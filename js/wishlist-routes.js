@@ -30132,6 +30132,165 @@ const equipmentBatch23=[
   "alternatives": [],
   "note": "One unnumbered seal explicitly in Items Required; reward redeemed via Account Manager.",
   "checked": "2026-11-30"
+ },
+ {
+  "name": "Abyssal Fang",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/q-jadzia-q-s-quests",
+  "kind": "quest-choice",
+  "title": "Boredom Eating",
+  "ingredients": [],
+  "gates": [
+   "Complete Adimonde's Invitation; Legend variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Boredom Eating (1)",
+    "ingredients": [
+     [
+      "Double Iris",
+      6
+     ],
+     [
+      "Twisted Vision",
+      6
+     ],
+     [
+      "Voracious Appetite",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Boredom Eating (Legend; 2)",
+    "ingredients": [
+     [
+      "Double Iris",
+      6
+     ],
+     [
+      "Twisted Vision",
+      6
+     ],
+     [
+      "Voracious Appetite",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed different yields, same inputs; earlier story quests once-only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Blood Testament Trophy",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/skoll-hook-s-quests",
+  "kind": "quest-choice",
+  "title": "Pirate Blood War (Lycan)",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; check event access"
+  ],
+  "alternatives": [
+   {
+    "name": "Lycan Pirate Medal (random 1)",
+    "ingredients": [
+     [
+      "Lycan Pirate Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Lycan Pirate Medal (random 1)",
+    "ingredients": [
+     [
+      "Mega Lycan Pirate Medal",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Selected Lycan routes only; Regina Vile alternatives not certified. No guaranteed yield.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Kaiju Slayer Staff",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/battle-omgzilla-s-quests",
+  "kind": "quest-choice",
+  "title": "Beat the Bracken Kraken!",
+  "ingredients": [],
+  "gates": [
+   "Membership; owner of Battle OMGZilla; access item no longer obtainable per Wiki"
+  ],
+  "alternatives": [
+   {
+    "name": "Beat the Bracken Kraken! (random)",
+    "ingredients": [
+     [
+      "Bracken Kraken defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected random reward. OMGZilla's alternative quest page redirected.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void of Nulgath (Rare)",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-temporary-quests",
+  "kind": "legacy",
+  "title": "Historical Void of Nulgath routes",
+  "ingredients": [],
+  "gates": [
+   "Removed quests; historical only, no current acquisition claim; membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Void Knight Deal (Temporary Quest; removed June 2010)",
+    "ingredients": [
+     [
+      "Portion of Your Soul",
+      1
+     ],
+     [
+      "Ironhide Plate",
+      1
+     ],
+     [
+      "Phoenix Blade",
+      1
+     ],
+     [
+      "Tentacles of the Overlord",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Hex: The Indecisive Minion (removed; once only)",
+    "ingredients": [
+     [
+      "Receipt of Nulgath",
+      1
+     ],
+     [
+      "Hex of Nulgath (Rare)",
+      1
+     ],
+     [
+      "Diamond of Nulgath",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Both removed; second source https://aqwwiki.wikidot.com/arcane-orb-s-quests lines 283–312. Do not farm these as currently accessible.",
+  "checked": "2026-11-30"
  }
 ];
 const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23];
