@@ -564,3 +564,27 @@ assert.deepEqual(api.reviewedData('Arcane Class Token').alternatives[3].ingredie
 for(const n of ['Thanatos (Armor)','Thanatos Helm']) assert.ok(api.reviewedData(n).alternatives.every(a=>a.name.includes('random')));
 for(const n of ['Fresh Ectoplasm','IOU Slip']){const row=api.reviewedData(n);assert.equal(row.alternatives.length,3);assert.ok(row.alternatives.every(a=>a.name.includes('3 ectoplasm, 1 IOU')));}
 console.log('PRIORITY_BATCH16_PASSED '+priorityBatch16Expected.length);
+
+// Priority batch 17: alternate currency yields and story-specific availability.
+const priorityBatch17Expected=[["Black Flame of Maleno","aleister-s-quests"],["Charged Grenade","captain-stratos-quests"],["Credits","kotaro-s-quests"],["Crystal of Hatoth","ptahmun-s-quests"],["Darkblood War Medal","madra-s-quests"],["Deadtech War Medal","stellaria-s-quests"],["Phoenix Gate Token","draden-s-quests"],["Pirate Mage Token","kervaal-s-quests"]];
+assert.equal(priorityBatch17Expected.length,8);
+const questCurrencyRuntime17=runtime(db);
+for(const [name,slug] of priorityBatch17Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,'quest-choice',name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);assert.deepEqual(row.ingredients,[],name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=questCurrencyRuntime17.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),[],name);
+}
+assert.deepEqual(api.reviewedData('Black Flame of Maleno').alternatives[0].ingredients,[['Lapis Infernalis',9],['Plumbago',3],['Powder of Algaroth',1]]);
+assert.ok(api.reviewedData('Black Flame of Maleno').alternatives.every(a=>a.name.includes('random')));
+assert.deepEqual(api.reviewedData('Charged Grenade').alternatives.map(a=>a.ingredients),[[['Sky Pirate Draconian Chased Off',10]],[['Ultra Exos Defeated',1]]]);
+assert.ok(api.reviewedData('Credits').gates[0].includes('after Get a Ticket'));
+assert.deepEqual(api.reviewedData('Crystal of Hatoth').alternatives[0].ingredients,[["Human Guardian's Area Scouted",1]]);
+assert.ok(api.reviewedData('Crystal of Hatoth').note.includes('identity remains unresolved'));
+assert.deepEqual(api.reviewedData('Darkblood War Medal').alternatives.map(a=>a.ingredients),[[["Acolyte's Medallion",4]],[["Acolyte's Mega Medallion",2]]]);
+assert.equal(api.reviewedData('Deadtech War Medal').alternatives.length,5);
+assert.deepEqual(api.reviewedData('Phoenix Gate Token').alternatives.map(a=>a.ingredients),[[['Tigerskin',5],['Strips of Goblin Leather',3],['Lava Globule',4]],[['Minotiger Horn',1],['Stone Shard',1],['Crystal Pommel',1]]]);
+assert.equal(api.reviewedData('Pirate Mage Token').alternatives.length,6);
+assert.ok(api.reviewedData('Pirate Mage Token').gates[0].includes('Pirate Booty XV'));
+assert.ok(api.reviewedData('Pirate Mage Token').alternatives.every(a=>a.ingredients.every(([item])=>item!=='Pirate Booty XV')));
+console.log('PRIORITY_BATCH17_PASSED '+priorityBatch17Expected.length);
