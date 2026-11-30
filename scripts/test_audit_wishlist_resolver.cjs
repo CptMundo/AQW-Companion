@@ -97,7 +97,10 @@ for(const [name,kind,ingredients] of batch3Expected){
  const actual=api.reviewedData(name);assert.ok(actual,name);assert.equal(actual.kind,kind,name);
  assert.deepEqual(actual.ingredients,ingredients,name);
  assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
- const p=batch3Runtime.getRecipe(name);assert.ok(p,name);assert.equal(p.source,actual.source,name);
+ const p=batch3Runtime.getRecipe(name);assert.ok(p,name);
+ // Existing curated guidance intentionally precedes the direct review registry.
+ if(name==='Evolved Shaman (AC)'){const acq=batch3Runtime.acquisitionFor(name);assert.equal(acq.wiki,actual.source);assert.ok(acq.methods.some(m=>m.details.includes('2,000 AC')));}
+ else assert.equal(p.source,actual.source,name);
  assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),ingredients,name);
 }
 const king=api.reviewedData("King's Echo");
