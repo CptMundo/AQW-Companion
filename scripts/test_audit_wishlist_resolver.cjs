@@ -342,3 +342,28 @@ assert.equal(api.reviewedData('Water Drop').alternatives.length,7);
 assert.equal(api.reviewedData('Horc Slime Dumper').alternatives.length,3);
 assert.equal(api.reviewed('Alpha Hunter Rifle').steps.some(s=>s.item==='eWatch'),false);
 console.log('PRIORITY_BATCH8_PASSED '+priorityBatch8Expected.length);
+
+// Priority batch 9: selected battlefield rewards and crafting quest currencies.
+const priorityBatch9Expected=[["Battle Sassafras 12 (Quest)","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Cute Santa","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Long Cute Santa's Hat","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Reindeer Beanie","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Reindeer Beanie Locks","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Reindeer Locks with Nose","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Reindeer Shag with Nose","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Sassafras' War Helm","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Short Cute Santa's Hat","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Sub-Zero Axe","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Sub-Zero Hatchet","quest-choice","https://aqwwiki.wikidot.com/athon-s-quests",[]],["Harvest Hunter Horns","quest-choice","https://aqwwiki.wikidot.com/brentan-s-quests",[]],["Harvest Hunter Hair","quest-choice","https://aqwwiki.wikidot.com/brentan-s-quests",[]],["Harvest Hunter Quiver Cape","quest","https://aqwwiki.wikidot.com/brentan-s-quests",[["Doom Knight Badge",3]]],["Harvest Hunter Bow","quest","https://aqwwiki.wikidot.com/brentan-s-quests",[["Doom Knight Badge",3]]],["Harvest Hunter Bow + Quiver","quest","https://aqwwiki.wikidot.com/brentan-s-quests",[["Commander's Helmet",3]]],["Hunter's Gutter Daggers","quest","https://aqwwiki.wikidot.com/brentan-s-quests",[["Commander's Helmet",3]]],["Harvest Hunter's Blade","quest","https://aqwwiki.wikidot.com/brentan-s-quests",[["Commander's Helmet",3]]],["Dual Harvest Hunter's Blade","quest","https://aqwwiki.wikidot.com/brentan-s-quests",[["Commander's Helmet",3]]],["Good Defender Badge","quest-choice","https://aqwwiki.wikidot.com/brentan-s-quests",[]],["Curved Beastbow of the Underworld","quest-choice","https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",[]],["Dual Underworld Reavers","quest-choice","https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",[]],["Eye of the Underworld","quest-choice","https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",[]],["Eye of the Underworld Scythe","quest-choice","https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",[]],["Menacing Underworld Dagger","quest-choice","https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",[]],["Shadow Eye of the Underworld","quest-choice","https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",[]],["Underworld Reavers","quest-choice","https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",[]],["Ancient Artifact","quest-choice","https://aqwwiki.wikidot.com/cysero-s-quests",[]],["C-Armor Token","quest-choice","https://aqwwiki.wikidot.com/cysero-s-quests",[]],["C-Hammer Token","quest-choice","https://aqwwiki.wikidot.com/cysero-s-quests",[]],["Soulflare (Misc)","quest","https://aqwwiki.wikidot.com/cysero-s-quests",[["Box of Cyser-Os",3]]],["Temporal Sock Fiber","quest-choice","https://aqwwiki.wikidot.com/cysero-s-quests",[]],["Chaorrupted Gem","quest-choice","https://aqwwiki.wikidot.com/warlic-s-quests",[]],["Mystic Shards","quest-choice","https://aqwwiki.wikidot.com/warlic-s-quests",[]],["Mystic Quills","quest-choice","https://aqwwiki.wikidot.com/warlic-s-quests",[]],["Mystic Parchment","quest-choice","https://aqwwiki.wikidot.com/warlic-s-quests",[]],["Steel Ingot","quest-choice","https://aqwwiki.wikidot.com/warlic-s-quests",[]]];
+assert.equal(priorityBatch9Expected.length,37);
+const battlefieldRuntime=runtime(db);
+for(const [name,kind,source,ingredients] of priorityBatch9Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,kind,name);assert.equal(row.source,source,name);assert.deepEqual(row.ingredients,ingredients,name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=battlefieldRuntime.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),ingredients,name);
+}
+assert.equal(api.reviewedData('Sub-Zero Axe').alternatives.length,2);
+assert.ok(api.reviewedData('Sub-Zero Axe').alternatives[0].name.includes('random'));
+assert.ok(api.reviewedData('Sub-Zero Axe').alternatives[1].name.includes('choose one'));
+assert.deepEqual(api.reviewedData('Harvest Hunter Bow').ingredients,[['Doom Knight Badge',3]]);
+assert.deepEqual(api.reviewedData('Harvest Hunter Bow + Quiver').ingredients,[["Commander's Helmet",3]]);
+assert.ok(api.reviewedData('Curved Beastbow of the Underworld').gates[0].includes('no longer obtainable'));
+assert.equal(api.reviewedData('Curved Beastbow of the Underworld').alternatives[0].ingredients.length,5);
+assert.ok(api.reviewedData('C-Hammer Token').gates.includes('Own Mad Weaponsmith'));
+assert.ok(api.reviewedData('Mystic Shards').alternatives[0].name.includes('guaranteed'));
+assert.ok(api.reviewedData('Mystic Quills').alternatives[0].name.includes('random'));
+assert.equal(api.reviewed('Mystic Quills').steps.some(s=>s.item==='Fire Core'),false);
+assert.equal(api.reviewedData('Temporal Sock Fiber').alternatives.length,3);
+assert.equal(api.reviewedData('Steel Ingot').alternatives.length,2);
+console.log('PRIORITY_BATCH9_PASSED '+priorityBatch9Expected.length);
