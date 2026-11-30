@@ -23892,7 +23892,503 @@ const equipmentBatch13=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13];
+// Batch 14: fishing, war and sequential quest methods.
+const equipmentBatch14=[
+ {
+  "name": "Bioluminessence",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/tara-s-quests",
+  "kind": "quest",
+  "title": "Dry Spell",
+  "ingredients": [
+   [
+    "Algal Bloom",
+    10
+   ]
+  ],
+  "gates": [
+   "Complete Dead Sea"
+  ],
+  "alternatives": [],
+  "note": "Selected quest turn-in, not full chain.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Yellow Flame of Citrinitas",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/tara-s-quests",
+  "kind": "quest-choice",
+  "title": "Faith Without Hard Work",
+  "ingredients": [],
+  "gates": [
+   "Complete Drowned King in Yellow"
+  ],
+  "alternatives": [
+   {
+    "name": "Faith Without Hard Work (1)",
+    "ingredients": [
+     [
+      "Citrinitas Flicker",
+      1
+     ],
+     [
+      "Draconic Contrasoul",
+      1
+     ],
+     [
+      "King's Yellow",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Faith Without Hard Work (Legend; 2)",
+    "ingredients": [
+     [
+      "Citrinitas Flicker",
+      1
+     ],
+     [
+      "Draconic Contrasoul",
+      1
+     ],
+     [
+      "King's Yellow",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed yield per eligible quest.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Blood Moon Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/safiria-s-quests",
+  "kind": "quest-choice",
+  "title": "Blood Moon Token",
+  "ingredients": [],
+  "gates": [
+   "Safiria's Blood Moon quests marked rare; Wiki points to Barnabus in Mystcroft; check current access"
+  ],
+  "alternatives": [
+   {
+    "name": "Blood Moon Token (1)",
+    "ingredients": [
+     [
+      "Black Blood Vial",
+      1
+     ],
+     [
+      "Moon Stone",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Blood Moon For Members (2)",
+    "ingredients": [
+     [
+      "Black Blood Vial",
+      1
+     ],
+     [
+      "Moon Stone",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Historical Safiria costs confirmed; Barnabus route not independently certified here.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Rubies (1)",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/safiria-s-quests",
+  "kind": "quest-choice",
+  "title": "Blood War (Vampire)",
+  "ingredients": [],
+  "gates": [
+   "Complete An End To This Threat; mega quest historically unlocked at 25% war meter"
+  ],
+  "alternatives": [
+   {
+    "name": "Lycan Medals (random)",
+    "ingredients": [
+     [
+      "Lycan Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Lycan Medals (random)",
+    "ingredients": [
+     [
+      "Mega Lycan Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Blackened Incense (random 2)",
+    "ingredients": [
+     [
+      "Blackened Incense",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Selected random routes; Rayne alternative not reviewed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Compass Stone",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aeneas-and-sibyl-s-quests",
+  "kind": "quest-choice",
+  "title": "Locate the Compass Stone",
+  "ingredients": [],
+  "gates": [
+   "Complete Judged on Allegiance to Dage and preceding Dark Fortress quests"
+  ],
+  "alternatives": [
+   {
+    "name": "Locate the Compass Stone (four map arrows and one Scorned Knight)",
+    "ingredients": [
+     [
+      "Compass Stone Piece Found",
+      4
+     ],
+     [
+      "Compass Stone Piece Found",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Same objective label has two distinct sources. Keep both in method notes, not a single inventory material.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Psyche",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aeneas-and-sibyl-s-quests",
+  "kind": "quest-choice",
+  "title": "Judgement quests",
+  "ingredients": [],
+  "gates": [
+   "Complete Charon's quests and preceding quests in sequence"
+  ],
+  "alternatives": [
+   {
+    "name": "Judged on Performance (6; random bonus 25)",
+    "ingredients": [
+     [
+      "Rhadamanthys' Blessings",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Judged on Undead Legion Standards (8; random bonus 30)",
+    "ingredients": [
+     [
+      "Minos' Approval",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Judged on Allegiance to Dage (15; random bonus 35 or 50)",
+    "ingredients": [
+     [
+      "Aeacus' Permission",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Challenged Allegiance to Dage (30; random bonus 50)",
+    "ingredients": [
+     [
+      "Ultra Aeacus' Permission",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected later quest routes; base rewards guaranteed, bonuses random. Other sources not exhaustive.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cyber Crystal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/twiggu-s-quests",
+  "kind": "quest-choice",
+  "title": "Liberty's Ghost",
+  "ingredients": [],
+  "gates": [
+   "Seasonal Murder Moon; complete Tempest Proofing before Liberty's Ghost"
+  ],
+  "alternatives": [
+   {
+    "name": "Liberty's Ghost (15)",
+    "ingredients": [
+     [
+      "Spirit Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected guaranteed quest reward; Hammer Wateru route not reviewed; repeatability not established.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fwog Egg",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/twiggu-s-quests",
+  "kind": "quest-choice",
+  "title": "Murder Moon",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; complete preceding quest before Liberty's Ghost"
+  ],
+  "alternatives": [
+   {
+    "name": "Tempest Proofing (1)",
+    "ingredients": [
+     [
+      "Tempest Laserblade",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Liberty's Ghost (10)",
+    "ingredients": [
+     [
+      "Spirit Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Separate sequential rewards; no repeatability assumption.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ebilbuck",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/zorbak-s-quests",
+  "kind": "legacy",
+  "title": "Ebil Battleon Town",
+  "ingredients": [],
+  "gates": [
+   "Historical rare quests; no current availability asserted"
+  ],
+  "alternatives": [
+   {
+    "name": "The Ebil Sea (1)",
+    "ingredients": [
+     [
+      "Crystalized Sand",
+      50
+     ]
+    ]
+   },
+   {
+    "name": "The Gel-ous of the Forest (1)",
+    "ingredients": [
+     [
+      "Gel-ous Ore",
+      50
+     ]
+    ]
+   },
+   {
+    "name": "Strands of Deforestation (1)",
+    "ingredients": [
+     [
+      "Bamboo Strands",
+      50
+     ]
+    ]
+   },
+   {
+    "name": "Steel Shrapnel (1)",
+    "ingredients": [
+     [
+      "Metal Shrapnel",
+      50
+     ]
+    ]
+   },
+   {
+    "name": "Taking Life from the Unliving (1)",
+    "ingredients": [
+     [
+      "Energized Life Force",
+      50
+     ]
+    ]
+   }
+  ],
+  "note": "Historical alternatives; reward Wiki spelling EbilBuck.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Etokoun Residue",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/yue-huang-s-quests",
+  "kind": "quest-choice",
+  "title": "Etokoun story quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quests in sequence"
+  ],
+  "alternatives": [
+   {
+    "name": "Darkovia souvenir quest (1)",
+    "ingredients": [
+     [
+      "White Bat",
+      10
+     ],
+     [
+      "Violet Wolf",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Etokoun hunt (1)",
+    "ingredients": [
+     [
+      "Etokoun Wrangled",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Elixir Etokoun hunt (1)",
+    "ingredients": [
+     [
+      "Elixir Etokoun",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Descriptive quest labels; selected sequential rewards, no repeatability assertion.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fishin' Chips",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/faith-s-quests",
+  "kind": "quest-choice",
+  "title": "Greenguard West fishing",
+  "ingredients": [],
+  "gates": [
+   "Complete Favor for Faith for Fish Food; Fins up! member daily; Rainbows All the Way Fishing rank 6 daily"
+  ],
+  "alternatives": [
+   {
+    "name": "Fish Food (6)",
+    "ingredients": [
+     [
+      "Fish Caught",
+      30
+     ],
+     [
+      "Slime Sauce",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Catch of the Day (6)",
+    "ingredients": [
+     [
+      "Endangered Fish",
+      5
+     ],
+     [
+      "Greenguard Seal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Fins up! (member daily; 20)",
+    "ingredients": [
+     [
+      "'Fin' Fish",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Rainbows All the Way (rank 6 daily; 20)",
+    "ingredients": [
+     [
+      "Rainbow Fish",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Separate quest yields; no assumption of unlimited daily quests.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Treasure Chest (Misc)",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/faith-s-quests",
+  "kind": "quest-choice",
+  "title": "Greenguard West fishing",
+  "ingredients": [],
+  "gates": [
+   "Check fishing quest access; complete Favor for Faith for Fish Food"
+  ],
+  "alternatives": [
+   {
+    "name": "Fish Food (random)",
+    "ingredients": [
+     [
+      "Fish Caught",
+      30
+     ],
+     [
+      "Slime Sauce",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Catch of the Day (random)",
+    "ingredients": [
+     [
+      "Endangered Fish",
+      5
+     ],
+     [
+      "Greenguard Seal",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Random bonus only; guaranteed Fishin' Chips are separate. Other chest sources not reviewed.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;

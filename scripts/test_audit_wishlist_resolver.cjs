@@ -482,3 +482,26 @@ assert.deepEqual(api.reviewedData('Doom Sigil').alternatives.map(a=>a.ingredient
 assert.deepEqual(api.reviewedData("Archfiend's Favor").alternatives[0].ingredients,[['Fiend Seal',15],['Emblem of Nulgath',1],['Defeat the TR8T0R',15]]);
 assert.deepEqual(api.reviewedData("Baoyu's Flaming Envelope").alternatives.map(a=>a.ingredients),[[['Burning Charcoal',30]],[["Smoldur's Scale",1]]]);
 console.log('PRIORITY_BATCH13_PASSED '+priorityBatch13Expected.length);
+
+// Priority batch 14: selected direct and alternative acquisition routes.
+const priorityBatch14Expected=[["Bioluminessence","https://aqwwiki.wikidot.com/tara-s-quests","quest",[["Algal Bloom",10]]],["Yellow Flame of Citrinitas","https://aqwwiki.wikidot.com/tara-s-quests","quest-choice",[]],["Blood Moon Token","https://aqwwiki.wikidot.com/safiria-s-quests","quest-choice",[]],["Rubies (1)","https://aqwwiki.wikidot.com/safiria-s-quests","quest-choice",[]],["Compass Stone","https://aqwwiki.wikidot.com/aeneas-and-sibyl-s-quests","quest-choice",[]],["Psyche","https://aqwwiki.wikidot.com/aeneas-and-sibyl-s-quests","quest-choice",[]],["Cyber Crystal","https://aqwwiki.wikidot.com/twiggu-s-quests","quest-choice",[]],["Fwog Egg","https://aqwwiki.wikidot.com/twiggu-s-quests","quest-choice",[]],["Ebilbuck","https://aqwwiki.wikidot.com/zorbak-s-quests","legacy",[]],["Etokoun Residue","https://aqwwiki.wikidot.com/yue-huang-s-quests","quest-choice",[]],["Fishin' Chips","https://aqwwiki.wikidot.com/faith-s-quests","quest-choice",[]],["Treasure Chest (Misc)","https://aqwwiki.wikidot.com/faith-s-quests","quest-choice",[]]];
+assert.equal(priorityBatch14Expected.length,12);
+const fishingRuntime=runtime(db);
+for(const [name,source,kind,inputs] of priorityBatch14Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,kind,name);assert.equal(row.source,source,name);assert.deepEqual(row.ingredients,inputs,name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=fishingRuntime.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),inputs,name);
+}
+assert.deepEqual(api.reviewedData('Yellow Flame of Citrinitas').alternatives[0].ingredients,[['Citrinitas Flicker',1],['Draconic Contrasoul',1],["King's Yellow",1]]);
+assert.ok(api.reviewedData('Blood Moon Token').gates[0].includes('Barnabus'));
+assert.equal(api.reviewedData('Rubies (1)').alternatives.length,3);
+assert.deepEqual(api.reviewedData('Compass Stone').alternatives[0].ingredients,[['Compass Stone Piece Found',4],['Compass Stone Piece Found',1]]);
+assert.ok(api.reviewedData('Psyche').alternatives[3].name.includes('30; random bonus 50'));
+assert.deepEqual(api.reviewedData('Fwog Egg').alternatives.map(a=>a.ingredients),[[['Tempest Laserblade',6]],[['Spirit Defeated',1]]]);
+assert.equal(api.reviewedData('Ebilbuck').alternatives.length,5);
+assert.ok(api.reviewedData('Ebilbuck').alternatives.every(a=>a.ingredients[0][1]===50));
+assert.equal(api.reviewedData('Etokoun Residue').alternatives.length,3);
+assert.equal(api.reviewedData("Fishin' Chips").alternatives.length,4);
+assert.ok(api.reviewedData('Treasure Chest (Misc)').alternatives.every(a=>a.name.includes('random')));
+console.log('PRIORITY_BATCH14_PASSED '+priorityBatch14Expected.length);
