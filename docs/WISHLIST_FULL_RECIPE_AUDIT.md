@@ -370,3 +370,18 @@ Sources directly inspected:
 - https://aqwwiki.wikidot.com/baoyu-lin-s-quests lines 317–415 (2 names): seasonal sequence and previous quest gates.
 
 Selected routes only, not all alternative sources, live access, or full dependency trees. Tests compare source transcription and runtime. No extension changes. Prior deferred identity and redirect cases remain pending.
+
+## Priority equipment batch 14 — fishing, war and sequential quests (2026-11-30)
+
+Baseline #310 head 3b78ed0f9324a66f0936e4ecfe44c52891b0b346, all four workflows successful; artifact 15370156101 locally SHA-256 verified 4aebeb712d23e2aab0a39d525a4b19e7e0392c534f9407e8b4be4e3da77f324f. Queue 193 priority, 342 direct, 548 methods, 47,734 unverified, 48,624 total. 12 exact names in baseline priority queue: one direct, 11 methods, expected 181 priority, 343 direct, 559 methods, 47,722 unverified pending exact-head report.
+
+Sources directly inspected:
+- https://aqwwiki.wikidot.com/tara-s-quests lines 913–936,1901–1958: Bioluminessence 10 Algal Bloom; alternate standard/member Citrinitas yields.
+- https://aqwwiki.wikidot.com/safiria-s-quests lines 560–618,737–824: rare historical Blood Moon quests point to Barnabus; random Rubies variants. Barnabus page opened but exact current costs not reviewed; Rayne alternative not certified.
+- https://aqwwiki.wikidot.com/aeneas-and-sibyl-s-quests lines 511–740,744–828: four selected later Psyche routes with base and random bonuses separate; Compass Stone four map arrows and one Scorned Knight share objective label but are distinct sources.
+- https://aqwwiki.wikidot.com/twiggu-s-quests lines 241–291: seasonal sequential Fwog Egg and Cyber Crystal rewards; no repeatability assertion, Hammer Wateru alternative not reviewed.
+- https://aqwwiki.wikidot.com/zorbak-s-quests lines 305–404: historical Ebilbuck five alternative 50-input quests. Dragonbone Key lines 648–669 deferred because objective and reward label coincide.
+- https://aqwwiki.wikidot.com/yue-huang-s-quests lines 348–410: three sequential Etokoun Residue rewards; descriptive labels.
+- https://aqwwiki.wikidot.com/faith-s-quests lines 243–388: four Fishin' Chips quests, daily and membership gates, random Treasure Chest bonus.
+
+Selected methods only; no certification of all alternatives, full chains or live access. Regression fixtures test runtime versus transcription. No extension changes.
