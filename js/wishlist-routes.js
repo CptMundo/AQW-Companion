@@ -28697,7 +28697,459 @@ const equipmentBatch20=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20];
+// Batch 21: selected documented quest rewards.
+const equipmentBatch21=[
+ {
+  "name": "Bocklin Ornament",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/victoria-alteon-s-quests",
+  "kind": "quest-choice",
+  "title": "Anjou Fleur",
+  "ingredients": [],
+  "gates": [
+   "Complete Euterpe and Deer; Legend variant member"
+  ],
+  "alternatives": [
+   {
+    "name": "Anjou Fleur (random 1, 2, 3, 4)",
+    "ingredients": [
+     [
+      "Twisted Arms",
+      50
+     ],
+     [
+      "Wreath of Aster",
+      25
+     ],
+     [
+      "Golden Anjou",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Anjou Fleur (Legend; random 2, 4, 6, 8)",
+    "ingredients": [
+     [
+      "Twisted Arms",
+      50
+     ],
+     [
+      "Wreath of Aster",
+      25
+     ],
+     [
+      "Golden Anjou",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Separate random reward quantities; no fixed yield.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Bride&Groom Souvenir",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/cinazool-s-quests",
+  "kind": "quest-choice",
+  "title": "On the Run",
+  "ingredients": [],
+  "gates": [
+   "Check story and event access"
+  ],
+  "alternatives": [
+   {
+    "name": "Silence From the Songbird?! (1)",
+    "ingredients": [
+     [
+      "Songbird Found!",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Break into Backstage (1)",
+    "ingredients": [
+     [
+      "Security Guard Defeated!",
+      2
+     ]
+    ]
+   }
+  ],
+  "note": "Two unambiguous story routes. First quest omitted: narrative says 5 Corporate Shills, explicit list says 1. No repeatability claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Costume Piece",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/samba-s-quests",
+  "kind": "quest-choice",
+  "title": "Samba story quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quest for each selected route; check seasonal access"
+  ],
+  "alternatives": [
+   {
+    "name": "Vulture and Rhison materials (1)",
+    "ingredients": [
+     [
+      "Vulture Feathers",
+      8
+     ],
+     [
+      "Rhison Fur",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Dwarfhold materials (1)",
+    "ingredients": [
+     [
+      "Gem Sequin",
+      8
+     ],
+     [
+      "Glowing Residue",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Fotia materials (1)",
+    "ingredients": [
+     [
+      "Fotia Spirit Dress",
+      8
+     ],
+     [
+      "Cult Veil",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Shipwreck materials (1)",
+    "ingredients": [
+     [
+      "Gilded Draconia Scale",
+      8
+     ],
+     [
+      "Gold Crystals",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Falguard objectives (1)",
+    "ingredients": [
+     [
+      "Chaos Caster Defeated",
+      8
+     ],
+     [
+      "Chaos Cavalry Defeated",
+      8
+     ]
+    ]
+   }
+  ],
+  "note": "Selected sequential rewards; descriptive labels, not independent repeatable farms.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Deepdark Pearl",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/astero-s-quests",
+  "kind": "quest-choice",
+  "title": "Abyssal Zone specimens",
+  "ingredients": [],
+  "gates": [
+   "Check Astero quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Viscera specimen quest (random 1)",
+    "ingredients": [
+     [
+      "Viscera Sample",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Adipocere specimen quest (random 1)",
+    "ingredients": [
+     [
+      "Adipocere Specimen",
+      7
+     ]
+    ]
+   }
+  ],
+  "note": "Random reward, descriptive labels; Cavendish alternative not reviewed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Doom Doubloon",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dusk-s-quests",
+  "kind": "quest-choice",
+  "title": "Doom Pirate",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quest for each route"
+  ],
+  "alternatives": [
+   {
+    "name": "Spare Hydra Heads (1)",
+    "ingredients": [
+     [
+      "Silver Doubloon",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Chasing Crimson October (3)",
+    "ingredients": [
+     [
+      "Dented Naval Medal",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected sequential rewards; no repeatability claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Grimskull's Favor",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/grimskull-s-quests",
+  "kind": "quest-choice",
+  "title": "Lich War",
+  "ingredients": [],
+  "gates": [
+   "Membership; mega route historically unlocked at 25% war meter"
+  ],
+  "alternatives": [
+   {
+    "name": "Grimskull War Medal (random 1)",
+    "ingredients": [
+     [
+      "Grimskull War Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Grimskull War Medal (guaranteed 1)",
+    "ingredients": [
+     [
+      "Mega Grimskull War Medal",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Mega quest requires preceding or Noxus War Medal quest; random standard reward separate.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Keeper of the Amazon",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/batista-s-quests",
+  "kind": "quest-choice",
+  "title": "Amazon story quests",
+  "ingredients": [],
+  "gates": [
+   "Seasonal Carnaval; complete preceding quests"
+  ],
+  "alternatives": [
+   {
+    "name": "Elemental Balance (1)",
+    "ingredients": [
+     [
+      "Anger of The Elements",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Bandits and Treasure Hunters (2)",
+    "ingredients": [
+     [
+      "Bandit Captured",
+      3
+     ],
+     [
+      "Treasure Hunter Scared Off",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Plants be Spooky (3)",
+    "ingredients": [
+     [
+      "Seed Spitter Removed",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "The Test of Will (6)",
+    "ingredients": [
+     [
+      "Iara's Test Passed",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Sequential story rewards; Ultra Iara awards Iara Insignia instead.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pristine Deepsea Pearl",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lady-nialla-granville-s-quests",
+  "kind": "quest-choice",
+  "title": "Local Seafare",
+  "ingredients": [],
+  "gates": [
+   "Check Balemorale access"
+  ],
+  "alternatives": [
+   {
+    "name": "Local Seafare (random 1)",
+    "ingredients": [
+     [
+      "Grilled Lamprey",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "Selected random route; Lieber alternative not checked.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sluagh Bell",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/trissa-surehunter-s-quests",
+  "kind": "quest-choice",
+  "title": "Otzi War",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; complete Corvus Mellori; preceding quests for later routes"
+  ],
+  "alternatives": [
+   {
+    "name": "Sluagh Medals (1)",
+    "ingredients": [
+     [
+      "Sluagh Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Sluagh Medals (1)",
+    "ingredients": [
+     [
+      "Mega Sluagh Medals",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Glacial Archaeology (1)",
+    "ingredients": [
+     [
+      "Ancient Fragments",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Calcium Dating (1)",
+    "ingredients": [
+     [
+      "Frozen Remains",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Circling Crows (1)",
+    "ingredients": [
+     [
+      "Antler Fragment",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Glacial Archaeology requires either medal quest. Circling Crows is only accepted on screen 6 before Powder Snow; Powder Snow is once only and has no listed bell. Later story quests require previous quests.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Undine Base Scrip",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dr-song-rivale-s-quests",
+  "kind": "quest-choice",
+  "title": "Seabase Undine",
+  "ingredients": [],
+  "gates": [
+   "Complete Together as One; Trench Observatory story route once only"
+  ],
+  "alternatives": [
+   {
+    "name": "Burial at Sea (random 1)",
+    "ingredients": [
+     [
+      "Ashray Artifacts",
+      1
+     ],
+     [
+      "Adipocere Antler",
+      3
+     ],
+     [
+      "Scavenger Foam",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Late Trench story quest (random 1; once only)",
+    "ingredients": [
+     [
+      "Noelle's Brooch",
+      1
+     ],
+     [
+      "Green Sea Jelly",
+      2
+     ],
+     [
+      "Elf Adipocere",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected random rewards. Second quest title descriptive; no unlimited repeatability.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
