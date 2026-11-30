@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {runtime,audit,compare,evidence}=require('./audit_wishlist_resolver.cjs');
+const entries=[['sovereign of storms',{name:'Sovereign of Storms',type:'Class',wiki:evidence[0].source,ingredients:[],cleanupMergeRoutes:[{source:'https://aqwwiki.wikidot.com/lothian-treasury',ingredients:evidence[0].ingredients}],methods:[{type:'Merge/Shop'}]}],['fixture alternative',{name:'Fixture Alternative',type:'Class',ingredients:[],questRoutes:[{quest:'A',ingredients:[['Token A',2]]},{quest:'B',ingredients:[['Token B',3]]}]}],['fixture known',{name:'Fixture Known',type:'Weapon',complete:'community-merge',ingredients:[['Token A',2]]}]];
+const db={items:[...entries.map(([k,v])=>[k,{name:v.name,type:v.type}]),['token a',{name:'Token A',type:'Misc'}],['token b',{name:'Token B',type:'Misc'}]],acquisition:entries,locations:[]};
+const r=runtime(db);assert.equal(r.getRecipe('Sovereign of Storms'),null,'Known secondary-field loss reproduced in current resolver; update test when PR2 repairs it');
+assert.equal(r.getRecipe('Fixture Alternative'),null);
+assert.equal(r.getRecipe('Fixture Known').steps[0].target,2);
+const report=audit(db,r);const entry=n=>report.queue.find(x=>x.name===n);
+assert.equal(entry('Sovereign of Storms').status,'direct-source-mismatch');assert.equal(entry('Sovereign of Storms').sourceComparison.missing.length,6);assert.ok(entry('Sovereign of Storms').findings.includes('merge-shop-ingredients-only-in-secondary-field'));
+assert.ok(entry('Fixture Alternative').findings.includes('multiple-candidate-routes'));assert.equal(entry('Fixture Known').status,'unverified');assert.equal(entry('Token A').status,'unverified');
+assert.deepEqual(compare([['A',2],['C',1]],[['A',3],['B',1]]),{missing:[['b',1]],different:[{item:'a',expected:3,actual:2}],extra:[['c',1]]});
+console.log('WISHLIST_RESOLVER_AUDIT_FIXTURE_PASSED');
