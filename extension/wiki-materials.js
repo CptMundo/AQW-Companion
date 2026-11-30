@@ -144,6 +144,10 @@
    else if(!row.listDepth)active='';
   }
   if(new Set(descriptions).size>1||locationFields.size>1||priceFields.size>1||Object.values(fields).some(v=>v.size>1))return null;
+  // Nested reward lists have the acquisition label on their parent, not each link.
+  const sources=parseAcquisitionLines(rows,origin);
+  if(sources.quests.length){const existing=methods.filter(m=>m.label==='Quest reward').flatMap(m=>m.links);const all=unique([...existing,...sources.quests],x=>x.slug+(x.hash||'')+'|'+x.name);for(let i=methods.length-1;i>=0;i--)if(methods[i].label==='Quest reward')methods.splice(i,1);methods.unshift({label:'Quest reward',links:all})}
+  if(sources.drops.length&&!methods.some(m=>m.label==='Dropped by'))methods.push({label:'Dropped by',links:sources.drops});
   const distinctPrices=[...new Set(prices)],shops=unique(shopLinks,x=>x.slug);
   if(slug==='blinding-light-of-destiny-axe'){
    methods.unshift({label:'Quest unlock',links:[{name:'The Blinding Light of Destiny',slug:'artix-s-quests',hash:''}]});
