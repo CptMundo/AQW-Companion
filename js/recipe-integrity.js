@@ -25,7 +25,7 @@
    ["Unidentified 10",200],["Gem of Nulgath",150],["Dark Crystal Shard",200],["Tainted Gem",200]
   ]},
   {name:"Void Crystal B",type:"Misc",ingredients:[
-   ["Diamond of Nulgath",200],["Blood Gem of the Archfiend",30],["Totem of Nulgath",15],["Elder's Blood",2]
+   ["Diamond of Nulgath",200],["Blood Gem of the Archfiend",30],["Totem of Nulgath",15],["Elders' Blood",2]
   ]}
  ];
  const SIN=[
@@ -34,7 +34,7 @@
   ["Diamond of Nulgath",500],
   ["Gem of Nulgath",150],
   ["Nulgath Insignia",20],
-  ["Sin of Revontheus",1],
+  ["Sin of Revontheus (Sword)",1],
   ["Tainted Gem",300],
   ["Totem of Nulgath",50]
  ];
@@ -187,7 +187,7 @@
  function guidanceRecipe(name){
   const g=getGuidance(name);if(!g)return null;
   const own=item=>({label:"Own "+item,kind:"owned",item,target:1});
-  if(g.kind==="quest")return {name:g.name,type:g.type,steps:[...g.requirements.map(own),...toSteps(g),{label:"Complete Eternal Drakath Set (confirm in game)",kind:"manual"}]};
+  if(g.kind==="quest")return {name:g.name,type:g.type,steps:[...g.requirements.map(item=>({...own(item),requirementKind:"possess"})),...toSteps(g),{label:"Complete Eternal Drakath Set (confirm in game)",kind:"manual"}]};
   return {name:g.name,type:g.type,steps:[...g.requirements.map(label=>({label,kind:"manual"})),own(g.name)]};
  }
  function guidanceAcquisition(name){
