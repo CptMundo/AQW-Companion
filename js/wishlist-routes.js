@@ -28331,7 +28331,373 @@ const equipmentBatch19=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19];
+// Batch 20: selected endgame and other currency acquisition methods.
+const equipmentBatch20=[
+ {
+  "name": "Divina Voluntas",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aranx-s-quests",
+  "kind": "quest-choice",
+  "title": "Apex Azalith",
+  "ingredients": [],
+  "gates": [
+   "Level 80; check daily reset"
+  ],
+  "alternatives": [
+   {
+    "name": "Unshackled Azalith (1)",
+    "ingredients": [
+     [
+      "Azalith's Horn",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Unshackled Azalith (Daily; 5)",
+    "ingredients": [
+     [
+      "Azalith's Infernal Horn",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Two separate guaranteed rewards; daily variant not an unlimited farm.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pristine Skull",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/grimskull-noxus-quests",
+  "kind": "quest-choice",
+  "title": "We Will Rebuild",
+  "ingredients": [],
+  "gates": [
+   "Complete SO MANY SKULLS; second variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "We Will Rebuild (1)",
+    "ingredients": [
+     [
+      "Colossal Vordred's Skull",
+      15
+     ]
+    ]
+   },
+   {
+    "name": "We Will Rebuild (Legend; 2)",
+    "ingredients": [
+     [
+      "Colossal Vordred's Skull",
+      15
+     ]
+    ]
+   }
+  ],
+  "note": "Selected repeatable quest routes. Separate historical badge quest (rare) not assumed obtainable.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Skye's Lightning",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/felix-taylor-s-quests",
+  "kind": "quest-choice",
+  "title": "Cold Thunder",
+  "ingredients": [],
+  "gates": [
+   "Complete The Storm Queen for Eilean a' Cheò; badge quest marked rare"
+  ],
+  "alternatives": [
+   {
+    "name": "Eilean a' Cheò (1)",
+    "ingredients": [
+     [
+      "Frozen Bolt",
+      15
+     ]
+    ]
+   },
+   {
+    "name": "The Storm Queen (Badge Quest; historical, 3)",
+    "ingredients": [
+     [
+      "Frozen Bolt",
+      15
+     ]
+    ]
+   }
+  ],
+  "note": "Normal route and rare event route separate; no current access claim for badge quest.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ShadowFlame War Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/drakath-s-quests",
+  "kind": "quest-choice",
+  "title": "Chaos Amulet",
+  "ingredients": [],
+  "gates": [
+   "Complete Get Her!; later quests require prior quest"
+  ],
+  "alternatives": [
+   {
+    "name": "Shadow Medals (1)",
+    "ingredients": [
+     [
+      "Shadow Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Shadow Medals (2)",
+    "ingredients": [
+     [
+      "Mega Shadow Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Goldun Wants Revenge (10)",
+    "ingredients": [
+     [
+      "Goldun Defeated",
+      1
+     ],
+     [
+      "Minion Quelled",
+      30
+     ]
+    ]
+   }
+  ],
+  "note": "Defeat Goldun is a preceding once-only unlock, not a medal reward. Separate quests; no fixed total.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Scroll of Cure Petrification",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/scroll-of-cure-petrification",
+  "kind": "merge",
+  "title": "Stone Paladin Merge Shop",
+  "ingredients": [
+   [
+    "Basilisk's Scale",
+    1
+   ],
+   [
+    "Scroll of Magic Inversion",
+    1
+   ]
+  ],
+  "gates": [
+   "Temple of the Light; check shop access"
+  ],
+  "alternatives": [],
+  "note": "Both direct merge inputs are from Shelleton. Output is listed as a quest item and was previously temporary. No full quest chain claimed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Village's Grace",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/yiren-s-quests",
+  "kind": "quest-choice",
+  "title": "Haku War",
+  "ingredients": [],
+  "gates": [
+   "Complete Divine Derision"
+  ],
+  "alternatives": [
+   {
+    "name": "Haku Medal (random 1)",
+    "ingredients": [
+     [
+      "Haku Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Haku Medal (random 1)",
+    "ingredients": [
+     [
+      "Mega Haku Medal",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Neither reward is guaranteed; drop chance and number of attempts unknown.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Yang's Favor",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/yang-s-quests",
+  "kind": "quest-choice",
+  "title": "Tercessuinotlim",
+  "ingredients": [],
+  "gates": [
+   "Check Yang's quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Tough On Crime Approach (1)",
+    "ingredients": [
+     [
+      "Traitor's Medal",
+      15
+     ],
+     [
+      "Xavier's Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Fluffy Face Value (2)",
+    "ingredients": [
+     [
+      "Mean Kitten Acquired",
+      2
+     ],
+     [
+      "Ribboned Kitten Acquired",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Black Lights (2)",
+    "ingredients": [
+     [
+      "Cube Fragment",
+      5
+     ],
+     [
+      "Black Light Core",
+      5
+     ],
+     [
+      "Reflecteract Angle",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Vindictive Minds (3)",
+    "ingredients": [
+     [
+      "Vindicator Medal",
+      10
+     ],
+     [
+      "Gramiel's Sash",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Soft and Sharp (3)",
+    "ingredients": [
+     [
+      "Black Bunny Fluffle",
+      5
+     ],
+     [
+      "Tentie Bunny Fluffle",
+      5
+     ],
+     [
+      "Tentie Human Fluffle?",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Five guaranteed alternative quest rewards, not summed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sobekemsaph's Hieroglyph",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/djeba-s-quests",
+  "kind": "quest-choice",
+  "title": "Crocodile River",
+  "ingredients": [],
+  "gates": [
+   "Check Djeba's quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Remnants of Apophis (1)",
+    "ingredients": [
+     [
+      "Hissteria Scale",
+      6
+     ],
+     [
+      "Fluvial Scale",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Follower of Faiyum (1)",
+    "ingredients": [
+     [
+      "Hieroglyph Ruby",
+      1
+     ],
+     [
+      "Flame Glyph",
+      6
+     ]
+    ]
+   }
+  ],
+  "note": "Lord of the Oasis awards Sobekemsaph's Scale instead. No repeatability assumption.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Thronekeeper's Rune",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/richard-vaughn-s-quests",
+  "kind": "quest-choice",
+  "title": "Bocklin Sanctum",
+  "ingredients": [],
+  "gates": [
+   "Complete Thronekeeper Vaughn; Legend variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Rootless Lilies (1)",
+    "ingredients": [
+     [
+      "Black Armorial Fleur",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Rootless Lilies (Legend; 2)",
+    "ingredients": [
+     [
+      "Black Armorial Fleur",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Two guaranteed eligible variants, identical costs, different yields.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
