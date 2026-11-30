@@ -52,3 +52,23 @@ Source registry (direct only, checked 2026-11-30; no copied quest dialogue):
 - Verata's Necronomicon — https://aqwwiki.wikidot.com/verata-s-necronomicon — purchase; Shop claim, not a merge.
 - Sovereign shop and rank: https://aqwwiki.wikidot.com/lothian-treasury
 - Legion Fealty 1–3 and alternative Ultra Dage exchanges are not flattened; ArchMage earlier stages, Dragon of Time prior quest stages, Frost prerequisites, remaining deeper dependency/drop routes and full class list are still pending. Existing source-reviewed modules retain precedence. No claim of complete recursive review or in-game test.
+
+## Phase 3B — additional class source review
+Nine class variants and eight related dependencies checked 2026-11-30. Source links and factual quantities only. Arcana stages displayed separately (22 cards, no simultaneous stock claim); LightMage and Condensed Grace alternatives shown separately, not summed; legacy AC/0 AC variants exact. Chaos Avenger exact untouched curated template migration; other customized goals preserved. No new extension release. Remaining dependency chains, choice-to-planner integration, all remaining class rows and browser verification pending.
+- Chaos Avenger — https://aqwwiki.wikidot.com/hero-s-quests — Final turn-in unlocks the class shop; the amulet costs 20 Champion Drakath Insignia, not an additional direct class cost. Shop: https://aqwwiki.wikidot.com/chaos-avenger-class
+- Arcana Invoker — https://aqwwiki.wikidot.com/arcana-particle-s-quests — Five sequential quests, earlier consumed cards must not be counted as simultaneous stock. Full stage card lists appear in source disclosure; card merge costs not yet reviewed. Shop: https://aqwwiki.wikidot.com/arcana-invoker-class-shop
+- Hollowborn Vindicator — https://aqwwiki.wikidot.com/hollowborn-vindicator — Four weekly rewards; the two quests are mutually exclusive in each week. See Condensed Grace for alternatives.
+- LightCaster (Class) — https://aqwwiki.wikidot.com/aranx-s-quests — Six possession gates are not consumed ingredients. Only Pure Light is the quest turn-in.
+- LightMage — https://aqwwiki.wikidot.com/lightmage — Three alternative exchanges of one token each. Do not add all three to the farming total.
+- Infinite Dark Caster (0 AC) — https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac — Chest and legacy quest routes are alternatives, not a combined cost. Quest source: https://aqwwiki.wikidot.com/dage-the-evil-s-quests
+- Timeless Dark Caster (AC) — https://aqwwiki.wikidot.com/timeless-dark-caster-ac — Do not use the legacy quest or chest variant recipe.
+- Timeless Dark Caster (0 AC) — https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac — Historical chest entitlement, separate from the Quest and AC variants.
+- Lord Of Order (0 AC) — https://aqwwiki.wikidot.com/lord-of-order-0-ac — Historical collection entitlement, not the BattleOff quest variant.
+- Parallel Chaos Amulet — https://aqwwiki.wikidot.com/parallel-chaos-amulet — Weekly reward grants five insignias. Check existing inventory first.
+- Fragments of the Lords A — https://aqwwiki.wikidot.com/fragments-of-the-lords-a — Direct armor exchange; drop locations of the six armor ingredients not independently reviewed.
+- Fragments of the Lords B — https://aqwwiki.wikidot.com/fragments-of-the-lords-b — Direct armor exchange; drop locations of the six armor ingredients not independently reviewed.
+- Fragment of the Dragon — https://aqwwiki.wikidot.com/fragment-of-the-dragon — Drop rate not verified.
+- Fragment of Mount Doomskull — https://aqwwiki.wikidot.com/fragment-of-mount-doomskull — Drops from eight listed monsters; stack cap 1,300.
+- Fragment of the Queen — https://aqwwiki.wikidot.com/fragment-of-the-queen — Stack cap 13.
+- Condensed Grace — https://aqwwiki.wikidot.com/mysterious-figure-s-quests — Trial of the Vessel: Death's Power ×1, Hollow Soul (Misc) ×1,500, Vindicator Badge ×200, Grace Orb ×400, Gramiel's Emblem ×300, Vindicator Crest ×100. Echoes of a Forgotten Fate: Death's Power ×1, Hollow Soul (Misc) ×75, Vindicator Badge ×10, Grace Orb ×20, Gramiel's Emblem ×15, Vindicator Crest ×5, Gramiel the Graceful's Insignia ×5. Never add both routes.
+- Champion Drakath Insignia — https://aqwwiki.wikidot.com/hero-s-quests — Five insignias per weekly completion; this is a reward quantity, not an input ingredient.
