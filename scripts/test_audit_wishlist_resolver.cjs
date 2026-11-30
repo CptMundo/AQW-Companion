@@ -762,3 +762,18 @@ assert.ok(api.reviewedData('Legion Retreat').gates[0].includes('no longer obtain
 assert.ok(api.reviewedData("Nulgath Larvae's Prize").alternatives.every(a=>JSON.stringify(a.ingredients)===JSON.stringify([['Dark Makai beaten up',5]])));
 assert.ok(api.reviewedData('Golden Item of Digital Awesomeness').gates[0].includes('once only'));
 console.log('PRIORITY_BATCH23_PASSED '+priorityBatch23Expected.length);
+
+
+// Batch 23 supplementary source-verified methods.
+const extraPriority23=[["Abyssal Fang","q-jadzia-q-s-quests","quest-choice",2],["Blood Testament Trophy","skoll-hook-s-quests","quest-choice",2],["Kaiju Slayer Staff","battle-omgzilla-s-quests","quest-choice",1],["Void of Nulgath (Rare)","nulgath-s-temporary-quests","legacy",2]];
+for(const [name,slug,kind,n] of extraPriority23){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);assert.equal(row.kind,kind,name);assert.deepEqual(row.ingredients,[],name);assert.equal(row.alternatives.length,n,name);
+ assert.equal(api.reviewedNames.filter(x=>x===name).length,1,name);
+ const p=priorityRuntime23.getRecipe(name);assert.ok(p,name);assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),[],name);
+}
+assert.deepEqual(api.reviewedData('Abyssal Fang').alternatives[0].ingredients,[['Double Iris',6],['Twisted Vision',6],['Voracious Appetite',1]]);
+assert.ok(api.reviewedData('Blood Testament Trophy').alternatives.every(a=>a.name.includes('random')));
+assert.deepEqual(api.reviewedData('Kaiju Slayer Staff').alternatives[0].ingredients,[['Bracken Kraken defeated',1]]);
+assert.ok(api.reviewedData('Void of Nulgath (Rare)').alternatives.every(a=>a.name.includes('removed')));
+assert.equal(priorityBatch23Expected.length+extraPriority23.length,14);
+console.log('PRIORITY_BATCH23_SUPPLEMENT_PASSED '+extraPriority23.length);
