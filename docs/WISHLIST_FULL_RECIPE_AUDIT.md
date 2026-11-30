@@ -532,3 +532,14 @@ Four additional exact baseline priority entries checked after opening PR #320:
 - https://aqwwiki.wikidot.com/battle-omgzilla-s-quests lines 241–248,372–393: Kaiju Slayer Staff, random reward, owner and membership gate; regular OMGZilla page redirects.
 - https://aqwwiki.wikidot.com/nulgath-s-temporary-quests lines 241–277 and https://aqwwiki.wikidot.com/arcane-orb-s-quests lines 283–312: Void of Nulgath (Rare), two removed historical quests; no current availability claim.
 Repeated Sora to Hoshi targeted open timed out. Final Batch 23 totals supersede initial ten-entry projection: 14 entries, 1 direct and 13 methods (including historical). Expected 350 direct, 672 methods, 47,602 unverified, 61 priority and 1,022 reviewed pending exact-head artifact. No merge or extension changes. Continue to review/classify remaining priority rows before merge.
+
+## Batch 24 — 2026-11-30 — Five malformed merge candidates
+Baseline exact-head #320 artifact 15382761471 SHA256 a9d96d56d680dea15c1c1167f97b5919c82ac3d3d14044b40e91edde7082f9f5: 48,624 total, 350 direct matches, 672 reviewed methods, 47,602 unverified, 61 priority. Five exact priority rows reviewed. Expected 355 direct, 672 methods, 47,597 unverified, 56 priority; pending exact-head CI/artifact.
+
+- A Blade too Cold to Hold: https://aqwwiki.wikidot.com/a-blade-too-cold-to-hold lines 241–248, Ice Ten 2 + Dark Ice 10.
+- Spear of Hail: https://aqwwiki.wikidot.com/spear-of-hail lines 241–250, Perpetual Ice 1 + Ice Ten 10 + Dark Ice 30.
+- Staff of Hail: https://aqwwiki.wikidot.com/staff-of-hail lines 241–249, Dark Ice 20 + Ice Ten 5.
+- Cutlass of the Dead: https://aqwwiki.wikidot.com/cutlass-of-the-dead lines 241–246, Zombie Skull 1 + Zombie Toes 25.
+- Brute Cutters: https://aqwwiki.wikidot.com/horc-war-shop lines 252–254, Gold Victory Totem 1 + Iron Victory Totem 10 + Bones of the Mountain Victory Totem 10. Explicit shop row preferred; item page https://aqwwiki.wikidot.com/brute-cutters lines 246–249 contradicts this by repeating Gold Victory Totem. Conflict retained in runtime notes; verify in game.
+
+Icy Cache Merge and Zombie Merge Shop redirected; four item pages explicitly name ingredients; linked monster names are drop sources, not inputs. Ancient Sigil item page redirected, not certified. No full dependency or live-game certification. Stack Alerts PR #321 is independent in purpose but stacked after #320; this batch is stacked on #321. No merge until closeout and confirmed CI.

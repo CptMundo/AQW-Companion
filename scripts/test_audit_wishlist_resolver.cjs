@@ -777,3 +777,23 @@ assert.deepEqual(api.reviewedData('Kaiju Slayer Staff').alternatives[0].ingredie
 assert.ok(api.reviewedData('Void of Nulgath (Rare)').alternatives.every(a=>a.name.includes('removed')));
 assert.equal(priorityBatch23Expected.length+extraPriority23.length,14);
 console.log('PRIORITY_BATCH23_SUPPLEMENT_PASSED '+extraPriority23.length);
+
+
+ // Batch 24: explicit item ingredient lines, not linked monster names.
+const priorityBatch24Expected=[
+ ["A Blade too Cold to Hold","a-blade-too-cold-to-hold",[["Ice Ten",2],["Dark Ice",10]]],
+ ["Spear of Hail","spear-of-hail",[["Perpetual Ice",1],["Ice Ten",10],["Dark Ice",30]]],
+ ["Staff of Hail","staff-of-hail",[["Dark Ice",20],["Ice Ten",5]]],
+ ["Cutlass of the Dead","cutlass-of-the-dead",[["Zombie Skull",1],["Zombie Toes",25]]],
+ ["Brute Cutters","horc-war-shop",[["Gold Victory Totem",1],["Iron Victory Totem",10],["Bones of the Mountain Victory Totem",10]]]
+];
+const priorityRuntime24=runtime(db);
+for(const [name,slug,ingredients] of priorityBatch24Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);
+ assert.equal(row.kind,'merge',name);assert.deepEqual(row.ingredients,ingredients,name);
+ assert.equal(api.reviewedNames.filter(x=>x===name).length,1,name);
+ const p=priorityRuntime24.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),ingredients,name);
+}
+assert.ok(api.reviewedData("Brute Cutters").note.includes("Source conflict disclosed"));
+console.log('PRIORITY_BATCH24_PASSED '+priorityBatch24Expected.length);
