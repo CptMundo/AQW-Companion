@@ -505,3 +505,32 @@ assert.equal(api.reviewedData('Etokoun Residue').alternatives.length,3);
 assert.equal(api.reviewedData("Fishin' Chips").alternatives.length,4);
 assert.ok(api.reviewedData('Treasure Chest (Misc)').alternatives.every(a=>a.name.includes('random')));
 console.log('PRIORITY_BATCH14_PASSED '+priorityBatch14Expected.length);
+
+// Priority batch 15: alternate Evolved armor routes, pet access, random and sequential rewards.
+const priorityBatch15Expected=[["Evolved Blood of Nulgath","https://aqwwiki.wikidot.com/evolved-blood-orb-s-quests","quest-choice"],["Evolved Hex of Nulgath","https://aqwwiki.wikidot.com/evolved-hex-orb-s-quests","quest-choice"],["Evolved Shadow of Nulgath","https://aqwwiki.wikidot.com/evolved-shadow-orb-s-quests","quest-choice"],["Evolved Warlord Axe","https://aqwwiki.wikidot.com/evolved-warlord-orb-s-quest","quest-choice"],["Evolved Warlord Hammer","https://aqwwiki.wikidot.com/evolved-warlord-orb-s-quest","quest-choice"],["Fiendish Stormbringer Reaver","https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests","quest-choice"],["Fiendish Stormbringer Reavers","https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests","quest-choice"],["Vamp Blade of Nulgath","https://aqwwiki.wikidot.com/klunk-s-quests","legacy"],["Drudgen the Assistant","https://aqwwiki.wikidot.com/nulgath-s-minions-quests","legacy"],["Unidentified Gemstone of Nulgath","https://aqwwiki.wikidot.com/gemstone-of-nulgath-s-quests","quest-choice"],["Empowered Voidstone","https://aqwwiki.wikidot.com/bamboozle-s-quests","quest-choice"]];
+assert.equal(priorityBatch15Expected.length,11);
+const evolvedRuntime=runtime(db);
+for(const [name,source,kind] of priorityBatch15Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,kind,name);assert.equal(row.source,source,name);assert.deepEqual(row.ingredients,[],name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=evolvedRuntime.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),[],name);
+ assert.ok(row.alternatives.length,name);
+}
+for(const name of ['Evolved Blood of Nulgath','Evolved Hex of Nulgath','Evolved Shadow of Nulgath']){
+ const row=api.reviewedData(name);assert.equal(row.alternatives.length,3);assert.deepEqual(row.alternatives[1].ingredients,row.alternatives[2].ingredients);
+ assert.ok(row.gates.some(g=>g.includes('Platinum Coin of Nulgath: 2500')));
+ assert.ok(row.alternatives.every(a=>a.ingredients.every(([item])=>!item.includes('Platinum Coin')&&!item.includes('Orb'))));
+}
+assert.deepEqual(api.reviewedData('Evolved Blood of Nulgath').alternatives[0].ingredients,[['Crimson Plate of Nulgath',1],['The Contract of Nulgath',3],['Essence of the Blood Void',1],['Dimensional Champion of Nulgath',1],['1v1 PvP Trophy',10],['Blood Gem of the Archfiend',20]]);
+assert.deepEqual(api.reviewedData('Evolved Hex of Nulgath').alternatives[1].ingredients,[['The Contract of Nulgath',1],['Diamond of Nulgath',100],['Essence of Nulgath',80],['Astral Scythe of Lilith',1],["Polish's Book of Avalon",1]]);
+assert.equal(api.reviewedData('Evolved Shadow of Nulgath').alternatives[0].ingredients.find(x=>x[0]==='Fiend Token')[1],30);
+for(const name of ['Evolved Warlord Axe','Evolved Warlord Hammer']){const row=api.reviewedData(name);assert.ok(row.alternatives[0].name.includes('random'));assert.equal(row.alternatives[0].ingredients.length,6);}
+for(const name of ['Fiendish Stormbringer Reaver','Fiendish Stormbringer Reavers']){const row=api.reviewedData(name);assert.equal(row.alternatives.length,2);assert.deepEqual(row.alternatives[0].ingredients,[['Cape of Lightning',1],['BoltStriker Armor',1],['LightningLord',1]]);assert.ok(row.alternatives.every(a=>a.name.includes('choose one')));}
+assert.ok(api.reviewedData('Vamp Blade of Nulgath').gates[0].includes('rare'));
+assert.deepEqual(api.reviewedData('Drudgen the Assistant').alternatives[1].ingredients,[['Crag & Bamboozle',1],['Tainted Gem',13],['Dark Crystal Shard',13]]);
+assert.equal(api.reviewedData('Unidentified Gemstone of Nulgath').alternatives.length,5);
+assert.ok(api.reviewedData('Unidentified Gemstone of Nulgath').alternatives.every(a=>a.name.includes('random')));
+assert.equal(api.reviewedData('Empowered Voidstone').alternatives.length,11);
+assert.equal(api.reviewedData('Empowered Voidstone').alternatives.filter(a=>a.name.includes('once only')).length,3);
+console.log('PRIORITY_BATCH15_PASSED '+priorityBatch15Expected.length);
