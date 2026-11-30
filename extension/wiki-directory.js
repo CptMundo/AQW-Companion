@@ -114,6 +114,19 @@ function styleShop(content){
  if(!tables.length)return false;
  content.classList.add('aqwc-shop-profile');
  const api=globalThis.AQWCWikiMaterials;
+ // Only inspect explicit shop location rows before the first merchandise table.
+ // The existing map resolver verifies the location page and command; NPC links never become guessed commands.
+ if(api?.acquisitionLines&&api?.joinControl){
+  let inLocations=false;const visited=new Set();
+  for(const row of api.acquisitionLines(content,{skipObsolete:true})){
+   if(/^Locations?\s*:/i.test(row.text))inLocations=true;
+   else if(!row.listDepth||/^(?:Notes?|Price|Name|Items?)\s*:/i.test(row.text))inLocations=false;
+   if(!inLocations)continue;
+   for(const a of row.links||[]){const x=api.sourceLink(a,location.origin);if(!x||visited.has(x.slug)||a.closest('table')||/\b(?:NPC|Shop|Merge)\b/i.test(x.name))continue;visited.add(x.slug);
+    const holder=document.createElement('span');holder.className='aqwc-shop-location-join';holder.style.cssText='display:inline-flex;vertical-align:middle;margin:2px 4px;max-width:100%';a.after(holder);api.joinControl(holder,x,location.origin);
+   }
+  }
+ }
  for(const table of tables){const box=document.createElement('div');box.className='aqwc-shop-workspace';table.before(box);box.append(table);
  const preview=document.createElement('aside');preview.className='aqwc-shop-preview';const title=document.createElement('h3');title.textContent='Item preview';const name=document.createElement('a');const status=document.createElement('div');status.className='aqwc-shop-preview-status';status.textContent='Hover over an item or focus its link to preview it.';const art=document.createElement('div');art.className='aqwc-shop-preview-art';preview.append(title,name,status,art);box.append(preview);
  let revision=0,timer=null,active='';
@@ -490,9 +503,45 @@ function styleRegion(content){
  if(art.length){const gallery=wrapNative(content,art,'aqwc-room-gallery','Map gallery');sections.unshift({name:'Rooms',nodes:[gallery]})}
  content.classList.add('aqwc-map-profile');document.getElementById('main-content')?.classList.add('aqwc-directory-aligned');mapOverview(content,sections);decorateMapCards(content);layoutRoomVariants(content);return true;
 }
+function releasePageStyles(content){
+ const style=document.createElement('style');style.textContent=`
+ #page-content.aqwc-release-month .aqwc-release-toolbar,#page-content.aqwc-boost-profile .aqwc-release-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0;padding:10px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:9px;background:var(--aqwc-theme-panel,#172128)}
+ .aqwc-release-toolbar input{flex:1 1 170px;min-width:0;max-width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:6px;background:var(--aqwc-theme-input,#162332);color:var(--aqwc-theme-txt,#e5f5ff)}
+ .aqwc-release-toolbar a,.aqwc-release-toolbar button{padding:7px 10px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;background:var(--aqwc-theme-panel2,#1b3041);color:var(--aqwc-theme-cyan,#91dfff)!important;text-decoration:none;font-weight:650;cursor:pointer}
+ .aqwc-release-day{border:1px solid var(--aqwc-theme-line,#38566d);border-radius:9px;padding:10px 13px;margin:8px 0;background:var(--aqwc-theme-panel,#172128);min-width:0}
+ .aqwc-release-day[hidden]{display:none!important}
+ .aqwc-release-day>.collapsible-block-folded,.aqwc-release-day>.collapsible-block-unfolded{padding:3px 0}
+ .aqwc-release-day .collapsible-block-link{font-weight:700}
+ .aqwc-release-day .collapsible-block-content{margin-top:10px;overflow-wrap:anywhere}
+ .aqwc-release-day .collapsible-block-content :is(h2,h3,h4){color:var(--aqwc-theme-cyan,#91dfff)!important}
+ #page-content.aqwc-boost-profile [data-aqwc-boost-notice]{box-sizing:border-box!important;max-width:100%!important;width:auto!important;padding:13px!important;border:1px solid var(--aqwc-theme-line,#38566d)!important;border-radius:9px!important;background:var(--aqwc-theme-panel,#172128)!important;color:var(--aqwc-theme-txt,#e5f5ff)!important}
+ #page-content.aqwc-boost-profile [data-aqwc-boost-notice] :not(a):not(img){color:var(--aqwc-theme-txt,#e5f5ff)!important;background-color:transparent!important}
+ #page-content.aqwc-boost-profile [data-aqwc-boost-notice] a{color:var(--aqwc-theme-cyan,#91dfff)!important}
+ #page-content.aqwc-boost-profile :is(h1,h2)[data-aqwc-boost-heading]{border-bottom:1px solid var(--aqwc-theme-line,#38566d);padding:12px 0 7px;color:var(--aqwc-theme-cyan,#91dfff)!important;scroll-margin-top:20px}
+ #page-content.aqwc-boost-profile blockquote{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+ `;content.ownerDocument.head.append(style);
+}
+function styleReleaseMonth(content){
+ const match=location.pathname.match(/^\/(january|february|march|april|may|june|july|august|september|october|november|december)-(20\d{2})\/?$/i);if(!match)return false;
+ const blocks=[...content.querySelectorAll('.collapsible-block')].filter(b=>!b.parentElement?.closest('.collapsible-block')&&/^\d{1,2}$/.test(clean(b.querySelector('.collapsible-block-folded .collapsible-block-link')?.textContent).replace(/^[+−-]\s*/,'')));
+ if(!blocks.length)return false;
+ content.classList.add('aqwc-release-month');releasePageStyles(content);
+ const toolbar=document.createElement('div');toolbar.className='aqwc-release-toolbar';const input=document.createElement('input');input.type='search';input.placeholder='Find a day, item, quest or update…';input.setAttribute('aria-label','Search releases');const count=document.createElement('span');count.setAttribute('role','status');toolbar.append(input,count);blocks[0].before(toolbar);
+ const entries=blocks.map(b=>{const link=b.querySelector('.collapsible-block-folded .collapsible-block-link'),day=clean(link.textContent).replace(/^[+−-]\s*/,'');const month=match[1][0].toUpperCase()+match[1].slice(1);b.classList.add('aqwc-release-day');for(const a of b.querySelectorAll(':scope > .collapsible-block-folded .collapsible-block-link,:scope > .collapsible-block-unfolded > .collapsible-block-unfolded-link .collapsible-block-link')){a.textContent=(a.textContent.trim().startsWith('-')?'− ':'+ ')+day+' '+month}return {b,day,hay:clean(b.textContent).toLowerCase()}});
+ const filter=()=>{const q=clean(input.value).toLowerCase();let n=0;for(const e of entries){e.b.hidden=!!q&&!e.hay.includes(q)&&!e.day.includes(q);if(!e.b.hidden)n++}count.textContent=n+' / '+entries.length+' release days'};input.addEventListener('input',filter);filter();return true;
+}
+function styleBoostIndex(content){
+ if(location.pathname.replace(/\/$/,'')!=='/boosted-items-sorted-by-boost')return false;
+ content.classList.add('aqwc-boost-profile');releasePageStyles(content);
+ const notice=[...content.querySelectorAll('div,table,blockquote,p')].filter(e=>/UPDATE\s*\(as of/i.test(e.textContent)&&/SPECIAL OFFER/i.test(e.textContent)&&e.textContent.length<2200).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
+ if(notice){let box=notice;while(box.parentElement&&box.parentElement!==content&&box.parentElement.textContent.trim()===box.textContent.trim())box=box.parentElement;box.dataset.aqwcBoostNotice='true'}
+ const headings=[...content.querySelectorAll('h1,h2')].filter(h=>/^(Damage Boost Items|CP, Gold, Rep, and XP Boost Items)$/i.test(clean(h.textContent)));
+ if(headings.length){const nav=document.createElement('nav');nav.className='aqwc-release-toolbar';nav.setAttribute('aria-label','Boost categories');for(const [i,h] of headings.entries()){h.dataset.aqwcBoostHeading='true';if(!h.id)h.id='aqwc-boost-section-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=clean(h.textContent);nav.append(a)}const external=document.createElement('a');external.href='https://cptmundo.github.io/AQW-Companion/';external.textContent='Open Companion Boost Finder ↗';nav.append(external);headings[0].before(nav)}
+ return true;
+}
 function init(){
  if(location.origin!=='https://aqwwiki.wikidot.com')return;const kind=indexKind(location.pathname),content=document.getElementById('page-content');if(!content||document.getElementById('aqwc-directory-v2'))return;
- if(!kind){if(styleHome(content)){paletteHome(content);return}if(styleCollectionChests(content)||styleSearch(content)||styleWars(content)||styleFactionV2(content)||styleShop(content))return;if(styleMap(content)){moveRoomGallery(content);mapNavigation(content);decorateMapCards(content);layoutRoomVariants(content);return}if(styleRegion(content))return;styleMonster(content);return}
+ if(!kind){if(styleReleaseMonth(content)||styleBoostIndex(content))return;if(styleHome(content)){paletteHome(content);return}if(styleCollectionChests(content)||styleSearch(content)||styleWars(content)||styleFactionV2(content)||styleShop(content))return;if(styleMap(content)){moveRoomGallery(content);mapNavigation(content);decorateMapCards(content);layoutRoomVariants(content);return}if(styleRegion(content))return;styleMonster(content);return}
  if(kind==='categories'){
   if(directoryPath(location.pathname)==='/weapons'&&styleWeapons(content))return;
   const list=[...content.children].find(el=>el.tagName==='UL'&&el.children.length>=3);if(!list)return;content.classList.add('aqwc-directory','aqwc-category-index');list.classList.add('aqwc-category-grid');document.getElementById('main-content')?.classList.add('aqwc-directory-aligned');for(const li of list.children){const sub=li.querySelector('ul'),a=li.querySelector('a');if(!sub)li.classList.add('aqwc-category-leaf');if(sub&&sub.children.length>=6)li.classList.add('aqwc-category-wide');if(a){a.classList.add('aqwc-category-title');const key=categoryIconKey(a.getAttribute('href'),location.origin);addCategoryIcon(a,key)}}categorySubIcons(list);return;
