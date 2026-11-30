@@ -1148,3 +1148,45 @@ assert.ok(read("extension/popup.html").includes('id="account-progress"'));assert
  const source=read('extension/wiki-quest-shop.js');assert.ok(source.includes('if(pilot&&!story.length)'));assert.ok(source.includes('if(pilot){aside.hidden=!aside.children.length}else if(name)'));console.log('Story pilot namespace, explicit metadata and reward classification checked.');}
 
 {const source=read('extension/wiki-quest-shop.js');assert.ok(source.includes("group=document.createElement('details')"));assert.ok(source.includes('sidebar.append(search,cards)'));assert.ok(source.includes('selected.append(storyNav)'));assert.ok(source.includes('story.every(c=>c.scope&&questLists(c.scope).length>0)'));assert.ok(source.includes('targetTiles.get(d.slug)'));assert.ok(source.includes('if(pilot&&g.role===\'requirement\'&&x.drops.length)'));console.log('Story clean layout keeps group disclosures, guarded native fallback and objective-scoped enemy images.');}
+
+
+// A slow catalog cannot block the local sync listener.
+{
+ const h=read('index.html'),start=h.indexOf('async function init(){',h.indexOf('function initUnifiedSync(){')),end=h.indexOf('function finishInventoryStartup(){',start),init=h.slice(start,end);
+ assert.ok(start>=0&&end>start);
+ assert.ok(init.indexOf('finishInventoryStartup();')<init.indexOf('try{initUnifiedSync()}'));
+ assert.ok(init.indexOf('try{initUnifiedSync()}')<init.indexOf('await loadCommunity()'));
+ assert.ok(init.indexOf('try{initAccountInventoryImport()}')<init.indexOf('await loadCommunity()'));
+ assert.equal((init.match(/initUnifiedSync\(\)/g)||[]).length,1);
+ console.log('Local sync bridge is initialized independently of optional catalog downloads.');
+}
+(async()=>{
+ const source={id:7,url:'https://account.aq.com/CharPage?id=Example',status:'complete'};
+ const url='https://cptmundo.github.io/AQW-Companion/',stale={id:8,url,active:true},ready={id:9,url,active:false},fresh={id:10,url,active:false};
+ const snapshot={character:'Example',badges:[{file:'charbadge-legionrevenant.jpg'}]};
+ const store={},messages=[],opened=[];let mode='alternate',api,seq=0;
+ const chrome={runtime:{getURL:x=>'chrome-extension://test/'+x,onMessage:{addListener(){}}},storage:{local:{async setAccessLevel(){},async get(k){return {[k]:store[k]}},async set(o){Object.assign(store,o)},async remove(k){delete store[k]}}},tabs:{
+  async get(){return source},
+  async query(){return mode==='alternate'?[stale,ready]:[stale]},
+  async create(o){assert.equal(o.url,url);assert.equal(o.active,false);opened.push(o);return fresh},
+  async sendMessage(id,m){messages.push([id,m.type]);if(m.type==='one-click-ping'){
+   if(id===8)throw Error('Receiving end does not exist');
+   return {ready:mode!=='fail'};
+  }return {id:m.id,ok:true,saved:true,count:1}}
+ },scripting:{async executeScript(){return [{result:snapshot}]}}};
+ const context={chrome,URL,TextEncoder,crypto:{randomUUID:()=>('00000000-0000-4000-8000-'+String(++seq).padStart(12,'0'))},setTimeout:fn=>{fn();return 0},clearTimeout(){},captureCharacterBadges:()=>{}};
+ api=vm.runInNewContext(read('extension/unified-sync.js')+'\n'+read('extension/worker.js')+'\n({handle})',context);
+ const popup={url:'chrome-extension://test/popup.html'};
+ assert.equal((await api.handle({type:'one-click-state'},popup)).active,null);
+ assert.equal((await api.handle({type:'one-click-state'},{url,frameId:0})).ok,false);
+ const run=()=>api.handle({type:'one-click-start',kind:'badges',tabId:7},popup);
+ let pending=run(),state=await api.handle({type:'one-click-state'},popup);
+ assert.equal(state.active.kind,'badges');assert.equal((await pending).ok,true);
+ assert.equal(opened.length,0);assert.ok(messages.some(([id,type])=>id===9&&type==='one-click-apply'));
+ assert.equal((await api.handle({type:'one-click-state'},popup)).active,null);
+ mode='fresh';messages.length=0;assert.equal((await run()).ok,true);assert.equal(opened.length,1);assert.ok(messages.some(([id,type])=>id===10&&type==='one-click-apply'));
+ mode='fail';messages.length=0;const result=await run();assert.equal(result.ok,false);assert.match(result.error,/Companion is not ready/);assert.equal(opened.length,2);assert.equal(messages.filter(([,type])=>type==='one-click-apply').length,0);
+ assert.equal(store['aqwc-badge-stage-v1'].character,'Example');assert.equal(store['aqwc-one-click-status-v1'].badges.phase,'error');
+ assert.equal((await api.handle({type:'one-click-state'},popup)).active,null);
+ console.log('Sync recovery: stale tab, second ready tab, one fresh tab, failed handshake retains capture and worker state protected.');
+})().catch(e=>{console.error(e);process.exitCode=1});

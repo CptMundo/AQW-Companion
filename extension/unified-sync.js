@@ -50,14 +50,21 @@ if(typeof document==='undefined'){
   throw Error('Source data is not ready. Refresh the source page, let it load, then try again.');
  }
  async function companionTab(){
-  const tabs=await chrome.tabs.query({url:['https://cptmundo.github.io/AQW-Companion/*']}).catch(()=>[]);
-  const tab=tabs.find(t=>isSite(t.url))||await chrome.tabs.create({url:SITE,active:false});
+  // Existing tabs may retain an invalidated content script after an extension update.
+  // Try all eligible tabs before opening a fresh one; never reload or close a user's tab.
+  let fresh=null;
   for(let i=0;i<90;i++){
-   const reply=await chrome.tabs.sendMessage(tab.id,{type:'one-click-ping',kind:job.kind},{frameId:0}).catch(()=>null);
-   if(reply?.ready)return tab;
+   const tabs=await chrome.tabs.query({url:['https://cptmundo.github.io/AQW-Companion/*']}).catch(()=>[]);
+   const candidates=tabs.filter(t=>Number.isInteger(t.id)&&isSite(t.url)).sort((a,b)=>Number(!!b.active)-Number(!!a.active));
+   if(fresh&&!candidates.some(t=>t.id===fresh.id))candidates.push(fresh);
+   for(const tab of candidates){
+    const reply=await chrome.tabs.sendMessage(tab.id,{type:'one-click-ping',kind:job.kind},{frameId:0}).catch(()=>null);
+    if(reply?.ready)return tab;
+   }
+   if(!fresh&&(!candidates.length||i===19))fresh=await chrome.tabs.create({url:SITE,active:false});
    await sleep(500);
   }
-  throw Error('Companion is not ready. Refresh the website (Ctrl+F5), then retry. The captured data is still staged.');
+  throw Error('Companion is not ready. Open or refresh Companion (Ctrl+F5), then retry. Previously captured inventory or badges remain staged.');
  }
 
  // Only after a user-triggered inventory sync is committed. The separate tab is ours to close.
@@ -195,6 +202,7 @@ if(typeof document==='undefined'){
    return {ok:true}
   }
   if(!popupSender(sender))return {ok:false,error:'Invalid sync request.'};
+  if(m.type==='one-click-state')return {ok:true,active:job?{id:job.id,kind:job.kind}:null};
   if(m.type==='one-click-start'&&['inventory','badges','public'].includes(m.kind)&&Number.isInteger(m.tabId))return run(m.kind,m.tabId);
   return {ok:false,error:'Invalid sync request.'}
  }};
@@ -208,13 +216,15 @@ if(location.protocol==='chrome-extension:'||location.protocol==='moz-extension:'
  const loyalty=document.getElementById('sync-loyalty-opt-in');if(loyalty){chrome.storage.local.get(PROGRESS_PREF).then(x=>{loyalty.checked=x[PROGRESS_PREF]===true}).catch(()=>{});loyalty.addEventListener('change',e=>{if(e.isTrusted)void chrome.storage.local.set({[PROGRESS_PREF]:loyalty.checked}).catch(()=>{loyalty.checked=!loyalty.checked})});}
  async function paint(){
   const all=(await chrome.storage.local.get(STATUS))[STATUS]||{};
-  const busy=localBusy||Object.keys(controls).some(k=>all[k]&&running.includes(all[k].phase)&&Date.now()-all[k].at<300000);
+  const live=await chrome.runtime.sendMessage({type:'one-click-state'}).catch(()=>null);
+  const active=s=>!!s&&running.includes(s.phase)&&(live?.ok?live.active?.id===s.id:Date.now()-s.at<300000);
+  const busy=localBusy||!!live?.active||Object.keys(controls).some(k=>active(all[k]));
   for(const [kind,btn] of Object.entries(controls)){
    const s=all[kind],bar=document.getElementById('one-click-'+kind+'-progress'),status=document.getElementById('one-click-'+kind+'-status');
    btn.disabled=busy;btn.textContent=s&&running.includes(s.phase)&&busy?'Syncing…':kind==='inventory'?'↻ Full Sync':kind==='public'?'↻ Public Sync':'↻ Sync Badges';
    if(!s)continue;
-   const stale=running.includes(s.phase)&&Date.now()-s.at>=300000;
-   const compact=kind==='badges'&&!stale&&s.phase==='done'&&Number.isSafeInteger(s.read);status.textContent=stale?'Sync interrupted. Retry from the source page.':compact?'✓ '+s.read+' badges':s.text;status.title=compact?s.text:'';if(compact)status.setAttribute('aria-label',s.text);else status.removeAttribute('aria-label');status.dataset.state=stale?'error':s.phase==='done'&&kind==='inventory'&&s.text.includes('not synced')?'partial':s.phase;
+   const stale=running.includes(s.phase)&&!localBusy&&!active(s);
+   const compact=kind==='badges'&&!stale&&s.phase==='done'&&Number.isSafeInteger(s.read);status.textContent=stale?'Sync interrupted. Check Companion before retrying. Any staged inventory or badges are preserved.':compact?'✓ '+s.read+' badges':s.text;status.title=compact?s.text:'';if(compact)status.setAttribute('aria-label',s.text);else status.removeAttribute('aria-label');status.dataset.state=stale?'error':s.phase==='done'&&kind==='inventory'&&s.text.includes('not synced')?'partial':s.phase;
    bar.hidden=stale||s.phase==='error';
    if(s.phase==='done'){bar.max=1;bar.value=1}
    else if(s.phase==='reading'&&s.total>0){bar.max=s.total;bar.value=s.read}
@@ -230,11 +240,13 @@ if(location.protocol==='chrome-extension:'||location.protocol==='moz-extension:'
   catch(err){status.textContent=String(err?.message||err);bar.hidden=true}finally{localBusy=false;await paint().catch(()=>{})}
  });
  chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&changes[STATUS])void paint().catch(()=>{})});void paint().catch(()=>{});
+ // The popup may reopen after the worker was restarted; refresh live state while visible.
+ setInterval(()=>{void paint().catch(()=>{})},2000);
  return;
 }
 if(!isSite(location.href)||window.top!==window)return;
 chrome.runtime.onMessage.addListener((m,sender,reply)=>{
- if(sender.id!==chrome.runtime.id||!['one-click-ping','one-click-apply'].includes(m?.type))return;
+ if(!isSite(location.href)||sender.id!==chrome.runtime.id||!['one-click-ping','one-click-apply'].includes(m?.type))return;
  const ready=document.documentElement.dataset.aqwcOneClickReady==='1'&&(m.kind!=='badges'||document.documentElement.dataset.aqwcBadgeReady==='1')&&(m.kind!=='public'||document.documentElement.dataset.aqwcPublicReady==='1');
  if(m.type==='one-click-ping'){reply({ready});return}
  if(!ready||!['inventory','badges','public','progress'].includes(m.kind)||typeof m.id!=='string'||! /^[a-f0-9-]{36}$/i.test(m.id)){reply({ok:false,error:'Companion not ready.'});return}
