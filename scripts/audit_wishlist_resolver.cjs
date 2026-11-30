@@ -522,6 +522,57 @@ evidence.push(...[
   "aliases": {}
  }
 ]);
+const reviewedNonItems=[
+ {
+  "name": "#1 Battle Babysitter Character Page Badge",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/blinding-light-of-destiny-s-quests",
+  "note": "Character page badge, not inventory reward. Sir Kut Defeated ×1; second source https://aqwwiki.wikidot.com/kyger-s-quests confirms Meet Kyger at the Axe ×1. No material recipe.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Drakath's Epic Armor Character Page Badge",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/confrontation-s-quests",
+  "note": "Character page badge, not inventory reward. Build Drakath's Armor requires Chaos rank 10 and owning BLoD; alternative Drakath's Armor Badge requires Original Drakath Armor and no items. Do not require expensive turn-in for existing armor owners.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fowl Victory Character Page Badge",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+  "note": "Character page badge, not inventory reward. Flaming Feather ×1; historical rare section, completion only once where indicated. Source lines 3017–3024, 3095–3115.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Frost Defanged Character Page Badge",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/yorumi-eienyuki-s-quests",
+  "note": "Character page badge, not inventory reward. Frostfang Defeated ×1; Good and Evil routes, second source https://aqwwiki.wikidot.com/issik-the-vile-s-quests. No inventory recipe.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Golden Laurel Character Page Badge",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/aranx-s-quests",
+  "note": "Character page badge, not inventory reward. Golden Laurel Challenge follows previous stage and requires Golden Laurel ×1 from Queen of Hope. Do not conflate Aeriel Laurel with final badge.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Defend Castle",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/rufus-quests",
+  "note": "False acquisition candidate: Defend Castle is a mini-game referenced in reward notes for Throwing Axes, Ice Storm and Fireball. Not the reward of those quests.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Lost Celebration Items",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/akiba-guard-s-quests",
+  "note": "False acquisition candidate: quest link referenced by Bathed Lion, Crate full of lettuce and Crate full of fireworks reward notes, not an item granted by those quests.",
+  "checked": "2026-11-30"
+ }
+];
 const isClass=type=>/^(?:class|classes)$/i.test(String(type||''));
 function compareSource(actual,verified){const aliases=verified.aliases||{};return compare(actual.map(([name,count])=>[Object.hasOwn(aliases,norm(name))?aliases[norm(name)]:name,count]),verified.ingredients);}
 function audit(db,resolver=runtime(db)){
@@ -557,11 +608,12 @@ function audit(db,resolver=runtime(db)){
   const sourceComparison=verified?compareSource(actual,verified):null;
   if(verified&&!same(sourceComparison))flag('direct-source-mismatch');
   // Direct quantities/methods transcribed from source pages; comparison is regression against that transcription, not a fresh independent source fetch.
-  const status=verified?(same(sourceComparison)?(reviewedRow&&!reviewedRow.ingredients.length?'method-source-reviewed':'direct-source-match'):'direct-source-mismatch'):'unverified';
+  const nonItem=!verified&&reviewedNonItems.find(x=>norm(x.name)===norm(v.name)&&x.type===v.type);
+  const status=verified?(same(sourceComparison)?(reviewedRow&&!reviewedRow.ingredients.length?'method-source-reviewed':'direct-source-match'):'direct-source-mismatch'):nonItem&&!result.error&&!actual.length?'non-item-source-reviewed':'unverified';
   const priority=verified||result.error||findings.includes('known-ingredients-not-in-checklist')?1:isClass(v.type)?2:findings.length?3:4;
   for(const f of findings)counts[f]=(counts[f]||0)+1;
   const type=v.type||'Unknown';const bucket=byType[type]??(byType[type]={total:0,withFindings:0});bucket.total++;if(findings.length)bucket.withFindings++;
-  queue.push({...v,priority,status,findings,source:ref?.wiki||entry?.wiki||null,steps:actual,possessionSteps:steps.filter(s=>s?.requirementKind==='possess').map(s=>[s.item,s.target??1]),manualSteps:steps.filter(s=>s?.kind==='manual').map(s=>s.label),candidateRoutes:comparisons,sourceComparison,reviewedSource:verified?.source||reviewedRow?.source||null,reviewScope:verified?.scope||reviewedRow?.note||null,sourceComparisonAliases:verified?.aliases||null});
+  queue.push({...v,priority,status,findings,source:ref?.wiki||entry?.wiki||null,steps:actual,possessionSteps:steps.filter(s=>s?.requirementKind==='possess').map(s=>[s.item,s.target??1]),manualSteps:steps.filter(s=>s?.kind==='manual').map(s=>s.label),candidateRoutes:comparisons,sourceComparison,reviewedSource:verified?.source||reviewedRow?.source||nonItem?.source||null,reviewScope:verified?.scope||reviewedRow?.note||nonItem?.note||null,sourceComparisonAliases:verified?.aliases||null});
  }
  queue.sort((a,b)=>a.priority-b.priority||a.name.localeCompare(b.name)||String(a.type).localeCompare(String(b.type)));
  return {schemaVersion:1,scope:'Full public catalog and curated resolver coverage; structural and runtime audit, not full live source review',catalogHash:base.publicationDataSha256,metrics:base.metrics,total:queue.length,counts,byType,evidence,queue,structuralIssues:base.issues};
