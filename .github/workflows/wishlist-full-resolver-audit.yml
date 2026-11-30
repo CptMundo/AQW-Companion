@@ -1,0 +1,21 @@
+name: Wishlist full resolver audit
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test_audit_wishlist_resolver.cjs
+      - run: node scripts/audit_wishlist_resolver.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wishlist-resolver-audit
+          path: review_output/wishlist-audit/
+          if-no-files-found: error
