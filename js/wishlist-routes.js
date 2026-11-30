@@ -1012,7 +1012,965 @@ const phase3bRows=[
   "aliases": []
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows];
+// Massive class audit, batch 1. Direct item-page prices/quantities, not full chain certification.
+const massiveBatch1=[
+ {
+  "name": "Blaze Binder (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/blaze-binder-merge",
+  "kind": "merge",
+  "title": "Blaze Binder Rep Class",
+  "ingredients": [
+   [
+    "Darkness Sigil",
+    1
+   ],
+   [
+    "Flame Sigil",
+    1
+   ]
+  ],
+  "gates": [],
+  "note": "Class row in Blaze Binder Rep Class shop has no direct rank requirement; do not confuse with Rank 10 Embersea armor row. Sigil prerequisites not yet reviewed. Shop: https://aqwwiki.wikidot.com/blaze-binder-rep-class",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Blood Ancient (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/blood-ancient-merge",
+  "kind": "merge",
+  "title": "Blood Ancient Merge (Shop)",
+  "ingredients": [
+   [
+    "Ancient Vitae",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chrono Assassin (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chrono-assassin-merge",
+  "kind": "merge",
+  "title": "Tachyon Merge",
+  "ingredients": [
+   [
+    "Saeculum Gem",
+    12
+   ]
+  ],
+  "gates": [
+   "Membership required to access Deep Portalspace"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chunin (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chunin-merge",
+  "kind": "merge",
+  "title": "Chunin Shop",
+  "ingredients": [
+   [
+    "Chunin Token",
+    300
+   ]
+  ],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cryomancer (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/cryomancer-merge",
+  "kind": "merge",
+  "title": "Cryomancer Class",
+  "ingredients": [
+   [
+    "Glacera Ice Token",
+    84
+   ]
+  ],
+  "gates": [],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Necromancer (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/necromancer-merge",
+  "kind": "merge",
+  "title": "Necromancer Class",
+  "ingredients": [
+   [
+    "NUE Necronomicon",
+    1
+   ],
+   [
+    "Creature Shard",
+    1
+   ]
+  ],
+  "gates": [],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "StoneCrusher (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/stonecrusher-merge",
+  "kind": "merge",
+  "title": "Stonecrusher Class Merge Shop",
+  "ingredients": [
+   [
+    "Earth's Song Token",
+    1
+   ],
+   [
+    "Shaman Armor",
+    1
+   ]
+  ],
+  "gates": [],
+  "note": "Direct exchange, not a direct purchase of the Shaman class. Token/armor requirements pending.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "The Collector (Class) (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/the-collector-class-merge",
+  "kind": "merge",
+  "title": "Collector Token Merge",
+  "ingredients": [
+   [
+    "Token of Collection",
+    90
+   ]
+  ],
+  "gates": [],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Royal Vampire Lord (Class) (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/royal-vampire-lord-class-merge",
+  "kind": "merge",
+  "title": "Vampire Lord Merge",
+  "ingredients": [
+   [
+    "Blood Moon Token",
+    300
+   ]
+  ],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Shadow Dragon Shinobi (Class) (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/shadow-dragon-shinobi-class-merge",
+  "kind": "merge",
+  "title": "Shadow Dragon Shinobi Merge",
+  "ingredients": [
+   [
+    "Dragon Shinobi Token",
+    300
+   ]
+  ],
+  "gates": [
+   "Seasonal variant: check event availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ShadowScythe General (Class) (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge",
+  "kind": "merge",
+  "title": "ShadowScythe General Merge",
+  "ingredients": [
+   [
+    "Shadow Shield",
+    100
+   ]
+  ],
+  "gates": [],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ultra OmniKnight (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/ultra-omniknight-merge",
+  "kind": "merge",
+  "title": "13th Anniversary Merge",
+  "ingredients": [
+   [
+    "Ultra OmniKnight Token",
+    300
+   ]
+  ],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vampire Lord (Class) (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/vampire-lord-class-merge",
+  "kind": "merge",
+  "title": "Vampire Lord Merge",
+  "ingredients": [
+   [
+    "Blood Moon Token",
+    300
+   ]
+  ],
+  "gates": [
+   "Seasonal variant: check event availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vindicator Of They (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/vindicator-of-they-merge",
+  "kind": "merge",
+  "title": "Vindicator Token Merge",
+  "ingredients": [
+   [
+    "Token of Vindication",
+    90
+   ]
+  ],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Timeless Chronomancer (Class) (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge",
+  "kind": "merge",
+  "title": "HeroPoints Merge",
+  "ingredients": [
+   [
+    "HeroPoint",
+    5
+   ]
+  ],
+  "gates": [
+   "Check eligibility and HeroPoint availability"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Artifact Hunter (Class) (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/artifact-hunter-class-merge",
+  "kind": "merge",
+  "title": "Artifact Hunter Merge",
+  "ingredients": [
+   [
+    "Ancient Artifact",
+    100
+   ]
+  ],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Classic Legion DoomKnight (Merge) (1)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1",
+  "kind": "merge",
+  "title": "Undead Legion Merge",
+  "ingredients": [
+   [
+    "Legion Token",
+    2000
+   ],
+   [
+    "Sepulchure's Legion Badge",
+    13
+   ]
+  ],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Classic Legion DoomKnight (Merge) (2)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2",
+  "kind": "merge",
+  "title": "Legion DoomKnight Merge",
+  "ingredients": [
+   [
+    "Dark Sepulchure's Badge",
+    100
+   ]
+  ],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Legion DoomKnight (Class) (Merge) (1)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1",
+  "kind": "merge",
+  "title": "Dark Birthday Token Merge",
+  "ingredients": [
+   [
+    "Legion Token",
+    2000
+   ]
+  ],
+  "gates": [
+   "Seasonal variant: check event availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Legion DoomKnight (Class) (Merge) (2)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2",
+  "kind": "merge",
+  "title": "Legion DoomKnight Merge",
+  "ingredients": [
+   [
+    "Dark Sepulchure's Badge",
+    100
+   ]
+  ],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Alpha Pirate (Class)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/alpha-pirate-class",
+  "kind": "merge",
+  "title": "Blazebeard Merge",
+  "ingredients": [
+   [
+    "Alpha Pirate Class Token",
+    1
+   ]
+  ],
+  "gates": [
+   "Legacy token no longer obtainable through original method; check eligibility",
+   "Seasonal shop — check availability"
+  ],
+  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Alpha DOOMmega",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/alpha-doommega",
+  "kind": "quest-choice",
+  "title": "Doom Merge or Wheel of Doom",
+  "ingredients": [],
+  "gates": [
+   "Choose one eligible acquisition route"
+  ],
+  "note": "Merge and wheel reward are alternatives, not additive; historical Destiny routes are rare.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Doom Merge",
+    "ingredients": [
+     [
+      "Treasure Potion",
+      30
+     ]
+    ]
+   },
+   {
+    "name": "Wheel of Doom reward",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "Chrono Chaorruptor",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+  "kind": "quest-choice",
+  "title": "HeroMart / Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Choose one eligible route; check entitlement or key access"
+  ],
+  "note": "Item page lists 0 AC claim and 5 HeroPoint exchange. Key acquisition costs and legacy access are not certified here; no combined cost.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "HeroPoints Merge",
+    "ingredients": [
+     [
+      "HeroPoint",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "2012 Timelock Key shop — 0 AC claim after access",
+    "ingredients": []
+   },
+   {
+    "name": "ChronoCorruptor Shop — eligible 0 AC claim",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "Chrono Commandant",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chrono-commandant",
+  "kind": "quest-choice",
+  "title": "HeroMart / Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Choose one eligible route; check entitlement or key access"
+  ],
+  "note": "Item page lists 0 AC claim and 5 HeroPoint exchange. Key acquisition costs and legacy access are not certified here; no combined cost.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "HeroPoints Merge",
+    "ingredients": [
+     [
+      "HeroPoint",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "2014 Timelock Key shop — 0 AC claim after access",
+    "ingredients": []
+   },
+   {
+    "name": "2014 Calendar — eligible 0 AC claim",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "Chrono DataKnight",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chrono-dataknight",
+  "kind": "quest-choice",
+  "title": "HeroMart / Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Choose one eligible route; check entitlement or key access"
+  ],
+  "note": "Item page lists 0 AC claim and 5 HeroPoint exchange. Key acquisition costs and legacy access are not certified here; no combined cost.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "HeroPoints Merge",
+    "ingredients": [
+     [
+      "HeroPoint",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "2015 Timelock Key shop — 0 AC claim after access",
+    "ingredients": []
+   },
+   {
+    "name": "2015 Calendar — eligible 0 AC claim",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "Chronomancer Prime",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chronomancer-prime",
+  "kind": "quest-choice",
+  "title": "HeroMart / Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Choose one eligible route; check entitlement or key access"
+  ],
+  "note": "Item page lists 0 AC claim and 5 HeroPoint exchange. Key acquisition costs and legacy access are not certified here; no combined cost.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "HeroPoints Merge",
+    "ingredients": [
+     [
+      "HeroPoint",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "2011 Timelock Key shop — 0 AC claim after access",
+    "ingredients": []
+   },
+   {
+    "name": "AE Calendar Shop — eligible 0 AC claim",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "Necrotic Chronomancer",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+  "kind": "quest-choice",
+  "title": "HeroMart / Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Choose one eligible route; check entitlement or key access"
+  ],
+  "note": "Item page lists 0 AC claim and 5 HeroPoint exchange. Key acquisition costs and legacy access are not certified here; no combined cost.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "HeroPoints Merge",
+    "ingredients": [
+     [
+      "HeroPoint",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "2021 Timelock Key shop — 0 AC claim after access",
+    "ingredients": []
+   },
+   {
+    "name": "2021 Calendar / Collector's Calendar — eligible 0 AC claim",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "TimeKeeper",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/timekeeper",
+  "kind": "quest-choice",
+  "title": "HeroMart / Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Choose one eligible route; check entitlement or key access"
+  ],
+  "note": "Item page lists 0 AC claim and 5 HeroPoint exchange. Key acquisition costs and legacy access are not certified here; no combined cost.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "HeroPoints Merge",
+    "ingredients": [
+     [
+      "HeroPoint",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "2013 Timelock Key shop — 0 AC claim after access",
+    "ingredients": []
+   },
+   {
+    "name": "2013 Calendar Shop — eligible 0 AC claim",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "ShadowWeaver of Time",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+  "kind": "quest-choice",
+  "title": "HeroMart / Book of Lore",
+  "ingredients": [],
+  "gates": [
+   "Choose one eligible route; check entitlement or key access"
+  ],
+  "note": "Item page lists 0 AC claim and 5 HeroPoint exchange. Key acquisition costs and legacy access are not certified here; no combined cost.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "HeroPoints Merge",
+    "ingredients": [
+     [
+      "HeroPoint",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "2017 Timelock Key shop — 0 AC claim after access",
+    "ingredients": []
+   },
+   {
+    "name": "2017 Calendar / Shadow Stalker Set — eligible 0 AC claim",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "Alpha Omega (Non-Legend)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/alpha-omega-non-legend",
+  "kind": "purchase",
+  "title": "Class Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 1,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ArchFiend (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/archfiend-ac",
+  "kind": "purchase",
+  "title": "ArchFiend Class",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Classic Legion DoomKnight (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/classic-legion-doomknight-ac",
+  "kind": "purchase",
+  "title": "Featured Item Showcase",
+  "ingredients": [],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming",
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pyromancer (Class) (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/pyromancer-class-ac",
+  "kind": "purchase",
+  "title": "Class Shop / Pyromancer Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "SwordMaster (Class) (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+  "kind": "purchase",
+  "title": "Class Shop / Undead Legion Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "SwordMaster Assassin (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+  "kind": "purchase",
+  "title": "Dage's Dark Birthday Shop",
+  "ingredients": [],
+  "gates": [
+   "Seasonal variant: check event availability before farming",
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "BladeMaster (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/blademaster-class-ac",
+  "kind": "purchase",
+  "title": "Dage's Dark Birthday Shop",
+  "ingredients": [],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming",
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Arachnomancer (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/arachnomancer-ac",
+  "kind": "purchase",
+  "title": "Class Shop / Arachnomancer Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "BeastMaster (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/beastmaster-ac",
+  "kind": "purchase",
+  "title": "Class Shop / BeastMaster AC Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Darkblood StormKing (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/darkblood-stormking-ac",
+  "kind": "purchase",
+  "title": "Class Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "DeathKnight (Class) (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/deathknight-class-ac",
+  "kind": "purchase",
+  "title": "Class Shop / Artix's Doomwood Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Lycan (Class) (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/lycan-class-ac",
+  "kind": "purchase",
+  "title": "Listed AC shops",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Thief of Hours (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/thief-of-hours-ac",
+  "kind": "purchase",
+  "title": "Class Shop / The Span Rep Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Troll Spellsmith (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/troll-spellsmith-ac",
+  "kind": "purchase",
+  "title": "Class Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "UndeadSlayer (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/undeadslayer-ac",
+  "kind": "purchase",
+  "title": "Class Shop / Doomwood Rep",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos Slayer Berserker (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chaos-slayer-berserker-ac",
+  "kind": "purchase",
+  "title": "Listed AC shops",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos Slayer Cleric (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chaos-slayer-cleric-ac",
+  "kind": "purchase",
+  "title": "Listed AC shops",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos Slayer Mystic (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chaos-slayer-mystic-ac",
+  "kind": "purchase",
+  "title": "Listed AC shops",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos Slayer Thief (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chaos-slayer-thief-ac",
+  "kind": "purchase",
+  "title": "Listed AC shops",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Legion DoomKnight (Class) (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/legion-doomknight-class-ac",
+  "kind": "purchase",
+  "title": "Dage's Dark Birthday Shop",
+  "ingredients": [],
+  "gates": [
+   "Seasonal variant: check event availability before farming",
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Lord Of Order (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/lord-of-order-ac",
+  "kind": "purchase",
+  "title": "Quibble Coinbiter's Forty-Seventh Shop",
+  "ingredients": [],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming",
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Northlands Monk (Class) (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/northlands-monk-class-ac",
+  "kind": "purchase",
+  "title": "Quibble Coinbiter's Forty-Eighth Shop",
+  "ingredients": [],
+  "gates": [
+   "Rare variant: listed historical exchange; check current availability before farming",
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Abyssal Angel's Shadow (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/abyssal-angel-s-shadow-ac",
+  "kind": "purchase",
+  "title": "Black Friday Shop",
+  "ingredients": [],
+  "gates": [
+   "Seasonal variant: check event availability before farming",
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Scarlet Sorceress (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/scarlet-sorceress-ac",
+  "kind": "purchase",
+  "title": "Class Shop",
+  "ingredients": [],
+  "gates": [
+   "Base equip level 10",
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Exact AC variant; no ingredient recipe inferred. Check shop access and current availability.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
@@ -1069,6 +2027,7 @@ function fill(p,recipe,makeStep,baseline){
  const kept=p.steps.filter(s=>!(s.kind==='manual'&&s.label===UNKNOWN));
  const exists=s=>kept.some(k=>k.kind===s.kind&&(s.item?norm(k.item)===norm(s.item)&&Number(k.target||1)===Number(s.target||1):k.label===s.label));
  for(const s of recipe.steps)if(!exists(s))kept.push(makeStep(s));
+ if(kept.length===p.steps.length&&kept.every((s,i)=>s===p.steps[i]))return false;
  p.steps=kept;return true;
 }
 // Replace only the precise legacy Lich starter template with untouched statuses.
