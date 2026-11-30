@@ -45,6 +45,485 @@ function candidates(entry){
  return out;
 }
 const evidence=[{name:'Sovereign of Storms',source:'https://aqwwiki.wikidot.com/sovereign-of-storms',checked:'2026-11-30',scope:'Direct merge only; indexed Wiki text, not in-game confirmation; dependencies/access not reviewed.',ingredients:[["Lothian's Lightning",10],["StormKing's Storm Bolt",1],["Skye Warden of the East",1],["Skye Warden of the West",1],["Skye Warden of the South",1],["Queen Iona's Royal Attire",1]]}];
+// Explicit source transcription; leave Bright Blade of Destiny unresolved because its numbered ingredient is not an established inventory alias.
+evidence.push(...[
+ {
+  "name": "Blade of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Basic Weapon Kit",
+    1
+   ],
+   [
+    "Blessed Barium of Destiny",
+    1
+   ],
+   [
+    "Spirit Orb (Misc)",
+    15
+   ],
+   [
+    "Loyal Spirit Orb",
+    1
+   ],
+   [
+    "Brilliant Aura",
+    1
+   ]
+  ],
+  "aliases": {
+   "spirit orb": "spirit orb (misc)"
+  }
+ },
+ {
+  "name": "Blinding Blade of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Bright Blade of Destiny",
+    1
+   ],
+   [
+    "Ultimate Weapon Kit",
+    1
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Broadsword of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Basic Weapon Kit",
+    1
+   ],
+   [
+    "Glorious Gold of Destiny",
+    1
+   ],
+   [
+    "Spirit Orb (Misc)",
+    20
+   ],
+   [
+    "Loyal Spirit Orb",
+    1
+   ],
+   [
+    "Brilliant Aura",
+    1
+   ]
+  ],
+  "aliases": {
+   "spirit orb": "spirit orb (misc)"
+  }
+ },
+ {
+  "name": "Bright Broadsword of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Broadsword of Destiny",
+    1
+   ],
+   [
+    "Advanced Weapon Kit",
+    1
+   ],
+   [
+    "Bright Aura",
+    1
+   ],
+   [
+    "Undead Energy",
+    25
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Blinding Broadsword of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Bright Broadsword of Destiny",
+    1
+   ],
+   [
+    "Ultimate Weapon Kit",
+    1
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Daggers of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Basic Weapon Kit",
+    1
+   ],
+   [
+    "Almighty Aluminum of Destiny",
+    1
+   ],
+   [
+    "Spirit Orb (Misc)",
+    50
+   ]
+  ],
+  "aliases": {
+   "spirit orb": "spirit orb (misc)"
+  }
+ },
+ {
+  "name": "Bright Daggers of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Undead Energy",
+    50
+   ],
+   [
+    "Daggers of Destiny",
+    1
+   ],
+   [
+    "Advanced Weapon Kit",
+    1
+   ],
+   [
+    "Spirit Orb (Misc)",
+    75
+   ]
+  ],
+  "aliases": {
+   "spirit orb": "spirit orb (misc)"
+  }
+ },
+ {
+  "name": "Blinding Daggers of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Bright Daggers of Destiny",
+    1
+   ],
+   [
+    "Ultimate Weapon Kit",
+    1
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Bow of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Basic Weapon Kit",
+    1
+   ],
+   [
+    "Sanctified Silver of Destiny",
+    1
+   ],
+   [
+    "Undead Energy",
+    17
+   ],
+   [
+    "Spirit Orb (Misc)",
+    13
+   ],
+   [
+    "Loyal Spirit Orb",
+    1
+   ],
+   [
+    "Brilliant Aura",
+    1
+   ]
+  ],
+  "aliases": {
+   "spirit orb": "spirit orb (misc)"
+  }
+ },
+ {
+  "name": "Bright Bow of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Bow of Destiny",
+    1
+   ],
+   [
+    "Advanced Weapon Kit",
+    1
+   ],
+   [
+    "Loyal Spirit Orb",
+    3
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Blinding Bow of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Bright Bow of Destiny",
+    1
+   ],
+   [
+    "Ultimate Weapon Kit",
+    1
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Mace of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Basic Weapon Kit",
+    1
+   ],
+   [
+    "Celestial Copper of Destiny",
+    1
+   ],
+   [
+    "Undead Energy",
+    7
+   ],
+   [
+    "Spirit Orb (Misc)",
+    20
+   ],
+   [
+    "Loyal Spirit Orb",
+    1
+   ]
+  ],
+  "aliases": {
+   "spirit orb": "spirit orb (misc)"
+  }
+ },
+ {
+  "name": "Bright Mace of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Mace of Destiny",
+    1
+   ],
+   [
+    "Advanced Weapon Kit",
+    1
+   ],
+   [
+    "Bright Aura",
+    2
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Blinding Mace of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Bright Mace of Destiny",
+    1
+   ],
+   [
+    "Ultimate Weapon Kit",
+    1
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Scythe of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Basic Weapon Kit",
+    1
+   ],
+   [
+    "Immortal Iron of Destiny",
+    1
+   ],
+   [
+    "Undead Energy",
+    10
+   ],
+   [
+    "Spirit Orb (Misc)",
+    10
+   ],
+   [
+    "Loyal Spirit Orb",
+    2
+   ]
+  ],
+  "aliases": {
+   "spirit orb": "spirit orb (misc)"
+  }
+ },
+ {
+  "name": "Bright Scythe of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Scythe of Destiny",
+    1
+   ],
+   [
+    "Advanced Weapon Kit",
+    1
+   ],
+   [
+    "Brilliant Aura",
+    2
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Blinding Scythe of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Bright Scythe of Destiny",
+    1
+   ],
+   [
+    "Ultimate Weapon Kit",
+    1
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Bright Aura",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Loyal Spirit Orb",
+    50
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Brilliant Aura",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Bright Aura",
+    25
+   ]
+  ],
+  "aliases": {}
+ },
+ {
+  "name": "Loyal Spirit Orb",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Spirit Orb (Misc)",
+    100
+   ]
+  ],
+  "aliases": {
+   "spirit orb": "spirit orb (misc)"
+  }
+ },
+ {
+  "name": "Spirit Orb (Misc)",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "checked": "2026-11-30",
+  "scope": "Direct Light Merge shop listing; other routes and inventory item identity not certified.",
+  "ingredients": [
+   [
+    "Undead Energy",
+    50
+   ]
+  ],
+  "aliases": {}
+ }
+]);
+const isClass=type=>/^(?:class|classes)$/i.test(String(type||''));
+function compareSource(actual,verified){const aliases=verified.aliases||{};return compare(actual.map(([name,count])=>[Object.hasOwn(aliases,norm(name))?aliases[norm(name)]:name,count]),verified.ingredients);}
 function audit(db,resolver=runtime(db)){
  const base=structural.audit(db);
  const acq=new Map(db.acquisition),itemMap=new Map(db.items),names=new Map();
@@ -53,7 +532,7 @@ function audit(db,resolver=runtime(db)){
  // Include acquisition-only names, without losing distinct item/category variants.
  for(const [k,v] of db.acquisition)if(!itemMap.has(k))add(k,v);
  for(const v of [...resolver.catalog,...resolver.acquisitionCatalog])if(![...names.values()].some(x=>norm(x.name)===norm(v.name)))add(norm(v.name),v);
- for(const e of evidence)if(![...names.values()].some(x=>norm(x.name)===norm(e.name)))add(norm(e.name),{name:e.name,type:'Class'});
+ for(const e of evidence)if(![...names.values()].some(x=>norm(x.name)===norm(e.name)))add(norm(e.name),{name:e.name,type:e.type||'Class'});
  const queue=[],counts=Object.create(null),byType=Object.create(null),resolved=new Map(),duplicateKeys=new Map();
  for(const [k,v] of db.items){const key=resolver.communityKey(v?.name||k);duplicateKeys.set(key,(duplicateKeys.get(key)||0)+1);}
  const resolve=name=>{if(!resolved.has(name)){try{resolved.set(name,{recipe:resolver.getRecipe(name)})}catch(e){resolved.set(name,{error:String(e.message)})}}return resolved.get(name)};
@@ -75,18 +554,18 @@ function audit(db,resolver=runtime(db)){
   if(actual.some(r=>!valid(r)))flag('invalid-resolved-quantity');
   const reviewedRow=require('../js/wishlist-routes.js').reviewedData(v.name);
   const verified=evidence.find(e=>norm(e.name)===norm(v.name))||(reviewedRow?{ingredients:reviewedRow.ingredients,scope:'direct-only'}:null);
-  const sourceComparison=verified?compare(actual,verified.ingredients):null;
+  const sourceComparison=verified?compareSource(actual,verified):null;
   if(verified&&!same(sourceComparison))flag('direct-source-mismatch');
   // Direct quantities/methods transcribed from source pages; comparison is regression against that transcription, not a fresh independent source fetch.
   const status=verified?(same(sourceComparison)?(reviewedRow&&!reviewedRow.ingredients.length?'method-source-reviewed':'direct-source-match'):'direct-source-mismatch'):'unverified';
-  const priority=verified||result.error||findings.includes('known-ingredients-not-in-checklist')?1:String(v.type).toLowerCase()==='class'?2:findings.length?3:4;
+  const priority=verified||result.error||findings.includes('known-ingredients-not-in-checklist')?1:isClass(v.type)?2:findings.length?3:4;
   for(const f of findings)counts[f]=(counts[f]||0)+1;
   const type=v.type||'Unknown';const bucket=byType[type]??(byType[type]={total:0,withFindings:0});bucket.total++;if(findings.length)bucket.withFindings++;
-  queue.push({...v,priority,status,findings,source:ref?.wiki||entry?.wiki||null,steps:actual,manualSteps:steps.filter(s=>s?.kind==='manual').map(s=>s.label),candidateRoutes:comparisons,sourceComparison,reviewedSource:reviewedRow?.source||null,reviewScope:reviewedRow?.note||null});
+  queue.push({...v,priority,status,findings,source:ref?.wiki||entry?.wiki||null,steps:actual,manualSteps:steps.filter(s=>s?.kind==='manual').map(s=>s.label),candidateRoutes:comparisons,sourceComparison,reviewedSource:verified?.source||reviewedRow?.source||null,reviewScope:verified?.scope||reviewedRow?.note||null,sourceComparisonAliases:verified?.aliases||null});
  }
  queue.sort((a,b)=>a.priority-b.priority||a.name.localeCompare(b.name)||String(a.type).localeCompare(String(b.type)));
  return {schemaVersion:1,scope:'Full public catalog and curated resolver coverage; structural and runtime audit, not full live source review',catalogHash:base.publicationDataSha256,metrics:base.metrics,total:queue.length,counts,byType,evidence,queue,structuralIssues:base.issues};
 }
 function markdown(r){return ['# Wishlist resolver audit','',r.scope,'','Catalog hash: '+r.catalogHash,'Review rows: '+r.total,'','| Finding | Occurrences |','|---|---:|',...Object.entries(r.counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'| '+k+' | '+n+' |'),'','Counts overlap. Missing recipes can be normal for drops, purchases, rare items or entitlement rewards. Candidate differences are review signals, not proven game errors. Direct reviewed rows are compared to transcribed source evidence, not fresh live fetches. No complete dependency chain is certified.','','## Sovereign of Storms',...r.queue.filter(x=>norm(x.name)==='sovereign of storms').map(x=>'- '+x.status+': '+JSON.stringify(x.sourceComparison)),'','Full per-item queue: wishlist-audit.json.'].join('\n')+'\n'}
-if(require.main===module){const file=process.argv[2]||path.join(root,'data','companion_database.json'),out=process.argv[3]||path.join(root,'review_output','wishlist-audit');const db=JSON.parse(fs.readFileSync(file,'utf8'));const report=audit(db);fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'wishlist-audit.json'),JSON.stringify(report,null,2)+'\n');fs.writeFileSync(path.join(out,'wishlist-audit.md'),markdown(report));const classes=report.queue.filter(r=>String(r.type).toLowerCase()==='class');fs.writeFileSync(path.join(out,'class-review-queue.json'),JSON.stringify({catalogHash:report.catalogHash,total:classes.length,rows:classes},null,2)+'\n');console.log(markdown(report));console.log('Class review rows: '+classes.length+'; direct/method reviewed: '+classes.filter(r=>r.status==='direct-source-match'||r.status==='method-source-reviewed').length);}
-module.exports={runtime,audit,compare,candidates,evidence,markdown};
+if(require.main===module){const file=process.argv[2]||path.join(root,'data','companion_database.json'),out=process.argv[3]||path.join(root,'review_output','wishlist-audit');const db=JSON.parse(fs.readFileSync(file,'utf8'));const report=audit(db);fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'wishlist-audit.json'),JSON.stringify(report,null,2)+'\n');fs.writeFileSync(path.join(out,'wishlist-audit.md'),markdown(report));const classes=report.queue.filter(r=>isClass(r.type));fs.writeFileSync(path.join(out,'class-review-queue.json'),JSON.stringify({catalogHash:report.catalogHash,total:classes.length,rows:classes},null,2)+'\n');console.log(markdown(report));console.log('Class review rows: '+classes.length+'; direct/method reviewed: '+classes.filter(r=>r.status==='direct-source-match'||r.status==='method-source-reviewed').length);}
+module.exports={runtime,audit,compare,compareSource,isClass,candidates,evidence,markdown};
