@@ -12590,7 +12590,2671 @@ const equipmentBatch5=[
   ]
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5];
+const equipmentBatch6=[
+ {
+  "name": "Apprentice of the Light",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/noxus-quests",
+  "kind": "quest-choice",
+  "title": "Lightguard War — Noxus",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Lightguard Medals",
+    "ingredients": [
+     [
+      "Lightguard Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Lightguard Medals",
+    "ingredients": [
+     [
+      "Mega Lightguard Medals",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bone Marrow",
+    "ingredients": [
+     [
+      "Bone Marrow",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Ooze it up",
+    "ingredients": [
+     [
+      "Arcane Ooze",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seize the Seige (Engine) — after Bone Marrow or Ooze it up; screen 6",
+    "ingredients": [
+     [
+      "Lightguard Siege Engine Battled",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Darken the Light — after preceding quest",
+    "ingredients": [
+     [
+      "Extinguish the Light",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Get the Powder — after preceding quest",
+    "ingredients": [
+     [
+      "Gunpowder",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Apprentice of the Light Hair",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/noxus-quests",
+  "kind": "quest-choice",
+  "title": "Lightguard War — Noxus",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Lightguard Medals",
+    "ingredients": [
+     [
+      "Lightguard Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Lightguard Medals",
+    "ingredients": [
+     [
+      "Mega Lightguard Medals",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bone Marrow",
+    "ingredients": [
+     [
+      "Bone Marrow",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Ooze it up",
+    "ingredients": [
+     [
+      "Arcane Ooze",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seize the Seige (Engine) — after Bone Marrow or Ooze it up; screen 6",
+    "ingredients": [
+     [
+      "Lightguard Siege Engine Battled",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Darken the Light — after preceding quest",
+    "ingredients": [
+     [
+      "Extinguish the Light",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Get the Powder — after preceding quest",
+    "ingredients": [
+     [
+      "Gunpowder",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Apprentice of the Light Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/noxus-quests",
+  "kind": "quest-choice",
+  "title": "Lightguard War — Noxus",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Lightguard Medals",
+    "ingredients": [
+     [
+      "Lightguard Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Lightguard Medals",
+    "ingredients": [
+     [
+      "Mega Lightguard Medals",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bone Marrow",
+    "ingredients": [
+     [
+      "Bone Marrow",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Ooze it up",
+    "ingredients": [
+     [
+      "Arcane Ooze",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seize the Seige (Engine) — after Bone Marrow or Ooze it up; screen 6",
+    "ingredients": [
+     [
+      "Lightguard Siege Engine Battled",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Darken the Light — after preceding quest",
+    "ingredients": [
+     [
+      "Extinguish the Light",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Get the Powder — after preceding quest",
+    "ingredients": [
+     [
+      "Gunpowder",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Citadel's Light Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/noxus-quests",
+  "kind": "quest-choice",
+  "title": "Lightguard War — Noxus",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Lightguard Medals",
+    "ingredients": [
+     [
+      "Lightguard Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Lightguard Medals",
+    "ingredients": [
+     [
+      "Mega Lightguard Medals",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bone Marrow",
+    "ingredients": [
+     [
+      "Bone Marrow",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Ooze it up",
+    "ingredients": [
+     [
+      "Arcane Ooze",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seize the Seige (Engine) — after Bone Marrow or Ooze it up; screen 6",
+    "ingredients": [
+     [
+      "Lightguard Siege Engine Battled",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Darken the Light — after preceding quest",
+    "ingredients": [
+     [
+      "Extinguish the Light",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Get the Powder — after preceding quest",
+    "ingredients": [
+     [
+      "Gunpowder",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Furred Ruff of the Light",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/noxus-quests",
+  "kind": "quest-choice",
+  "title": "Lightguard War — Noxus",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Lightguard Medals",
+    "ingredients": [
+     [
+      "Lightguard Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Lightguard Medals",
+    "ingredients": [
+     [
+      "Mega Lightguard Medals",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bone Marrow",
+    "ingredients": [
+     [
+      "Bone Marrow",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Ooze it up",
+    "ingredients": [
+     [
+      "Arcane Ooze",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seize the Seige (Engine) — after Bone Marrow or Ooze it up; screen 6",
+    "ingredients": [
+     [
+      "Lightguard Siege Engine Battled",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Darken the Light — after preceding quest",
+    "ingredients": [
+     [
+      "Extinguish the Light",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Get the Powder — after preceding quest",
+    "ingredients": [
+     [
+      "Gunpowder",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Medal of Light",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/noxus-quests",
+  "kind": "quest-choice",
+  "title": "Lightguard War — Noxus",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Lightguard Medals",
+    "ingredients": [
+     [
+      "Lightguard Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Lightguard Medals",
+    "ingredients": [
+     [
+      "Mega Lightguard Medals",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Medal of Honor",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/noxus-quests",
+  "kind": "quest-choice",
+  "title": "Lightguard War — Noxus",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Bone Marrow",
+    "ingredients": [
+     [
+      "Bone Marrow",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Ooze it up",
+    "ingredients": [
+     [
+      "Arcane Ooze",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seize the Seige (Engine) — after Bone Marrow or Ooze it up; screen 6",
+    "ingredients": [
+     [
+      "Lightguard Siege Engine Battled",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Medal of Justice",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/noxus-quests",
+  "kind": "quest-choice",
+  "title": "Lightguard War — Noxus",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Darken the Light — after preceding quest",
+    "ingredients": [
+     [
+      "Extinguish the Light",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Get the Powder — after preceding quest",
+    "ingredients": [
+     [
+      "Gunpowder",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Noxus' Favor",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/noxus-quests",
+  "kind": "quest-choice",
+  "title": "Lich War — Noxus",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "One route is random; the other lists a guaranteed Favor. Verify war access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Noxus War Medal — random reward",
+    "ingredients": [
+     [
+      "Noxus War Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Noxus War Medal — guaranteed 1; complete Noxus War Medal or Grimskull War Medal",
+    "ingredients": [
+     [
+      "Mega Noxus War Medal",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Armblade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shadow Medals: Defend the Village!",
+    "ingredients": [
+     [
+      "Shadow Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seed Spitter Oil — after preceding quest",
+    "ingredients": [
+     [
+      "Seed Spitter Oil",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Axe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shadow Medals: Defend the Village!",
+    "ingredients": [
+     [
+      "Shadow Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seed Spitter Oil — after preceding quest",
+    "ingredients": [
+     [
+      "Seed Spitter Oil",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shadow Medals: Defend the Village!",
+    "ingredients": [
+     [
+      "Shadow Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seed Spitter Oil — after preceding quest",
+    "ingredients": [
+     [
+      "Seed Spitter Oil",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Poleaxe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shadow Medals: Defend the Village!",
+    "ingredients": [
+     [
+      "Shadow Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seed Spitter Oil — after preceding quest",
+    "ingredients": [
+     [
+      "Seed Spitter Oil",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Spear",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shadow Medals: Defend the Village!",
+    "ingredients": [
+     [
+      "Shadow Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Seed Spitter Oil — after preceding quest",
+    "ingredients": [
+     [
+      "Seed Spitter Oil",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Cloak",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mega Shadow Medals — after preceding quest",
+    "ingredients": [
+     [
+      "Mega Shadow Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Shadow Samples — after preceding quest",
+    "ingredients": [
+     [
+      "Shadow Samples",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Long Cloak",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mega Shadow Medals — after preceding quest",
+    "ingredients": [
+     [
+      "Mega Shadow Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Shadow Samples — after preceding quest",
+    "ingredients": [
+     [
+      "Shadow Samples",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mega Shadow Medals — after preceding quest",
+    "ingredients": [
+     [
+      "Mega Shadow Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Shadow Samples — after preceding quest",
+    "ingredients": [
+     [
+      "Shadow Samples",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Horned Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mega Shadow Medals — after preceding quest",
+    "ingredients": [
+     [
+      "Mega Shadow Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Shadow Samples — after preceding quest",
+    "ingredients": [
+     [
+      "Shadow Samples",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Horned Morph",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mega Shadow Medals — after preceding quest",
+    "ingredients": [
+     [
+      "Mega Shadow Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Shadow Samples — after preceding quest",
+    "ingredients": [
+     [
+      "Shadow Samples",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut Morph",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mega Shadow Medals — after preceding quest",
+    "ingredients": [
+     [
+      "Mega Shadow Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Shadow Samples — after preceding quest",
+    "ingredients": [
+     [
+      "Shadow Samples",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Juggernaut",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shadow Medals: Fight Them Back! — after preceding quest",
+    "ingredients": [
+     [
+      "Shadow Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Interrogation — after preceding quest",
+    "ingredients": [
+     [
+      "Useful Clue",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Scout (Armor)",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shadow Medals: Fight Them Back! — after preceding quest",
+    "ingredients": [
+     [
+      "Shadow Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Interrogation — after preceding quest",
+    "ingredients": [
+     [
+      "Useful Clue",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadowflame Warrior (Armor) (1)",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow War — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shadow Medals: Fight Them Back! — after preceding quest",
+    "ingredients": [
+     [
+      "Shadow Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Interrogation — after preceding quest",
+    "ingredients": [
+     [
+      "Useful Clue",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "A Whisper",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadow Hunt war medal quests",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shadow Hunt Medal — random reward",
+    "ingredients": [
+     [
+      "Shadow Hunt Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Shadow Hunt Medal — random reward",
+    "ingredients": [
+     [
+      "Mega Shadow Hunt Medal",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Evil Defender Badge",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Grim Attack — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Seasonal; verify availability"
+  ],
+  "note": "Guaranteed quantities per eligible completion, not a character-page achievement.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Empress' New Robes (3 badges)",
+    "ingredients": [
+     [
+      "Cape Material",
+      9
+     ]
+    ]
+   },
+   {
+    "name": "Show Of Strength (member; 5 badges)",
+    "ingredients": [
+     [
+      "Fear's Tears",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Gravelyn's Blessing",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Throne of Darkness Hub — Gravelyn",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Level 45",
+   "Complete Mysterious Dungeon quests",
+   "Evil Rank 10"
+  ],
+  "note": "Existing weapon or armor is a possession requirement, not a consumed ingredient. Each listed route rewards one Blessing.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "A Loyal Servant: Necrotic Sword of Doom — own NSoD",
+    "ingredients": []
+   },
+   {
+    "name": "A Loyal Servant: Sepulchure's DoomKnight — own SDKA",
+    "ingredients": []
+   },
+   {
+    "name": "Let Darkness Enter your Heart",
+    "ingredients": [
+     [
+      "Essence of the Doomlord",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Shield",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest-choice",
+  "title": "Shadowfall daily quests",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Level 50",
+   "Daily limit"
+  ],
+  "note": "Guaranteed output per daily quest; other sources not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "ShadowScythe Class Daily (2 shields)",
+    "ingredients": [
+     [
+      "Broken Blade",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "ShadowScythe Quest Legend (member; 4 shields)",
+    "ingredients": [
+     [
+      "Broken Blade",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Northpointe Key VI",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+  "kind": "quest",
+  "title": "A Taste of their Own Poison",
+  "ingredients": [
+   [
+    "Northpointe Key V",
+    1
+   ],
+   [
+    "Intimidation Orb",
+    10
+   ]
+  ],
+  "gates": [
+   "Seasonal Grim Attack; verify availability",
+   "Own Northpointe Key V"
+  ],
+  "note": "Previous key also explicitly listed as a turn-in.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Curve Bladed Polearm",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "Curve Bladed Polearm",
+  "ingredients": [
+   [
+    "Defender Prize",
+    1
+   ]
+  ],
+  "gates": [
+   "Verify war-event availability"
+  ],
+  "note": "Listed Artix exchange; other reward sources are not excluded.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Infantry Pole Axe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "Infantry Pole Axe",
+  "ingredients": [
+   [
+    "Defender Prize",
+    1
+   ]
+  ],
+  "gates": [
+   "Verify war-event availability"
+  ],
+  "note": "Listed Artix exchange; other reward sources are not excluded.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Infantry Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "Infantry Blade",
+  "ingredients": [
+   [
+    "Defender Prize",
+    1
+   ]
+  ],
+  "gates": [
+   "Verify war-event availability"
+  ],
+  "note": "Listed Artix exchange; other reward sources are not excluded.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pactagonal Armet",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "Pactagonal Armet",
+  "ingredients": [
+   [
+    "Defender Prize",
+    1
+   ]
+  ],
+  "gates": [
+   "Verify war-event availability"
+  ],
+  "note": "Listed Artix exchange; other reward sources are not excluded.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Defender's Winged Armet",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "Defender's Winged Armet",
+  "ingredients": [
+   [
+    "Defender Prize",
+    1
+   ]
+  ],
+  "gates": [
+   "Verify war-event availability",
+   "Membership required"
+  ],
+  "note": "Listed Artix exchange; other reward sources are not excluded.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pactagonal Defender's Crested Armet",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "Pactagonal Defender's Crested Armet",
+  "ingredients": [
+   [
+    "Defender Prize",
+    1
+   ]
+  ],
+  "gates": [
+   "Verify war-event availability"
+  ],
+  "note": "Listed Artix exchange; other reward sources are not excluded.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "A Salt",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Pal 9001 — Artix",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare reward; current availability not established"
+  ],
+  "note": "Historical random rewards; do not assume obtainable now.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "Groan",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "MEGA GROAN",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Query the Oracle (historical)",
+    "ingredients": [
+     [
+      "Query Answered",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "A Salt and Battery Daggers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Pal 9001 — Artix",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare reward; current availability not established"
+  ],
+  "note": "Historical random rewards; do not assume obtainable now.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "Groan",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "MEGA GROAN",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Query the Oracle (historical)",
+    "ingredients": [
+     [
+      "Query Answered",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Catmera",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Pal 9001 — Artix",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare reward; current availability not established"
+  ],
+  "note": "Historical random rewards; do not assume obtainable now.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "Groan",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "MEGA GROAN",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Query the Oracle (historical)",
+    "ingredients": [
+     [
+      "Query Answered",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Catmera Battlepet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Pal 9001 — Artix",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare reward; current availability not established",
+   "Membership required"
+  ],
+  "note": "Historical random rewards; do not assume obtainable now.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "Groan",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "MEGA GROAN",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Query the Oracle (historical)",
+    "ingredients": [
+     [
+      "Query Answered",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Disarmed Daggers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Pal 9001 — Artix",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare reward; current availability not established"
+  ],
+  "note": "Historical random rewards; do not assume obtainable now.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "Groan",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "MEGA GROAN",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Query the Oracle (historical)",
+    "ingredients": [
+     [
+      "Query Answered",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Doge the Bounty Hunter Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Pal 9001 — Artix",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare reward; current availability not established"
+  ],
+  "note": "Historical random rewards; do not assume obtainable now.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "Groan",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "MEGA GROAN",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Query the Oracle (historical)",
+    "ingredients": [
+     [
+      "Query Answered",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Rusty is a Lyin' Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Pal 9001 — Artix",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare reward; current availability not established",
+   "Membership required"
+  ],
+  "note": "Historical random rewards; do not assume obtainable now.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "Groan",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega War Medal Turn In (historical)",
+    "ingredients": [
+     [
+      "MEGA GROAN",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Query the Oracle (historical)",
+    "ingredients": [
+     [
+      "Query Answered",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Chunin Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "EbilCorp event — historical exchanges",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare event quests; verify availability"
+  ],
+  "note": "Listed historical turn-ins and reward quantities.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Ebil Fragments (1 token)",
+    "ingredients": [
+     [
+      "Ebil Fragments",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Ebil Chunks (member; 2 tokens)",
+    "ingredients": [
+     [
+      "Ebil Chunks",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dragon Crystal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Artix — training quests",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "One guaranteed variable-yield route and one random route; other sources not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Energy Bean collection (1 or 2 crystals)",
+    "ingredients": [
+     [
+      "Energy Bean",
+      3
+     ],
+     [
+      "Wild Energy Bean",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Perfect Beiza (random 1, 2, 5 or 10 crystals)",
+    "ingredients": [
+     [
+      "Perfect Beiza Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Doge the Evil",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "Legion Daimyo",
+  "ingredients": [
+   [
+    "Souls of the Destroyed",
+    15
+   ],
+   [
+    "Shadow Essence",
+    4
+   ],
+   [
+    "Black Metal Armor",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Same current Artix quest also rewards Legion Daimyo Armor.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Blinding Aura",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Finding Fragments with ...",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Complete Ultimate Weapon Kit Construction"
+  ],
+  "note": "Scythe route guarantees an Aura; other five listed routes are random. Weapon ownership is a gate, not a turn-in.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Finding Fragments with Blinding Blade of Destiny — own corresponding weapon; random",
+    "ingredients": [
+     [
+      "Blinding Light Fragments",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Finding Fragments with Blinding Broadsword of Destiny — own corresponding weapon; random",
+    "ingredients": [
+     [
+      "Blinding Light Fragments",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Finding Fragments with Blinding Scythe of Destiny — own corresponding weapon; guaranteed",
+    "ingredients": [
+     [
+      "Blinding Light Fragments",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Finding Fragments with Blinding Mace of Destiny — own corresponding weapon; random",
+    "ingredients": [
+     [
+      "Blinding Light Fragments",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Finding Fragments with Blinding Daggers of Destiny — own corresponding weapon; random",
+    "ingredients": [
+     [
+      "Blinding Light Fragments",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Finding Fragments with Blinding Bow of Destiny — own corresponding weapon; random",
+    "ingredients": [
+     [
+      "Blinding Light Fragments",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Get Your Blinding Light of Destiny",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest-choice",
+  "title": "Blinding Light of Destiny quest reward",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "This is the exact misc reward label, not a duplicate weapon recipe. Reclaim does not require the initial materials again.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Blinding Light of Destiny — complete one Finding Fragments quest",
+    "ingredients": [
+     [
+      "Bright Aura",
+      125
+     ],
+     [
+      "Brilliant Aura",
+      75
+     ],
+     [
+      "Blinding Aura",
+      1
+     ],
+     [
+      "Spirit Orb (Misc)",
+      500
+     ],
+     [
+      "Loyal Spirit Orb",
+      250
+     ],
+     [
+      "Ultimate Weapon Kit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Retrieve your Blinding Light of Destiny — original quest already complete",
+    "ingredients": []
+   }
+  ]
+ },
+ {
+  "name": "Blademaster Sword Scroll",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+  "kind": "quest-choice",
+  "title": "Dark Ally — Dage",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Complete Defeat the Underfiend"
+  ],
+  "note": "Two separate turn-ins; choose eligible route. Meditation and Discipline distinguish the paths.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Path to Power",
+    "ingredients": [
+     [
+      "Sapphire Orb",
+      13
+     ],
+     [
+      "Legion Token",
+      17500
+     ],
+     [
+      "Meditation",
+      1
+     ],
+     [
+      "Aeacus Empowered",
+      50
+     ]
+    ]
+   },
+   {
+    "name": "Legion Sword Training",
+    "ingredients": [
+     [
+      "Sword Scroll Fragment",
+      1000
+     ],
+     [
+      "Legion Combat Trophy",
+      400
+     ],
+     [
+      "Sapphire Orb",
+      26
+     ],
+     [
+      "Aeacus Empowered",
+      100
+     ],
+     [
+      "Technique Observed",
+      50
+     ],
+     [
+      "Traitor's Tract",
+      250
+     ],
+     [
+      "Ogre Titan's Resonance",
+      250
+     ],
+     [
+      "Shadow Dragonlord's Shroud",
+      250
+     ],
+     [
+      "Discipline",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Meditation",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+  "kind": "quest",
+  "title": "Meditation, Inflection — four eligible class variants",
+  "ingredients": [
+   [
+    "Bone Sigil",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Defeat the Underfiend",
+   "Own Rank 10 BladeMaster (AC or 0 AC) OR SwordMaster (AC or Merge)"
+  ],
+  "note": "All four quests list one Bone Sigil; do not require all classes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Reaper's Oath",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+  "kind": "quest-choice",
+  "title": "Soul Forge quests",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Obsidian Deposits — own Soulforge Hammer",
+    "ingredients": [
+     [
+      "Obsidian Deposit",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Shards of a Soul — own Soulforge Hammer",
+    "ingredients": [
+     [
+      "Shard of a Soul",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Crystallized Chaos",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+  "kind": "quest-choice",
+  "title": "Chaos developer quest routes",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Guaranteed amounts for these listed routes only; other sources exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Defeat the Chaos developers (20 crystals)",
+    "ingredients": [
+     [
+      "Alina Cleansed",
+      1
+     ],
+     [
+      "Beleen Cleansed",
+      1
+     ],
+     [
+      "Cysero Cleansed",
+      1
+     ],
+     [
+      "Artix Cleansed",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Ultra Hamster (member; complete Face the Hamster; 30 crystals)",
+    "ingredients": [
+     [
+      "Ultra Hamster Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shard of Armor",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+  "kind": "quest-choice",
+  "title": "Undervoid seasonal quests",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Complete Conquer Death",
+   "Seasonal; verify availability"
+  ],
+  "note": "Separate turn-ins; each listed route gives 10 shards.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Dreadfiends — own Undead Champion armor; 10 shards",
+    "ingredients": [
+     [
+      "Dread Head",
+      20
+     ]
+    ]
+   },
+   {
+    "name": "Undead Infantry — own Undead Champion armor; 10 shards",
+    "ingredients": [
+     [
+      "Infantry Tears",
+      20
+     ]
+    ]
+   },
+   {
+    "name": "Undead Legends — member; 10 shards",
+    "ingredients": [
+     [
+      "Legendary Trophy",
+      13
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Vampiric Essence",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+  "kind": "quest",
+  "title": "Previously Robed Legion Vampire",
+  "ingredients": [
+   [
+    "Tibicenas taken down",
+    10
+   ]
+  ],
+  "gates": [
+   "Complete Fail to The King"
+  ],
+  "note": "Direct listed turn-in; confirm current access.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Legion Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+  "kind": "quest-choice",
+  "title": "Dage — selected token quests",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Selected source-confirmed routes only. Many other farms exist; no claim these are fastest or required.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "High or Exalted Legion Champion armor route (5–20 tokens)",
+    "ingredients": [
+     [
+      "Champion Head",
+      13
+     ],
+     [
+      "Undead Head",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Dreadfiends — own Undead Champion armor; seasonal; 3 tokens",
+    "ingredients": [
+     [
+      "Dread Head",
+      20
+     ]
+    ]
+   },
+   {
+    "name": "Undead Infantry — own Undead Champion armor; seasonal; 3 tokens",
+    "ingredients": [
+     [
+      "Infantry Tears",
+      20
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Emblem of Longevity",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Akiba Chinese New Year",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Seasonal; verify availability"
+  ],
+  "note": "Crafting and spirit reward are alternative routes. Spirit quest requires ownership, not consumption.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Crafting the Emblem of Longevity (1 guaranteed)",
+    "ingredients": [
+     [
+      "Icy Amulet",
+      5
+     ],
+     [
+      "Water Amulet",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "The Black Tortoise's Spirit — own Emblem of Longevity (random 10 emblems)",
+    "ingredients": [
+     [
+      "Freed Black Tortoise Spirit",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Emblem of Righteousness",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Akiba Chinese New Year",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Seasonal; verify availability"
+  ],
+  "note": "Crafting and spirit reward are alternative routes. Spirit quest requires ownership, not consumption.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Crafting the Emblem of Righteousness (1 guaranteed)",
+    "ingredients": [
+     [
+      "Metal Amulet",
+      4
+     ],
+     [
+      "Wind Amulet",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "The White Tiger's Spirit — own Emblem of Righteousness (random 10 emblems)",
+    "ingredients": [
+     [
+      "Freed White Tiger Spirit",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Emblem of Knowledge",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Akiba Chinese New Year",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Seasonal; verify availability"
+  ],
+  "note": "Crafting and spirit reward are alternative routes. Spirit quest requires ownership, not consumption.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Crafting the Emblem of Knowledge (1 guaranteed)",
+    "ingredients": [
+     [
+      "Fiery Amulet",
+      7
+     ],
+     [
+      "Red Amulet",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Red Bird's Spirit — own Emblem of Knowledge (random 10 emblems)",
+    "ingredients": [
+     [
+      "Free Red Bird Spirit",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Emblem of Good Luck",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Akiba Chinese New Year",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Seasonal; verify availability"
+  ],
+  "note": "Crafting and spirit reward are alternative routes. Spirit quest requires ownership, not consumption.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Crafting the Emblem of Good Luck (1 guaranteed)",
+    "ingredients": [
+     [
+      "Aqua Amulet",
+      5
+     ],
+     [
+      "Amulet of Rain",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "The Blue Dragon's Spirit — own all four emblems (random 10 emblems)",
+    "ingredients": [
+     [
+      "Freed Blue Dragon Spirit",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Luckier Red Envelope",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Akiba Chinese New Year",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Seasonal; verify availability"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Black Tortoise's Spirit — own Emblem of Longevity",
+    "ingredients": [
+     [
+      "Freed Black Tortoise Spirit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The White Tiger's Spirit — own Emblem of Righteousness",
+    "ingredients": [
+     [
+      "Freed White Tiger Spirit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Red Bird's Spirit — own Emblem of Knowledge",
+    "ingredients": [
+     [
+      "Free Red Bird Spirit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Blue Dragon's Spirit — own all four emblems",
+    "ingredients": [
+     [
+      "Freed Blue Dragon Spirit",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Lucky Red Envelope",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Akiba Chinese New Year",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Seasonal; verify availability"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Black Tortoise's Spirit — own Emblem of Longevity",
+    "ingredients": [
+     [
+      "Freed Black Tortoise Spirit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The White Tiger's Spirit — own Emblem of Righteousness",
+    "ingredients": [
+     [
+      "Freed White Tiger Spirit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Red Bird's Spirit — own Emblem of Knowledge",
+    "ingredients": [
+     [
+      "Free Red Bird Spirit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Blue Dragon's Spirit — own all four emblems",
+    "ingredients": [
+     [
+      "Freed Blue Dragon Spirit",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Super Lucky Red Envelope",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Akiba Chinese New Year",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Seasonal; verify availability"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Black Tortoise's Spirit — own Emblem of Longevity",
+    "ingredients": [
+     [
+      "Freed Black Tortoise Spirit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The White Tiger's Spirit — own Emblem of Righteousness",
+    "ingredients": [
+     [
+      "Freed White Tiger Spirit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Red Bird's Spirit — own Emblem of Knowledge",
+    "ingredients": [
+     [
+      "Free Red Bird Spirit",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Blue Dragon's Spirit — own all four emblems",
+    "ingredients": [
+     [
+      "Freed Blue Dragon Spirit",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Ronin Hair",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Shogun War — Ai No Miko",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Arrows for Archers",
+    "ingredients": [
+     [
+      "Akiba Arrow",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Fix the Arrows — after preceding quest",
+    "ingredients": [
+     [
+      "Bamboo Stalk",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Ronin Hair + Hat",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Shogun War — Ai No Miko",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Arrows for Archers",
+    "ingredients": [
+     [
+      "Akiba Arrow",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Fix the Arrows — after preceding quest",
+    "ingredients": [
+     [
+      "Bamboo Stalk",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Ronin Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Shogun War — Ai No Miko",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Arrows for Archers",
+    "ingredients": [
+     [
+      "Akiba Arrow",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Fix the Arrows — after preceding quest",
+    "ingredients": [
+     [
+      "Bamboo Stalk",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Ronin Locks + Hat",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Shogun War — Ai No Miko",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Arrows for Archers",
+    "ingredients": [
+     [
+      "Akiba Arrow",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Fix the Arrows — after preceding quest",
+    "ingredients": [
+     [
+      "Bamboo Stalk",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Tanuki",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Shogun War — Ai No Miko",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare reward; current availability not established"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Arrows for Archers",
+    "ingredients": [
+     [
+      "Akiba Arrow",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Fix the Arrows — after preceding quest",
+    "ingredients": [
+     [
+      "Bamboo Stalk",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Samurai Moglin Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Shogun War — Ai No Miko",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Membership required"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Fight the Shadows — after preceding quest",
+    "ingredients": [
+     [
+      "Glowing Mushroom Cap",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Bamboo for Tea — after preceding quest",
+    "ingredients": [
+     [
+      "Bamboo Leaf",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Ronin Naginata",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Shogun War — Ai No Miko",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Fight the Shadows — after preceding quest",
+    "ingredients": [
+     [
+      "Glowing Mushroom Cap",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Bamboo for Tea — after preceding quest",
+    "ingredients": [
+     [
+      "Bamboo Leaf",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Kitteh",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Shogun War — Ai No Miko",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Rare reward; current availability not established"
+  ],
+  "note": "Listed random reward; materials are per attempt, not a guaranteed drop. Verify current war access and any preceding quest requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Fight the Shadows — after preceding quest",
+    "ingredients": [
+     [
+      "Glowing Mushroom Cap",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Bamboo for Tea — after preceding quest",
+    "ingredients": [
+     [
+      "Bamboo Leaf",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dragon Shinobi Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+  "kind": "quest-choice",
+  "title": "Ai No Miko — Orochi quest",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "One source-confirmed route, not the only token source. Verify quest access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Perfect Orochi Scales (30 tokens)",
+    "ingredients": [
+     [
+      "Perfect Orochi Scales",
+      10
+     ]
+    ]
+   }
+  ]
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
