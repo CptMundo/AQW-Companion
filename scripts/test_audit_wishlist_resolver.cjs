@@ -534,3 +534,33 @@ assert.ok(api.reviewedData('Unidentified Gemstone of Nulgath').alternatives.ever
 assert.equal(api.reviewedData('Empowered Voidstone').alternatives.length,11);
 assert.equal(api.reviewedData('Empowered Voidstone').alternatives.filter(a=>a.name.includes('once only')).length,3);
 console.log('PRIORITY_BATCH15_PASSED '+priorityBatch15Expected.length);
+
+// Priority batch 16: selected currency and gated quest routes.
+const priorityBatch16Expected=[["Bone Sigil","https://aqwwiki.wikidot.com/axeros-quests","quest-choice"],["Darkon's Receipt","https://aqwwiki.wikidot.com/darkon-s-quests","quest-choice"],["Hollowborn Residue","https://aqwwiki.wikidot.com/dr-neelo-s-quests","quest-choice"],["Hollowborn Spirit","https://aqwwiki.wikidot.com/l-dia-s-quests","quest-choice"],["Hollowborn Spite","https://aqwwiki.wikidot.com/l-dia-s-quests","quest-choice"],["Hollowborn Writ","https://aqwwiki.wikidot.com/hel-fo-s-quests","quest-choice"],["Fiend Token","https://aqwwiki.wikidot.com/fiend-token","quest-choice"],["Akriloth's Scale","https://aqwwiki.wikidot.com/kyron-s-quests","legacy"],["Arcane Class Token","https://aqwwiki.wikidot.com/arcane-paragon-pet-npc-s-quests","quest-choice"],["Thanatos (Armor)","https://aqwwiki.wikidot.com/paragon-pet-s-quests","quest-choice"],["Thanatos Helm","https://aqwwiki.wikidot.com/paragon-pet-s-quests","quest-choice"],["Fresh Ectoplasm","https://aqwwiki.wikidot.com/adam1a1-s-quests","quest-choice"],["IOU Slip","https://aqwwiki.wikidot.com/adam1a1-s-quests","quest-choice"]];
+assert.equal(priorityBatch16Expected.length,13);
+const currencyRuntime=runtime(db);
+for(const [name,source,kind] of priorityBatch16Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,kind,name);assert.equal(row.source,source,name);assert.deepEqual(row.ingredients,[],name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=currencyRuntime.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),[],name);
+ assert.ok(row.alternatives.length,name);
+}
+assert.deepEqual(api.reviewedData('Bone Sigil').alternatives.map(a=>a.ingredients),[[['Legion Grunt Defeated',5]],[['Malcontent Defeated',5]],[["Legion's Finest Defeated",8]],[['Undead Rider Defeated',1]]]);
+assert.ok(api.reviewedData('Bone Sigil').alternatives[3].name.includes('(15)'));
+assert.deepEqual(api.reviewedData("Darkon's Receipt").alternatives.map(a=>a.ingredients),[[['Banana',22]],[['Ingredients?',22]],[["Nulgath's Mask",1]]]);
+assert.deepEqual(api.reviewedData('Hollowborn Residue').alternatives.map(a=>a.ingredients),[[['Inert Charoot',8]],[['Module 005 Captured',1]]]);
+for(const name of ['Hollowborn Spirit','Hollowborn Spite']) assert.deepEqual(api.reviewedData(name).alternatives.map(a=>a.ingredients),[[['Hollowborn Tamer Defeated',5]],[['"Trainer" Defeated',1]]]);
+assert.deepEqual(api.reviewedData('Hollowborn Writ').alternatives.map(a=>a.ingredients),[[["Judge's Minion Judged",12]],[['Judgement Reversed',1]]]);
+const fiend16=api.reviewedData('Fiend Token');
+assert.equal(fiend16.alternatives.length,5);
+assert.ok(fiend16.alternatives[0].name.includes('100,000 Gold'));
+assert.deepEqual(fiend16.alternatives[0].ingredients,[]);
+assert.ok(fiend16.alternatives[1].name.includes('choose 10'));
+assert.ok(fiend16.alternatives.slice(2).every(a=>a.name.includes('random')));
+assert.ok(fiend16.alternatives.every(a=>a.ingredients.every(([item])=>item!=='Fiend Token')));
+assert.ok(api.reviewedData("Akriloth's Scale").alternatives.every(a=>a.name.includes('10 guaranteed; random bonus 100')));
+assert.deepEqual(api.reviewedData('Arcane Class Token').alternatives[3].ingredients,[['Gilded Bone',1],['1K AC Token',1]]);
+for(const n of ['Thanatos (Armor)','Thanatos Helm']) assert.ok(api.reviewedData(n).alternatives.every(a=>a.name.includes('random')));
+for(const n of ['Fresh Ectoplasm','IOU Slip']){const row=api.reviewedData(n);assert.equal(row.alternatives.length,3);assert.ok(row.alternatives.every(a=>a.name.includes('3 ectoplasm, 1 IOU')));}
+console.log('PRIORITY_BATCH16_PASSED '+priorityBatch16Expected.length);
