@@ -30293,7 +30293,133 @@ const equipmentBatch23=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23];
+// Batch 24: correct malformed drop-source parsing and explicit shop-row conflict.
+const equipmentBatch24=[
+ {
+  "name": "A Blade too Cold to Hold",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/a-blade-too-cold-to-hold",
+  "kind": "merge",
+  "title": "Icy Cache Merge",
+  "ingredients": [
+   [
+    "Ice Ten",
+    2
+   ],
+   [
+    "Dark Ice",
+    10
+   ]
+  ],
+  "gates": [
+   "Legend membership; confirm Icy Cache Merge access"
+  ],
+  "alternatives": [],
+  "note": "Item page lines 241–248 explicitly names Ice Ten and Dark Ice; parenthesized monsters are drop sources, not ingredients. Shop page redirected.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Spear of Hail",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/spear-of-hail",
+  "kind": "merge",
+  "title": "Icy Cache Merge",
+  "ingredients": [
+   [
+    "Perpetual Ice",
+    1
+   ],
+   [
+    "Ice Ten",
+    10
+   ],
+   [
+    "Dark Ice",
+    30
+   ]
+  ],
+  "gates": [
+   "Legend membership; confirm Icy Cache Merge access"
+  ],
+  "alternatives": [],
+  "note": "Item page lines 241–250; monster names are not consumed. Shop page redirected.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Staff of Hail",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/staff-of-hail",
+  "kind": "merge",
+  "title": "Icy Cache Merge",
+  "ingredients": [
+   [
+    "Dark Ice",
+    20
+   ],
+   [
+    "Ice Ten",
+    5
+   ]
+  ],
+  "gates": [
+   "Legend membership; confirm Icy Cache Merge access"
+  ],
+  "alternatives": [],
+  "note": "Item page lines 241–249; monster names are not consumed. Shop page redirected.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cutlass of the Dead",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/cutlass-of-the-dead",
+  "kind": "merge",
+  "title": "Zombie Merge Shop",
+  "ingredients": [
+   [
+    "Zombie Skull",
+    1
+   ],
+   [
+    "Zombie Toes",
+    25
+   ]
+  ],
+  "gates": [
+   "Confirm Doom Haven merge shop access"
+  ],
+  "alternatives": [],
+  "note": "Item page lines 241–246; parenthesized monsters are drop sources, not ingredients. Shop page redirected.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Brute Cutters",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/horc-war-shop",
+  "kind": "merge",
+  "title": "Horc War Shop",
+  "ingredients": [
+   [
+    "Gold Victory Totem",
+    1
+   ],
+   [
+    "Iron Victory Totem",
+    10
+   ],
+   [
+    "Bones of the Mountain Victory Totem",
+    10
+   ]
+  ],
+  "gates": [
+   "Legend membership; confirm Horc War Shop access and exact price in game"
+  ],
+  "alternatives": [],
+  "note": "Explicit shop row lines 252–254 used as primary evidence. Item page https://aqwwiki.wikidot.com/brute-cutters lines 246–249 duplicates Gold Victory Totem instead of Iron Victory Totem. Source conflict disclosed; not live-game confirmed.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23,...equipmentBatch24];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
