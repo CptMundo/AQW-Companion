@@ -54,11 +54,25 @@ function collect(storage,deps){
  for(const [field,key] of Object.entries(keys)){const value=storage.getItem(key);if(value!==null){raw[field]=field==='theme'?value:JSON.parse(value)}}
  return clean(raw,deps);
 }
-function apply(storage,prepared){
- const entries=Object.entries(prepared).map(([field,value])=>{if(!Object.hasOwn(keys,field))fail(field);return [keys[field],field==='theme'?value:JSON.stringify(value)]});
- const before=entries.map(([key])=>[key,storage.getItem(key)]),written=[];
- try{for(const [key,value] of entries){storage.setItem(key,value);written.push(key)}}
- catch(error){let rollbackFailed=false;for(const [key,old] of before.filter(([key])=>written.includes(key)).reverse())try{if(old===null)storage.removeItem(key);else storage.setItem(key,old)}catch{rollbackFailed=true}throw Error('Progress storage failed. '+(rollbackFailed?'Some fields may have changed; retain your backup.':'Changed progress fields were rolled back.'))}
+// Prepare all serialized fields before touching storage. Include the legacy
+// sections in the same compensating transaction as portable progress.
+function storageEntries(prepared){
+ return Object.entries(prepared).map(([field,value])=>{if(!Object.hasOwn(keys,field))fail(field);return [keys[field],field==='theme'?value:JSON.stringify(value)]});
 }
-const api={keys,clean,collect,apply};if(typeof module==='object'&&module.exports)module.exports=api;else root.AQWCPortableProgress=api;
+function applyEntries(storage,entries){
+ const allowed=new Set([...Object.values(keys),'aqw-companion-goals','aqw-companion-unlocks','aqw-companion-planner-v09','aqw-companion-story']);
+ const seen=new Set();
+ for(const [key,value] of entries){if(!allowed.has(key)||seen.has(key)||typeof value!=='string')throw Error('Invalid backup storage plan.');seen.add(key)}
+ const before=entries.map(([key])=>[key,storage.getItem(key)]),written=[];
+ const rollback=()=>{
+  let failed=false;
+  for(const [key,old] of before.filter(([key])=>written.includes(key)).reverse())try{if(old===null)storage.removeItem(key);else storage.setItem(key,old)}catch{failed=true}
+  if(failed)throw Error('Some fields could not be rolled back; retain your backup.');
+ };
+ try{for(const [key,value] of entries){storage.setItem(key,value);written.push(key)}}
+ catch(error){try{rollback()}catch(e){throw Error('Progress storage failed. '+e.message)}throw Error('Progress storage failed. Changed progress fields were rolled back.')}
+ return rollback;
+}
+function apply(storage,prepared){return applyEntries(storage,storageEntries(prepared))}
+const api={keys,clean,collect,apply,storageEntries,applyEntries};if(typeof module==='object'&&module.exports)module.exports=api;else root.AQWCPortableProgress=api;
 })(typeof globalThis==='object'?globalThis:this);
