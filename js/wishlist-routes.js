@@ -10099,7 +10099,2498 @@ const equipmentBatch4=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4];
+const equipmentBatch5=[
+ {
+  "name": "Trig Buster",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed",
+   "Membership required for this reward"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Sharkbait's True Head",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dragon Bone Hammer",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Small Hammer",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Rounded Stone Hammer",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Parasitic Hacker",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Star Dagger",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Bee Sting Dagger",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ordinary Iron Wing Helm",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Bone Walking Cane",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "The Contract of Nulgath",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist. Wiki item page: Unidentified 13 (The Contract of Nulgath), https://aqwwiki.wikidot.com/the-contract-of-nulgath. The separate raw catalog row Unidentified 13 is not silently merged.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Diamond Exchange (Crag & Bamboozle owner, Dragonslayer Reward completed; guaranteed)",
+    "ingredients": [
+     [
+      "Diamond of Nulgath",
+      15
+     ],
+     [
+      "Dark Makai Sigil",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Worn Axe",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Emblem Mace",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Iron Plate Hammer",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Duck on a Stick",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dark Cyclops Face",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Koi Fish in a Sphere",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed",
+   "Membership required for this reward"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dragonbone Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dragonbone Axe",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ordinary Cape",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Spinal Tap",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Mysterious Walking Cane",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Platinum Twin Blade",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Platinum Battle Shank",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Cruel Dagger Of Nulgath",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Primal Dagger Tooth",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Random Weapon of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Essence of Nulgath",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Diamond of Nulgath",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — alternative quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route",
+   "Wheel and Assistant rewards are random; repeat as needed"
+  ],
+  "note": "Listed per-attempt inputs only; exact catalog labels retained, no new inventory aliases. Additional routes may exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Swindle's Return Policy (choose 70 Diamonds; also grants Receipt of Swindle)",
+    "ingredients": [
+     [
+      "Trig Buster",
+      1
+     ],
+     [
+      "Parasitic Hacker",
+      1
+     ],
+     [
+      "Ordinary Iron Wing Helm",
+      1
+     ],
+     [
+      "Iron Plate Hammer",
+      1
+     ],
+     [
+      "Dragonbone Blade",
+      1
+     ],
+     [
+      "Dark Makai Rune",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ddog's Sea Serpent Armor",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Supplies to spin The Wheel of Chance",
+  "ingredients": [],
+  "gates": [
+   "Reach Level 10",
+   "Repeat until the listed reward drops",
+   "Membership required for this reward"
+  ],
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Primal Dread Fang",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Supplies to spin The Wheel of Chance",
+  "ingredients": [],
+  "gates": [
+   "Reach Level 10",
+   "Repeat until the listed reward drops",
+   "Membership required for this reward"
+  ],
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Claw of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Supplies to spin The Wheel of Chance",
+  "ingredients": [],
+  "gates": [
+   "Reach Level 10",
+   "Repeat until the listed reward drops"
+  ],
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DuckStick2000",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Supplies to spin The Wheel of Chance",
+  "ingredients": [],
+  "gates": [
+   "Reach Level 10",
+   "Repeat until the listed reward drops"
+  ],
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (Crag & Bamboozle owner; listed guaranteed reward)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ArchFiend's Vampragon",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Supplies to spin The Wheel of Chance",
+  "ingredients": [],
+  "gates": [
+   "Reach Level 10",
+   "Repeat until the listed reward drops",
+   "Membership required for this reward"
+  ],
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Archfiend's Spikes",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Supplies to spin The Wheel of Chance",
+  "ingredients": [],
+  "gates": [
+   "Reach Level 10",
+   "Repeat until the listed reward drops"
+  ],
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Wicked Edge Cape",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Supplies to spin The Wheel of Chance",
+  "ingredients": [],
+  "gates": [
+   "Reach Level 10",
+   "Repeat until the listed reward drops"
+  ],
+  "note": "Swindle's wheel lists this item as a random reward. Alternative routes not assumed. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Essence of the Hex Void",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "The Assistant",
+  "ingredients": [],
+  "gates": [
+   "Repeat until the listed reward drops"
+  ],
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Essence of the Blood Void",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "The Assistant",
+  "ingredients": [],
+  "gates": [
+   "Repeat until the listed reward drops"
+  ],
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Essence of the Void Fiend",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "The Assistant",
+  "ingredients": [],
+  "gates": [
+   "Repeat until the listed reward drops"
+  ],
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Essence of the Shadow Void",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "The Assistant",
+  "ingredients": [],
+  "gates": [
+   "Repeat until the listed reward drops"
+  ],
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Toxic Eye of the Void",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "The Assistant",
+  "ingredients": [],
+  "gates": [
+   "Repeat until the listed reward drops"
+  ],
+  "note": "Per-attempt price, not a guaranteed acquisition. Check quest access in game.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Bag of Dirt",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle Bilk — guaranteed quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible quest"
+  ],
+  "note": "Wheel and Assistant each list one Bag of Dirt as a guaranteed reward. Other routes exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Supplies to spin The Wheel of Chance (level 10; one attempt)",
+    "ingredients": [
+     [
+      "Relic of Chaos",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Assistant (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Receipt of Swindle",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+  "kind": "quest-choice",
+  "title": "Swindle's Return Policy / Bonus Deal",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible route"
+  ],
+  "note": "Return Policy and Bonus Deal list three receipts per completion; Bonus Deal requires Swindle Bilk's To Go Hut.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Swindle's Return Policy (3 receipts)",
+    "ingredients": [
+     [
+      "Trig Buster",
+      1
+     ],
+     [
+      "Parasitic Hacker",
+      1
+     ],
+     [
+      "Ordinary Iron Wing Helm",
+      1
+     ],
+     [
+      "Iron Plate Hammer",
+      1
+     ],
+     [
+      "Dragonbone Blade",
+      1
+     ],
+     [
+      "Dark Makai Rune",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Swindle's Bonus Deal (3 receipts; own To Go Hut)",
+    "ingredients": [
+     [
+      "Worn Axe",
+      1
+     ],
+     [
+      "Emblem Mace",
+      1
+     ],
+     [
+      "Duck on a Stick",
+      1
+     ],
+     [
+      "Dark Cyclops Face",
+      1
+     ],
+     [
+      "Cruel Dagger Of Nulgath",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Relic of Chaos",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+  "kind": "quest-choice",
+  "title": "Bamboozle vs Drudgen — one listed route",
+  "ingredients": [],
+  "gates": [
+   "For this route: own Crag & Bamboozle",
+   "For this route: complete Dragonslayer Reward",
+   "Choose this quest or obtain the relic from other sources"
+  ],
+  "note": "This quest guarantees one Relic of Chaos. It is not a mandatory paid-pet route.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Bamboozle vs Drudgen",
+    "ingredients": [
+     [
+      "Tainted Core",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Twin Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+  "kind": "quest",
+  "title": "Voucher Item: Twin Blade of Nulgath",
+  "ingredients": [
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Own Crag & Bamboozle",
+   "Complete Dragonslayer Reward",
+   "Reach Level 30",
+   "Have Rank 10 Warrior (Class) in inventory"
+  ],
+  "note": "One source-confirmed route; other NPC versions may exist.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Totem of Nulgath",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+  "kind": "quest-choice",
+  "title": "The Refreshing Deal — one listed route",
+  "ingredients": [],
+  "gates": [
+   "For this route: own Crag & Bamboozle",
+   "For this route: complete Dragonslayer Reward",
+   "For this route: have Purified Claymore of Destiny in inventory",
+   "Choose Totem of Nulgath"
+  ],
+  "note": "Three Totems per turn-in. Other acquisition routes exist; no mandatory paid-pet route.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Refreshing Deal (3 Totems)",
+    "ingredients": [
+     [
+      "Dragon Bone Hammer",
+      1
+     ],
+     [
+      "Bag of Dirt",
+      30
+     ],
+     [
+      "Blood Gem of the Archfiend",
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Flamefang Medals",
+    "ingredients": [
+     [
+      "Flamefang Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Mega Flamefang Medals",
+    "ingredients": [
+     [
+      "Mega Flamefang Medal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Glowing Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Flamefang Medals",
+    "ingredients": [
+     [
+      "Flamefang Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Mega Flamefang Medals",
+    "ingredients": [
+     [
+      "Mega Flamefang Medal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dragonlord GrandMaster Cape",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Flamefang Medals",
+    "ingredients": [
+     [
+      "Flamefang Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Mega Flamefang Medals",
+    "ingredients": [
+     [
+      "Mega Flamefang Medal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Hip Katana",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Flamefang Medals",
+    "ingredients": [
+     [
+      "Flamefang Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Mega Flamefang Medals",
+    "ingredients": [
+     [
+      "Mega Flamefang Medal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Plume",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "SoulSucking Enemy (complete one medal quest)",
+    "ingredients": [
+     [
+      "SoulWyvern Captured",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Glowing Plume",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "SoulSucking Enemy (complete one medal quest)",
+    "ingredients": [
+     [
+      "SoulWyvern Captured",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Enchanted Sword",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "SoulSucking Enemy (complete one medal quest)",
+    "ingredients": [
+     [
+      "SoulWyvern Captured",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Enchanted Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "SoulSucking Enemy (complete one medal quest)",
+    "ingredients": [
+     [
+      "SoulWyvern Captured",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DragonLord Grandmaster",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Summoner (complete SoulSucking Enemy)",
+    "ingredients": [
+     [
+      "Dragon Claw",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Back Blade",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Summoner (complete SoulSucking Enemy)",
+    "ingredients": [
+     [
+      "Dragon Claw",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Hip Blade",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Summoner (complete SoulSucking Enemy)",
+    "ingredients": [
+     [
+      "Dragon Claw",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Enchanted Axe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Summoner (complete SoulSucking Enemy)",
+    "ingredients": [
+     [
+      "Dragon Claw",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Enchanted Bow",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Summoner (complete SoulSucking Enemy)",
+    "ingredients": [
+     [
+      "Dragon Claw",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Enchanted Katana",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Summoner (complete SoulSucking Enemy)",
+    "ingredients": [
+     [
+      "Dragon Claw",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GrandMaster Enchanted Spear",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+  "kind": "quest-choice",
+  "title": "Galanoth — Vasalkar Lair - Defend (2)",
+  "ingredients": [],
+  "gates": [
+   "Choose a quest that lists the item",
+   "Complete preceding quests as required",
+   "Repeat until the item drops"
+  ],
+  "note": "All listed acquisition quests are random rewards. The final quest includes the entire GrandMaster set; costs per attempt, not guaranteed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Summoner (complete SoulSucking Enemy)",
+    "ingredients": [
+     [
+      "Dragon Claw",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (one attempt; complete The Dragon Summoner)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Combat Soulreaper of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Combat Style: Soulreaper of Nulgath",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Soulreaper of Nulgath",
+    1
+   ],
+   [
+    "Tainted Gem",
+    3
+   ],
+   [
+    "Dark Crystal Shard",
+    3
+   ],
+   [
+    "Diamond of Nulgath",
+    1
+   ],
+   [
+    "Skull Warrior Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Membership required"
+  ],
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Manslayer of Taro",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Combat Style: Taro's Manslayer",
+  "ingredients": [
+   [
+    "Taro's Manslayer",
+    1
+   ],
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Tainted Gem",
+    13
+   ],
+   [
+    "Dark Crystal Shard",
+    13
+   ],
+   [
+    "Diamond of Nulgath",
+    7
+   ],
+   [
+    "Voucher of Nulgath",
+    1
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Membership required"
+  ],
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Champion Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Combat Style: Champion Blade",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Tainted Gem",
+    13
+   ],
+   [
+    "Dark Crystal Shard",
+    13
+   ],
+   [
+    "Diamond of Nulgath",
+    7
+   ],
+   [
+    "Champion Blade of Nulgath",
+    1
+   ],
+   [
+    "Voucher of Nulgath",
+    1
+   ],
+   [
+    "Undead Bruiser Sigil",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Membership required"
+  ],
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Dragonbone Axe of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Combat Style: Dragonbone Axe",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Tainted Gem",
+    13
+   ],
+   [
+    "Dark Crystal Shard",
+    13
+   ],
+   [
+    "Diamond of Nulgath",
+    7
+   ],
+   [
+    "Dragonbone Axe",
+    1
+   ],
+   [
+    "Tainted Rune of Evil",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Contract With the Abyss"
+  ],
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Tainted Claymore of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Combat Style: Tainted Claymore",
+  "ingredients": [
+   [
+    "Tainted Claymore",
+    1
+   ],
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Tainted Gem",
+    13
+   ],
+   [
+    "Dark Crystal Shard",
+    13
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Undead Bruiser Sigil",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Contract With the Abyss"
+  ],
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Purified Claymore of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Combat Style: Purified Claymore of Destiny",
+  "ingredients": [
+   [
+    "Purified Claymore of Destiny",
+    1
+   ],
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Tainted Gem",
+    13
+   ],
+   [
+    "Dark Crystal Shard",
+    13
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Dark Makai Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Contract With the Abyss"
+  ],
+  "note": "The Contract of Nulgath is listed under Items Required for this quest (unlike Juggernaut); use the linked catalog label, not the separate raw catalog entry Unidentified 13; inventory identity not certified. Direct turn-in only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "CyberFiend Face",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Toxic CyberFiend Quest / Legendary Toxic CyberFiend Quest",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Diamond of Nulgath",
+    10
+   ],
+   [
+    "Totem of Nulgath",
+    1
+   ],
+   [
+    "Gem of Nulgath",
+    3
+   ],
+   [
+    "Blade Master Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Have CyberFiend (AC) OR CyberFiend (Legend) in inventory",
+   "Choose CyberFiend Face as the reward"
+  ],
+  "note": "Both quests list the same ingredients; select one reward.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cyberfiend Cloak",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Toxic CyberFiend Quest / Legendary Toxic CyberFiend Quest",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Diamond of Nulgath",
+    10
+   ],
+   [
+    "Totem of Nulgath",
+    1
+   ],
+   [
+    "Gem of Nulgath",
+    3
+   ],
+   [
+    "Blade Master Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Have CyberFiend (AC) OR CyberFiend (Legend) in inventory",
+   "Choose Cyberfiend Cloak as the reward"
+  ],
+  "note": "Both quests list the same ingredients; select one reward.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cyber Talons",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Toxic CyberFiend Quest / Legendary Toxic CyberFiend Quest",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Diamond of Nulgath",
+    10
+   ],
+   [
+    "Totem of Nulgath",
+    1
+   ],
+   [
+    "Gem of Nulgath",
+    3
+   ],
+   [
+    "Blade Master Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Have CyberFiend (AC) OR CyberFiend (Legend) in inventory",
+   "Choose Cyber Talons as the reward"
+  ],
+  "note": "Both quests list the same ingredients; select one reward.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Dual Manslayer of Taro",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "legacy",
+  "title": "Combat Style: Taro's Manslayer — rare reward",
+  "ingredients": [],
+  "gates": [
+   "Rare historical reward; check eligibility before farming"
+  ],
+  "note": "Listed rare variant; no claim of current availability. Do not assume the obtainable Dual Manslayer reward grants the rare version.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Historical listed quest turn-in",
+    "ingredients": [
+     [
+      "Taro's Manslayer",
+      1
+     ],
+     [
+      "The Contract of Nulgath",
+      1
+     ],
+     [
+      "Tainted Gem",
+      13
+     ],
+     [
+      "Dark Crystal Shard",
+      13
+     ],
+     [
+      "Diamond of Nulgath",
+      7
+     ],
+     [
+      "Voucher of Nulgath",
+      1
+     ],
+     [
+      "Undead Bruiser Rune",
+      1
+     ]
+    ]
+   }
+  ]
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
