@@ -5571,7 +5571,756 @@ const remainingClassVariants=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants];
+const equipmentBatch2=[
+ {
+  "name": "Blade of Shade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "DoomSquire Weapon Kit",
+    1
+   ],
+   [
+    "Baneful Beryllium of Doom",
+    1
+   ],
+   [
+    "Dark Spirit Orb",
+    15
+   ],
+   [
+    "Corrupt Spirit Orb",
+    1
+   ],
+   [
+    "Diabolical Aura",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Broadsword of Bane",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "DoomSquire Weapon Kit",
+    1
+   ],
+   [
+    "Calamitous Chromium of Doom",
+    1
+   ],
+   [
+    "Dark Spirit Orb",
+    20
+   ],
+   [
+    "Corrupt Spirit Orb",
+    1
+   ],
+   [
+    "Diabolical Aura",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Shadow Broadsword of Bane",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Broadsword of Bane",
+    1
+   ],
+   [
+    "DoomSoldier Weapon Kit",
+    1
+   ],
+   [
+    "Ominous Aura",
+    1
+   ],
+   [
+    "Corrupt Spirit Orb",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Necrotic Broadsword of Bane",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Shadow Broadsword of Bane",
+    1
+   ],
+   [
+    "DoomKnight Weapon Kit",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Shadow Shade Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Blade of Shade",
+    1
+   ],
+   [
+    "DoomSoldier Weapon Kit",
+    1
+   ],
+   [
+    "Corrupt Spirit Orb",
+    2
+   ],
+   [
+    "Dark Spirit Orb",
+    50
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Necrotic Shade Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Shadow Shade Blade",
+    1
+   ],
+   [
+    "DoomKnight Weapon Kit",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Daggers of Destruction",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "DoomSquire Weapon Kit",
+    1
+   ],
+   [
+    "Accursed Arsenic of Doom",
+    1
+   ],
+   [
+    "Dark Spirit Orb",
+    50
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Shadow Daggers of Destruction",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Daggers of Destruction",
+    1
+   ],
+   [
+    "DoomSoldier Weapon Kit",
+    1
+   ],
+   [
+    "Ominous Aura",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Necrotic Daggers of Destruction",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Shadow Daggers of Destruction",
+    1
+   ],
+   [
+    "DoomKnight Weapon Kit",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Bow to the Shadows",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "DoomSquire Weapon Kit",
+    1
+   ],
+   [
+    "Reprehensible Rhodium of Doom",
+    1
+   ],
+   [
+    "Undead Energy",
+    17
+   ],
+   [
+    "Dark Spirit Orb",
+    13
+   ],
+   [
+    "Corrupt Spirit Orb",
+    1
+   ],
+   [
+    "Diabolical Aura",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ShadowBow of the Shadows",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Bow to the Shadows",
+    1
+   ],
+   [
+    "DoomSoldier Weapon Kit",
+    1
+   ],
+   [
+    "Dark Energy (Misc)",
+    50
+   ],
+   [
+    "Corrupt Spirit Orb",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Necrotic Bow of the Shadow",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "ShadowBow of the Shadows",
+    1
+   ],
+   [
+    "DoomKnight Weapon Kit",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Mace of Misery",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "DoomSquire Weapon Kit",
+    1
+   ],
+   [
+    "Reprehensible Rhodium of Doom",
+    1
+   ],
+   [
+    "Undead Energy",
+    7
+   ],
+   [
+    "Dark Spirit Orb",
+    20
+   ],
+   [
+    "Corrupt Spirit Orb",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Shadow Mace of Misery",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Mace of Misery",
+    1
+   ],
+   [
+    "DoomSoldier Weapon Kit",
+    1
+   ],
+   [
+    "Corrupt Spirit Orb",
+    2
+   ],
+   [
+    "Dark Energy (Misc)",
+    50
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Necrotic Mace of Misery",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Shadow Mace of Misery",
+    1
+   ],
+   [
+    "DoomKnight Weapon Kit",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Scythe of Scourge",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "DoomSquire Weapon Kit",
+    1
+   ],
+   [
+    "Pernicious Palladium of Doom",
+    1
+   ],
+   [
+    "Undead Energy",
+    10
+   ],
+   [
+    "Dark Spirit Orb",
+    10
+   ],
+   [
+    "Corrupt Spirit Orb",
+    2
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ShadowScythe of Scourge",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Scythe of Scourge",
+    1
+   ],
+   [
+    "DoomSoldier Weapon Kit",
+    1
+   ],
+   [
+    "Dark Spirit Orb",
+    150
+   ],
+   [
+    "Ominous Aura",
+    2
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Necrotic Scythe of Scourge",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "ShadowScythe of Scourge",
+    1
+   ],
+   [
+    "DoomKnight Weapon Kit",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct shop exchange; earlier stages are separate recipes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Corrupt Spirit Orb",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Dark Spirit Orb",
+    100
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "One listed exchange route; other farming routes may exist. Not a mandatory route for every player.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Spirit Orb",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Dark Energy (Misc)",
+    50
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "One listed exchange route; other farming routes may exist. Not a mandatory route for every player.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Diabolical Aura",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Ominous Aura",
+    25
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "One listed exchange route; other farming routes may exist. Not a mandatory route for every player.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ominous Aura",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Corrupt Spirit Orb",
+    50
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "One listed exchange route; other farming routes may exist. Not a mandatory route for every player.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Armored Daimyo",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Dark Daimyo Armor",
+    1
+   ],
+   [
+    "Daimyo (Pet)",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Daimyo birthday shop must be gone"
+  ],
+  "note": "Direct exchange; check shop/event access in game.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Legion Armored Daimyo",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Legion Daimyo Armor",
+    1
+   ],
+   [
+    "Daimyo (Pet)",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Daimyo birthday shop must be gone"
+  ],
+  "note": "Direct exchange; check shop/event access in game.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ShadowScythe Daimyo",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+  "kind": "merge",
+  "title": "Doom Merge (1) — Vayle, Necropolis",
+  "ingredients": [
+   [
+    "Daimyo (Pet)",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Daimyo birthday shop must be gone"
+  ],
+  "note": "Direct exchange; check shop/event access in game.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Legion Daimyo Armor",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "Legion Daimyo armor quest",
+  "ingredients": [
+   [
+    "Souls of the Destroyed",
+    15
+   ],
+   [
+    "Shadow Essence",
+    4
+   ],
+   [
+    "Black Metal Armor",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct turn-in; Doge the Evil is also a reward.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Obsidian Light of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/stellaria-s-quests",
+  "kind": "quest",
+  "title": "Empower Blinding Edge of Obsidian",
+  "ingredients": [
+   [
+    "Bright Aura",
+    120
+   ],
+   [
+    "Brilliant Aura",
+    40
+   ],
+   [
+    "Blinding Aura",
+    1
+   ],
+   [
+    "Spirit Orb (Misc)",
+    5000
+   ],
+   [
+    "Loyal Spirit Orb",
+    750
+   ]
+  ],
+  "gates": [
+   "Have Blinding Edge of Obsidian (AC) OR (Non-AC) in inventory"
+  ],
+  "note": "Both eligible quest variants have identical turn-ins; do not require both weapons.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Light of Destiny",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-s-quests",
+  "kind": "quest",
+  "title": "Sacrifice (BLoD or ALoD version)",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    40
+   ],
+   [
+    "Dark Crystal Shard",
+    40
+   ],
+   [
+    "Diamond of Nulgath",
+    40
+   ],
+   [
+    "Totem of Nulgath",
+    1
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Void Aura",
+    6
+   ],
+   [
+    "Emblem of Nulgath",
+    3
+   ]
+  ],
+  "gates": [
+   "Have Blinding Light of Destiny (Axe) OR Ascended Light of Destiny in inventory"
+  ],
+  "note": "Both quest versions have identical turn-ins; possession gate, not consumed input.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
