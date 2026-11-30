@@ -24388,7 +24388,806 @@ const equipmentBatch14=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14];
+// Batch 15: evolved armor, pet access, random weapons and gemstone routes.
+const equipmentBatch15=[
+ {
+  "name": "Evolved Blood of Nulgath",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/evolved-blood-orb-s-quests",
+  "kind": "quest-choice",
+  "title": "Flow like Blood",
+  "ingredients": [],
+  "gates": [
+   "Own Evolved Blood Orb and Platinum Coin of Nulgath: 2500; owner only; check route-specific possession or class rank"
+  ],
+  "alternatives": [
+   {
+    "name": "Flow like Blood (Rank 10 Rustbucket)",
+    "ingredients": [
+     [
+      "Crimson Plate of Nulgath",
+      1
+     ],
+     [
+      "The Contract of Nulgath",
+      3
+     ],
+     [
+      "Essence of the Blood Void",
+      1
+     ],
+     [
+      "Dimensional Champion of Nulgath",
+      1
+     ],
+     [
+      "1v1 PvP Trophy",
+      10
+     ],
+     [
+      "Blood Gem of the Archfiend",
+      20
+     ]
+    ]
+   },
+   {
+    "name": "Flow like Blood (AC; own Blood of Nulgath (Rare) (AC))",
+    "ingredients": [
+     [
+      "The Contract of Nulgath",
+      3
+     ],
+     [
+      "Diamond of Nulgath",
+      100
+     ],
+     [
+      "Essence of Nulgath",
+      80
+     ],
+     [
+      "Totem of Nulgath",
+      10
+     ],
+     [
+      "Ruby Pickaxe",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Flow like Blood (Non-AC; own Blood of Nulgath (Rare) (Non-AC))",
+    "ingredients": [
+     [
+      "The Contract of Nulgath",
+      3
+     ],
+     [
+      "Diamond of Nulgath",
+      100
+     ],
+     [
+      "Essence of Nulgath",
+      80
+     ],
+     [
+      "Totem of Nulgath",
+      10
+     ],
+     [
+      "Ruby Pickaxe",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Three alternative guaranteed rewards. Orb, coin and route-specific armor or rank are access gates, not turn-in inputs. Linked item names used for numbered reagents.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Evolved Hex of Nulgath",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/evolved-hex-orb-s-quests",
+  "kind": "quest-choice",
+  "title": "Unlock the Evolved Hex",
+  "ingredients": [],
+  "gates": [
+   "Own Evolved Hex Orb and Platinum Coin of Nulgath: 2500; owner only"
+  ],
+  "alternatives": [
+   {
+    "name": "Unlock the Evolved Hex Armor (Rank 10 Oracle)",
+    "ingredients": [
+     [
+      "The Contract of Nulgath",
+      3
+     ],
+     [
+      "Essence of the Hex Void",
+      1
+     ],
+     [
+      "Warden of Light",
+      1
+     ],
+     [
+      "Gem of Nulgath",
+      50
+     ],
+     [
+      "4th Betrayal Blade of Nulgath Pet",
+      1
+     ],
+     [
+      "Polish's Book of Avalon",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Unlock the Evolved Hex (Rare; own Hex of Nulgath (Rare); member scythe)",
+    "ingredients": [
+     [
+      "The Contract of Nulgath",
+      1
+     ],
+     [
+      "Diamond of Nulgath",
+      100
+     ],
+     [
+      "Essence of Nulgath",
+      80
+     ],
+     [
+      "Astral Scythe of Lilith",
+      1
+     ],
+     [
+      "Polish's Book of Avalon",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Unlock the Evolved Hex (Arcane; own Arcane Hex of Nulgath (Rare); member scythe)",
+    "ingredients": [
+     [
+      "The Contract of Nulgath",
+      1
+     ],
+     [
+      "Diamond of Nulgath",
+      100
+     ],
+     [
+      "Essence of Nulgath",
+      80
+     ],
+     [
+      "Astral Scythe of Lilith",
+      1
+     ],
+     [
+      "Polish's Book of Avalon",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Three alternative guaranteed rewards. Possession gates separate; rare/arcane route requires member equipment.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Evolved Shadow of Nulgath",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/evolved-shadow-orb-s-quests",
+  "kind": "quest-choice",
+  "title": "Reborn in the Dark Side",
+  "ingredients": [],
+  "gates": [
+   "Membership; own Evolved Shadow Orb and Platinum Coin of Nulgath: 2500; owner only"
+  ],
+  "alternatives": [
+   {
+    "name": "Reborn in the Dark Side (Rank 10 Bard)",
+    "ingredients": [
+     [
+      "The Contract of Nulgath",
+      3
+     ],
+     [
+      "Essence of the Shadow Void",
+      1
+     ],
+     [
+      "Voucher of Nulgath",
+      1
+     ],
+     [
+      "Behemoth Blade of Shadow",
+      1
+     ],
+     [
+      "Nulgath's Approval",
+      1
+     ],
+     [
+      "Fiend Token",
+      30
+     ],
+     [
+      "Azure Starblade",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Reborn in the Dark Side (Rare; own Shadow of Nulgath (Rare))",
+    "ingredients": [
+     [
+      "Mana Mallet",
+      1
+     ],
+     [
+      "Essence of Nulgath",
+      80
+     ],
+     [
+      "Totem of Nulgath",
+      10
+     ],
+     [
+      "Lightguardian Spirit Blade",
+      1
+     ],
+     [
+      "Scroll of Dark Energy",
+      30
+     ],
+     [
+      "Scroll of Dark Grip",
+      30
+     ]
+    ]
+   },
+   {
+    "name": "Reborn in the Dark Side (Shadow; own Shadow of Nulgath (Armor))",
+    "ingredients": [
+     [
+      "Mana Mallet",
+      1
+     ],
+     [
+      "Essence of Nulgath",
+      80
+     ],
+     [
+      "Totem of Nulgath",
+      10
+     ],
+     [
+      "Lightguardian Spirit Blade",
+      1
+     ],
+     [
+      "Scroll of Dark Energy",
+      30
+     ],
+     [
+      "Scroll of Dark Grip",
+      30
+     ]
+    ]
+   }
+  ],
+  "note": "Three alternative guaranteed rewards. Do not combine costs or consume possession gates.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Evolved Warlord Axe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/evolved-warlord-orb-s-quest",
+  "kind": "quest-choice",
+  "title": "Weapon Mastery (AC)",
+  "ingredients": [],
+  "gates": [
+   "Owner of Evolved Warlord Orb; required access item marked no longer obtainable"
+  ],
+  "alternatives": [
+   {
+    "name": "Weapon Mastery (AC; random reward)",
+    "ingredients": [
+     [
+      "The Contract of Nulgath",
+      1
+     ],
+     [
+      "Totem of Nulgath",
+      1
+     ],
+     [
+      "Underfriend Blade of Nulgath",
+      1
+     ],
+     [
+      "Dark Crystal Shard",
+      10
+     ],
+     [
+      "Tainted Gem",
+      10
+     ],
+     [
+      "Gem of Nulgath",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "Bag of Dirt is guaranteed; weapon random. Other orb page unavailable; no fixed attempts or live access claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Evolved Warlord Hammer",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/evolved-warlord-orb-s-quest",
+  "kind": "quest-choice",
+  "title": "Weapon Mastery (AC)",
+  "ingredients": [],
+  "gates": [
+   "Owner of Evolved Warlord Orb; required access item marked no longer obtainable"
+  ],
+  "alternatives": [
+   {
+    "name": "Weapon Mastery (AC; random reward)",
+    "ingredients": [
+     [
+      "The Contract of Nulgath",
+      1
+     ],
+     [
+      "Totem of Nulgath",
+      1
+     ],
+     [
+      "Underfriend Blade of Nulgath",
+      1
+     ],
+     [
+      "Dark Crystal Shard",
+      10
+     ],
+     [
+      "Tainted Gem",
+      10
+     ],
+     [
+      "Gem of Nulgath",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "Bag of Dirt is guaranteed; weapon random. Other orb page unavailable; no fixed attempts or live access claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fiendish Stormbringer Reaver",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests",
+  "kind": "quest-choice",
+  "title": "Fiendish Storm Orb Quest Pet",
+  "ingredients": [],
+  "gates": [
+   "Own eligible Fiendish Storm Orb variant; member variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Fiendish Storm Orb Quest Pet (AC; choose one weapon)",
+    "ingredients": [
+     [
+      "Cape of Lightning",
+      1
+     ],
+     [
+      "BoltStriker Armor",
+      1
+     ],
+     [
+      "LightningLord",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Fiendish Storm Orb Quest Pet (Member; choose one weapon)",
+    "ingredients": [
+     [
+      "Cape of Lightning",
+      1
+     ],
+     [
+      "BoltStriker Armor",
+      1
+     ],
+     [
+      "LightningLord",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "One chosen reward per completion; identical input lists, distinct access gates.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fiendish Stormbringer Reavers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests",
+  "kind": "quest-choice",
+  "title": "Fiendish Storm Orb Quest Pet",
+  "ingredients": [],
+  "gates": [
+   "Own eligible Fiendish Storm Orb variant; member variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Fiendish Storm Orb Quest Pet (AC; choose one weapon)",
+    "ingredients": [
+     [
+      "Cape of Lightning",
+      1
+     ],
+     [
+      "BoltStriker Armor",
+      1
+     ],
+     [
+      "LightningLord",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Fiendish Storm Orb Quest Pet (Member; choose one weapon)",
+    "ingredients": [
+     [
+      "Cape of Lightning",
+      1
+     ],
+     [
+      "BoltStriker Armor",
+      1
+     ],
+     [
+      "LightningLord",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "One chosen reward per completion; identical input lists, distinct access gates.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vamp Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/klunk-s-quests",
+  "kind": "legacy",
+  "title": "Klunk Legion quests",
+  "ingredients": [],
+  "gates": [
+   "Own The Contract of Nulgath; reward marked rare; historical availability only"
+  ],
+  "alternatives": [
+   {
+    "name": "Standard Legion turn-in (random weapon; 2 diamonds guaranteed)",
+    "ingredients": [
+     [
+      "Legion Blade",
+      1
+     ],
+     [
+      "Legion Helm",
+      5
+     ],
+     [
+      "Undead Skull",
+      3
+     ],
+     [
+      "Dessicated Heart",
+      20
+     ],
+     [
+      "Legion Champion Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Legend Legion turn-in (random weapon; 3 diamonds guaranteed)",
+    "ingredients": [
+     [
+      "Legion Blade",
+      1
+     ],
+     [
+      "Legion Helm",
+      5
+     ],
+     [
+      "Undead Skull",
+      3
+     ],
+     [
+      "Dessicated Heart",
+      20
+     ],
+     [
+      "Legion Champion Medal",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Rare reward not assumed obtainable now; quest labels descriptive.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Drudgen the Assistant",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+  "kind": "legacy",
+  "title": "Nulgath's Minions Quests",
+  "ingredients": [],
+  "gates": [
+   "Rare quest page; membership; complete Dragonslayer Reward and have Nulgath Minion Voucher"
+  ],
+  "alternatives": [
+   {
+    "name": "Purchase Drudgen the Assistant",
+    "ingredients": [
+     [
+      "Nulgath Minion Voucher",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Fired & Re-Hired (level 30)",
+    "ingredients": [
+     [
+      "Crag & Bamboozle",
+      1
+     ],
+     [
+      "Tainted Gem",
+      13
+     ],
+     [
+      "Dark Crystal Shard",
+      13
+     ]
+    ]
+   }
+  ],
+  "note": "Historical exchanges only; other shop methods not reviewed. Do not encourage sacrificing another pet without checking availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Unidentified Gemstone of Nulgath",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Gemstone forging quests",
+  "ingredients": [],
+  "gates": [
+   "Own Gemstone of Nulgath and Gemstone Receipt of Nulgath; first route also requires The Contract of Nulgath and Small Hammer; later four require Rounded Stone Hammer"
+  ],
+  "alternatives": [
+   {
+    "name": "Basic gemstone forging (random)",
+    "ingredients": [
+     [
+      "Abbadon's Abide",
+      1
+     ],
+     [
+      "Unidentified Weapon",
+      1
+     ],
+     [
+      "Ultimate Darkness Gem",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Tainted Gem forging (random)",
+    "ingredients": [
+     [
+      "Gem of Nulgath",
+      1
+     ],
+     [
+      "Quartz of Nulgath",
+      3
+     ],
+     [
+      "Tanzanite of Nulgath",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Dark Crystal Shard forging (random)",
+    "ingredients": [
+     [
+      "Gem of Nulgath",
+      1
+     ],
+     [
+      "Quartz of Nulgath",
+      5
+     ],
+     [
+      "Tanzanite of Nulgath",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Diamond forging (random)",
+    "ingredients": [
+     [
+      "Gem of Nulgath",
+      1
+     ],
+     [
+      "Quartz of Nulgath",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Blood Gem forging (random)",
+    "ingredients": [
+     [
+      "Gem of Nulgath",
+      7
+     ],
+     [
+      "Bloodstone of Nulgath",
+      3
+     ],
+     [
+      "Quartz of Nulgath",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Descriptive quest labels. One random gemstone per successful drop, no fixed attempt total.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Empowered Voidstone",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+  "kind": "quest-choice",
+  "title": "CraggleRock gemstone quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quests in sequence; check access"
+  ],
+  "alternatives": [
+   {
+    "name": "Star of the Sandsea (1 voidstone)",
+    "ingredients": [
+     [
+      "Star of the Sandsea",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Ice Diamond (1 voidstone)",
+    "ingredients": [
+     [
+      "Ice Diamond",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Dark Bloodstone (1 voidstone)",
+    "ingredients": [
+     [
+      "Dark Bloodstone",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Doomstone (1 voidstone)",
+    "ingredients": [
+     [
+      "Doomstone",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Void Opal (1 voidstone)",
+    "ingredients": [
+     [
+      "Void Opal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Mana Crystal (1 voidstone; once only)",
+    "ingredients": [
+     [
+      "Mana Crystal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Songstone (1 voidstone; once only)",
+    "ingredients": [
+     [
+      "Songstone",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Butterfly Sapphire (1 voidstone)",
+    "ingredients": [
+     [
+      "Butterfly Sapphire",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Understone (1 voidstone)",
+    "ingredients": [
+     [
+      "Understone",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Rainbow Moonstone (1 voidstone)",
+    "ingredients": [
+     [
+      "Rainbow Moonstone",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Time Quartz (1 voidstone; once only)",
+    "ingredients": [
+     [
+      "Time Quartz",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Each listed quest grants one; sequential unlocks and one-time restrictions must be respected. Not a summed recipe.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
