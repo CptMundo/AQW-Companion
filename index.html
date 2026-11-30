@@ -931,6 +931,7 @@ function upgradeLegacyRecipes(){let changed=false;for(const p of unlocks){
  }
 
  const baseline=catalog.find(c=>normalizedName(c.name)===normalizedName(p.name));
+ if(window.AQWCWishlistRoutes?.upgradeLich(p,baseline,freshStep))changed=true;
  if(window.AQWCWishlistRoutes?.fill(p,getRecipe(p.name),freshStep,baseline))changed=true;
  if(baseline&&((normalizedName(p.name)==='verus doomknight'&&p.steps.length===1&&p.steps[0].label==='Verify unlock questline on AQWWiki')||(normalizedName(p.name)==="king's echo"&&p.steps.length===2&&p.steps.some(x=>x.label==='Acquisition route not yet in the catalog')))){
  p.steps=baseline.steps.map(freshStep);p.type=baseline.type;changed=true;
@@ -1221,6 +1222,15 @@ function appendSharedFarmQuest(box,quest){
  const actions=node('div',undefined,'methodbuttons'),open=node('button','View quest ↗','smallbutton');open.type='button';open.onclick=()=>{const t=taskCatalog.find(t=>routineCanonicalId(t.id)===quest.id);if(t)openNextRoutine(t)};actions.append(open);
  const source=node('a','Quest source ↗','tiny');source.href=quest.source;source.target='_blank';source.rel='noopener noreferrer';actions.append(source);line.append(actions);box.append(line);
 }
+function appendWishlistReviewedSource(card,project){
+ const api=window.AQWCWishlistRoutes,r=api?.reviewedData(project.name);if(!r)return;
+ const recipe=api.reviewed(project.name);
+ const missing=recipe.steps.filter(s=>s.kind==='manual'?!project.steps.some(x=>x.kind==='manual'&&x.label===s.label):!project.steps.some(x=>x.kind===s.kind&&normalizedName(x.item)===normalizedName(s.item)&&Number(x.target||1)===Number(s.target||1)));
+ const panel=node('details',undefined,'wishlist-acquisition');panel.append(node('summary',missing.length?'Reviewed route · checklist differs':'Reviewed direct route'));
+ const link=node('a','Source: '+r.title);link.href=r.source;link.target='_blank';link.rel='noopener noreferrer';panel.append(link,node('p',r.note,'muted tiny'));
+ if(missing.length){panel.append(node('p','Saved steps are preserved. Compare the verified direct route below before changing a customized checklist.','muted tiny'));for(const st of recipe.steps)panel.append(node('div',st.label,'tiny'))}
+ card.append(panel)
+}
 function appendWishlistRouteChoices(card,project){
  const api=window.AQWCWishlistRoutes;if(!api||window.AQWCDependencies?.matches(project.name)||isBlodProject(project.name)||window.AQWCRecipeIntegrity?.getRecipe(project.name)||window.AQWCRecipeIntegrity?.getGuidance(project.name)||api.reviewed(project.name))return;
  const entry=communityAcquisition.get(communityKey(project.name)),info=api.routes(project.name,entry);
@@ -1254,7 +1264,7 @@ function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStock
   };
   coverage.append(fix);card.append(coverage);
  }
- const browse=node('button','⌕ How to obtain','smallbutton');browse.onclick=()=>openItemDetails(project.name,project.id);card.append(browse);appendWishlistRouteChoices(card,project);const integratedSteps=appendWishlistGuidance(card,project,delta)||new Set();
+ const browse=node('button','⌕ How to obtain','smallbutton');browse.onclick=()=>openItemDetails(project.name,project.id);card.append(browse);appendWishlistReviewedSource(card,project);appendWishlistRouteChoices(card,project);const integratedSteps=appendWishlistGuidance(card,project,delta)||new Set();
  const matchedTasks=relevantProjectTasks(project);
  if(matchedTasks.length){const plannerActions=node('div',undefined,'project-planner');const pbtn=node('button','▣ Pin '+matchedTasks.length+' relevant daily / weekly task'+(matchedTasks.length>1?'s':''),'smallbutton');pbtn.onclick=()=>{let added=0;for(const t of matchedTasks){const existing=pinnedTasks.find(x=>x.id===t.id);if(!existing){pinnedTasks.push({...t,sourceProjects:[project.name]});added++}else{existing.sourceProjects=[...new Set([...(existing.sourceProjects||[]),project.name])] }}savePlanner();renderPlanner();message(added+' task(s) pinned from '+project.name+'. Review availability in game.')};plannerActions.append(pbtn);const go=node('button','Daily / Weekly ↗','smallbutton');go.onclick=()=>selectTab('planner');plannerActions.append(go);card.append(plannerActions)}
  if(project.parentName){const backrow=node('div',undefined,'recipecontext');backrow.append(node('span','↳ Sub-branch of '+project.parentName+' '));const back=node('button','← Back to '+project.parentName,'smallbutton');back.onclick=()=>{$('unlocksearch').value=project.parentName;$('unlockfilter').value='all';renderUnlocks();const target=$('unlocklist');target.scrollIntoView({behavior:'smooth',block:'start'})};backrow.append(back);card.append(backrow)}const stepRead=reviewedDependencyRoute(project.name)||window.AQWCDependencies?.matches(project.name)?read:null;const pr=projectProgress(project,stepRead);card.append(progressLabel('Checklist progress',pr.trackedPct,'overallbar'));card.append(node('div',`${pr.complete} / ${pr.trackedTotal} steps complete`,'muted tiny wishlist-progress-note'));const totalMaterials=new Map(),visitedBranches=new Set();
