@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scope": "Regression checkpoint from PR334 artifact 15400954552; not live source certification",
+  "catalogHash": "dd52f39485af68788fc5195da9307fba56507e20d834fa72a127b00e6a37851e",
+  "total": 48624,
+  "statusCounts": {
+    "direct-source-match": 361,
+    "method-source-reviewed": 712,
+    "non-item-source-reviewed": 7,
+    "unverified": 47544
+  },
+  "reviewedIdentitySha256": "917946ec4287e953d63b44ca0e32ec1457f8961f9cece7038b9bdf4b21478768",
+  "unresolvedSignals": [
+    {"name":"HypeFiend's Locks + Eyemask (Merge)","type":"helmets-hoods","priority":1,"reason":"Exact rename or game identity unconfirmed."},
+    {"name":"Soggy Note","type":"misc-items","priority":1,"reason":"Ambiguous numbered variants."},
+    {"name":"Bright Blade of Destiny","type":"swords","priority":3,"reason":"Checklist differs from catalog candidates; numbered ingredient identity unconfirmed."}
+  ]
+}
