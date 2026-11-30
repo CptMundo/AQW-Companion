@@ -35,7 +35,24 @@
   ["Glacera Ice Token",300,"glacera-ice-token"],
   ["Ezrajal Insignia",1000,"ezrajal-insignia"],
   ["Warden Insignia",1000,"warden-insignia"],
-  ["Engineer Insignia",1000,"engineer-insignia"]
+  ["Engineer Insignia",1000,"engineer-insignia"],
+  // 2026-11-30: explicit item-page caps, independently rechecked before merge.
+  ["Dage the Evil Insignia",1000,"dage-the-evil-insignia"],
+  ["Champion Drakath Insignia",1000,"champion-drakath-insignia"],
+  ["Avatar Tyndarius Insignia",1000,"avatar-tyndarius-insignia"],
+  ["Darkon Insignia",1000,"darkon-insignia"],
+  ["King Drago Insignia",1000,"king-drago-insignia"],
+  ["Roentgenium of Nulgath",25,"roentgenium-of-nulgath"],
+  ["Trace of Chaos",130,"trace-of-chaos"],
+  ["Revenant's Spellscroll",20,"revenant-s-spellscroll"],
+  ["Exalted Crown",11,"exalted-crown"],
+  ["Conquest Wreath",7,"conquest-wreath"],
+  ["Loyal Spirit Orb",10000,"loyal-spirit-orb"],
+  ["Bright Aura",10000,"bright-aura"],
+  ["Dark Spirit Orb",65000,"dark-spirit-orb"],
+  ["Barium of Doom",4,"barium-of-doom"],
+  ["Arcana's Debris",80,"arcana-s-debris"],
+  ["VIP Coin",100,"vip-coin"]
  ];
  const normalize=s=>String(s||"").trim().toLowerCase()
   .replace(/[’‘]/g,"'").replace(/^elders' blood$/,"elder's blood")
