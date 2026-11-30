@@ -15818,7 +15818,7 @@ const equipmentBatch7=[
   "type": "Pet",
   "source": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests",
   "kind": "quest",
-  "title": "Phoenix Blade battle pets",
+  "title": "Fighting Phoenix Blades (Klunk)",
   "ingredients": [
    [
     "Gem of Nulgath",
@@ -15830,11 +15830,12 @@ const equipmentBatch7=[
    ]
   ],
   "gates": [
+   "Access to Mini King Klunk's quest (pet no longer obtainable)",
    "Membership required",
    "Have Crystal Phoenix Blade of Nulgath in inventory",
    "Choose Guardian Crystal Phoenix Blade of Nulgath as reward"
   ],
-  "note": "Crystal Phoenix Blade is a possession gate, not a turn-in.",
+  "note": "Crystal Phoenix Blade is a possession gate, not a turn-in. Source flags the required quest giver as no longer obtainable; access may be limited. Other routes not certified.",
   "checked": "2026-11-30"
  },
  {
@@ -15842,7 +15843,7 @@ const equipmentBatch7=[
   "type": "Pet",
   "source": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests",
   "kind": "quest",
-  "title": "Phoenix Blade battle pets",
+  "title": "Fighting Phoenix Blades (Klunk)",
   "ingredients": [
    [
     "Gem of Nulgath",
@@ -15854,11 +15855,12 @@ const equipmentBatch7=[
    ]
   ],
   "gates": [
+   "Access to Mini King Klunk's quest (pet no longer obtainable)",
    "Membership required",
    "Have Crystal Phoenix Blade of Nulgath in inventory",
    "Choose Tainted Phoenix Blade of Nulgath as reward"
   ],
-  "note": "Crystal Phoenix Blade is a possession gate, not a turn-in.",
+  "note": "Crystal Phoenix Blade is a possession gate, not a turn-in. Source flags the required quest giver as no longer obtainable; access may be limited. Other routes not certified.",
   "checked": "2026-11-30"
  },
  {
@@ -16598,19 +16600,18 @@ const equipmentBatch7=[
  {
   "name": "Void Aura",
   "type": "Misc",
-  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "source": "https://aqwwiki.wikidot.com/braeus-quests",
   "kind": "quest-choice",
-  "title": "Selected daily Void Aura routes",
+  "title": "Braeus — daily and repeatable Void Aura quests",
   "ingredients": [],
   "gates": [
-   "Level 75 for these routes",
-   "Each listed quest is daily"
+   "Choose an eligible route"
   ],
-  "note": "Base guaranteed yields, not temporary boosts. Repeatable farm quests also exist; these are selected routes, not a mandatory recipe.",
+  "note": "Daily base yields are 50 and 100; three repeatable quests give 5–7 each at baseline. Only the three repeatable quests are listed as periodically boosted on the item page https://aqwwiki.wikidot.com/void-aura. Friendship gifts are another route; not a mandatory farm. Daily board and Braeus share the same daily quests.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "The Encroaching Shadows (Daily) — 50 Void Aura",
+    "name": "The Encroaching Shadows (Daily) — 50 Void Aura; level 75; once daily",
     "ingredients": [
      [
       "Glacial Pinion",
@@ -16627,7 +16628,7 @@ const equipmentBatch7=[
     ]
    },
    {
-    "name": "Glimpse Into The Dark (Daily) — 100 Void Aura; member",
+    "name": "Glimpse Into The Dark (Daily) — 100 Void Aura; member; level 75; once daily",
     "ingredients": [
      [
       "Kraken Doubloon",
@@ -16640,6 +16641,81 @@ const equipmentBatch7=[
      [
       "Graveclaw's Broken Axe",
       1
+     ]
+    ]
+   },
+   {
+    "name": "Retrieve Void Auras (5–7; Evil Rank 10)",
+    "ingredients": [
+     [
+      "Astral Ephemerite Essence",
+      20
+     ],
+     [
+      "Belrot the Fiend Essence",
+      20
+     ],
+     [
+      "Black Knight Essence",
+      20
+     ],
+     [
+      "Tiger Leech Essence",
+      20
+     ],
+     [
+      "Carnax Essence",
+      20
+     ],
+     [
+      "Chaos Vordred Essence",
+      20
+     ],
+     [
+      "Dai Tengu Essence",
+      20
+     ],
+     [
+      "Unending Avatar Essence",
+      20
+     ],
+     [
+      "Void Dragon Essence",
+      20
+     ],
+     [
+      "Creature Creation Essence",
+      20
+     ]
+    ]
+   },
+   {
+    "name": "Gathering Unstable Essences (5–7; member; Evil Rank 10)",
+    "ingredients": [
+     [
+      "Mirror Essence",
+      175
+     ],
+     [
+      "Twisted Essence",
+      25
+     ],
+     [
+      "Transposed Essence",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Commanding Shadow Essences (5–7; own Sepulchure's DoomKnight Armor)",
+    "ingredients": [
+     [
+      "Empowered Essence",
+      50
+     ],
+     [
+      "Malignant Essence",
+      3
      ]
     ]
    }
@@ -16793,10 +16869,10 @@ const equipmentBatch7=[
  },
  {
   "name": "Sword of Nulgath",
-  "type": "Other",
+  "type": "Pet",
   "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
   "kind": "quest",
-  "title": "Voucher sword reward",
+  "title": "Purchase Sword of Nulgath",
   "ingredients": [
    [
     "Dark Crystal",
@@ -16818,7 +16894,7 @@ const equipmentBatch7=[
   "gates": [
    "Membership required"
   ],
-  "note": "Exact raw catalog label retained; distinct from Oblivion Blade sword and pet.",
+  "note": "Item page https://aqwwiki.wikidot.com/sword-of-nulgath confirms this is a pet; exact raw catalog name retained. Assisting Crag and Bamboozle is another route, not quantified here.",
   "checked": "2026-11-30"
  },
  {
