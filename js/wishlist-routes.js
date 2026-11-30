@@ -534,7 +534,485 @@ const phase3Rows=[
   "note": "Shop claim, not a merge."
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows];
+const phase3bRows=[
+ {
+  "name": "Chaos Avenger",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/hero-s-quests",
+  "kind": "quest",
+  "title": "Chaos Avenger Class",
+  "ingredients": [
+   [
+    "Parallel Chaos Amulet",
+    1
+   ],
+   [
+    "Fragment of the Dragon",
+    1
+   ],
+   [
+    "Fragment of Mount Doomskull",
+    1300
+   ],
+   [
+    "Fragments of the Lords A",
+    1
+   ],
+   [
+    "Fragments of the Lords B",
+    1
+   ],
+   [
+    "Fragment of the Queen",
+    13
+   ]
+  ],
+  "gates": [
+   "Reach level 80",
+   "Claim class for 0 AC after completing the quest"
+  ],
+  "note": "Final turn-in unlocks the class shop; the amulet costs 20 Champion Drakath Insignia, not an additional direct class cost. Shop: https://aqwwiki.wikidot.com/chaos-avenger-class",
+  "aliases": [
+   "Chaos Avenger (Class)"
+  ]
+ },
+ {
+  "name": "Arcana Invoker",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/arcana-particle-s-quests",
+  "kind": "quest",
+  "title": "Endless Beginning, Final Ends",
+  "ingredients": [
+   [
+    "21 - The World's Voyage",
+    1
+   ]
+  ],
+  "gates": [
+   "Complete The World",
+   "Reach level 80",
+   "Complete Your Garden — cards 0–4",
+   "Complete Love and Loss — cards 5–9",
+   "Complete Dawn Before Dusk — cards 10–14",
+   "Complete Dusk Before Dawn — cards 15–20",
+   "Claim class for 0 AC after the final quest"
+  ],
+  "note": "Five sequential quests, earlier consumed cards must not be counted as simultaneous stock. Full stage card lists appear in source disclosure; card merge costs not yet reviewed. Shop: https://aqwwiki.wikidot.com/arcana-invoker-class-shop",
+  "aliases": [],
+  "stages": [
+   {
+    "name": "Your Garden",
+    "items": [
+     "0 - The Fool's Humble Beginnings",
+     "1 - The Magician's Desire",
+     "2 - The High Priestess' Intuition",
+     "3 - The Empress' Initiative",
+     "4 - The Emperor's Authority"
+    ]
+   },
+   {
+    "name": "Love and Loss",
+    "items": [
+     "5 - The Hierophant's Servitude",
+     "6 - The Lovers' Embrace",
+     "7 - The Chariot's Triumph",
+     "8 - Justice's Righteousness",
+     "9 - The Hermit's Solitude"
+    ]
+   },
+   {
+    "name": "Dawn Before Dusk",
+    "items": [
+     "10 - Wheel of Fortune's Destiny",
+     "11 - Strength's Fortitude",
+     "12 - The Hanged Man's Discernment",
+     "13 - Death's Mortality",
+     "14 - Temperance's Frugality"
+    ]
+   },
+   {
+    "name": "Dusk Before Dawn",
+    "items": [
+     "15 - Devilish Temptation",
+     "16 - The Tower's Upheaval",
+     "17 - The Star's Hope",
+     "18 - The Moon's Illusion",
+     "19 - The Sun's Optimism",
+     "20 - Judgement's Absolution"
+    ]
+   },
+   {
+    "name": "Endless Beginning, Final Ends",
+    "items": [
+     "21 - The World's Voyage"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hollowborn Vindicator",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/hollowborn-vindicator",
+  "kind": "merge",
+  "title": "Gramiel's Merge",
+  "ingredients": [
+   [
+    "Condensed Grace",
+    4
+   ]
+  ],
+  "gates": [],
+  "note": "Four weekly rewards; the two quests are mutually exclusive in each week. See Condensed Grace for alternatives.",
+  "aliases": []
+ },
+ {
+  "name": "LightCaster (Class)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/aranx-s-quests",
+  "kind": "quest",
+  "title": "LightCaster Class",
+  "ingredients": [
+   [
+    "Aranx's Pure Light",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 80",
+   "Have LightMage in inventory",
+   "Have Guardian of Spirits' Blade in inventory",
+   "Have Avatar of Death's Scythe in inventory",
+   "Have Lance of Time in inventory",
+   "Have Burning Blade in inventory",
+   "Have Burning Blade of Abezeth in inventory"
+  ],
+  "note": "Six possession gates are not consumed ingredients. Only Pure Light is the quest turn-in.",
+  "aliases": [
+   "LightCaster"
+  ]
+ },
+ {
+  "name": "LightMage",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/lightmage",
+  "kind": "quest-choice",
+  "title": "LightMage Class",
+  "ingredients": [],
+  "gates": [
+   "Obtain ONE of LightMage Class Token A (Misc), Token B (Misc), or Token C (Misc)",
+   "Exchange the eligible token at the LightMage Class merge shop"
+  ],
+  "note": "Three alternative exchanges of one token each. Do not add all three to the farming total.",
+  "aliases": [],
+  "alternatives": [
+   {
+    "name": "Token A",
+    "ingredients": [
+     [
+      "LightMage Class Token A (Misc)",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Token B",
+    "ingredients": [
+     [
+      "LightMage Class Token B (Misc)",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Token C",
+    "ingredients": [
+     [
+      "LightMage Class Token C (Misc)",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Infinite Dark Caster (0 AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+  "kind": "quest-choice",
+  "title": "Legacy claim / Dage's quests",
+  "ingredients": [],
+  "gates": [
+   "Check eligibility for Dark Caster Collection Chest or legacy shop claim",
+   "Alternatively: own Evolved Dark Caster OR Legion Evolved Dark Caster (Class), with at least 1 Class Point, and turn in one Bone Sigil"
+  ],
+  "note": "Chest and legacy quest routes are alternatives, not a combined cost. Quest source: https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+  "aliases": []
+ },
+ {
+  "name": "Timeless Dark Caster (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+  "kind": "purchase",
+  "title": "Dage's Dark Birthday Shop",
+  "ingredients": [],
+  "gates": [
+   "Seasonal shop — check availability",
+   "Purchase for 2,000 AC"
+  ],
+  "note": "Do not use the legacy quest or chest variant recipe.",
+  "aliases": []
+ },
+ {
+  "name": "Timeless Dark Caster (0 AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac",
+  "kind": "legacy",
+  "title": "Dark Caster Collection Chest",
+  "ingredients": [],
+  "gates": [
+   "Eligible Dark Rider Chest Pet 2019",
+   "Claim for 0 AC"
+  ],
+  "note": "Historical chest entitlement, separate from the Quest and AC variants.",
+  "aliases": []
+ },
+ {
+  "name": "Lord Of Order (0 AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/lord-of-order-0-ac",
+  "kind": "legacy",
+  "title": "11th Anniversary Collection",
+  "ingredients": [],
+  "gates": [
+   "Eligible Mirror Realm Collection Chest 2019",
+   "Claim for 0 AC"
+  ],
+  "note": "Historical collection entitlement, not the BattleOff quest variant.",
+  "aliases": []
+ },
+ {
+  "name": "Parallel Chaos Amulet",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/parallel-chaos-amulet",
+  "kind": "merge",
+  "title": "Champion Drakath Merge",
+  "ingredients": [
+   [
+    "Champion Drakath Insignia",
+    20
+   ]
+  ],
+  "gates": [],
+  "note": "Weekly reward grants five insignias. Check existing inventory first.",
+  "aliases": []
+ },
+ {
+  "name": "Fragments of the Lords A",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/fragments-of-the-lords-a",
+  "kind": "merge",
+  "title": "Champion Drakath Merge",
+  "ingredients": [
+   [
+    "Escherion's Robe",
+    1
+   ],
+   [
+    "Vath's Chaotic Dragonlord Armor",
+    1
+   ],
+   [
+    "Chaos Shogun Armor",
+    1
+   ],
+   [
+    "Wolfwing Armor",
+    1
+   ],
+   [
+    "Discordia Armor",
+    1
+   ],
+   [
+    "Ledgermayne (Armor)",
+    1
+   ]
+  ],
+  "gates": [],
+  "note": "Direct armor exchange; drop locations of the six armor ingredients not independently reviewed.",
+  "aliases": []
+ },
+ {
+  "name": "Fragments of the Lords B",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/fragments-of-the-lords-b",
+  "kind": "merge",
+  "title": "Champion Drakath Merge",
+  "ingredients": [
+   [
+    "Tibicenas (Armor)",
+    1
+   ],
+   [
+    "Soul of Chaos Armor",
+    1
+   ],
+   [
+    "Iadoa (Armor)",
+    1
+   ],
+   [
+    "Chaos Lionfang Armor",
+    1
+   ],
+   [
+    "Chaos Lord Alteon (Armor)",
+    1
+   ],
+   [
+    "Xiang Chaos",
+    1
+   ]
+  ],
+  "gates": [],
+  "note": "Direct armor exchange; drop locations of the six armor ingredients not independently reviewed.",
+  "aliases": []
+ },
+ {
+  "name": "Fragment of the Dragon",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/fragment-of-the-dragon",
+  "kind": "drop",
+  "title": "Hero (Chaos Lord)",
+  "ingredients": [],
+  "gates": [
+   "Defeat Hero (Chaos Lord) in Chaos Lord"
+  ],
+  "note": "Drop rate not verified.",
+  "aliases": []
+ },
+ {
+  "name": "Fragment of Mount Doomskull",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/fragment-of-mount-doomskull",
+  "kind": "drop",
+  "title": "Mount Doomskull",
+  "ingredients": [],
+  "gates": [
+   "Complete Drakath Faced",
+   "Farm the listed monsters in Mount Doomskull"
+  ],
+  "note": "Drops from eight listed monsters; stack cap 1,300.",
+  "aliases": []
+ },
+ {
+  "name": "Fragment of the Queen",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/fragment-of-the-queen",
+  "kind": "drop",
+  "title": "Queen of Monsters (Monster) (1)",
+  "ingredients": [],
+  "gates": [
+   "Defeat Queen of Monsters (Monster) (1) in Transformation"
+  ],
+  "note": "Stack cap 13.",
+  "aliases": []
+ },
+ {
+  "name": "Condensed Grace",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/mysterious-figure-s-quests",
+  "kind": "quest-choice",
+  "title": "Weekly reward (choose one)",
+  "ingredients": [],
+  "gates": [
+   "Complete Isa, Reversed - Realized",
+   "Reach level 80 and Hollowborn Rank 10",
+   "Complete ONE eligible weekly quest; each gives one Condensed Grace"
+  ],
+  "note": "Trial of the Vessel: Death's Power ×1, Hollow Soul (Misc) ×1,500, Vindicator Badge ×200, Grace Orb ×400, Gramiel's Emblem ×300, Vindicator Crest ×100. Echoes of a Forgotten Fate: Death's Power ×1, Hollow Soul (Misc) ×75, Vindicator Badge ×10, Grace Orb ×20, Gramiel's Emblem ×15, Vindicator Crest ×5, Gramiel the Graceful's Insignia ×5. Never add both routes.",
+  "aliases": [],
+  "alternatives": [
+   {
+    "name": "Trial of the Vessel",
+    "ingredients": [
+     [
+      "Death's Power",
+      1
+     ],
+     [
+      "Hollow Soul (Misc)",
+      1500
+     ],
+     [
+      "Vindicator Badge",
+      200
+     ],
+     [
+      "Grace Orb",
+      400
+     ],
+     [
+      "Gramiel's Emblem",
+      300
+     ],
+     [
+      "Vindicator Crest",
+      100
+     ]
+    ]
+   },
+   {
+    "name": "Echoes of a Forgotten Fate",
+    "ingredients": [
+     [
+      "Death's Power",
+      1
+     ],
+     [
+      "Hollow Soul (Misc)",
+      75
+     ],
+     [
+      "Vindicator Badge",
+      10
+     ],
+     [
+      "Grace Orb",
+      20
+     ],
+     [
+      "Gramiel's Emblem",
+      15
+     ],
+     [
+      "Vindicator Crest",
+      5
+     ],
+     [
+      "Gramiel the Graceful's Insignia",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Champion Drakath Insignia",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/hero-s-quests",
+  "kind": "quest-choice",
+  "title": "Drakath, Champion of Chaos (weekly)",
+  "ingredients": [],
+  "gates": [
+   "Reach level 80",
+   "Defeat Champion Drakath and complete Drakath, Champion of Chaos once per week"
+  ],
+  "note": "Five insignias per weekly completion; this is a reward quantity, not an input ingredient.",
+  "aliases": []
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
@@ -544,7 +1022,7 @@ function reviewed(name){const r=reviewedData(name);if(!r)return null;
  return {name:r.name,type:r.type,coverage:r.ingredients.length?'direct-source-reviewed':'source-reviewed-method',source:r.source,steps:[...gates,...materials,...finish,...(!r.ingredients.length?[{label:'Own '+r.name,kind:'owned',item:r.name,target:1,source:r.source}]:[])]}
 }
 function reviewedAcquisition(name){const r=reviewedData(name);if(!r)return null;
- return {name:r.name,type:r.type,origin:'reviewed-direct',wiki:r.source,complete:r.kind==='merge'?'final-merge':r.kind==='quest'?'questline':'method-only',ingredients:r.ingredients,methods:[{type:r.kind==='merge'?'Merge/Shop':r.kind==='purchase'?'Shop':r.kind==='legacy'?'Historical':'Quest Reward',title:r.title,url:r.source,details:[...r.gates,r.note].join(' · ')}]}
+ return {name:r.name,type:r.type,origin:'reviewed-direct',wiki:r.source,complete:r.kind==='merge'?'final-merge':r.kind==='quest'?'questline':'method-only',ingredients:r.ingredients,methods:[{type:r.kind==='merge'?'Merge/Shop':r.kind==='purchase'?'Shop':r.kind==='legacy'?'Historical':r.kind==='drop'?'Mob Drop':'Quest Reward',title:r.title,url:r.source,details:[...r.gates,r.note].join(' · ')}]}
 }
 function routes(name,entry){
  const out=[];let unresolved=0,unresolvedMerge=0;
@@ -596,7 +1074,7 @@ function fill(p,recipe,makeStep,baseline){
 // Replace only the precise legacy Lich starter template with untouched statuses.
 // Material/custom projects outside that template are never overwritten.
 function upgradeLich(p,baseline,makeStep){
- if(norm(p?.name)!=='lich'||!baseline||p.steps?.length!==3||p.steps.some(s=>!s||!['unknown',null,undefined].includes(s.status)))return false;
+ if(!['lich','chaos avenger'].includes(norm(p?.name))||!baseline||p.steps?.length!==baseline.steps.length||p.steps.some(s=>!s||!['unknown',null,undefined].includes(s.status)))return false;
  const sig=s=>[s.kind||'manual',norm(s.item),s.label,Number(s.target||1)];
  if(JSON.stringify(p.steps.map(sig))!==JSON.stringify(baseline.steps.map(sig)))return false;
  const replacement=reviewed(p.name);p.steps=replacement.steps.map(makeStep);return true;
