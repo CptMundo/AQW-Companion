@@ -343,16 +343,18 @@ function questCards(panel,content,title){
  let active=null,activeButton=null;
  for(const [choiceIndex,choice] of displayed.entries()){
   const {name,tab}=choice;
+  const questSource=pilot?choice.scope:tab?questScope(content,[tab],name):content;
+  const flags=questStatusBadges(questSource);
   if(pilot&&!storyGroups.has(choice.group)){const group=document.createElement('details');group.className='aqwc-story-group';const heading=document.createElement('summary'),label=document.createElement('span'),items=document.createElement('div');label.textContent=choice.meta.location?.text||'Quest group';if(choice.meta.npc){const npc=document.createElement('small');npc.textContent=choice.meta.npc.text;label.append(npc)}heading.append(label);items.className='aqwc-story-group-list';group.append(heading,items);cards.append(group);storyGroups.set(choice.group,{group,items})}
-  const tabButton=document.createElement('button');tabButton.type='button';tabButton.className='aqwc-quest-choice';tabButton.textContent=name;if(pilot)tabButton.setAttribute('aria-label',name);tabButton.setAttribute('aria-pressed','false');if(pilot){storyGroups.get(choice.group).items.append(tabButton);storyButtons.push(tabButton)}else cards.append(tabButton);
-  const detail=document.createElement('section');detail.className='aqwc-quest-card';detail.hidden=true;const summary=document.createElement('strong');summary.className='aqwc-selected-heading';summary.textContent=name;detail.append(summary);const body=document.createElement('div');body.className='aqwc-quest-body';detail.append(body);selected.append(detail);
+  const tabButton=document.createElement('button');tabButton.type='button';tabButton.className='aqwc-quest-choice';appendQuestBadges(tabButton,name,flags);tabButton.setAttribute('aria-label',name+(flags.length?' — '+flags.map(k=>questBadgeLabels[k][1]).join(', '):''));tabButton.setAttribute('aria-pressed','false');if(pilot){storyGroups.get(choice.group).items.append(tabButton);storyButtons.push(tabButton)}else cards.append(tabButton);
+  const detail=document.createElement('section');detail.className='aqwc-quest-card';detail.hidden=true;const summary=document.createElement('strong');summary.className='aqwc-selected-heading';appendQuestBadges(summary,name,flags);detail.append(summary);const body=document.createElement('div');body.className='aqwc-quest-body';detail.append(body);selected.append(detail);
   let built=false;
   async function openQuest(){
    if(active===detail&&built)return;
    if(active){active.hidden=true;activeButton.setAttribute('aria-pressed','false')}
    active=detail;activeButton=tabButton;detail.hidden=false;tabButton.setAttribute('aria-pressed','true');activeIndex=choiceIndex;if(pilot){if(tabButton.hidden){search.value='';search.dispatchEvent(new Event('input'))}for(const [key,entry] of storyGroups){if(key===choice.group)entry.group.open=true;else if(!clean(search.value))entry.group.open=false}previous.disabled=choiceIndex===0;next.disabled=choiceIndex===displayed.length-1;previous.textContent=previous.disabled?'‹ Previous quest':'‹ '+displayed[choiceIndex-1].name;next.textContent=next.disabled?'Next quest ›':displayed[choiceIndex+1].name+' ›';navStatus.textContent=(choiceIndex+1)+' / '+displayed.length;}
    if(built)return;
-   const scope=pilot?choice.scope:tab?questScope(content,[tab],name):content;
+   const scope=questSource;
    if(!scope){body.textContent='Quest section not recognized. Select the original Wiki tab, then try again.';return}
    built=true;body.replaceChildren();const main=document.createElement('div'),aside=document.createElement('div');main.className='aqwc-quest-main';aside.className='aqwc-quest-aside';body.append(main,aside);
    const lists=questLists(scope);
@@ -455,6 +457,6 @@ function init(){
  }
  void checkShop();
 }
-globalThis.AQWCQuestShop=Object.freeze({pageKind,quantity,questQuantity,linkedRow,shopCosts,collect,labels,questScope,questLists,questIntro,questLocationLinks,initialQuestIndex,isStoryPilot,storyMeta,storyChoices,storyReward});
+globalThis.AQWCQuestShop=Object.freeze({pageKind,quantity,questQuantity,linkedRow,shopCosts,collect,labels,questScope,questLists,questIntro,questLocationLinks,initialQuestIndex,isStoryPilot,storyMeta,storyChoices,storyReward,questStatusBadges});
 if(typeof document!=='undefined')init();
 })();
