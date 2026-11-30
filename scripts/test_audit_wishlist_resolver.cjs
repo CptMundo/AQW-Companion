@@ -681,3 +681,28 @@ assert.equal(api.reviewedData("Yang's Favor").alternatives.length,5);
 assert.deepEqual(api.reviewedData("Sobekemsaph's Hieroglyph").alternatives[1].ingredients,[['Hieroglyph Ruby',1],['Flame Glyph',6]]);
 assert.deepEqual(api.reviewedData("Thronekeeper's Rune").alternatives.map(a=>a.ingredients),[[['Black Armorial Fleur',1]],[['Black Armorial Fleur',1]]]);
 console.log('PRIORITY_BATCH20_PASSED '+priorityBatch20Expected.length);
+
+
+ // Batch 21 — selected quest rewards and explicitly excluded ambiguous routes.
+const priorityBatch21Expected=[["Bocklin Ornament","victoria-alteon-s-quests"],["Bride&Groom Souvenir","cinazool-s-quests"],["Costume Piece","samba-s-quests"],["Deepdark Pearl","astero-s-quests"],["Doom Doubloon","dusk-s-quests"],["Grimskull's Favor","grimskull-s-quests"],["Keeper of the Amazon","batista-s-quests"],["Pristine Deepsea Pearl","lady-nialla-granville-s-quests"],["Sluagh Bell","trissa-surehunter-s-quests"],["Undine Base Scrip","dr-song-rivale-s-quests"]];
+const priorityRuntime21=runtime(db);
+for(const [name,slug] of priorityBatch21Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);assert.equal(row.kind,'quest-choice',name);assert.deepEqual(row.ingredients,[],name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=priorityRuntime21.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),[],name);
+ assert.ok(row.alternatives.length,name);
+}
+assert.deepEqual(api.reviewedData('Bocklin Ornament').alternatives[0].ingredients,[['Twisted Arms',50],['Wreath of Aster',25],['Golden Anjou',1]]);
+assert.ok(api.reviewedData('Bocklin Ornament').alternatives.every(a=>a.name.includes('random')));
+assert.equal(api.reviewedData('Bride&Groom Souvenir').alternatives.length,2);
+assert.ok(api.reviewedData('Bride&Groom Souvenir').note.includes('5 Corporate Shills'));
+assert.equal(api.reviewedData('Costume Piece').alternatives.length,5);
+assert.ok(api.reviewedData('Deepdark Pearl').alternatives.every(a=>a.name.includes('random')));
+assert.deepEqual(api.reviewedData('Doom Doubloon').alternatives.map(a=>a.ingredients),[[['Silver Doubloon',6]],[['Dented Naval Medal',1]]]);
+assert.ok(api.reviewedData("Grimskull's Favor").alternatives[1].name.includes('guaranteed'));
+assert.equal(api.reviewedData('Keeper of the Amazon').alternatives.length,4);
+assert.deepEqual(api.reviewedData('Pristine Deepsea Pearl').alternatives[0].ingredients,[['Grilled Lamprey',10]]);
+assert.equal(api.reviewedData('Sluagh Bell').alternatives.length,4);
+assert.ok(api.reviewedData('Undine Base Scrip').alternatives.every(a=>a.name.includes('random')));
+console.log('PRIORITY_BATCH21_PASSED '+priorityBatch21Expected.length);
