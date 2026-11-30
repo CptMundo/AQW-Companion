@@ -22417,7 +22417,658 @@ const equipmentBatch11=[
   ]
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11];
+// Batch 12: Seraphic War, historical rewards, festival and weekly arena methods.
+const equipmentBatch12=[
+ {
+  "name": "Blood Legion Battle-Axe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/j6-s-quests",
+  "kind": "quest-choice",
+  "title": "Seraphic War Laken",
+  "ingredients": [],
+  "gates": [
+   "Check Seraphic War Laken quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Legion Medals (random)",
+    "ingredients": [
+     [
+      "Legion Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Legion Medals (random)",
+    "ingredients": [
+     [
+      "Mega Legion Medals",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Random additional reward, not guaranteed; Blood Token guaranteed separately.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Blood Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/j6-s-quests",
+  "kind": "quest-choice",
+  "title": "Seraphic War rewards",
+  "ingredients": [],
+  "gates": [
+   "Check access to each war side and preceding quest requirements"
+  ],
+  "alternatives": [
+   {
+    "name": "J6: Legion Medals (1)",
+    "ingredients": [
+     [
+      "Legion Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "J6: Mega Legion Medals (1)",
+    "ingredients": [
+     [
+      "Mega Legion Medals",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "J6: Legion Sergeants (1; complete either medal quest first)",
+    "ingredients": [
+     [
+      "Legion Sergeants Slain",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "J6: Defeat Rayce (1; complete Legion Sergeants first)",
+    "ingredients": [
+     [
+      "Rayce Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Caelgar: We Must Defeat Him (2; complete Defeat the Guardian; war meter unlock)",
+    "ingredients": [
+     [
+      "Laken Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Caelgar source: https://aqwwiki.wikidot.com/caelgar-s-quests — distinct war side; do not sum alternative costs.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nulgath's Bounty",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/j6-s-quests",
+  "kind": "legacy",
+  "title": "Defeat Nulgath",
+  "ingredients": [],
+  "gates": [
+   "Historical rare Battleon quest; current access not established"
+  ],
+  "alternatives": [
+   {
+    "name": "Defeat Nulgath (historical)",
+    "ingredients": [
+     [
+      "Nulgath's Seal of Approval",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Historical route, not a current guaranteed farm.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Undead Seraph's Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/caelgar-s-quests",
+  "kind": "quest-choice",
+  "title": "Seraphic War Dage",
+  "ingredients": [],
+  "gates": [
+   "Complete Defeat the Guardian; check Seraphic War Dage quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Seraphic Medals (random)",
+    "ingredients": [
+     [
+      "Seraphic Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Seraphic Medals (random)",
+    "ingredients": [
+     [
+      "Mega Seraphic Medals",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Random additional reward; mega quest originally unlocked at 25% war meter.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/caelgar-s-quests",
+  "kind": "quest-choice",
+  "title": "Seraphic War Dage",
+  "ingredients": [],
+  "gates": [
+   "Complete Defeat the Guardian; check Seraphic War Dage quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Seraphic Medals (1)",
+    "ingredients": [
+     [
+      "Seraphic Medals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Seraphic Medals (1)",
+    "ingredients": [
+     [
+      "Mega Seraphic Medals",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Seraphic Commanders (1)",
+    "ingredients": [
+     [
+      "Seraphic Commanders Slain",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Defeat Ada (1)",
+    "ingredients": [
+     [
+      "Ada Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Separate guaranteed turn-ins; war meter unlocks historically applied.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos War Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/loremaster-maya-s-quests",
+  "kind": "legacy",
+  "title": "Vasalkar Lair war",
+  "ingredients": [],
+  "gates": [
+   "Removed quests; historical only"
+  ],
+  "alternatives": [
+   {
+    "name": "Attack the Lair (5)",
+    "ingredients": [
+     [
+      "Defender Slain",
+      13
+     ]
+    ]
+   },
+   {
+    "name": "Defend the Lair (5)",
+    "ingredients": [
+     [
+      "Invader Slain",
+      30
+     ]
+    ]
+   }
+  ],
+  "note": "Removed quests; not a current farming route.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Shadow Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/loremaster-maya-s-quests",
+  "kind": "legacy",
+  "title": "Ravenbreak Ridge",
+  "ingredients": [],
+  "gates": [
+   "Ravenbreak Ridge quest section marked rare; do not assume current access"
+  ],
+  "alternatives": [
+   {
+    "name": "Chasing Shadows (3)",
+    "ingredients": [
+     [
+      "Fragments of Shadow",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Ravenbreak Rush (5)",
+    "ingredients": [
+     [
+      "Fragments of Shadow",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "The Imminent Darkness (one of 5, 10, 15, 20)",
+    "ingredients": [
+     [
+      "Vaxen Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Historical yields; variable reward not a fixed total.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ultra OmniKnight Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/loremaster-maya-s-quests",
+  "kind": "legacy",
+  "title": "Ravenbreak Ridge",
+  "ingredients": [],
+  "gates": [
+   "Ravenbreak Ridge quest section marked rare; do not assume current access"
+  ],
+  "alternatives": [
+   {
+    "name": "Ultra OmniKnight Tokens (1)",
+    "ingredients": [
+     [
+      "Nexus Gem",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Ultra OmniKnight Tokens for Legends (2; membership)",
+    "ingredients": [
+     [
+      "Nexus Gem",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Historical quest section marked rare; membership route has a different cost and yield.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Simple Wish",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/shorinzan-s-quests",
+  "kind": "quest-choice",
+  "title": "Star Festival",
+  "ingredients": [],
+  "gates": [
+   "Star Festival; check event access and complete preceding quests in order"
+  ],
+  "alternatives": [
+   {
+    "name": "A Healer's Wish (1)",
+    "ingredients": [
+     [
+      "Brightest Branch",
+      6
+     ],
+     [
+      "Treant Leaf",
+      1
+     ],
+     [
+      "Beautiful Blossom",
+      6
+     ],
+     [
+      "Bitter Bark",
+      8
+     ],
+     [
+      "Twilly Twig",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "A Fishy Wish (1)",
+    "ingredients": [
+     [
+      "Anglerfish Filets",
+      7
+     ],
+     [
+      "Shark Bait Slice",
+      1
+     ],
+     [
+      "Kuro Kut",
+      1
+     ],
+     [
+      "Fish Wings",
+      8
+     ],
+     [
+      "Fish (Mace)",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "A Villain's Wish (1)",
+    "ingredients": [
+     [
+      "Raw Elemental Earth",
+      4
+     ],
+     [
+      "Raw Elemental Fire",
+      2
+     ],
+     [
+      "Raw Elemental Water",
+      8
+     ],
+     [
+      "Raw Elemental Mana",
+      3
+     ],
+     [
+      "Carving Supplies",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "Sequential story rewards, not independent repeatable farms; each gives one.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Hidden Hope",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/shorinzan-s-quests",
+  "kind": "quest-choice",
+  "title": "Star Festival",
+  "ingredients": [],
+  "gates": [
+   "Star Festival; check event access and complete preceding quests in order"
+  ],
+  "alternatives": [
+   {
+    "name": "A Child's Wish (1)",
+    "ingredients": [
+     [
+      "Bundle O' Bones",
+      30
+     ],
+     [
+      "Odokuro's Occipital",
+      1
+     ],
+     [
+      "Vaden's Other Arm",
+      1
+     ],
+     [
+      "Vordred's Skull(s)",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "A Leader's Wish (1)",
+    "ingredients": [
+     [
+      "Major Thermas Pledged",
+      1
+     ],
+     [
+      "Firestorm Pledges",
+      30
+     ],
+     [
+      "Firestorm General Pledged",
+      3
+     ],
+     [
+      "Firestorm Corporal Pledged",
+      4
+     ],
+     [
+      "Firestorm Major Pledged",
+      4
+     ]
+    ]
+   }
+  ],
+  "note": "Sequential story rewards; do not imply repeatability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Deepest Desire",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/shorinzan-s-quests",
+  "kind": "quest-choice",
+  "title": "Star Festival",
+  "ingredients": [],
+  "gates": [
+   "Star Festival; check event access and complete preceding quests in order"
+  ],
+  "alternatives": [
+   {
+    "name": "A Conqueror's Wish (1)",
+    "ingredients": [
+     [
+      "Tainted Essence Collected",
+      10
+     ],
+     [
+      "Makai Essence Collected",
+      20
+     ],
+     [
+      "Dracolich Soul Collected",
+      15
+     ],
+     [
+      "Necropolis Soul Collected",
+      15
+     ],
+     [
+      "Doom Power Catalyst",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "A Survivor's Wish (1)",
+    "ingredients": [
+     [
+      "Echo of Astravia",
+      22
+     ],
+     [
+      "Gentle Glissando",
+      1
+     ],
+     [
+      "Reckless Rhapsody",
+      1
+     ],
+     [
+      "Righteous Requiem",
+      1
+     ],
+     [
+      "Conductor's Canata",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "A Chaotic Wish (1)",
+    "ingredients": [
+     [
+      "Queen's Remnant",
+      1
+     ],
+     [
+      "Heart's Remnant",
+      1
+     ],
+     [
+      "Aquatic Chaos",
+      25
+     ],
+     [
+      "Terrestrial Chaos",
+      30
+     ]
+    ]
+   }
+  ],
+  "note": "Sequential story rewards; do not imply repeatability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Silver Victory Laurel",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/keelia-s-quests",
+  "kind": "quest-choice",
+  "title": "Novice of the Coliseum",
+  "ingredients": [],
+  "gates": [
+   "Levels 25–49",
+   "Weekly limit per quest; Legend variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Novice of the Coliseum (10 per turn-in)",
+    "ingredients": [
+     [
+      "Level 25 Boss Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Novice of the Coliseum (Legend; 10 per turn-in)",
+    "ingredients": [
+     [
+      "Level 25 Boss Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Same cost and reward in both variants; each quest has its own weekly limit. Check eligibility; higher levels cannot access lower tiers.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Gold Victory Laurel",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/keelia-s-quests",
+  "kind": "quest-choice",
+  "title": "Warrior of the Coliseum",
+  "ingredients": [],
+  "gates": [
+   "Levels 50–74",
+   "Weekly limit per quest; Legend variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Warrior of the Coliseum (15 per turn-in)",
+    "ingredients": [
+     [
+      "Level 50 Boss Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Warrior of the Coliseum (Legend; 15 per turn-in)",
+    "ingredients": [
+     [
+      "Level 50 Boss Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Same cost and reward in both variants; each quest has its own weekly limit. Check eligibility; higher levels cannot access lower tiers.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Platinum Victory Laurel",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/keelia-s-quests",
+  "kind": "quest-choice",
+  "title": "Champion of the Coliseum",
+  "ingredients": [],
+  "gates": [
+   "Level 75+",
+   "Weekly limit per quest; Legend variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Champion of the Coliseum (20 per turn-in)",
+    "ingredients": [
+     [
+      "Level 75 Boss Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Champion of the Coliseum (Legend; 20 per turn-in)",
+    "ingredients": [
+     [
+      "Level 75 Boss Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Same cost and reward in both variants; each quest has its own weekly limit. Check eligibility; higher levels cannot access lower tiers.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;

@@ -425,3 +425,32 @@ assert.ok(hob11.alternatives.every(a=>a.ingredients.every(x=>!x[0].includes('Vou
 assert.deepEqual(api.reviewedData('Makai Savager').alternatives[0].ingredients,[['Mangled Makai',25]]);
 assert.ok(api.reviewedData('Level 50+ Shop Token').alternatives[3].name.includes('random 10'));
 console.log('PRIORITY_BATCH11_PASSED '+priorityBatch11Expected.length);
+
+// Priority batch 12: historical, sequential and weekly quest routes.
+const priorityBatch12Expected=[["Blood Legion Battle-Axe","https://aqwwiki.wikidot.com/j6-s-quests","quest-choice"],["Blood Token","https://aqwwiki.wikidot.com/j6-s-quests","quest-choice"],["Nulgath's Bounty","https://aqwwiki.wikidot.com/j6-s-quests","legacy"],["Undead Seraph's Blade","https://aqwwiki.wikidot.com/caelgar-s-quests","quest-choice"],["Dark Token","https://aqwwiki.wikidot.com/caelgar-s-quests","quest-choice"],["Chaos War Medal","https://aqwwiki.wikidot.com/loremaster-maya-s-quests","legacy"],["Shadow Fragment","https://aqwwiki.wikidot.com/loremaster-maya-s-quests","legacy"],["Ultra OmniKnight Token","https://aqwwiki.wikidot.com/loremaster-maya-s-quests","legacy"],["Simple Wish","https://aqwwiki.wikidot.com/shorinzan-s-quests","quest-choice"],["Hidden Hope","https://aqwwiki.wikidot.com/shorinzan-s-quests","quest-choice"],["Deepest Desire","https://aqwwiki.wikidot.com/shorinzan-s-quests","quest-choice"],["Silver Victory Laurel","https://aqwwiki.wikidot.com/keelia-s-quests","quest-choice"],["Gold Victory Laurel","https://aqwwiki.wikidot.com/keelia-s-quests","quest-choice"],["Platinum Victory Laurel","https://aqwwiki.wikidot.com/keelia-s-quests","quest-choice"]];
+assert.equal(priorityBatch12Expected.length,14);
+const seraphicRuntime=runtime(db);
+for(const [name,source,kind] of priorityBatch12Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,kind,name);assert.equal(row.source,source,name);assert.deepEqual(row.ingredients,[],name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=seraphicRuntime.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),[],name);
+ assert.ok(row.alternatives.length,name);
+}
+assert.deepEqual(api.reviewedData('Blood Legion Battle-Axe').alternatives.map(a=>a.ingredients),[[['Legion Medals',5]],[['Mega Legion Medals',3]]]);
+assert.ok(api.reviewedData('Blood Legion Battle-Axe').alternatives.every(a=>a.name.includes('random')));
+assert.equal(api.reviewedData('Blood Token').alternatives.length,5);
+assert.deepEqual(api.reviewedData('Blood Token').alternatives[4].ingredients,[['Laken Defeated',1]]);
+assert.deepEqual(api.reviewedData('Dark Token').alternatives[2].ingredients,[['Seraphic Commanders Slain',6]]);
+assert.ok(api.reviewedData('Chaos War Medal').gates[0].includes('Removed'));
+assert.deepEqual(api.reviewedData('Ultra OmniKnight Token').alternatives.map(a=>a.ingredients),[[['Nexus Gem',3]],[['Nexus Gem',1]]]);
+assert.equal(api.reviewedData('Simple Wish').alternatives.length,3);
+assert.equal(api.reviewedData('Hidden Hope').alternatives.length,2);
+assert.equal(api.reviewedData('Deepest Desire').alternatives.length,3);
+assert.ok(api.reviewedData('Deepest Desire').note.includes('Sequential'));
+for(const [name,gate,level,yieldCount] of [['Silver Victory Laurel','Levels 25–49',25,10],['Gold Victory Laurel','Levels 50–74',50,15],['Platinum Victory Laurel','Level 75+',75,20]]){
+ const row=api.reviewedData(name);assert.ok(row.gates.includes(gate));assert.equal(row.alternatives.length,2);
+ assert.ok(row.alternatives.every(a=>a.name.includes(yieldCount+' per turn-in')));
+ assert.deepEqual(row.alternatives.map(a=>a.ingredients),[[['Level '+level+' Boss Defeated',1]],[['Level '+level+' Boss Defeated',1]]]);
+}
+console.log('PRIORITY_BATCH12_PASSED '+priorityBatch12Expected.length);
