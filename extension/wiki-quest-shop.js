@@ -221,7 +221,7 @@ function questStatusBadges(scope){
   if(!before(img)||img.closest('ul,ol,del,s,strike,.collapsible-block-content'))continue;
   const alt=clean(img.getAttribute('alt')),title=clean(img.getAttribute('title'));
   const src=(img.getAttribute('src')||'').split(/[?#]/)[0];
-  if(/^(?:legend|legend only|member only|membership required)$/i.test(alt)||/^(?:legend|legend only|member only|membership required)$/i.test(title)||/\/local--files\/image-tags\/(?:legend|legendonly|legend-only)\.(?:png|gif|jpe?g|webp)$/i.test(src))flags.add('legend');
+  if(/^(?:legend|legend only|member only|membership required)$/i.test(alt)||/^(?:legend|legend only|member only|membership required)$/i.test(title)||/\/local--files\/image-tags\/(?:legend|legendlarge|legendsmall|legendonly|legend-only)\.(?:png|gif|jpe?g|webp)$/i.test(src))flags.add('legend');
  }
  const rows=globalThis.AQWCWikiMaterials?.acquisitionLines?.(scope,{skipObsolete:true})||[];
  for(const row of questIntro(rows)){
@@ -239,12 +239,12 @@ function questStatusBadges(scope){
  }
  return ['legend','daily','weekly','monthly'].filter(k=>flags.has(k));
 }
-const questBadgeLabels={legend:['♛','Legend'],daily:['◷','Daily'],weekly:['▦','Weekly'],monthly:['▣','Monthly']};
+const questBadgeLabels={legend:['','Legend'],daily:['','Daily'],weekly:['','Weekly'],monthly:['','Monthly']};
 function appendQuestBadges(node,name,flags){
  const label=document.createElement('span');label.className='aqwc-quest-status-name';label.textContent=name;node.replaceChildren(label);
  if(!flags.length)return;
  const badges=document.createElement('span');badges.className='aqwc-quest-status-badges';
- for(const key of flags){const badge=document.createElement('span');badge.className='aqwc-quest-status-badge';badge.dataset.status=key;const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent=questBadgeLabels[key][0];badge.append(icon,document.createTextNode(questBadgeLabels[key][1]));badges.append(badge)}
+ for(const key of flags){const badge=document.createElement('span');badge.className='aqwc-quest-status-badge';badge.dataset.status=key;badge.textContent=questBadgeLabels[key][1];badges.append(badge)}
  node.append(badges);
 }
 
@@ -253,15 +253,17 @@ function questCards(panel,content,title){
  .aqwc-quest-top .aqwc-quest-choice,.aqwc-quest-top .aqwc-selected-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;height:auto}
  .aqwc-quest-status-name{min-width:0;flex:1 1 90px;overflow-wrap:anywhere;text-align:left}
  .aqwc-quest-status-badges{display:inline-flex;flex:0 1 auto;flex-wrap:wrap;gap:4px;align-items:center;max-width:100%}
- .aqwc-quest-status-badge{display:inline-flex;align-items:center;gap:4px;border:1px solid currentColor;border-radius:5px;padding:2px 6px;font:700 10px/1.25 system-ui;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap}
- .aqwc-quest-status-badge[data-status="legend"]{color:#e3bcff;background:#382044}
- .aqwc-quest-status-badge[data-status="daily"]{color:#94e3ff;background:#163b50}
- .aqwc-quest-status-badge[data-status="weekly"]{color:#ffe09c;background:#403320}
- .aqwc-quest-status-badge[data-status="monthly"]{color:#96efc9;background:#173a35}
- :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="legend"]{color:#69318c;background:#f3e5fc}
- :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="daily"]{color:#135b78;background:#e2f4fa}
- :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="weekly"]{color:#76500b;background:#fff1d4}
- :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="monthly"]{color:#17654b;background:#def5ea}
+ .aqwc-quest-status-badge{display:inline-block;padding:0 3px;line-height:1.15;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:17px;letter-spacing:-.4px;white-space:nowrap;text-transform:none;background:none;border:0;text-shadow:0 1px 1px #0005}
+ .aqwc-selected-heading .aqwc-quest-status-badge{font-size:23px}
+ .aqwc-quest-status-badge[data-status="legend"]{color:#d68aef}
+ .aqwc-quest-status-badge[data-status="daily"]{color:#89d9f1}
+ .aqwc-quest-status-badge[data-status="weekly"]{color:#efc478}
+ .aqwc-quest-status-badge[data-status="monthly"]{color:#78d8b0}
+ :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge{text-shadow:none}
+ :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="legend"]{color:#8731a0}
+ :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="daily"]{color:#135b78}
+ :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="weekly"]{color:#76500b}
+ :host-context(html[data-aqwc-background="light"]) .aqwc-quest-status-badge[data-status="monthly"]{color:#17654b}
  `;panel.append(badgeStyle);
 
  const pilot=isStoryPilot(location.pathname);

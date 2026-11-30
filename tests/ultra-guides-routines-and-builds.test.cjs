@@ -203,6 +203,8 @@ assert.ok(!active.some(t=>/one-time chain stage/i.test(t.note||"")));
 assert.equal(active.filter(t=>/^Daily Exercise [1-6]:/.test(t.name)).length,6);
 assert.equal(active.find(t=>t.id==="mining").acceptJoin,"/join yulgar");
 assert.equal(active.find(t=>t.id==="mining").farmJoin,"/join stalagbite");
+for(const id of ["wiki-gravelyn-s-quests-shadowscythe-class-daily","wiki-gravelyn-s-quests-shadowscythe-quest-legend"]){const task=active.find(t=>t.id===id);assert.ok(task,id);assert.equal(task.acceptJoin,"/join shadowfall");assert.equal(task.farmJoin,"/join lightguardwar");}
+
 assert.equal(active.find(t=>t.id==="guide-ultra-ezrajal").acceptJoin,"/join timeinn");
 const saved=full.reconcileRoutineState([{id:"wiki-la-s-quests-darkon-the-conductor",name:"Darkon",sourceProjects:["a"]},{id:"guide-ultra-darkon",name:"Ultra Darkon",sourceProjects:["b"]},{id:"legion-ex",name:"Legion Daily Exercises"}],{"w:2026-11-20|wiki-la-s-quests-darkon-the-conductor":true,"w:2026-11-20|guide-ultra-darkon":false,"d:2026-11-23|legion-ex":true});
 assert.equal(saved.pins.length,2);assert.equal(saved.pins[0].id,"guide-ultra-darkon");assert.equal(saved.pins[0].sourceProjects.length,2);assert.equal(saved.checks["w:2026-11-20|guide-ultra-darkon"],true);assert.equal(saved.checks["d:2026-11-23|legion-ex"],true);assert.ok(saved.changed);
@@ -389,6 +391,7 @@ console.log("Manual objective checks: duplicate cards, undo, persistence, indepe
  const single=api.taskCard({...task,id:"single",join:"/join NPC",acceptJoin:"/join npc"},false);
  assert.deepEqual(joins(single.children.find(n=>n.cls==="planner-front-joins")),["/join npc","/join boss"]);assert.deepEqual(joins(single.children.find(n=>n.tag==="details")),[]);
  assert.deepEqual(Array.from(api.plannerFrontRoutes({id:"same",acceptJoin:"/join same",join:"/join SAME"},null).keys()),["/join same"]);
+ for(const id of ["wiki-gravelyn-s-quests-shadowscythe-class-daily","wiki-gravelyn-s-quests-shadowscythe-quest-legend"]){const task=active.find(t=>t.id===id);assert.deepEqual(Array.from(api.plannerFrontRoutes(task,null).keys()),["/join shadowfall","/join lightguardwar"]);}
  assert.equal(api.plannerFrontRoutes({id:"unknown",targets:["A /join one","B /join two"]},null).size,0,"do not invent primary route from multiple maps");
  assert.equal(api.plannerFrontRoutes({id:"single-unknown",targets:["A /join one"]},null).size,1);
  assert.ok(plannerCSS.includes(".planner-front-joins"));assert.ok(plannerCSS.includes(".planner-pin-action.is-unpinned::before{display:none}"));
