@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/extension-foundation.test.cjs
+      - run: node tests/tracker-release.test.cjs
       - name: Build local test extension ZIP
         run: |
           version=$(node -p "require('./extension/manifest.json').version")
