@@ -46,7 +46,9 @@ async function main(){
   const material=(item,target)=>({label:item+' ×'+target,kind:'material',item,target,status:'unknown'});
   const backup={format:'AQW Companion backup v0.9.3',snapshots:[{fileName:'Demo earlier.json',exportedAt:'2025-12-31T12:00:00Z',items:items.filter(i=>!i.ID.startsWith('new-demo-')&&i.ID!=='demo4').map(i=>({...i,Count:i.Type==='Misc'?Math.max(1,i.Count-5):i.Count}))},{fileName:'Demo_Inventory.json',exportedAt:stamp,items}],unlocks:[{name:'Sin of the Abyss',type:'Weapon',steps:[material('Blood Gem of the Archfiend',50),material('Diamond of Nulgath',500),material('Gem of Nulgath',150)]},{name:'Necrotic Sword of Doom',type:'Weapon',steps:[material('Void Aura',800)]},{name:'Legion Revenant',type:'Class',steps:[{label:'Own Legion Revenant',kind:'owned',item:'Legion Revenant',status:'unknown'}]}]};
   const importStarted=Date.now();
+  const demoConfirm1 = page.waitForEvent('dialog').then(async d=>{assert.match(d.message(),/Restore this Companion backup/);await d.accept()});
   await page.locator('#file').setInputFiles({name:'Demo_Backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+  await demoConfirm1;
   await page.locator('#dashboard').waitFor({state:'visible',timeout:45000});
   metrics.demoBackupDashboardVisibleMs=Date.now()-importStarted;
   const tour=page.locator('#aqwc-tour');await tour.waitFor({state:'visible'});assert.ok(await page.locator('#aqwc-getting-started').isHidden());
@@ -56,7 +58,9 @@ async function main(){
   await page.keyboard.press('Escape');assert.ok(await tour.isHidden());
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#dashboard').waitFor({state:'visible',timeout:45000});metrics.savedHomeVisibleMs=await readyMs();assert.ok(await tour.isHidden());
   // Restore the same two dated snapshots again: no duplicate history.
+  const demoConfirm2 = page.waitForEvent('dialog').then(async d=>{assert.match(d.message(),/Restore this Companion backup/);await d.accept()});
   await page.locator('#file').setInputFiles({name:'Demo_Backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+  await demoConfirm2;
   await page.waitForFunction(()=>document.querySelector('#alert')?.textContent.includes('Imported 1 file(s)'));
   assert.equal(await page.locator('#historylist .historyitem').count(),2);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#dashboard').waitFor({state:'visible',timeout:45000});
