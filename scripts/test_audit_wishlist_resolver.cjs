@@ -1,13 +1,32 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {runtime,audit,compare,evidence}=require('./audit_wishlist_resolver.cjs');
-const entries=[['sovereign of storms',{name:'Sovereign of Storms',type:'Class',wiki:evidence[0].source,ingredients:[],cleanupMergeRoutes:[{source:'https://aqwwiki.wikidot.com/lothian-treasury',ingredients:evidence[0].ingredients}],methods:[{type:'Merge/Shop'}]}],['fixture alternative',{name:'Fixture Alternative',type:'Class',ingredients:[],questRoutes:[{quest:'A',ingredients:[['Token A',2]]},{quest:'B',ingredients:[['Token B',3]]}]}],['fixture known',{name:'Fixture Known',type:'Weapon',complete:'community-merge',ingredients:[['Token A',2]]}]];
+const entries=[['sovereign of storms',{name:'Sovereign of Storms',type:'Class',wiki:evidence[0].source,ingredients:[],cleanupMergeRoutes:[{source:'https://aqwwiki.wikidot.com/lothian-treasury',ingredients:evidence[0].ingredients}],methods:[{type:'Merge/Shop'}]}],['fixture alternative',{name:'Fixture Alternative',type:'Class',ingredients:[],questRoutes:[{quest:'A',ingredients:[['Token A',2]]},{quest:'B',ingredients:[['Token B',3]]}]}],['fixture known',{name:'Fixture Known',type:'Weapon',wiki:'https://aqwwiki.wikidot.com/fixture-known',complete:'community-merge',ingredients:[['Token A',2]]}]];
 const db={items:[...entries.map(([k,v])=>[k,{name:v.name,type:v.type}]),['token a',{name:'Token A',type:'Misc'}],['token b',{name:'Token B',type:'Misc'}]],acquisition:entries,locations:[]};
-const r=runtime(db);assert.equal(r.getRecipe('Sovereign of Storms'),null,'Known secondary-field loss reproduced in current resolver; update test when PR2 repairs it');
+const r=runtime(db);assert.equal(r.getRecipe('Sovereign of Storms').steps.filter(x=>x.item).length,6);
 assert.equal(r.getRecipe('Fixture Alternative'),null);
 assert.equal(r.getRecipe('Fixture Known').steps[0].target,2);
 const report=audit(db,r);const entry=n=>report.queue.find(x=>x.name===n);
-assert.equal(entry('Sovereign of Storms').status,'direct-source-mismatch');assert.equal(entry('Sovereign of Storms').sourceComparison.missing.length,6);assert.ok(entry('Sovereign of Storms').findings.includes('merge-shop-ingredients-only-in-secondary-field'));
+assert.equal(entry('Sovereign of Storms').status,'direct-source-match');assert.equal(entry('Sovereign of Storms').sourceComparison.missing.length,0);assert.ok(entry('Sovereign of Storms').findings.includes('merge-shop-ingredients-only-in-secondary-field'));
 assert.ok(entry('Fixture Alternative').findings.includes('multiple-candidate-routes'));assert.equal(entry('Fixture Known').status,'unverified');assert.equal(entry('Token A').status,'unverified');
 assert.deepEqual(compare([['A',2],['C',1]],[['A',3],['B',1]]),{missing:[['b',1]],different:[{item:'a',expected:3,actual:2}],extra:[['c',1]]});
 console.log('WISHLIST_RESOLVER_AUDIT_FIXTURE_PASSED');
+
+const api=require('../js/wishlist-routes.js'),source='https://aqwwiki.wikidot.com/example';
+const second={cleanupMergeRoutes:[{source,ingredients:[['Token A',2]]}]};
+assert.equal(api.select('Other item','Weapon',second,null).steps[0].target,2);
+const quest={questRoutes:[{source,quest:'Final quest',ingredients:[['Token A',3]],prerequisites:[{kind:'level',label:'Reach level 80'}]}]};
+assert.equal(api.select('Other item','Class',quest,{name:'Other item',steps:[{kind:'owned',item:'Other item',label:'Own Other item'}]}).steps.find(s=>s.item==='Token A').target,3);
+assert.equal(api.select('Other item','Class',{questRoutes:[...quest.questRoutes,{source,quest:'Alternate',ingredients:[['Token B',2]]}]},null),null);
+assert.equal(api.select('Other item','Class',{questRoutes:[...quest.questRoutes,{source,quest:'Unknown',ingredients:[]}]},null),null);
+assert.equal(api.select('Other item','Class',{cleanupMergeRoutes:[{source,ingredients:[['Other item (Class)',1]]}]},null),null);
+assert.equal(api.select('Other item','Class',{cleanupMergeRoutes:[{source,ingredients:[['Token A',1.5]]}]},null),null);
+assert.equal(api.select('Other item','Class',{cleanupMergeRoutes:[{source,ingredients:[['Token A',1],['Token A',2]]}]},null),null);
+const original={id:'existing',kind:'owned',item:'Sovereign of Storms',label:'Own Sovereign of Storms',target:1,status:'unknown'};
+const p={name:'Sovereign of Storms',steps:[original,{kind:'manual',label:api.UNKNOWN,status:'unknown'}]};
+assert.ok(api.fill(p,api.reviewed(p.name),s=>({...s,id:s.label,status:'unknown'})));assert.equal(p.steps[0],original);assert.equal(p.steps.length,9);assert.equal(api.fill(p,api.reviewed(p.name),s=>s),false);
+const custom={name:p.name,steps:[original,{kind:'manual',label:'My custom step',status:'done'}]};const before=JSON.stringify(custom);assert.equal(api.fill(custom,api.reviewed(custom.name),s=>s),false);assert.equal(JSON.stringify(custom),before);
+console.log('WISHLIST_ROUTE_RESOLUTION_PASSED');
+
+assert.equal(api.select('Other item','Misc',{complete:'community-merge',wiki:source,ingredients:[['Token A',2]],questRoutes:[{source,quest:'Unparsed alternate',ingredients:[]}]},null).steps[0].target,2);
+assert.equal(api.select('Other item','Misc',{complete:'community-merge',wiki:source,ingredients:[['Token A',2]],cleanupMergeRoutes:[{source,ingredients:[['Token A',1],['Token A',3]]}]},null),null);

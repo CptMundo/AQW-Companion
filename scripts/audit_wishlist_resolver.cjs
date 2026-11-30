@@ -12,7 +12,7 @@ function extract(html,start,end){
  return html.slice(a,b);
 }
 function runtime(db,html=fs.readFileSync(path.join(root,'index.html'),'utf8')){
- const api=require('../js/recipe-integrity.js'),deps=require('../js/quest-dependencies.js');
+ const api=require('../js/recipe-integrity.js'),deps=require('../js/quest-dependencies.js'),routes=require('../js/wishlist-routes.js');
  const code=[
   extract(html,'const starterProjects=[','function normalizedName'),
   extract(html,'function normalizedName','function wikiCommunityUrl'),
@@ -20,7 +20,7 @@ function runtime(db,html=fs.readFileSync(path.join(root,'index.html'),'utf8')){
   extract(html,'function getRecipe(name)','function getSuggestions'),
   extract(html,'const acquisitionCatalog = [','// AQWWiki uses category suffixes')
  ].join('\n');
- const ctx=vm.createContext({window:{AQWCRecipeIntegrity:api,AQWCDependencies:deps},input:db});
+ const ctx=vm.createContext({window:{AQWCRecipeIntegrity:api,AQWCDependencies:deps,AQWCWishlistRoutes:routes},input:db});
  vm.runInContext(code+'\ncommunityItems=new Map(input.items);communityAcquisition=new Map(input.acquisition);globalThis.auditRuntime={getRecipe,communityKey,acquisitionFor,catalog,acquisitionCatalog};',ctx,{timeout:5000});
  return ctx.auditRuntime;
 }
