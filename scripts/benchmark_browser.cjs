@@ -55,12 +55,15 @@ async function runSample(browser,origin,size,viewport){
    assert.equal(await page.locator("#historylist .historyitem button").textContent(),"✓ Active");
   }
   await verifyCounts();
+  // Dismiss the first-import tour outside the measured interval.
+  if(await page.locator('#aqwc-tour').isVisible()){await page.keyboard.press('Escape');await page.locator('#aqwc-tour').waitFor({state:'hidden'})}
   t=performance.now();
   await page.reload({waitUntil:"domcontentloaded",timeout:60000});
   await page.waitForFunction(()=>document.querySelector("#overview")&&!document.querySelector("#overview").hasAttribute("data-inventory-booting"),null,{timeout:60000});
   await page.locator("#dashboard").waitFor({state:"visible"});
   const reloadReadyMs=elapsed(t);
   await verifyCounts();
+  if(await page.locator('#aqwc-tour').isVisible()){await page.keyboard.press('Escape');await page.locator('#aqwc-tour').waitFor({state:'hidden'})}
   // Verify actual persisted IDs, quantities and locations through the public backup output.
   await page.locator("#backup").evaluate(b=>{b.closest("details").open=true;b.closest(".inventory-advanced").open=true});
   const downloadPromise=page.waitForEvent("download");
