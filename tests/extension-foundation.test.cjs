@@ -1190,3 +1190,17 @@ assert.ok(read("extension/popup.html").includes('id="account-progress"'));assert
  assert.equal((await api.handle({type:'one-click-state'},popup)).active,null);
  console.log('Sync recovery: stale tab, second ready tab, one fresh tab, failed handshake retains capture and worker state protected.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+;{
+ const m=vm.runInNewContext(read('extension/wiki-materials.js')+'\nAQWCWikiMaterials',{URL});
+ const origin='https://aqwwiki.wikidot.com';
+ const a=(textContent,href)=>({textContent,getAttribute:k=>k==='href'?href:null});
+ const row=(text,links=[],listDepth=0)=>({text,links,listDepth});
+ const lr=m.itemSummary([row('Location: Revenant (Location)',[a('Revenant (Location)','/revenant-location')]),row("Price: N/A (Reward from the 'Legion Fealty 4' quest)",[a('Legion Fealty 4','/legion-fealty-quests#4')]),row('Weapon Damage: 57%, 1.5 speed'),row('Description: Recommended enhancement: Wizard.'),row('Stat Model: Offensive Caster'),row('Special Effects: Regains mana from hits.'),row('Skills:'),row('Description: An unrelated skill.'),row('Notes:')],origin,'legion-revenant-class');
+ assert.equal(lr.description,'Recommended enhancement: Wizard.');assert.equal(lr.fields['weapon damage'],'57%, 1.5 speed');assert.equal(lr.fields['stat model'],'Offensive Caster');assert.equal(lr.methods[0].links[0].name,'Legion Fealty 4');assert.equal(lr.locations[0].links[0].slug,'revenant-location');
+ const material=[row('Price: N/A'),row('Reward from the following quests:',[],1),row('Daily reward',[a('Daily reward','/daily-quest-board-s-quests#1')],2),row('Reward from Gravelyn for increasing your Friendship Meter:',[a('Gravelyn','/gravelyn-npc'),a('Friendship Meter','/friendship-meter')],1),row('Notes:')];
+ assert.equal(m.parseAcquisitionLines(material,origin).quests.length,1);assert.equal(m.itemSummary(material,origin,'example').methods[0].links[0].name,'Daily reward');
+ const g=m.groupQuestAcceptance('void-aura',[{name:'Retrieve Void Auras',slug:'braeus-quests'},{name:'Glimpse Into The Dark (Daily)',slug:'braeus-quests'},{name:'Unverified quest',slug:'unknown-quest'}]);
+ assert.equal(g.groups.length,2);assert.equal(g.groups.find(x=>x.map.join==='shadowfall').items.length,2);assert.equal(g.groups.find(x=>x.map.join==='yulgar').items.length,1);assert.equal(g.unknown.length,1);assert.equal(m.groupQuestAcceptance('other-material',[{name:'Retrieve Void Auras'}]).groups.length,0);
+ console.log('Wiki real-account regressions: class fields, reward boundaries and explicit acceptance maps passed');
+}
