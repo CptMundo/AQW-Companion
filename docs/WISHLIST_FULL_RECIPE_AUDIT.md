@@ -524,3 +524,11 @@ Sources directly inspected:
 - https://aqwwiki.wikidot.com/platinum-twilly-s-gift-pet-s-quest lines 241–269: Golden Item of Digital Awesomeness, one unnumbered Lore's Champion Seal, level 50, once-only.
 
 Failed source access: ae-25-s-quests, akiba-guard-s-quests, goblin-forest-warrior-pet-s-quest, goblin-wolf-rider-pet-s-quest, pirate-king-skull-s-quest, chronin-s-quest, sir-timey-s-quests, sir-wimey-s-quests redirect; sora-to-hoshi-s-quests initial page opened but targeted retrieval timed out. No verified new entries from failed sources. Selected routes do not certify all alternatives or live access. User wants review completed before merge; 65 projected remaining not all inspected or resolved, no merge yet. No extension changes.
+
+### Batch 23 supplement (2026-11-30)
+Four additional exact baseline priority entries checked after opening PR #320:
+- https://aqwwiki.wikidot.com/q-jadzia-q-s-quests lines 427–482: Abyssal Fang, Boredom Eating 1 / Legend 2, same three objectives, Adimonde's Invitation gate.
+- https://aqwwiki.wikidot.com/skoll-hook-s-quests lines 241–291: Blood Testament Trophy random from 5 Lycan Pirate Medal or 3 Mega Lycan Pirate Medal; seasonal; Regina alternative not certified.
+- https://aqwwiki.wikidot.com/battle-omgzilla-s-quests lines 241–248,372–393: Kaiju Slayer Staff, random reward, owner and membership gate; regular OMGZilla page redirects.
+- https://aqwwiki.wikidot.com/nulgath-s-temporary-quests lines 241–277 and https://aqwwiki.wikidot.com/arcane-orb-s-quests lines 283–312: Void of Nulgath (Rare), two removed historical quests; no current availability claim.
+Repeated Sora to Hoshi targeted open timed out. Final Batch 23 totals supersede initial ten-entry projection: 14 entries, 1 direct and 13 methods (including historical). Expected 350 direct, 672 methods, 47,602 unverified, 61 priority and 1,022 reviewed pending exact-head artifact. No merge or extension changes. Continue to review/classify remaining priority rows before merge.
