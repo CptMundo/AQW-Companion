@@ -73,3 +73,35 @@ for(const expected of batch2Expected){const actual=api.reviewedData(expected.nam
 assert.equal(api.reviewedData('Legendary Elemental Warrior').ingredients.length,8);assert.equal(api.reviewedData('Ultra Elemental Warrior').ingredients.find(([n])=>n==='Fire Orb (Cape)')[1],1);
 assert.equal(api.reviewedData('Frostval Barbarian (0 AC)').alternatives[0].ingredients.length,6);assert.equal(api.reviewedData('Doom Metal Necro').ingredients.length,7);
 console.log('MASSIVE_CLASS_AUDIT_BATCH2_PASSED '+batch2Expected.length);
+
+const batch3Expected=[
+ ['Classic Paladin (Class)','merge',[['Rank 10 Healer Medal',1],['Rank 10 Warrior Medal',1]]],
+ ['Dark Caster (Class)','quest',[['Legion Token',200],['Tasty Cookie',1]]],
+ ['Enforcer','quest',[['ProtoSartorium Parts',1]]],
+ ['Grim Necromancer (Class)','quest',[['Grim Skull (Misc)',50]]],
+ ['HighSeas Commander','quest',[['Enchanted Token',50]]],
+ ['SkyCharged Grenadier','quest',[['Charged Grenade',50]]],
+ ['Mystical Dark Caster','merge',[['Arcane Class Token',1]]],
+ ['Great Thief','merge',[['HeroPoint',10]]],
+ ['Empyrean Chronomancer','quest-choice',[]],
+ ["King's Echo",'purchase',[]],
+ ['Evolved Shaman (AC)','purchase',[]],['Acolyte','purchase',[]],['Warlord','purchase',[]],['Sorcerer','purchase',[]],
+ ['ChronoCommander','legacy',[]],['ChronoCorruptor','legacy',[]],['TimeKiller','legacy',[]],['Chronomancer','legacy',[]],
+ ['Dark Master of Moglins','legacy',[]],['Master of Moglins (Class) (2)','legacy',[]]
+];
+const batch3Runtime=runtime(db);
+for(const [name,kind,ingredients] of batch3Expected){
+ const actual=api.reviewedData(name);assert.ok(actual,name);assert.equal(actual.kind,kind,name);
+ assert.deepEqual(actual.ingredients,ingredients,name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=batch3Runtime.getRecipe(name);assert.ok(p,name);assert.equal(p.source,actual.source,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),ingredients,name);
+}
+const king=api.reviewedData("King's Echo");
+for(const item of ["Alteon's Reforged Armor","King Alteon's Crown","Royal Dragon Sword","Alden's Mace"])assert.ok(king.gates.includes('Have '+item+' in inventory'));
+assert.ok(king.gates.includes('Complete Echo of the King'));
+assert.deepEqual(api.reviewedData('Empyrean Chronomancer').alternatives[0].ingredients,[['HeroPoint',5]]);
+assert.equal(api.reviewed('Empyrean Chronomancer').steps.some(s=>s.item==='HeroPoint'),false);
+assert.equal(api.reviewedData('Enforcer').source,'https://aqwwiki.wikidot.com/taravya-s-quests');
+assert.ok(api.reviewedData('Dark Caster (Class)').gates.includes('Have Classic Dark Caster in inventory'));
+console.log('MASSIVE_CLASS_AUDIT_BATCH3_PASSED '+batch3Expected.length);
