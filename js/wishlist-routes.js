@@ -1049,7 +1049,7 @@ const massiveBatch1=[
   "gates": [
    "Membership required"
   ],
-  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "note": "Item and shop both confirm Ancient Vitae ×1, not the catalog's ×25. Membership required. Source: https://aqwwiki.wikidot.com/blood-ancient-merge-shop",
   "checked": "2026-11-30"
  },
  {
@@ -1120,8 +1120,11 @@ const massiveBatch1=[
     1
    ]
   ],
-  "gates": [],
-  "note": "Direct exchange confirmed on item page. Precursor acquisition and shop access beyond listed gates still require review.",
+  "gates": [
+   "Complete eyeCOM's Quests",
+   "Complete Necro Tower Elevator"
+  ],
+  "note": "Shop confirms access gates and both ingredients: https://aqwwiki.wikidot.com/necromancer-class",
   "checked": "2026-11-30"
  },
  {
@@ -1140,8 +1143,12 @@ const massiveBatch1=[
     1
    ]
   ],
-  "gates": [],
-  "note": "Direct exchange, not a direct purchase of the Shaman class. Token/armor requirements pending.",
+  "gates": [
+   "Complete Defeat the Gaiazor to access shop",
+   "Reach Brightoak reputation Rank 10",
+   "Pay 100,000 Gold for final merge"
+  ],
+  "note": "Shop confirms final exchange plus 100,000 Gold. Shaman Armor requires Rank 10 Arcangrove and 50,000 Gold; Earth's Song Token requires Rank 10 Mythsong and 50,000 Gold, if not already owned. Source: https://aqwwiki.wikidot.com/stonecrusher-class-merge-shop",
   "checked": "2026-11-30"
  },
  {
