@@ -105,9 +105,9 @@
     }
     for(const [key,label] of [['weapon damage','Weapon damage'],['stat model','Stat model'],['special effects','Special effects']])if(summary.fields?.[key]){const n=row(label);n.append(doc.createTextNode(summary.fields[key]))}
     if(summary.description){const d=doc.createElement('p');d.className='aqwc-item-description';d.textContent=summary.description;d.title=summary.description;info.append(d)}
-    if(summary.locations.length){const n=row(summary.locations.length>1?'Locations':'Location');summary.locations.forEach((l,i)=>{if(i)n.append(doc.createTextNode(' · '));linkedText(n,l.text,l.links)})}
+    if(summary.locations.length){const n=row(summary.locations.length>1?'Locations':'Location');if(summary.locations.length>1){const list=doc.createElement('ul');list.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:4px 12px;padding-left:18px;margin:6px 0';for(const l of summary.locations){const li=doc.createElement('li');linkedText(li,l.text,l.links);list.append(li)}n.append(list)}else linkedText(n,summary.locations[0].text,summary.locations[0].links)}
     if(summary.prices.length){const n=row('Price');n.append(doc.createTextNode(summary.prices.join(' / ')))}
-    for(const method of summary.methods){const n=row(method.label);if(method.links.length)method.links.forEach((x,i)=>{if(i)n.append(doc.createTextNode(' · '));n.append(link(x))});else n.append(doc.createTextNode('See Farming Progress or Wiki details'))}
+    for(const method of summary.methods){const n=row(method.label);if(method.links.length>3){const box=doc.createElement('details');box.style.cssText='margin-top:6px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;padding:8px';const h=doc.createElement('summary');h.textContent=method.links.length+' sources · expand';h.style.cursor='pointer';const list=doc.createElement('ul');list.style.cssText='margin:6px 0;padding-left:18px';for(const x of method.links){const li=doc.createElement('li');li.append(link(x));list.append(li)}box.append(h,list);n.append(box)}else if(method.links.length)method.links.forEach((x,i)=>{if(i)n.append(doc.createTextNode(' · '));n.append(link(x))});else n.append(doc.createTextNode('See Farming Progress or Wiki details'))}
     return true;
   }
   function styleItem(content,providedStatus){
