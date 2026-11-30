@@ -143,6 +143,40 @@ async function run(){
      assert.ok(await monsterPage.locator('#v'+level).isVisible());assert.ok(await monsterPage.locator('#monster-art').isVisible());
     }
    }
+   // Queen Iona-style native collapsibles: ordinary tables with inline white/gray
+   // surfaces and a 1% label column (not necessarily .wiki-content-table).
+   await monsterPage.evaluate(()=>{
+    const fixture=document.createElement('div');fixture.id='attack-fixture';
+    for(const [id,title] of [['storm','Storm Surge'],['fulminate','Fulminate']]){
+     const block=document.createElement('div');block.className='collapsible-block';
+     block.innerHTML='<button id="'+id+'-toggle" aria-expanded="false">'+title+'</button><div id="'+id+'-content" class="collapsible-block-content" hidden><table style="width:100%;background:#fff;table-layout:fixed"><tbody><tr><th colspan="2" style="background:#222;color:white">'+title+'</th></tr><tr><td style="width:1%;background:#ddd;word-break:break-all">Damage</td><td style="width:99%;background:white">225–275</td></tr><tr><td style="background:#ddd">Cooldown</td><td style="background:white">2 seconds</td></tr><tr><td style="background:#ddd">Notes</td><td style="background:white"><p>Applies <strong>Electrocuted</strong> to players, reducing haste.</p></td></tr></tbody></table></div>';
+     const toggle=block.querySelector('button'),content=block.querySelector('.collapsible-block-content');
+     toggle.onclick=()=>{content.hidden=!content.hidden;toggle.setAttribute('aria-expanded',String(!content.hidden))};fixture.append(block);
+    }
+    document.querySelector('.aqwc-monster-details').append(fixture);
+    window.nativeAttackTable=document.querySelector('#storm-content table');
+   });
+   for(const mode of ['companion','dark','light','cas','stars']){
+    await monsterPage.evaluate(m=>document.documentElement.dataset.aqwcBackground=m,mode);
+    for(const width of [1440,1100,700,390]){
+     await monsterPage.setViewportSize({width,height:900});
+     for(const id of ['storm','fulminate']){
+      const toggle=monsterPage.locator('#'+id+'-toggle'),content=monsterPage.locator('#'+id+'-content');
+      assert.equal(await content.isVisible(),false);await toggle.click();assert.ok(await content.isVisible());
+      const actual=await content.evaluate(el=>{
+       const table=el.querySelector('table'),label=table.rows[1].cells[0],value=table.rows[1].cells[1],header=table.rows[0].cells[0];
+       const css=getComputedStyle(value),labelCss=getComputedStyle(label),headerCss=getComputedStyle(header);
+       const probe=document.createElement('i');probe.style.color='var(--aqwc-theme-txt)';probe.style.backgroundColor='var(--aqwc-theme-panel)';el.append(probe);
+       const expected=getComputedStyle(probe),match=css.color===expected.color&&css.backgroundColor===expected.backgroundColor&&labelCss.color===expected.color&&headerCss.color===expected.color;probe.remove();
+       const rect=table.getBoundingClientRect(),parent=el.getBoundingClientRect();
+       return {match,width:label.getBoundingClientRect().width,labelHeight:label.getBoundingClientRect().height,contained:rect.right<=parent.right+2,original:document.querySelector('#storm-content table')===window.nativeAttackTable};
+      });
+      assert.ok(actual.match,mode+' '+id+' palette contrast');assert.ok(actual.width>=55,mode+' '+width+' label width '+actual.width);assert.ok(actual.labelHeight<65,mode+' '+width+' label wraps vertically');assert.ok(actual.contained,mode+' '+width+' table overflow');assert.ok(actual.original);
+      await toggle.click();assert.equal(await content.isVisible(),false);
+     }
+    }
+   }
+   console.log('MONSTER_ATTACK_TABLE_BROWSER_PASSED: five themes, four widths, two native collapsibles');
    assert.ok(await monsterPage.locator('.aqwc-monster-art').getByText('Thanks to Test.').isVisible());
    console.log('MONSTER_LAYOUT_BROWSER_PASSED: native level tabs and artwork never overlap across four viewport widths');
   }finally{await monsterPage.close()}
