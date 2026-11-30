@@ -129,3 +129,9 @@ Nine class variants and eight related dependencies checked 2026-11-30. Source li
 - Northlands Monk (Class) (AC) — https://aqwwiki.wikidot.com/northlands-monk-class-ac — purchase; Rare variant: listed historical exchange; check current availability before farming; Listed price: 2,000 AC
 - Abyssal Angel's Shadow (AC) — https://aqwwiki.wikidot.com/abyssal-angel-s-shadow-ac — purchase; Seasonal variant: check event availability before farming; Listed price: 2,000 AC
 - Scarlet Sorceress (AC) — https://aqwwiki.wikidot.com/scarlet-sorceress-ac — purchase; Base equip level 10; Listed price: 2,000 AC
+
+### Shop cross-checks
+- Blood Ancient ×1 confirmed independently on item and shop: https://aqwwiki.wikidot.com/blood-ancient-merge-shop (catalog previously ×25).
+- StoneCrusher final merge also costs 100,000 Gold and requires Brightoak Rank 10 and Defeat the Gaiazor; precursor purchases require 50,000 Gold each and Arcangrove/Mythsong Rank 10 respectively: https://aqwwiki.wikidot.com/stonecrusher-class-merge-shop.
+- Necromancer shop access requires eyeCOM quests and Necro Tower Elevator: https://aqwwiki.wikidot.com/necromancer-class.
+- Initial batch audit 72/256 (53 new). 599 ignored-ingredient alerts vs 589 previously: some arise from reviewed alternatives (HeroPoint, Treasure Potion) or incorrect compiled AC variant merge recipes (Alpha Omega, ArchFiend). Do not suppress these signals or claim full recursive coverage. Blood Ancient quantity discrepancy is intentional and independently cross-checked.
