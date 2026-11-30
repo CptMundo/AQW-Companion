@@ -630,7 +630,7 @@ for(const [name,slug] of priorityBatch19Expected){
  assert.deepEqual(row.ingredients,ingredients,name);
  assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
  const p=priorityRuntime19.getRecipe(name);assert.ok(p,name);
- assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),ingredients,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),ingredients,name);
  if(!ingredients.length)assert.ok(row.alternatives.length,name);
 }
 assert.ok(api.reviewedData('Drakath the Eternal').gates[0].includes('Drakath Armor (Permanent)'));
@@ -646,3 +646,13 @@ assert.ok(api.reviewedData('Dark Corsair').alternatives.every(a=>a.name.includes
 assert.ok(api.reviewedData('Tachyon Core Piece').alternatives.every(a=>a.name.includes('random')));
 assert.deepEqual(api.reviewedData("Meresankh's Forbidden Gem").alternatives.map(a=>a.ingredients),[[['Meresankh Defeated',1]],[['Meresankh Defeated',1]]]);
 console.log('PRIORITY_BATCH19_PASSED '+priorityBatch19Expected.length);
+
+const gateRecipe19=priorityRuntime19.getRecipe('Drakath the Eternal');
+assert.deepEqual(JSON.parse(JSON.stringify(gateRecipe19.steps.filter(s=>s.requirementKind==='possess').map(s=>[s.item,s.target]))),[["Drakath's Sword (Free Player)",1],["Drakath Armor (Permanent)",1]]);
+assert.ok(gateRecipe19.steps.filter(s=>s.requirementKind==='possess').every(s=>s.kind==='owned'));
+const gateAudit19=audit({...db,items:[...db.items,['drakath the eternal',{name:'Drakath the Eternal',type:'Armor'}]]});
+const gateRow19=gateAudit19.queue.find(r=>r.name==='Drakath the Eternal');
+assert.equal(gateRow19.status,'direct-source-match');
+assert.deepEqual(gateRow19.possessionSteps,[["Drakath's Sword (Free Player)",1],["Drakath Armor (Permanent)",1]]);
+assert.deepEqual(gateRow19.steps,priorityBatch19Inputs['Drakath the Eternal']);
+console.log('PRIORITY_POSSESSION_GATE_REGRESSION_PASSED');
