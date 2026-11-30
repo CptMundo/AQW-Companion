@@ -25187,7 +25187,677 @@ const equipmentBatch15=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15];
+// Batch 16: selected endgame currencies and gated quest rewards.
+const equipmentBatch16=[
+ {
+  "name": "Bone Sigil",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/axeros-quests",
+  "kind": "quest-choice",
+  "title": "Legion Arena",
+  "ingredients": [],
+  "gates": [
+   "Check Legion Arena access; War Horror requires Fail to the King"
+  ],
+  "alternatives": [
+   {
+    "name": "Don't Hold Back (1)",
+    "ingredients": [
+     [
+      "Legion Grunt Defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "They Just Won't Learn (3)",
+    "ingredients": [
+     [
+      "Malcontent Defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Test Your Might (5)",
+    "ingredients": [
+     [
+      "Legion's Finest Defeated",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "War Horror — Dage (15)",
+    "ingredients": [
+     [
+      "Undead Rider Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Four distinct guaranteed yields. Dage source: https://aqwwiki.wikidot.com/dage-s-quests. No fastest-route claim.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Darkon's Receipt",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/darkon-s-quests",
+  "kind": "quest-choice",
+  "title": "Darkon's Garden errands",
+  "ingredients": [],
+  "gates": [
+   "Check access to each errand; second errand requires level 60"
+  ],
+  "alternatives": [
+   {
+    "name": "Darkon's First Errand (1)",
+    "ingredients": [
+     [
+      "Banana",
+      22
+     ]
+    ]
+   },
+   {
+    "name": "Darkon's Second Errand (1; level 60)",
+    "ingredients": [
+     [
+      "Ingredients?",
+      22
+     ]
+    ]
+   },
+   {
+    "name": "Darkon's Third Errand (1)",
+    "ingredients": [
+     [
+      "Nulgath's Mask",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Receipt guaranteed; cosmetic rewards random and not guaranteed. Separate alternatives.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Hollowborn Residue",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/dr-neelo-s-quests",
+  "kind": "quest-choice",
+  "title": "Hollowborn Challenge",
+  "ingredients": [],
+  "gates": [
+   "Check Hollowborn Challenge quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Hazardous Hybrid (2)",
+    "ingredients": [
+     [
+      "Inert Charoot",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Experimental Cattle (4)",
+    "ingredients": [
+     [
+      "Module 005 Captured",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Two guaranteed alternative yields.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Hollowborn Spirit",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/l-dia-s-quests",
+  "kind": "quest-choice",
+  "title": "Hollowborn Challenge",
+  "ingredients": [],
+  "gates": [
+   "Check Hollowborn Challenge quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Target Practice (2 of each)",
+    "ingredients": [
+     [
+      "Hollowborn Tamer Defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Double Crossed (5 of each)",
+    "ingredients": [
+     [
+      "\"Trainer\" Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both currencies awarded together; separate quests, not cumulative costs.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Hollowborn Spite",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/l-dia-s-quests",
+  "kind": "quest-choice",
+  "title": "Hollowborn Challenge",
+  "ingredients": [],
+  "gates": [
+   "Check Hollowborn Challenge quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Target Practice (2 of each)",
+    "ingredients": [
+     [
+      "Hollowborn Tamer Defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Double Crossed (5 of each)",
+    "ingredients": [
+     [
+      "\"Trainer\" Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both currencies awarded together; separate quests, not cumulative costs.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Hollowborn Writ",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/hel-fo-s-quests",
+  "kind": "quest-choice",
+  "title": "Hollowborn Challenge",
+  "ingredients": [],
+  "gates": [
+   "Check Hollowborn Challenge quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Hung Jury (3)",
+    "ingredients": [
+     [
+      "Judge's Minion Judged",
+      12
+     ]
+    ]
+   },
+   {
+    "name": "Contempt of Court (5)",
+    "ingredients": [
+     [
+      "Judgement Reversed",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Two guaranteed yields per eligible completion.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fiend Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/fiend-token",
+  "kind": "quest-choice",
+  "title": "ArchFiend Merge or selected quests",
+  "ingredients": [],
+  "gates": [
+   "Check access to the shop; quest-specific membership and possession gates apply"
+  ],
+  "alternatives": [
+   {
+    "name": "ArchFiend Merge — buy for 100,000 Gold",
+    "ingredients": []
+   },
+   {
+    "name": "Assisting Drudgen (choose 10; member; own Drudgen the Assistant and Twin Blade of Nulgath)",
+    "ingredients": [
+     [
+      "The Secret 1",
+      1
+     ],
+     [
+      "Essence of Nulgath",
+      20
+     ],
+     [
+      "Nulgath's Approval",
+      50
+     ],
+     [
+      "Archfiend's Favor",
+      50
+     ],
+     [
+      "Cubes",
+      50
+     ],
+     [
+      "Fiend Seal",
+      10
+     ],
+     [
+      "Seal of Light",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Feed the Fiend Tokens (member; random 1, 2 or 3)",
+    "ingredients": [
+     [
+      "Diamond of Nulgath",
+      1
+     ],
+     [
+      "Dragon Fiend Gem",
+      13
+     ],
+     [
+      "Glacial Bones",
+      3
+     ],
+     [
+      "Screamfeeder Heart",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Time is Money (random 1; own rare Bounty Hunter Blade Pet)",
+    "ingredients": [
+     [
+      "Slugfit Horn",
+      5
+     ],
+     [
+      "Tanuki Ears",
+      3
+     ],
+     [
+      "Wereboar Tusk",
+      2
+     ],
+     [
+      "Onibaba Nails",
+      5
+     ],
+     [
+      "Imp Flame",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Void Knight Sword Quest (random; own eligible rare Ceremonial Void Knight Sword)",
+    "ingredients": [
+     [
+      "Slugfit Horn",
+      5
+     ],
+     [
+      "Aracara Silk",
+      1
+     ],
+     [
+      "Makai Fang",
+      5
+     ],
+     [
+      "Imp Flame",
+      3
+     ],
+     [
+      "Aquamarine of Nulgath",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Shop price verified on item page; selected quest costs from https://aqwwiki.wikidot.com/tendurrr-the-assistant-s-quests, https://aqwwiki.wikidot.com/oblivion-s-quests, https://aqwwiki.wikidot.com/bounty-hunter-blade-pet-s-quests and https://aqwwiki.wikidot.com/ceremonial-void-blade-of-nulgath-s-quests. Other sources not verified; no fixed random attempts.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Akriloth's Scale",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/kyron-s-quests",
+  "kind": "legacy",
+  "title": "ShadowStrike quests",
+  "ingredients": [],
+  "gates": [
+   "Historical rare quest section; current access not established"
+  ],
+  "alternatives": [
+   {
+    "name": "Heated Defense (10 guaranteed; random bonus 100)",
+    "ingredients": [
+     [
+      "Fevewfew Attack Page",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Shadows Burn (10 guaranteed; random bonus 100)",
+    "ingredients": [
+     [
+      "Rumors of the Queen",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Fear the Firestorm (10 guaranteed; random bonus 100)",
+    "ingredients": [
+     [
+      "Gift for the Queen",
+      7
+     ]
+    ]
+   }
+  ],
+  "note": "Historical methods only; bonus not guaranteed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Arcane Class Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/arcane-paragon-pet-npc-s-quests",
+  "kind": "quest-choice",
+  "title": "Arcane Class Quest",
+  "ingredients": [],
+  "gates": [
+   "Own one qualifying armor; check pseudo-rare quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Arcane Dark Caster Owners (own Arcane Dark Caster Armor (AC))",
+    "ingredients": [
+     [
+      "Gilded Bone",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Dark Gunner Owners (own Shadowed Dark Gunner (AC))",
+    "ingredients": [
+     [
+      "Gilded Bone",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "ShadowCraft Owners (own Shadowcraft Dark Gunner)",
+    "ingredients": [
+     [
+      "Gilded Bone",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Shadowy Dark Gunner Owners (own Shadowy Dark Gunner)",
+    "ingredients": [
+     [
+      "Gilded Bone",
+      1
+     ],
+     [
+      "1K AC Token",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Four qualifying routes; armor possession not consumed. Arcane Armor Token is a different reward.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Thanatos (Armor)",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/paragon-pet-s-quests",
+  "kind": "quest-choice",
+  "title": "Paragon Pet",
+  "ingredients": [],
+  "gates": [
+   "Own Paragon Pet (owner-only; access item no longer obtainable per Wiki); member inputs required"
+  ],
+  "alternatives": [
+   {
+    "name": "Fueling Insanity (random)",
+    "ingredients": [
+     [
+      "Phoenix Blade",
+      1
+     ],
+     [
+      "Dragon Wings",
+      1
+     ],
+     [
+      "Golden Crusher Blade",
+      1
+     ],
+     [
+      "Spine Gripper",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Insanely Insane (random)",
+    "ingredients": [
+     [
+      "Phoenix Blade",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both rewards random. Fueling Insanity separately grants 50 Legion Tokens; no fixed farm total.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Thanatos Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/paragon-pet-s-quests",
+  "kind": "quest-choice",
+  "title": "Paragon Pet",
+  "ingredients": [],
+  "gates": [
+   "Own Paragon Pet (owner-only; access item no longer obtainable per Wiki); member inputs required"
+  ],
+  "alternatives": [
+   {
+    "name": "Fueling Insanity (random)",
+    "ingredients": [
+     [
+      "Phoenix Blade",
+      1
+     ],
+     [
+      "Dragon Wings",
+      1
+     ],
+     [
+      "Golden Crusher Blade",
+      1
+     ],
+     [
+      "Spine Gripper",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Insanely Insane (random)",
+    "ingredients": [
+     [
+      "Phoenix Blade",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both rewards random. Fueling Insanity separately grants 50 Legion Tokens; no fixed farm total.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fresh Ectoplasm",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/adam1a1-s-quests",
+  "kind": "quest-choice",
+  "title": "Battle Under B story quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quest for later steps"
+  ],
+  "alternatives": [
+   {
+    "name": "Coffee for the Mind (3 ectoplasm, 1 IOU)",
+    "ingredients": [
+     [
+      "Coffee Beans",
+      10
+     ],
+     [
+      "Tasty Poison",
+      10
+     ],
+     [
+      "Necessary Antidote",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Ectoplasm for the Body (3 ectoplasm, 1 IOU)",
+    "ingredients": [
+     [
+      "Refined Ectoplasm",
+      10
+     ],
+     [
+      "Ektorax's Ectoplasm",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Secretteller's Building Materials (3 ectoplasm, 1 IOU)",
+    "ingredients": [
+     [
+      "Iron II.0",
+      4
+     ],
+     [
+      "Wood",
+      10
+     ],
+     [
+      "Big Iron Bolts",
+      10
+     ],
+     [
+      "Piece of Cake",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Selected sequential guaranteed rewards; repeatability not asserted.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "IOU Slip",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/adam1a1-s-quests",
+  "kind": "quest-choice",
+  "title": "Battle Under B story quests",
+  "ingredients": [],
+  "gates": [
+   "Complete preceding quest for later steps"
+  ],
+  "alternatives": [
+   {
+    "name": "Coffee for the Mind (3 ectoplasm, 1 IOU)",
+    "ingredients": [
+     [
+      "Coffee Beans",
+      10
+     ],
+     [
+      "Tasty Poison",
+      10
+     ],
+     [
+      "Necessary Antidote",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Ectoplasm for the Body (3 ectoplasm, 1 IOU)",
+    "ingredients": [
+     [
+      "Refined Ectoplasm",
+      10
+     ],
+     [
+      "Ektorax's Ectoplasm",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Secretteller's Building Materials (3 ectoplasm, 1 IOU)",
+    "ingredients": [
+     [
+      "Iron II.0",
+      4
+     ],
+     [
+      "Wood",
+      10
+     ],
+     [
+      "Big Iron Bolts",
+      10
+     ],
+     [
+      "Piece of Cake",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Selected sequential guaranteed rewards; repeatability not asserted.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
