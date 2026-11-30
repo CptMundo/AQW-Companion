@@ -489,3 +489,20 @@ Baseline #317 head 14a333c68e68733950f992e4588830bb489cee63, 4/4 workflows succe
 Sources directly inspected under https://aqwwiki.wikidot.com/: victoria-alteon-s-quests 721–782; cinazool-s-quests 244–321 (first route omitted due to 5 vs 1 Corporate Shill discrepancy); samba-s-quests 663–769; astero-s-quests 254–290; dusk-s-quests 244–292; grimskull-s-quests 241–305; batista-s-quests 862–956; lady-nialla-granville-s-quests 241–283; trissa-surehunter-s-quests 241–344 (four selected routes; additional Antler Fragment route deferred); dr-song-rivale-s-quests 684–732,933–951.
 Deferred: Jagger redirect loop; Soggy Note objective/output and Rocket on your Back click objective/output share labels, do not assume inventory ingredient. Rogath TheWicked narrative disagrees with explicit quantities and reward rare; leave pending. Other alternatives, current live availability and recursive dependencies not certified.
 Closeout proposal: 1–2 further rounds for accessible high-impact sources, then explicit unresolved queue split by missing sources, ambiguous identities, badge/noninventory artifacts, contradictions. Never mark these verified just to reach zero. The wider 47,635 unverified catalog records are not the priority queue. No merge or extension changes.
+
+## Priority Batch 22 — closeout source review (2026-11-30)
+
+Baseline #318 head 847c3c55ce640b127b7530353f34341de066eac4, 4/4 CI passed. Artifact 15379391788 SHA256 locally verified 883cce34240182242bdcf03fe313e720db7b57d9d0a6af1d057cb0b4f06c23e8. Exact catalog 48,624; 348 direct-source-match, 651 method-source-reviewed, 47,625 unverified, 84 priority. Nine exact priority names, one direct merge and eight selected method entries (38 alternatives, not 38 distinct items). Expected 75 priority, 349 direct, 659 methods, 47,616 unverified pending exact-head report.
+
+Directly inspected evidence, https://aqwwiki.wikidot.com/:
+- mia-s-quests 391–454: Love Hurts (Sword), two member routes, first Good rank 9.
+- yue-huang-s-quests 243–345: Lunar Fragment, four sequential guaranteed rewards.
+- arlen-s-quests 241–615: Sword and Scroll Badge, 14 separate quests, individual stated levels; no implied level where absent.
+- yulgar-s-quests 908–1021: Venomous Rose, five sequential rewards.
+- darkness-quests 241–304: Shadowscythe Templar, choice of one reward, 6 Life Energy or 6 Arcane Energy.
+- benet-s-quests 269–360 and rowan-s-quests 315–332: Ruby Focus Stone, three member routes; exact spelling "Lighting Bolt" from explicit item list.
+- constantin-s-quests 492–581 and saros-quests 241–299: Sapphires (1), random rewards, separate membership and historical war gate.
+- aelfred-s-quests 440–471, bealu-s-quests 441–475, rinnan-s-quests 443–476: Stories of the Forest, three faction farming quests, 3 Stolen Storybook each.
+- the-seekers-of-chaos-ac 243–249: two unnumbered merge inputs, interpreted as one each; linked Northpointe Dye Shop returned redirect loop, so no independent shop corroboration.
+
+Deferred this round: Verick's ID click objective/output share label (carnage-s-quests 402–425); synder-s-quests, nhia-s-quests, undead-pierced-helm, zombie-guardian, rest-in-war, flaming-toxic-top-hat-mask returned redirect loop; undead-egghead returned 502. Do not infer quantities from catalog or claim all remaining cases inspected. No live-game checks. No merge, no extension changes. Next: final priority closeout with unresolved queue, no forced verification.
