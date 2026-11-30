@@ -78,7 +78,7 @@
  function analyze(items=[],overrides={},opts={}){
   const near=Number.isFinite(opts.near)?Math.min(.99,Math.max(.5,opts.near)):.9;
   const group=new Map();
-  const byRow=new Map();
+  const byRow=new Map(),identities=new Map();
   for(const item of Array.isArray(items)?items:[]){
    if(!item||typeof item.Name!=="string"||!item.Name.trim())continue;
    const key=normalize(item.Name),bank=Number(item.Bank)===1?1:0;
@@ -87,7 +87,9 @@
    // Count a single exported item ID once per location. Duplicate records are
    // not proof of extra stack capacity, and Bank/Bag must never be combined.
    const identifier=String(item.ID??item.Name);
-   const rowKey=key+"|"+bank+"|"+identifier;
+   const identity=JSON.stringify([identifier,String(item.Type||'').trim().toLowerCase()]);
+   if(!identities.has(key))identities.set(key,new Set());identities.get(key).add(identity);
+   const rowKey=JSON.stringify([key,bank,identifier]);
    const previous=byRow.get(rowKey);
    const cap=validCap(item.MaxStack??item.MaxStackSize??item.MaxQuantity);
    if(!previous||qty>previous.qty)byRow.set(rowKey,{key,name:item.Name,bank,qty,cap,material:!item.Type||/(?:misc|resource|quest|material|consumable|^item$)/i.test(String(item.Type))});
@@ -105,6 +107,9 @@
    const wiki=caps.get(row.key);
    // Ordinary equipment with an exported MaxStack:1 is not a material alert.
    if(!row.material&&!wiki&&!manual)continue;
+   // An ambiguous normalized name cannot safely inherit a name-level Wiki cap.
+   // Do not sum or alert on different item identities, even in separate locations.
+   if(identities.get(row.key)?.size>1){unknown++;continue}
    const cap=manual??exportCap??wiki?.cap??null;
    if(!cap){if(row.material)unknown++;continue}
    known++;

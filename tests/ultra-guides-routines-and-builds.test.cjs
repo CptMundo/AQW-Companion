@@ -764,18 +764,18 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
 
 // Consolidation: validate before writing, restore unique snapshots atomically,
  // preserve active selection, and skip unused hosted catalog downloads.
-{const src=html.slice(html.indexOf('function validate(json)'),html.indexOf('async function refresh()'));
+{const src=html.slice(html.indexOf('function validate(json,'),html.indexOf('async function refresh()'));
  const makeImport=(initial=[],fail=false,available=true)=>{
-  let seq=0;const writes=[],state={snapshots:[...initial],current:null,window:{},STORE:'snapshots',crypto:{randomUUID:()=>String(++seq)},saveActiveSnapshotId:()=>{},saveInventoryRecoveryCopy:()=>{},updateInventoryStorageStatus:()=>{},inventoryStorageMode:'',inventoryStorageError:'',saveInventorySnapshot:async x=>{writes.push(x);state.snapshots.push(x)}};
+  let seq=0;const writes=[],state={snapshots:[...initial],current:null,items:[],window:{},STORE:'snapshots',crypto:{randomUUID:()=>String(++seq)},saveActiveSnapshotId:()=>{},saveInventoryRecoveryCopy:()=>{},updateInventoryStorageStatus:()=>{},inventoryStorageMode:'',inventoryStorageError:'',saveInventorySnapshot:async x=>{writes.push(x);state.snapshots.push(x)}};
   state.db=available?{transaction(){const staged=[];const tx={objectStore:()=>({add:x=>{staged.push(x);if(staged.length===1)queueMicrotask(()=>{if(fail){tx.error=Error('simulated quota');tx.onabort()}else{writes.push(...staged);tx.oncomplete()}})}})};return tx}}:null;
   return {writes,state,run:new Function('state','with(state){'+src+';return importFile;}')(state)};
  };
- const item={ID:'demo',Name:'Demo',Type:'Misc',Count:1},date='2026-01-01T00:00:00Z';
+ const item={ID:'demo',Name:'Demo',Type:'Misc',Count:1,Bank:0},date='2026-01-01T00:00:00Z';
  const raw=(uid,Count=1)=>({uid,fileName:'Demo.json',exportedAt:date,items:[{...item,Count}]});
  const file=payload=>({size:100,name:'Demo.json',text:async()=>JSON.stringify(payload)});
  const backup=(snapshots,activeSnapshotUid)=>file({format:'AQW Companion backup v0.9.3',snapshots,activeSnapshotUid});
  const run=async()=>{
-  const invalid=makeImport();await assert.rejects(invalid.run(backup([raw('a'),{items:[{Name:'Broken'}]}])),/invalid fields/);assert.equal(invalid.writes.length,0);
+  const invalid=makeImport();await assert.rejects(invalid.run(backup([raw('a'),{items:[{Name:'Broken'}]}])),/Invalid inventory row/);assert.equal(invalid.writes.length,0);
   const valid=makeImport();await valid.run(backup([raw('a'),raw('b',2)],'a'));assert.equal(valid.writes.length,2);assert.equal(valid.state.current.items[0].Count,1);
   await valid.run(backup([raw('a'),raw('b',2)],'b'));assert.equal(valid.writes.length,2);assert.equal(valid.state.current.items[0].Count,2);
   const duplicate=makeImport();await duplicate.run(backup([raw('a'),raw('b')],'b'));assert.equal(duplicate.writes.length,1);

@@ -91,7 +91,7 @@
 <script src="extension/wishlist-link.js?v=126"></script>
 <script src="extension/wiki-boosts.js?v=51"></script>
 <script src="js/boost-finder.js?v=6"></script><script src="js/collections.js?v=1"></script>
-<script src="js/stack-alerts.js?v=143"></script>
+<script src="js/stack-alerts.js?v=144"></script>
 <script src="js/ultra-quote-actions.js"></script>
 <script src="assets/drakath-skill-icons.js?v=1"></script>
 <script src="js/ultra-guide-rows.js"></script>
@@ -188,13 +188,44 @@ function showInventoryDiagnostic(){
  else window.prompt('Copy storage diagnostic',text);
 }
 function loadGoals(){try{const g=JSON.parse(localStorage.getItem('aqw-companion-goals')||'[]');goals=Array.isArray(g)?g:[]}catch{goals=[]}}function saveGoals(){localStorage.setItem('aqw-companion-goals',JSON.stringify(goals))}function loadUnlocks(){try{const u=JSON.parse(localStorage.getItem('aqw-companion-unlocks')||'[]');unlocks=Array.isArray(u)?u:[]}catch{unlocks=[]}}function loadStory(){try{const d=JSON.parse(localStorage.getItem('aqw-companion-story')||'{}');storyStatuses=d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch{storyStatuses={}}}function saveStory(){localStorage.setItem('aqw-companion-story',JSON.stringify(storyStatuses))}function saveUnlocks(){localStorage.setItem('aqw-companion-unlocks',JSON.stringify(unlocks));if(document.getElementById('homeprojectslist')){renderHomeInsights();renderHomeInventoryChanges()}if($('account-stats')?.classList.contains('active')||$('milestones')?.classList.contains('active'))renderAccountStatistics();renderStackAlerts()}
-function validate(json){if(!json||!Array.isArray(json.items))throw Error('JSON must contain an items array.');if(json.items.length>100000)throw Error('Exceeded the limit of 100,000 records.');if(json.items.some(x=>!x||typeof x.Name!=='string'||!Number.isFinite(Number(x.Count))||x.ID==null||typeof x.Type!=='string'))throw Error('Some items contain invalid fields.');return json.items.map(x=>({ID:String(x.ID),Name:x.Name.slice(0,350),Type:x.Type.slice(0,100),Count:Math.max(0,Number(x.Count)),Bank:Number(x.Bank)===1?1:0,
- MaxStack:window.AQWCStackAlerts?.validCap(x.MaxStack??x.MaxStackSize??x.MaxQuantity)||undefined,
- Coins:Number(x.Coins)||0,Member:Number(x.Member)||0,Added:typeof x.Added==='string'?x.Added:''}))}
+function validate(json,{legacy=false}={}){
+ if(!json||!Array.isArray(json.items))throw Error('JSON must contain an items array.');
+ if(!json.items.length||json.items.length>100000)throw Error('Inventory must contain 1–100,000 records. No inventory was changed.');
+ if(Object.hasOwn(json,'reportedTotal')&&(!Number.isSafeInteger(json.reportedTotal)||json.reportedTotal!==json.items.length))throw Error('Reported inventory total does not match the records. No inventory was changed.');
+ const integer=v=>(typeof v==='number'||typeof v==='string'&&/^\d+$/.test(v.trim()))&&Number.isSafeInteger(Number(v))?Number(v):null;
+ const identities=new Map(),seen=new Map(),clean=[];
+ for(const [index,x] of json.items.entries()){
+  const invalid=why=>{throw Error('Invalid inventory row '+(index+1)+': '+why+'. No inventory was changed.')};
+  if(!x||!['string','number'].includes(typeof x.ID)||typeof x.Name!=='string'||!x.Name.trim()||x.Name.length>350||typeof x.Type!=='string'||!x.Type.trim()||x.Type.length>100)invalid('missing or invalid identity');
+  const ID=String(x.ID).trim(),Count=integer(x.Count),Bank=integer(x.Bank);
+  if(!ID||ID.length>128||typeof x.ID==='number'&&!Number.isSafeInteger(x.ID)||/[\u0000-\u001f\u007f]/.test(ID+x.Name+x.Type))invalid('invalid item ID or text');
+  if(Count===null||Count<(legacy?0:1))invalid('invalid quantity');
+  if(Bank!==0&&Bank!==1)invalid('unknown Bag/Bank location');
+  const identity=JSON.stringify([x.Name.trim(),x.Type.trim().toLowerCase()]);
+  if(identities.has(ID)&&identities.get(ID)!==identity)invalid('item ID has conflicting name or type');
+  identities.set(ID,identity);
+  const row={ID,Name:x.Name.trim(),Type:x.Type.trim(),Count,Bank,
+   MaxStack:window.AQWCStackAlerts?.validCap(x.MaxStack??x.MaxStackSize??x.MaxQuantity)||undefined,
+   Coins:Number(x.Coins)||0,Member:Number(x.Member)||0,Added:typeof x.Added==='string'?x.Added.slice(0,100):''};
+  const key=JSON.stringify([ID,Bank]);
+  if(seen.has(key)){
+   if(legacy&&JSON.stringify(seen.get(key))===JSON.stringify(row))continue;
+   invalid('duplicate item ID in the same location');
+  }
+  seen.set(key,row);clean.push(row);
+ }
+ return clean;
+}
+function validateCapturedInventory(raw){
+ if(!raw||!Number.isSafeInteger(raw.reportedTotal)||raw.reportedTotal<1||raw.reportedTotal>10000||!Number.isFinite(Date.parse(raw.exportedAt)))throw Error('Invalid or incomplete snapshot.');
+ return validate(raw);
+}
+let inventoryImportBusy=false;
+
 // Match only identical observations with an explicit timestamp and filename.
  // Different observations, even with identical stock, remain distinct.
 function planBackupSnapshots(data,existing){
- const prepared=data.snapshots.map(raw=>({raw,clean:validate(raw)}));
+ const prepared=data.snapshots.map(raw=>({raw,clean:validate(raw,{legacy:true})}));
  const candidates=new Map(),pending=[],mapped=new Map();
  const dateKey=(raw)=>typeof raw.exportedAt==='string'&&Number.isFinite(Date.parse(raw.exportedAt))?raw.exportedAt:null;
  const filename=raw=>String(raw.fileName||'Recovered').slice(0,150);
@@ -206,7 +237,7 @@ function planBackupSnapshots(data,existing){
   const signature=JSON.stringify(clean);
   let match=null;
   if(dateKey(raw))for(const candidate of candidates.get(bucket(raw))||[]){
-   try{if(JSON.stringify(validate(candidate))===signature){match=candidate;break}}catch{}
+   try{if(JSON.stringify(validate(candidate,{legacy:true}))===signature){match=candidate;break}}catch{}
   }
   if(!match){match={uid:crypto.randomUUID(),fileName:filename(raw),exportedAt:dateKey(raw)||new Date().toISOString(),importedAt:new Date().toISOString(),items:clean,distinctIds:new Set(clean.map(x=>x.ID)).size};pending.push(match);if(dateKey(raw))record(match)}
   if(typeof raw.uid==='string'&&!mapped.has(raw.uid))mapped.set(raw.uid,match);
@@ -236,7 +267,7 @@ async function commitBackupSnapshots(plan){
   });
   for(const entry of pending)snapshots.push(entry);
  }
- current=selected;saveActiveSnapshotId(selected.uid);
+ current=selected;items=selected.items;saveActiveSnapshotId(selected.uid);
  if(db){try{saveInventoryRecoveryCopy(selected);inventoryStorageMode='IndexedDB + recovery copy';inventoryStorageError=''}catch(err){inventoryStorageMode='IndexedDB only';inventoryStorageError=String(err?.message||err)}}
  updateInventoryStorageStatus();
 }
@@ -251,7 +282,7 @@ function redrawPortableProgress(value){
  if(value.theme)document.dispatchEvent(new CustomEvent('aqwc-theme-applied',{detail:value.theme}));
  window.dispatchEvent(new Event('aqwc-portable-progress-restored'));
 }
-async function importFile(file){if(file.size>35_000_000)throw Error('File is too large (maximum 35 MB).');const data=JSON.parse(await file.text());if(['AQW Companion backup v0.1','AQW Companion backup v0.2','AQW Companion backup v0.5','AQW Companion backup v0.6','AQW Companion backup v0.7','AQW Companion backup v0.9.3'].includes(data.format) && Array.isArray(data.snapshots)){// Plan the entire restore before writing any snapshot.
+async function importFile(file){if(inventoryImportBusy)throw Error('Another inventory import is running. Try again after it finishes.');inventoryImportBusy=true;try{if(file.size>35_000_000)throw Error('File is too large (maximum 35 MB).');const data=JSON.parse(await file.text());if(['AQW Companion backup v0.1','AQW Companion backup v0.2','AQW Companion backup v0.5','AQW Companion backup v0.6','AQW Companion backup v0.7','AQW Companion backup v0.9.3'].includes(data.format) && Array.isArray(data.snapshots)){// Plan the entire restore before writing any snapshot.
 const plan=planBackupSnapshots(data,snapshots);
 let portable=null;
 if(Object.hasOwn(data,'progressV1')){
@@ -259,7 +290,7 @@ if(Object.hasOwn(data,'progressV1')){
  if(!confirm('Restore this Companion backup? Inventory history is retained; the included Wishlist, tracker and progress sections replace their local counterparts. Only restore a backup of your own account. Create a backup of this browser first if needed.'))throw Error('Backup restore cancelled.');
 }
 await commitBackupSnapshots(plan);
-if(Array.isArray(data.goals)){goals=data.goals.filter(g=>g&&typeof g.name==='string'&&Number.isSafeInteger(g.target)&&g.target>0).map(g=>({id:crypto.randomUUID(),name:g.name.slice(0,350),target:g.target,committed:Math.max(0,Number(g.committed)||0)}));saveGoals()}if(Array.isArray(data.unlocks)){unlocks=data.unlocks.filter(u=>u&&typeof u.name==='string'&&Array.isArray(u.steps)).map(u=>({id:crypto.randomUUID(),name:u.name.slice(0,150),type:String(u.type||'Other').slice(0,50),parentName:String(u.parentName||'').slice(0,150),createdAt:typeof u.createdAt==='string'&&Number.isFinite(Date.parse(u.createdAt))?u.createdAt:undefined,steps:u.steps.filter(st=>st&&typeof st.label==='string').slice(0,80).map(st=>({id:crypto.randomUUID(),label:st.label.slice(0,250),kind:['manual','material','owned'].includes(st.kind)?st.kind:'manual',item:String(st.item||'').slice(0,150),target:Number.isFinite(Number(st.target))?Math.max(1,Number(st.target)):1,status:['done','todo','unknown'].includes(st.status)?st.status:'unknown'}))}));saveUnlocks()}if(data.planner&&typeof data.planner==='object'){pinnedTasks=Array.isArray(data.planner.pinned)?data.planner.pinned.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'):[];taskChecks=data.planner.checks&&typeof data.planner.checks==='object'?data.planner.checks:{};savePlanner();renderPlanner()}if(data.storyStatuses && typeof data.storyStatuses==='object'){storyStatuses={};for(const [key,val] of Object.entries(data.storyStatuses)){if(typeof key==='string' && ['done','todo','unknown'].includes(val))storyStatuses[key]=val}saveStory()}if(portable){try{window.AQWCPortableProgress.apply(localStorage,portable)}catch(error){throw Error('Inventory / legacy sections may already be restored. '+error.message)}try{redrawPortableProgress(portable)}catch(error){console.warn('Progress saved; reload Companion to refresh the interface.',error)}}if(current)saveActiveSnapshotId(current.uid);return current}const clean=validate(data);const ids=new Set(clean.map(x=>x.ID));const entry={uid:crypto.randomUUID(),fileName:file.name.slice(0,150),exportedAt:data.exportedAt||new Date().toISOString(),importedAt:new Date().toISOString(),items:clean,distinctIds:ids.size};await saveInventorySnapshot(entry);current=entry;saveActiveSnapshotId(entry.uid);return entry}
+if(Array.isArray(data.goals)){goals=data.goals.filter(g=>g&&typeof g.name==='string'&&Number.isSafeInteger(g.target)&&g.target>0).map(g=>({id:crypto.randomUUID(),name:g.name.slice(0,350),target:g.target,committed:Math.max(0,Number(g.committed)||0)}));saveGoals()}if(Array.isArray(data.unlocks)){unlocks=data.unlocks.filter(u=>u&&typeof u.name==='string'&&Array.isArray(u.steps)).map(u=>({id:crypto.randomUUID(),name:u.name.slice(0,150),type:String(u.type||'Other').slice(0,50),parentName:String(u.parentName||'').slice(0,150),createdAt:typeof u.createdAt==='string'&&Number.isFinite(Date.parse(u.createdAt))?u.createdAt:undefined,steps:u.steps.filter(st=>st&&typeof st.label==='string').slice(0,80).map(st=>({id:crypto.randomUUID(),label:st.label.slice(0,250),kind:['manual','material','owned'].includes(st.kind)?st.kind:'manual',item:String(st.item||'').slice(0,150),target:Number.isFinite(Number(st.target))?Math.max(1,Number(st.target)):1,status:['done','todo','unknown'].includes(st.status)?st.status:'unknown'}))}));saveUnlocks()}if(data.planner&&typeof data.planner==='object'){pinnedTasks=Array.isArray(data.planner.pinned)?data.planner.pinned.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'):[];taskChecks=data.planner.checks&&typeof data.planner.checks==='object'?data.planner.checks:{};savePlanner();renderPlanner()}if(data.storyStatuses && typeof data.storyStatuses==='object'){storyStatuses={};for(const [key,val] of Object.entries(data.storyStatuses)){if(typeof key==='string' && ['done','todo','unknown'].includes(val))storyStatuses[key]=val}saveStory()}if(portable){try{window.AQWCPortableProgress.apply(localStorage,portable)}catch(error){throw Error('Inventory / legacy sections may already be restored. '+error.message)}try{redrawPortableProgress(portable)}catch(error){console.warn('Progress saved; reload Companion to refresh the interface.',error)}}if(current)saveActiveSnapshotId(current.uid);return current}const clean=validate(data);if(Object.hasOwn(data,'exportedAt')&&(typeof data.exportedAt!=='string'||!Number.isFinite(Date.parse(data.exportedAt))))throw Error('Invalid export timestamp. No inventory was changed.');const ids=new Set(clean.map(x=>x.ID));const entry={uid:crypto.randomUUID(),fileName:file.name.slice(0,150),exportedAt:data.exportedAt||new Date().toISOString(),importedAt:new Date().toISOString(),items:clean,distinctIds:ids.size};await saveInventorySnapshot(entry);current=entry;items=entry.items;saveActiveSnapshotId(entry.uid);return entry}finally{inventoryImportBusy=false}}
 async function refresh(){
  const recovery=inventoryRecoverySnapshot();
  if(db){
@@ -8595,9 +8626,10 @@ window.addEventListener('message',event=>{
  if(event.source!==window||event.origin!==location.origin||location.origin!=='https://cptmundo.github.io'||!['/AQW-Companion/','/AQW-Companion/index.html'].includes(location.pathname))return;
  const msg=event.data;if(msg?.channel!=='aqwc-inventory-v1'||msg.type!=='request'||typeof msg.nonce!=='string'||!/^[a-f0-9]{32}$/.test(msg.nonce))return;
  const reply={channel:'aqwc-inventory-v1',type:'snapshot',nonce:msg.nonce};
- if(!current){reply.error='Import or select an inventory snapshot first.'}
- else if(items.length>20000){reply.error='This snapshot exceeds the extension limit of 20,000 records.'}
- else{reply.snapshot={exportedAt:String(current.exportedAt||current.importedAt||''),items:items.map(x=>({ID:x.ID,Name:x.Name,Type:x.Type,Count:x.Count,Bank:x.Bank}))}}
+ if(inventoryImportBusy){reply.error='Inventory import running. Retry sync after it finishes.'}
+ else if(!current){reply.error='Import or select an inventory snapshot first.'}
+ else if(current.items.length>20000){reply.error='This snapshot exceeds the extension limit of 20,000 records.'}
+ else{try{const items=validate(current,{legacy:true});reply.snapshot={exportedAt:String(current.exportedAt||current.importedAt||''),items:items.map(x=>({ID:x.ID,Name:x.Name,Type:x.Type,Count:x.Count,Bank:x.Bank}))}}catch(error){reply.error=String(error.message||error)}}
  window.postMessage(reply,location.origin);
 });
 
@@ -8766,12 +8798,12 @@ function initAccountInventoryImport(){
    try{
     const raw=m.snapshot;
     if(!raw||typeof m.id!=='string'||!/^[a-f0-9-]{36}$/i.test(m.id)||!Array.isArray(raw.items)||!Number.isSafeInteger(raw.reportedTotal)||raw.reportedTotal<1||raw.reportedTotal>10000||raw.items.length!==raw.reportedTotal||!Number.isFinite(Date.parse(raw.exportedAt)))throw Error('Invalid or incomplete snapshot.');
-    const clean=validate(raw),ids=new Set(clean.map(x=>JSON.stringify([x.ID,x.Bank])));
+    const clean=validateCapturedInventory(raw),ids=new Set(clean.map(x=>JSON.stringify([x.ID,x.Bank])));
     if(ids.size!==clean.length||clean.some(x=>!Number.isSafeInteger(x.Count)||x.Count<1))throw Error('Duplicate or invalid inventory records.');
     const bank=clean.filter(x=>x.Bank===1).length,bag=clean.length-bank;
     if(!confirm('Import '+clean.length.toLocaleString()+' records from AQW Account Manager?\nInventory: '+bag+' · Bank: '+bank+'\nPrevious snapshots and Wishlist are preserved.')){finish('Import cancelled. Pending copy kept.');return}
     stageId=m.id;
-    const file=new File([JSON.stringify({exportedAt:raw.exportedAt,items:raw.items})],'AQW_Account_Manager.json',{type:'application/json'});
+    const file=new File([JSON.stringify({exportedAt:raw.exportedAt,reportedTotal:raw.reportedTotal,items:raw.items})],'AQW_Account_Manager.json',{type:'application/json'});
     const saved=await importFile(file);
     if(!saved?.uid)throw Error('Inventory save not confirmed.');
     try{await refresh()}catch(err){console.error('Imported inventory saved; refresh failed',err)}
@@ -8836,10 +8868,10 @@ function initUnifiedSync(){
     const raw=m.snapshot;
     show('Validating inventory & Bank…');
     if(!raw||!Array.isArray(raw.items)||!Number.isSafeInteger(raw.reportedTotal)||raw.reportedTotal<1||raw.reportedTotal>10000||raw.items.length!==raw.reportedTotal||!Number.isFinite(Date.parse(raw.exportedAt)))throw Error('Invalid or incomplete snapshot.');
-    const clean=validate(raw),ids=new Set(clean.map(x=>JSON.stringify([x.ID,x.Bank])));
+    const clean=validateCapturedInventory(raw),ids=new Set(clean.map(x=>JSON.stringify([x.ID,x.Bank])));
     if(clean.length!==raw.reportedTotal||ids.size!==clean.length||clean.some(x=>!Number.isSafeInteger(x.Count)||x.Count<1))throw Error('Duplicate or invalid inventory records.');
     show('Saving '+clean.length.toLocaleString()+' inventory records…');
-    const file=new File([JSON.stringify({exportedAt:raw.exportedAt,items:raw.items})],'AQW_Account_Manager.json',{type:'application/json'});
+    const file=new File([JSON.stringify({exportedAt:raw.exportedAt,reportedTotal:raw.reportedTotal,items:raw.items})],'AQW_Account_Manager.json',{type:'application/json'});
     const entry=await importFile(file);if(!entry?.uid)throw Error('Inventory save not confirmed.');
     saved=true;show('Updating inventory, Wishlist and trackers…');
     await refresh();renderPublic();

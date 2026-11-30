@@ -7,10 +7,16 @@ function mainSender(sender){
 }
 function popupSender(sender){return sender.url===chrome.runtime.getURL('popup.html')&&!sender.tab}
 function cleanSnapshot(value){
- if(!value||!Array.isArray(value.items)||value.items.length>MAX_ROWS||typeof value.exportedAt!=='string'||value.exportedAt.length>100)throw Error('Invalid or oversized snapshot.');
+ if(!value||!Array.isArray(value.items)||!value.items.length||value.items.length>MAX_ROWS||typeof value.exportedAt!=='string'||value.exportedAt.length>100||!Number.isFinite(Date.parse(value.exportedAt)))throw Error('Invalid or oversized snapshot.');
+ const seen=new Set(),identities=new Map();
  const items=value.items.map(row=>{
-  if(!row||typeof row.ID!=='string'||!row.ID||row.ID.length>128||typeof row.Name!=='string'||!row.Name.trim()||row.Name.length>350||typeof row.Type!=='string'||row.Type.length>100||!Number.isSafeInteger(row.Count)||row.Count<0||![0,1].includes(row.Bank))throw Error('Invalid inventory row.');
-  return {ID:row.ID,Name:row.Name,Type:row.Type,Count:row.Count,Bank:row.Bank};
+  if(!row||typeof row.ID!=='string'||!row.ID.trim()||row.ID.length>128||typeof row.Name!=='string'||!row.Name.trim()||row.Name.length>350||typeof row.Type!=='string'||!row.Type.trim()||row.Type.length>100||/[\u0000-\u001f\u007f]/.test(row.ID+row.Name+row.Type)||!Number.isSafeInteger(row.Count)||row.Count<0||![0,1].includes(row.Bank))throw Error('Invalid inventory row.');
+  const ID=row.ID.trim(),Name=row.Name.trim(),Type=row.Type.trim();
+  const identity=JSON.stringify([Name,Type.toLowerCase()]),key=JSON.stringify([ID,row.Bank]);
+  if(identities.has(ID)&&identities.get(ID)!==identity)throw Error('Conflicting item identity. Existing inventory retained.');
+  if(seen.has(key))throw Error('Duplicate item ID/location. Existing inventory retained.');
+  identities.set(ID,identity);seen.add(key);
+  return {ID,Name,Type,Count:row.Count,Bank:row.Bank};
  });
  const data={schema:1,exportedAt:value.exportedAt,syncedAt:new Date().toISOString(),items};
  if(new TextEncoder().encode(JSON.stringify(data)).length>MAX_BYTES)throw Error('Snapshot exceeds local storage limit.');
