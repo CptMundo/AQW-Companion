@@ -328,3 +328,17 @@ Baseline PR #306 exact head 90a01a803087e3f5ba20856f360d554e882bd401, artifact 1
 - Hs'Sakar (4): https://aqwwiki.wikidot.com/hs-sakar-s-quests lines 437–504; Dr'Rader (4): https://aqwwiki.wikidot.com/dr-rader-s-quests lines 476–544; two eligible turn-ins yield 6 (member) or 3 of each alignment-specific token. Shared inputs not summed across alternatives.
 
 Bonnie Blood and Bryce Platinum quest pages returned redirect loops; no new records counted from those sources. Rustclaw/Regina Vile unresolved from previous batch. Selected methods only, not comprehensive acquisition alternatives, in-game access or recursive dependency certification. Runtime regression fixtures test transcription and avoid fixed checklists for random or alternative rewards. No extension changes. 
+
+## Priority equipment batch 11 — Paragon, souls, Hollowborn and arena (2026-11-30)
+
+Baseline PR #307 head 5af28a8d01812f8f2dd215d8c9556f645b625a55, all 4 workflows successful. Artifact 15368517059 digest locally verified 582648a68c252e0779614c50ac9c2b2036cc6d5ff81cfca5173a176976e57e67. 249 priority unverified. 23 exact priority names with selected method routes, expected 226 priority and 516 method reviewed, 341 direct unchanged, pending exact-head audit.
+
+Sources inspected:
+- https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests lines 241–353: four items; rare owner-only access, 8/10 soul inputs for random equipment, two guaranteed Hollow Soul variants.
+- https://aqwwiki.wikidot.com/death-s-quests lines 243–303,425–480: four items; alternative dragon exchanges; Soul Hunter awards 250,000 or 500,000 of each of the three counters, not additive inputs.
+- https://aqwwiki.wikidot.com/virgil-s-quests lines 487–744: four currencies, separate story and war medal routes, no repeatability assumption.
+- https://aqwwiki.wikidot.com/lae-s-quests lines 277–372,1493–1551,1776–1823,2041–2098: four items. Hollowborn Oblivion Blade three alternatives, voucher and swords possession gates, 350 vs 100 Fresh Soul. Three other currencies with standard/Legend yields.
+- https://aqwwiki.wikidot.com/carnage-s-quests lines 243–281: three random weapons, guaranteed backbone not confused with random rewards.
+- https://aqwwiki.wikidot.com/the-ogre-s-quests lines 247–503: four tokens, quest-specific level gates, random amounts, member Graveclaw monster.
+
+Verick's ID quest lines 402–424 has identical objective and output label; defer identity resolution. Underworld Pirate Caster pet and Legion Pirate Caster merge quest pages both redirected unsuccessfully; five rows deferred. No full alternative or recursive dependency certification. Fixtures test source transcription and runtime, not live game. No extension changes.
