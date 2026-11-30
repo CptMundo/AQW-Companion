@@ -1009,7 +1009,7 @@ assert.ok(read("extension/popup.html").includes('id="account-progress"'));assert
 
 {const b=read('extension/bridge.js'),w=read('extension/wiki-boosts.js');assert.ok(b.includes('disclosure.open=false'));assert.ok(b.includes("aqwc-tag-"+'kind')||b.includes("'aqwc-tag-'+kind"));assert.ok(w.includes('row.append(host)'));console.log('Collapsed details and original Wiki logos beside boosts checked.');}
 
-{const b=read('extension/bridge.js');assert.ok(b.includes('tagRow.after(events)'));assert.ok(b.includes('aqwc-event-disclosure'));assert.ok(b.includes("kind==='event'?eventRow:tagRow"));assert.ok(b.includes("setProperty('max-height','40px','important')"));console.log('Compact event badge disclosure preserves native logos and boosts.');}
+{const b=read('extension/bridge.js');assert.ok(b.includes('tagRow.append(eventRow)'));assert.ok(b.includes('aqwc-item-quick-facts'));assert.ok(b.includes("kind==='event'?eventRow:tagRow"));assert.ok(b.includes("setProperty('max-height','48px','important')"));console.log('Compact event badge disclosure preserves native logos and boosts.');}
 
 {const api=vm.runInNewContext(read('extension/worker.js')+'\n({hubRecipes,hubLoadouts,hubSpending})',{chrome:{runtime:{onMessage:{addListener(){}}}},URL,TextEncoder});
  const snap={syncedAt:1,items:[{Name:'NSoD',Type:'Sword',Count:1,Bank:0,ID:'1'},{Name:'Racial Armor',Type:'Armor',Count:1,Bank:1,ID:'2'},{Name:'Racial Sword',Type:'Sword',Count:1,Bank:0,ID:'3'},{Name:'Void Aura',Type:'Item',Count:10,Bank:0,ID:'4'}]};
