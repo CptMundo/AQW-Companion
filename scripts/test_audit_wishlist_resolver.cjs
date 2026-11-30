@@ -367,3 +367,32 @@ assert.equal(api.reviewed('Mystic Quills').steps.some(s=>s.item==='Fire Core'),f
 assert.equal(api.reviewedData('Temporal Sock Fiber').alternatives.length,3);
 assert.equal(api.reviewedData('Steel Ingot').alternatives.length,2);
 console.log('PRIORITY_BATCH9_PASSED '+priorityBatch9Expected.length);
+
+ // Priority batch 10: selected war and elemental quest methods.
+const priorityBatch10Expected=[["Cursed Naval Blood Blade","https://aqwwiki.wikidot.com/flintfang-s-quests"],["Lunar Wolf","https://aqwwiki.wikidot.com/flintfang-s-quests"],["Lycan Shinobi","https://aqwwiki.wikidot.com/flintfang-s-quests"],["Lycan Shinobi Scarf","https://aqwwiki.wikidot.com/flintfang-s-quests"],["Lycan Spirit Katana","https://aqwwiki.wikidot.com/flintfang-s-quests"],["Spirit Of Shinobi","https://aqwwiki.wikidot.com/flintfang-s-quests"],["Cryostorm Warrior","https://aqwwiki.wikidot.com/abel-s-quests"],["Cryostorm Warrior Hair","https://aqwwiki.wikidot.com/abel-s-quests"],["Cryostorm Warrior Locks","https://aqwwiki.wikidot.com/abel-s-quests"],["Glaceran Gem","https://aqwwiki.wikidot.com/abel-s-quests"],["Ice Shard (1)","https://aqwwiki.wikidot.com/abel-s-quests"],["Dragon Scales","https://aqwwiki.wikidot.com/galanoth-s-quests"],["DragonSlayer Trophy (Misc)","https://aqwwiki.wikidot.com/galanoth-s-quests"],["Elemental Embers","https://aqwwiki.wikidot.com/galanoth-s-quests"],["Gilded Claw","https://aqwwiki.wikidot.com/galanoth-s-quests"],["Gilded Fang","https://aqwwiki.wikidot.com/galanoth-s-quests"],["Prismatic Seams","https://aqwwiki.wikidot.com/galanoth-s-quests"],["Facet of Hyonix","https://aqwwiki.wikidot.com/aria-s-quests"],["Water Weaver Scythe","https://aqwwiki.wikidot.com/aria-s-quests"],["Water Weaver Staff","https://aqwwiki.wikidot.com/aria-s-quests"],["Water Weaver Sword","https://aqwwiki.wikidot.com/aria-s-quests"],["Water Weaver Swords","https://aqwwiki.wikidot.com/aria-s-quests"],["Air Defender Token","https://aqwwiki.wikidot.com/hs-sakar-s-quests"],["Earth Defender Token","https://aqwwiki.wikidot.com/hs-sakar-s-quests"],["Fire Defender Token","https://aqwwiki.wikidot.com/hs-sakar-s-quests"],["Water Defender Token","https://aqwwiki.wikidot.com/hs-sakar-s-quests"],["Dark Air Token","https://aqwwiki.wikidot.com/dr-rader-s-quests"],["Dark Earth Token","https://aqwwiki.wikidot.com/dr-rader-s-quests"],["Dark Fire Token","https://aqwwiki.wikidot.com/dr-rader-s-quests"],["Dark Water Token","https://aqwwiki.wikidot.com/dr-rader-s-quests"]];
+assert.equal(priorityBatch10Expected.length,30);
+const elementalRuntime=runtime(db);
+for(const [name,source] of priorityBatch10Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,'quest-choice',name);assert.equal(row.source,source,name);assert.deepEqual(row.ingredients,[],name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=elementalRuntime.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),[],name);
+ assert.ok(row.alternatives.length,name);
+}
+assert.deepEqual(api.reviewedData('Cursed Naval Blood Blade').alternatives[0].ingredients,[['Black Veil Bounty',5]]);
+assert.ok(api.reviewedData('Lunar Wolf').gates.some(g=>g.includes('Historical rare')));
+assert.deepEqual(api.reviewedData('Lycan Shinobi').alternatives[0].ingredients,[['HUGE Black Veil Bounty',3]]);
+assert.equal(api.reviewedData('Cryostorm Warrior').alternatives.length,2);
+assert.ok(api.reviewedData('Cryostorm Warrior').alternatives[1].name.includes('member only'));
+assert.deepEqual(api.reviewedData('Glaceran Gem').alternatives.map(a=>a.ingredients),[[['World Ender Medal',10]],[['Mega World Ender Medal',5]]]);
+assert.equal(api.reviewedData('Dragon Scales').alternatives.length,3);
+assert.ok(api.reviewedData('DragonSlayer Trophy (Misc)').alternatives.every(a=>a.name.includes('daily')));
+assert.ok(api.reviewedData('Gilded Claw').alternatives[0].name.includes('guaranteed 5'));
+assert.ok(api.reviewedData('Gilded Fang').alternatives[0].name.includes('random'));
+assert.ok(api.reviewedData('Prismatic Seams').alternatives.every(a=>a.name.includes('random')));
+assert.deepEqual(api.reviewedData('Water Weaver Staff').alternatives[0].ingredients,[['Sunlight Water',10]]);
+assert.ok(api.reviewedData('Water Weaver Staff').gates.includes('Reward is member equipment'));
+assert.deepEqual(api.reviewedData('Dark Water Token').alternatives[0].ingredients,[['Twisted Emu Feather',3],['Twisted Pelican Feather',3],['Twisted Hummingbird Feather',3],['Twisted Phoenix Feather',3]]);
+assert.ok(api.reviewedData('Air Defender Token').alternatives[0].name.includes('guaranteed 6'));
+assert.ok(api.reviewedData('Air Defender Token').alternatives[1].name.includes('guaranteed 3'));
+console.log('PRIORITY_BATCH10_PASSED '+priorityBatch10Expected.length);
