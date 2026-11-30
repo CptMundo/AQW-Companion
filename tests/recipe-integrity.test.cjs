@@ -12,7 +12,7 @@ const expected=[
  ["Diamond of Nulgath",500],
  ["Gem of Nulgath",150],
  ["Nulgath Insignia",20],
- ["Sin of Revontheus",1],
+ ["Sin of Revontheus (Sword)",1],
  ["Tainted Gem",300],
  ["Totem of Nulgath",50]
 ];
@@ -21,7 +21,7 @@ assert.ok(recipe&&recipe.coverage==="reviewed-ingredients");
 assert.equal(recipe.steps.length,8,"All screenshot + AQWWiki components are present");
 assert.deepEqual(recipe.steps.map(x=>[x.item,x.target]),expected);
 assert.equal(recipe.steps.find(x=>x.item==="Nulgath Insignia").kind,"material");
-assert.equal(recipe.steps.find(x=>x.item==="Sin of Revontheus").kind,"owned");
+assert.equal(recipe.steps.find(x=>x.item==="Sin of Revontheus (Sword)").kind,"owned");
 assert.equal(api.getRecipe("Unknown Item"),null,"Never invent recipes for unknown items");
 const evidence=api.getAcquisition("Sin of the Abyss");
 assert.equal(evidence.complete,"final-merge");
@@ -31,7 +31,7 @@ assert.equal(evidence.methods[0].url,evidence.wiki);
 const stock=new Map([
  ["Blood Gem of the Archfiend",34],["Dark Crystal Shard",291],
  ["Diamond of Nulgath",953],["Gem of Nulgath",279],
- ["Nulgath Insignia",10],["Sin of Revontheus",1],
+ ["Nulgath Insignia",10],["Sin of Revontheus (Sword)",1],
  ["Tainted Gem",500],["Totem of Nulgath",37]
 ]);
 const shortfall=recipe.steps.filter(x=>x.kind==="material")
@@ -192,7 +192,7 @@ const voidPrices={
  "Void Highlord":[["Roentgenium of Nulgath",15],["Void Crystal A",1],["Void Crystal B",1]],
  "The Mortal Coil":[["Roentgenium of Nulgath",4]],
  "Void Crystal A":[["Unidentified 10",200],["Gem of Nulgath",150],["Dark Crystal Shard",200],["Tainted Gem",200]],
- "Void Crystal B":[["Diamond of Nulgath",200],["Blood Gem of the Archfiend",30],["Totem of Nulgath",15],["Elder's Blood",2]]
+ "Void Crystal B":[["Diamond of Nulgath",200],["Blood Gem of the Archfiend",30],["Totem of Nulgath",15],["Elders' Blood",2]]
 };
 for(const [name,ingredients] of Object.entries(voidPrices)){
  const p=api.getRecipe(name);
@@ -240,6 +240,7 @@ assert.equal(api.getGuidance("Shaman").requirements[0],"Arcangrove reputation Ra
 assert.equal(api.getGuidance("Evolved Shaman (AC)").price,"2,000 AC");
 const drakath=api.guidanceRecipe("Drakath the Eternal");
 assert.equal(drakath.steps.length,8);
+assert.equal(drakath.steps.filter(s=>s.requirementKind==="possess").length,2);
 assert.deepEqual(drakath.steps.filter(s=>s.kind==="owned").map(s=>s.item),["Drakath's Sword (Free Player)","Drakath Armor (Permanent)"]);
 const savedDrakath={name:drakath.name,id:"saved",steps:[{id:"custom",kind:"manual",label:"my note",status:"done"},...drakath.steps.slice(2).map(make)]};
 assert.equal(api.upgradeGuidance(savedDrakath,make),true);assert.equal(savedDrakath.steps.length,9);
