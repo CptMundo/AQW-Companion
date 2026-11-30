@@ -2606,12 +2606,12 @@ const massiveBatch2=[
   "gates": [
    "Choose one eligible acquisition route"
   ],
-  "note": "Listed methods verified; Map Recovery quest inputs and access not yet checked.",
+  "note": "Map Recovery turn-in verified at Elissa Keelhaul’s Quests (https://aqwwiki.wikidot.com/elissa-keelhaul-s-quests); alternatives are not additive.",
   "checked": "2026-11-30",
   "alternatives": [
    {
     "name": "Map Recovery quest",
-    "ingredients": []
+    "ingredients": [["Map Fragment",5]]
    },
    {
     "name": "PirateShop — 0 AC",
