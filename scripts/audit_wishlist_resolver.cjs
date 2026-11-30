@@ -59,7 +59,7 @@ function audit(db,resolver=runtime(db)){
  const resolve=name=>{if(!resolved.has(name)){try{resolved.set(name,{recipe:resolver.getRecipe(name)})}catch(e){resolved.set(name,{error:String(e.message)})}}return resolved.get(name)};
  for(const v of names.values()){
   const entry=acq.get(resolver.communityKey(v.name)),ref=resolver.acquisitionFor(v.name),routes=candidates(entry),result=resolve(v.name),steps=rows(result.recipe?.steps);
-  const actual=steps.filter(s=>s&&['material','owned'].includes(s.kind)&&s.item&&norm(s.item)!==norm(v.name)).map(s=>[s.item,s.target??1]);
+  const actual=steps.filter(s=>s&&['material','owned'].includes(s.kind)&&s.item&&norm(s.item)!==norm(v.name)&&!(s.kind==='owned'&&/^verus doomknight(?: \(class\))?$/.test(norm(v.name))&&/^verus doomknight(?: \(class\))?$/.test(norm(s.item)))).map(s=>[s.item,s.target??1]);
   const findings=[];const flag=x=>{if(!findings.includes(x))findings.push(x)};
   if(result.error)flag('resolver-error');
   if(!result.recipe)flag('no-resolved-checklist');
