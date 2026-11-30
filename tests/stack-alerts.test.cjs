@@ -57,6 +57,33 @@ assert.equal(api.analyze([item(10,"Common Armor",1,0,{Type:"Armor",MaxStack:1})]
 assert.equal(api.analyze([item(10,"Common Armor",1,0,{Type:"Armor",MaxStack:1})]).unknown,0,"Untracked equipment isn't counted as an unknown resource");
 assert.equal(api.analyze([item(11,"My Material",100,0,{Type:"Resource",MaxStack:100})]).maxed,1,"Real Resource stacks are checked");
 
+// Reproduce recurring reward stacks reported by the player; no export metadata required.
+{
+ const rows=[
+  item(101,"Dage's Scroll Fragment",13,0,{Type:"Item"}),
+  item(102,"Sparrow’s Blood",3,0,{Type:"Use Item"}),
+  item(103,"Elders' Blood",17,0,{Type:"Item"})
+ ];
+ const result=api.analyze(rows);
+ assert.equal(result.maxed,2);
+ assert.equal(result.near,0,"17/20 is 85%, below the existing 90% near threshold");
+ assert.equal(result.unknown,0);
+ assert.deepEqual(result.alerts.map(x=>[x.name,x.cap,x.capSource]),[
+  ["Dage's Scroll Fragment",13,"AQWWiki"],["Sparrow’s Blood",3,"AQWWiki"]
+ ]);
+ assert.equal(api.analyze([item(103,"Elder's Blood",18)]).near,1);
+ assert.equal(api.analyze([item(103,"Elders' Blood",20)]).maxed,1);
+ assert.equal(api.analyze([item(101,"Dage's Scroll Fragment",7),item(101,"Dage's Scroll Fragment",6,1)]).maxed,0);
+ assert.equal(api.analyze([rows[0],rows[0]]).alerts[0].qty,13);
+ assert.equal(api.analyze([rows[0]],{"dage's scroll fragment":20}).maxed,0);
+ for(const [name,cap] of [["Gear of Doom",3],["Treasure Potion",20000],["Glacera Ice Token",300],["Ezrajal Insignia",1000],["Warden Insignia",1000],["Engineer Insignia",1000]]){
+  assert.equal(caps.get(name).cap,cap);
+  const checked=api.analyze([item(104,name,cap,0,{Type:"Item"})]);
+  assert.equal(checked.maxed,1);
+  assert.equal(checked.alerts[0].sourceUrl,caps.get(name).url);
+ }
+}
+
 assert.equal(api.analyze([item(9,"Silver Stack",1000)],{}).maxed,1);
 assert.equal(api.analyze([item(9,"Silver Stack",1000)],{"silver stack":1500}).maxed,0,"Explicit player limit overrides Wiki");
 assert.equal(api.analyze([item(9,"Test Item",99,0,{MaxStack:100})],{}).near,1);
@@ -93,7 +120,7 @@ assert.ok(html.includes('id="stack-alert-list"'));
 assert.ok(html.includes('id="home-stack-card"'));
 assert.ok(html.includes('id="stack-cap-save"'));
 assert.ok(html.includes('id="stack-cap-clear"'));
-assert.ok(html.includes('src="js/stack-alerts.js?v=140"'));
+assert.ok(html.includes('src="js/stack-alerts.js?v=141"'));
 assert.ok(html.includes('href="css/stack-alerts.css?v=140"'));
 assert.ok(html.includes("renderUnlocks();renderStackAlerts();showUnlockSuggestions()"),"Alerts refresh with inventory snapshots");
 assert.ok(html.includes("initStackAlerts();"));
