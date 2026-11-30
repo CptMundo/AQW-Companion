@@ -29085,18 +29085,9 @@ const equipmentBatch21=[
       5
      ]
     ]
-   },
-   {
-    "name": "Circling Crows (1)",
-    "ingredients": [
-     [
-      "Antler Fragment",
-      1
-     ]
-    ]
    }
   ],
-  "note": "Glacial Archaeology requires either medal quest. Circling Crows is only accepted on screen 6 before Powder Snow; Powder Snow is once only and has no listed bell. Later story quests require previous quests.",
+  "note": "Selected four routes. Glacial Archaeology requires either medal quest; later quests require preceding quest. Additional Antler Fragment route not included until exact title and screen restriction confirmed.",
   "checked": "2026-11-30"
  },
  {
