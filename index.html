@@ -267,7 +267,7 @@ async function commitBackupSnapshots(plan){
   });
   for(const entry of pending)snapshots.push(entry);
  }
- current=selected;saveActiveSnapshotId(selected.uid);
+ current=selected;items=selected.items;saveActiveSnapshotId(selected.uid);
  if(db){try{saveInventoryRecoveryCopy(selected);inventoryStorageMode='IndexedDB + recovery copy';inventoryStorageError=''}catch(err){inventoryStorageMode='IndexedDB only';inventoryStorageError=String(err?.message||err)}}
  updateInventoryStorageStatus();
 }
@@ -8626,9 +8626,10 @@ window.addEventListener('message',event=>{
  if(event.source!==window||event.origin!==location.origin||location.origin!=='https://cptmundo.github.io'||!['/AQW-Companion/','/AQW-Companion/index.html'].includes(location.pathname))return;
  const msg=event.data;if(msg?.channel!=='aqwc-inventory-v1'||msg.type!=='request'||typeof msg.nonce!=='string'||!/^[a-f0-9]{32}$/.test(msg.nonce))return;
  const reply={channel:'aqwc-inventory-v1',type:'snapshot',nonce:msg.nonce};
- if(!current){reply.error='Import or select an inventory snapshot first.'}
- else if(items.length>20000){reply.error='This snapshot exceeds the extension limit of 20,000 records.'}
- else{reply.snapshot={exportedAt:String(current.exportedAt||current.importedAt||''),items:items.map(x=>({ID:x.ID,Name:x.Name,Type:x.Type,Count:x.Count,Bank:x.Bank}))}}
+ if(inventoryImportBusy){reply.error='Inventory import running. Retry sync after it finishes.'}
+ else if(!current){reply.error='Import or select an inventory snapshot first.'}
+ else if(current.items.length>20000){reply.error='This snapshot exceeds the extension limit of 20,000 records.'}
+ else{try{const items=validate(current,{legacy:true});reply.snapshot={exportedAt:String(current.exportedAt||current.importedAt||''),items:items.map(x=>({ID:x.ID,Name:x.Name,Type:x.Type,Count:x.Count,Bank:x.Bank}))}}catch(error){reply.error=String(error.message||error)}}
  window.postMessage(reply,location.origin);
 });
 
