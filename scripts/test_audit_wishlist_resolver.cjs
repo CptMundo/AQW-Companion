@@ -812,3 +812,10 @@ assert.deepEqual(api.reviewedData("Silver Arena Coin").alternatives[1].ingredien
 assert.deepEqual(api.reviewedData("Gold Arena Coin").alternatives[2].ingredients,[["Ink Vial",3]]);
 assert.ok(api.reviewedData("VIP Coin").gates[0].includes("Bryce's Lucky Coin"));
 console.log('PRIORITY_BATCH25_PASSED '+priorityBatch25Expected.length);
+
+// Batch 26: explicit zombie materials and restricted random pirate rewards.
+const batch26Merges=[["Rest In War",[["Zombie Nose",2],["Zombie Toes",60]]],["Undead Egghead",[["Zombie Nose",3],["Zombie Toes",45]]],["Undead Pierced Helm",[["Zombie Nose",5],["Zombie Toes",15],["Zombie Skull",1]]],["Zombie Guardian",[["Zombie Skull",3],["Zombie Nose",10],["Zombie Toes",20]]]];
+const runtime26=runtime(db);
+for(const [name,ingredients] of batch26Merges){const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,"merge");assert.deepEqual(row.ingredients,ingredients,name);const p=runtime26.getRecipe(name);assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=="possess").map(s=>[s.item,s.target]))),ingredients,name);}
+for(const name of ["Dark Pirate Caster's Pistol","Dark Scroll of Wave Control","Pirate Caster's Mask Hat Morph","Pirate Caster's Mask Hat Morph + Locks","Underworld Pirate Caster's Staff","Vampirate (Armor)","Vampirate Flintlock","Vampirate Hair","Vampirate Hat","Vampirate Side Cutlass"]){const row=api.reviewedData(name);assert.ok(row,name);assert.deepEqual(row.ingredients,[]);assert.equal(row.alternatives.length,2);assert.ok(row.alternatives.every(x=>x.name.includes("random")));assert.equal(api.reviewedNames.filter(x=>x===name).length,1,name);assert.deepEqual(row.alternatives.map(x=>x.ingredients),name.startsWith("Vampirate")?[[["HUGE Full Moon Bounty",3]],[["HUGE Full Moon Bounty",3]]]:[[["Cerberus Conquered",1]],[["Cerberus Conquered",1]]]);}
+console.log("PRIORITY_BATCH26_PASSED 14");

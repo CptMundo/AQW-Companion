@@ -30694,7 +30694,441 @@ const equipmentBatch25=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23,...equipmentBatch24,...equipmentBatch25];
+// Batch 26: exact zombie merges and restricted random pirate reward routes.
+const equipmentBatch26=[
+ {
+  "name": "Rest In War",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/rest-in-war",
+  "kind": "merge",
+  "title": "Zombie Merge Shop — Doom Haven",
+  "ingredients": [
+   [
+    "Zombie Nose",
+    2
+   ],
+   [
+    "Zombie Toes",
+    60
+   ]
+  ],
+  "gates": [
+   "Confirm Zombie Merge Shop access in Doom Haven"
+  ],
+  "alternatives": [],
+  "note": "Explicit item-page merge inputs. Bronze DracoZombie and other parenthesized links are drop sources, not materials.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Undead Egghead",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/undead-egghead",
+  "kind": "merge",
+  "title": "Zombie Merge Shop — Doom Haven",
+  "ingredients": [
+   [
+    "Zombie Nose",
+    3
+   ],
+   [
+    "Zombie Toes",
+    45
+   ]
+  ],
+  "gates": [
+   "Confirm Zombie Merge Shop access in Doom Haven"
+  ],
+  "alternatives": [],
+  "note": "Explicit item-page merge inputs. Bronze DracoZombie and other parenthesized links are drop sources, not materials.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Undead Pierced Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/undead-pierced-helm",
+  "kind": "merge",
+  "title": "Zombie Merge Shop — Doom Haven",
+  "ingredients": [
+   [
+    "Zombie Nose",
+    5
+   ],
+   [
+    "Zombie Toes",
+    15
+   ],
+   [
+    "Zombie Skull",
+    1
+   ]
+  ],
+  "gates": [
+   "Confirm Zombie Merge Shop access in Doom Haven"
+  ],
+  "alternatives": [],
+  "note": "Explicit item-page merge inputs. Bronze DracoZombie and other parenthesized links are drop sources, not materials.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Zombie Guardian",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/zombie-guardian",
+  "kind": "merge",
+  "title": "Zombie Merge Shop — Doom Haven",
+  "ingredients": [
+   [
+    "Zombie Skull",
+    3
+   ],
+   [
+    "Zombie Nose",
+    10
+   ],
+   [
+    "Zombie Toes",
+    20
+   ]
+  ],
+  "gates": [
+   "Legend membership",
+   "Confirm Zombie Merge Shop access in Doom Haven"
+  ],
+  "alternatives": [],
+  "note": "Explicit item-page merge inputs. Bronze DracoZombie and other parenthesized links are drop sources, not materials.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Pirate Caster's Pistol",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/underworld-pirate-caster-s-pet-s-quest",
+  "kind": "quest-choice",
+  "title": "Underworld Pirate Caster's Pet Chest (random)",
+  "ingredients": [],
+  "gates": [
+   "Requires the appropriate Underworld Pirate Caster's Pet (AC or Merge) in inventory; pseudo-rare access"
+  ],
+  "alternatives": [
+   {
+    "name": "Underworld Pirate Caster's Pet Chest (AC pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Legion Pirate Caster's Pet Merge (Merge pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both quest pages explicitly list this random reward. Second source: https://aqwwiki.wikidot.com/legion-pirate-caster-s-merge-quest. Pet ownership is an access gate, not a consumed material. No guarantee of drop or current pet availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Scroll of Wave Control",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/underworld-pirate-caster-s-pet-s-quest",
+  "kind": "quest-choice",
+  "title": "Underworld Pirate Caster's Pet Chest (random)",
+  "ingredients": [],
+  "gates": [
+   "Requires the appropriate Underworld Pirate Caster's Pet (AC or Merge) in inventory; pseudo-rare access"
+  ],
+  "alternatives": [
+   {
+    "name": "Underworld Pirate Caster's Pet Chest (AC pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Legion Pirate Caster's Pet Merge (Merge pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both quest pages explicitly list this random reward. Second source: https://aqwwiki.wikidot.com/legion-pirate-caster-s-merge-quest. Pet ownership is an access gate, not a consumed material. No guarantee of drop or current pet availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pirate Caster's Mask Hat Morph",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/underworld-pirate-caster-s-pet-s-quest",
+  "kind": "quest-choice",
+  "title": "Underworld Pirate Caster's Pet Chest (random)",
+  "ingredients": [],
+  "gates": [
+   "Requires the appropriate Underworld Pirate Caster's Pet (AC or Merge) in inventory; pseudo-rare access"
+  ],
+  "alternatives": [
+   {
+    "name": "Underworld Pirate Caster's Pet Chest (AC pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Legion Pirate Caster's Pet Merge (Merge pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both quest pages explicitly list this random reward. Second source: https://aqwwiki.wikidot.com/legion-pirate-caster-s-merge-quest. Pet ownership is an access gate, not a consumed material. No guarantee of drop or current pet availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pirate Caster's Mask Hat Morph + Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/underworld-pirate-caster-s-pet-s-quest",
+  "kind": "quest-choice",
+  "title": "Underworld Pirate Caster's Pet Chest (random)",
+  "ingredients": [],
+  "gates": [
+   "Requires the appropriate Underworld Pirate Caster's Pet (AC or Merge) in inventory; pseudo-rare access"
+  ],
+  "alternatives": [
+   {
+    "name": "Underworld Pirate Caster's Pet Chest (AC pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Legion Pirate Caster's Pet Merge (Merge pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both quest pages explicitly list this random reward. Second source: https://aqwwiki.wikidot.com/legion-pirate-caster-s-merge-quest. Pet ownership is an access gate, not a consumed material. No guarantee of drop or current pet availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Underworld Pirate Caster's Staff",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/underworld-pirate-caster-s-pet-s-quest",
+  "kind": "quest-choice",
+  "title": "Underworld Pirate Caster's Pet Chest (random)",
+  "ingredients": [],
+  "gates": [
+   "Requires the appropriate Underworld Pirate Caster's Pet (AC or Merge) in inventory; pseudo-rare access"
+  ],
+  "alternatives": [
+   {
+    "name": "Underworld Pirate Caster's Pet Chest (AC pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Legion Pirate Caster's Pet Merge (Merge pet; random)",
+    "ingredients": [
+     [
+      "Cerberus Conquered",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both quest pages explicitly list this random reward. Second source: https://aqwwiki.wikidot.com/legion-pirate-caster-s-merge-quest. Pet ownership is an access gate, not a consumed material. No guarantee of drop or current pet availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vampirate (Armor)",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/regina-vile-s-quests",
+  "kind": "legacy",
+  "title": "Bring Me HUGE Bounties of the Full Moon! (historical random reward)",
+  "ingredients": [],
+  "gates": [
+   "Midnight War; complete Black Veil Courier Service; reward marked rare on Regina's quest page. Do not assume currently obtainable."
+  ],
+  "alternatives": [
+   {
+    "name": "Regina Vile — Bring Me HUGE Bounties of the Full Moon! (rare; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bonnie Blood — Bring Me HUGE Bounties of the Full Moon! (historical; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Regina's reward list marks these items rare; Bonnie's Midnight War section is rare. Second source: https://aqwwiki.wikidot.com/bonnie-blood-s-quests. Individual item pages not all checked. No guaranteed drop or current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vampirate Flintlock",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/regina-vile-s-quests",
+  "kind": "legacy",
+  "title": "Bring Me HUGE Bounties of the Full Moon! (historical random reward)",
+  "ingredients": [],
+  "gates": [
+   "Midnight War; complete Black Veil Courier Service; reward marked rare on Regina's quest page. Do not assume currently obtainable."
+  ],
+  "alternatives": [
+   {
+    "name": "Regina Vile — Bring Me HUGE Bounties of the Full Moon! (rare; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bonnie Blood — Bring Me HUGE Bounties of the Full Moon! (historical; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Regina's reward list marks these items rare; Bonnie's Midnight War section is rare. Second source: https://aqwwiki.wikidot.com/bonnie-blood-s-quests. Individual item pages not all checked. No guaranteed drop or current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vampirate Hair",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/regina-vile-s-quests",
+  "kind": "legacy",
+  "title": "Bring Me HUGE Bounties of the Full Moon! (historical random reward)",
+  "ingredients": [],
+  "gates": [
+   "Midnight War; complete Black Veil Courier Service; reward marked rare on Regina's quest page. Do not assume currently obtainable."
+  ],
+  "alternatives": [
+   {
+    "name": "Regina Vile — Bring Me HUGE Bounties of the Full Moon! (rare; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bonnie Blood — Bring Me HUGE Bounties of the Full Moon! (historical; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Regina's reward list marks these items rare; Bonnie's Midnight War section is rare. Second source: https://aqwwiki.wikidot.com/bonnie-blood-s-quests. Individual item pages not all checked. No guaranteed drop or current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vampirate Hat",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/regina-vile-s-quests",
+  "kind": "legacy",
+  "title": "Bring Me HUGE Bounties of the Full Moon! (historical random reward)",
+  "ingredients": [],
+  "gates": [
+   "Midnight War; complete Black Veil Courier Service; reward marked rare on Regina's quest page. Do not assume currently obtainable."
+  ],
+  "alternatives": [
+   {
+    "name": "Regina Vile — Bring Me HUGE Bounties of the Full Moon! (rare; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bonnie Blood — Bring Me HUGE Bounties of the Full Moon! (historical; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Regina's reward list marks these items rare; Bonnie's Midnight War section is rare. Second source: https://aqwwiki.wikidot.com/bonnie-blood-s-quests. Individual item pages not all checked. No guaranteed drop or current availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Vampirate Side Cutlass",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/regina-vile-s-quests",
+  "kind": "legacy",
+  "title": "Bring Me HUGE Bounties of the Full Moon! (historical random reward)",
+  "ingredients": [],
+  "gates": [
+   "Midnight War; complete Black Veil Courier Service; reward marked rare on Regina's quest page. Do not assume currently obtainable."
+  ],
+  "alternatives": [
+   {
+    "name": "Regina Vile — Bring Me HUGE Bounties of the Full Moon! (rare; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bonnie Blood — Bring Me HUGE Bounties of the Full Moon! (historical; random)",
+    "ingredients": [
+     [
+      "HUGE Full Moon Bounty",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Regina's reward list marks these items rare; Bonnie's Midnight War section is rare. Second source: https://aqwwiki.wikidot.com/bonnie-blood-s-quests. Individual item pages not all checked. No guaranteed drop or current availability.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23,...equipmentBatch24,...equipmentBatch25,...equipmentBatch26];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
