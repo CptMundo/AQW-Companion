@@ -21462,7 +21462,962 @@ const equipmentBatch10=[
   ]
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10];
+// Batch 11: Paragon, souls, Hollowborn and arena methods.
+const equipmentBatch11=[
+ {
+  "name": "Dark Caster's Tome",
+  "type": "Floor Item",
+  "source": "https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests",
+  "kind": "quest-choice",
+  "title": "Taking a Boat Trip",
+  "ingredients": [],
+  "gates": [
+   "Own eligible Hollowborn Paragon Quest Pet; owner only; Wiki marks access requirement no longer obtainable"
+  ],
+  "note": "Selected random route; other pet alternatives not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Taking a Boat Trip (random)",
+    "ingredients": [
+     [
+      "Sullen Soul Retrieved",
+      8
+     ],
+     [
+      "Wrathful Soul Taken",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Eternal Legion Sword",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests",
+  "kind": "quest-choice",
+  "title": "Taking a Boat Trip",
+  "ingredients": [],
+  "gates": [
+   "Own eligible Hollowborn Paragon Quest Pet; owner only; Wiki marks access requirement no longer obtainable"
+  ],
+  "note": "Selected random route; other pet alternatives not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Taking a Boat Trip (random)",
+    "ingredients": [
+     [
+      "Sullen Soul Retrieved",
+      8
+     ],
+     [
+      "Wrathful Soul Taken",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Legion Overfiend Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests",
+  "kind": "quest-choice",
+  "title": "Taking a Boat Trip",
+  "ingredients": [],
+  "gates": [
+   "Own eligible Hollowborn Paragon Quest Pet; owner only; Wiki marks access requirement no longer obtainable"
+  ],
+  "note": "Selected random route; other pet alternatives not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Taking a Boat Trip (random)",
+    "ingredients": [
+     [
+      "Sullen Soul Retrieved",
+      8
+     ],
+     [
+      "Wrathful Soul Taken",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hollow Soul (Misc)",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests",
+  "kind": "quest-choice",
+  "title": "Hollowborn Paragon Quest Pet",
+  "ingredients": [],
+  "gates": [
+   "Own eligible Hollowborn Paragon Quest Pet; owner only; Wiki marks access requirement no longer obtainable",
+   "Complete Fail to the King"
+  ],
+  "note": "Guaranteed rewards; choose eligible route.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Clear a Path (1 soul, 20 Legion Tokens)",
+    "ingredients": [
+     [
+      "Fotia Spirit Extinguished",
+      7
+     ],
+     [
+      "Fotia Elemental Vanquished",
+      5
+     ],
+     [
+      "Femme Cult Worshipper's Soul",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Time for Some Spring Cleaning (1 soul, 50 Legion Tokens)",
+    "ingredients": [
+     [
+      "Nothing Heard",
+      10
+     ],
+     [
+      "Nothing To See",
+      10
+     ],
+     [
+      "Area Secured and Quiet",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dracolich Baby Dragon",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/death-s-quests",
+  "kind": "quest-choice",
+  "title": "Baby Dragon exchanges",
+  "ingredients": [],
+  "gates": [
+   "Member reward; red dragon quest member-only; frost dragon input rare"
+  ],
+  "note": "Alternative exchanges, not cumulative.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Turn Frost Dragon into Dracolich!",
+    "ingredients": [
+     [
+      "Armored Baby Frost Dragon 08",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Turn Red Dragon into Dracolich",
+    "ingredients": [
+     [
+      "Baby Red Dragon",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dragon Defeated",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/death-s-quests",
+  "kind": "quest-choice",
+  "title": "Soul Hunter",
+  "ingredients": [],
+  "gates": [
+   "Complete 500 Punches and 500 Kicks"
+  ],
+  "note": "All three guaranteed together; selected route only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Soul Hunter (250,000 of each)",
+    "ingredients": [
+     [
+      "Dreadhaven General's Soul Fragment",
+      10
+     ],
+     [
+      "Zakhvatchik's Soul Fragment",
+      10
+     ],
+     [
+      "Creel's Soul Fragment",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Soul Hunter (Legend; 500,000 of each)",
+    "ingredients": [
+     [
+      "Dreadhaven General's Soul Fragment",
+      10
+     ],
+     [
+      "Zakhvatchik's Soul Fragment",
+      10
+     ],
+     [
+      "Creel's Soul Fragment",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Frogzard Defeated",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/death-s-quests",
+  "kind": "quest-choice",
+  "title": "Soul Hunter",
+  "ingredients": [],
+  "gates": [
+   "Complete 500 Punches and 500 Kicks"
+  ],
+  "note": "All three guaranteed together; selected route only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Soul Hunter (250,000 of each)",
+    "ingredients": [
+     [
+      "Dreadhaven General's Soul Fragment",
+      10
+     ],
+     [
+      "Zakhvatchik's Soul Fragment",
+      10
+     ],
+     [
+      "Creel's Soul Fragment",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Soul Hunter (Legend; 500,000 of each)",
+    "ingredients": [
+     [
+      "Dreadhaven General's Soul Fragment",
+      10
+     ],
+     [
+      "Zakhvatchik's Soul Fragment",
+      10
+     ],
+     [
+      "Creel's Soul Fragment",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Gorillaphant Defeated",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/death-s-quests",
+  "kind": "quest-choice",
+  "title": "Soul Hunter",
+  "ingredients": [],
+  "gates": [
+   "Complete 500 Punches and 500 Kicks"
+  ],
+  "note": "All three guaranteed together; selected route only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Soul Hunter (250,000 of each)",
+    "ingredients": [
+     [
+      "Dreadhaven General's Soul Fragment",
+      10
+     ],
+     [
+      "Zakhvatchik's Soul Fragment",
+      10
+     ],
+     [
+      "Creel's Soul Fragment",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Soul Hunter (Legend; 500,000 of each)",
+    "ingredients": [
+     [
+      "Dreadhaven General's Soul Fragment",
+      10
+     ],
+     [
+      "Zakhvatchik's Soul Fragment",
+      10
+     ],
+     [
+      "Creel's Soul Fragment",
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Essence of Wrath",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/virgil-s-quests",
+  "kind": "quest-choice",
+  "title": "Seven Circles War",
+  "ingredients": [],
+  "gates": [
+   "Complete Ava-risky Business and relevant preceding quests"
+  ],
+  "note": "Separate quest rewards; story repeatability not assumed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Guards of Wrath (1)",
+    "ingredients": [
+     [
+      "Wrath Guards Defeated",
+      12
+     ]
+    ]
+   },
+   {
+    "name": "Wrath Against the Machine (1)",
+    "ingredients": [
+     [
+      "Wrath Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Essence of Violence",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/virgil-s-quests",
+  "kind": "quest-choice",
+  "title": "Seven Circles War",
+  "ingredients": [],
+  "gates": [
+   "Complete Ava-risky Business and relevant preceding quests"
+  ],
+  "note": "Separate quest rewards; story repeatability not assumed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Violence's Gatekeeper (1)",
+    "ingredients": [
+     [
+      "Gatekeeper of Violence Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Meaningless Violence (1)",
+    "ingredients": [
+     [
+      "Violence Guards Defeated",
+      12
+     ]
+    ]
+   },
+   {
+    "name": "Violence (1)",
+    "ingredients": [
+     [
+      "Violence Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Essence of Treachery",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/virgil-s-quests",
+  "kind": "quest-choice",
+  "title": "Seven Circles War",
+  "ingredients": [],
+  "gates": [
+   "Complete Ava-risky Business and relevant preceding quests"
+  ],
+  "note": "Separate quest rewards; story repeatability not assumed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Where the Trea-sun Don't Shine (1)",
+    "ingredients": [
+     [
+      "Treachery Guards Defeated",
+      12
+     ]
+    ]
+   },
+   {
+    "name": "Hanged for Treason (1)",
+    "ingredients": [
+     [
+      "Treachery Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Souls of Heresy",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/virgil-s-quests",
+  "kind": "quest-choice",
+  "title": "Seven Circles War",
+  "ingredients": [],
+  "gates": [
+   "Complete Ava-risky Business and relevant preceding quests"
+  ],
+  "note": "Separate quest rewards; story repeatability not assumed.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "War Medals (1)",
+    "ingredients": [
+     [
+      "War Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega War Medals (2)",
+    "ingredients": [
+     [
+      "Mega War Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Blasphemy? Blasphe-you! (4)",
+    "ingredients": [
+     [
+      "Heresy Guards Defeated",
+      12
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Grace Orb",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lae-s-quests",
+  "kind": "quest-choice",
+  "title": "Grace Extraction",
+  "ingredients": [],
+  "gates": [
+   "Check Dawn Vindicators' Fortress quest access"
+  ],
+  "note": "Same inputs, different guaranteed yield.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Grace Extraction (1)",
+    "ingredients": [
+     [
+      "Grace Extracted",
+      20
+     ]
+    ]
+   },
+   {
+    "name": "Grace Extraction (Legend; 2)",
+    "ingredients": [
+     [
+      "Grace Extracted",
+      20
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Vindicator Badge",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lae-s-quests",
+  "kind": "quest-choice",
+  "title": "Nauthiz",
+  "ingredients": [],
+  "gates": [
+   "Complete Isa, Reversed"
+  ],
+  "note": "Same inputs, different guaranteed yield.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nauthiz (1)",
+    "ingredients": [
+     [
+      "Eagle Heart",
+      8
+     ],
+     [
+      "Boar Heart",
+      8
+     ],
+     [
+      "Vindicator Seal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Nauthiz (Legend; 2)",
+    "ingredients": [
+     [
+      "Eagle Heart",
+      8
+     ],
+     [
+      "Boar Heart",
+      8
+     ],
+     [
+      "Vindicator Seal",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Vindicator Crest",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/lae-s-quests",
+  "kind": "quest-choice",
+  "title": "Mutual Friends",
+  "ingredients": [],
+  "gates": [
+   "Complete Selective Acknowledgement"
+  ],
+  "note": "Same inputs, different guaranteed yield.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mutual Friends (1)",
+    "ingredients": [
+     [
+      "Vindicated Blades",
+      1
+     ],
+     [
+      "Vindicated Chain",
+      1
+     ],
+     [
+      "Vindicated Scripture",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Mutual Friends (Legend; 2)",
+    "ingredients": [
+     [
+      "Vindicated Blades",
+      1
+     ],
+     [
+      "Vindicated Chain",
+      1
+     ],
+     [
+      "Vindicated Scripture",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hollowborn Oblivion Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/lae-s-quests",
+  "kind": "quest-choice",
+  "title": "Hollowborn Oblivion Blade exchanges",
+  "ingredients": [],
+  "gates": [
+   "Level 80; own voucher and sword required by selected route"
+  ],
+  "note": "Possession gates not consumed; three alternatives, not cumulative.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Standard (own Voucher of Nulgath (non-mem))",
+    "ingredients": [
+     [
+      "Unidentified 13",
+      1
+     ],
+     [
+      "Diamond of Nulgath",
+      500
+     ],
+     [
+      "Unidentified 25",
+      1
+     ],
+     [
+      "Archfiend's Favor",
+      1000
+     ],
+     [
+      "Blood Gem of the Archfiend",
+      50
+     ],
+     [
+      "Diabolical Minion's Seed",
+      1
+     ],
+     [
+      "4th Dimension Gem",
+      1
+     ],
+     [
+      "Celestial Seal",
+      1
+     ],
+     [
+      "Death's Power",
+      1
+     ],
+     [
+      "Fresh Soul",
+      350
+     ],
+     [
+      "Unidentified 36",
+      1
+     ],
+     [
+      "ArchFiend Enchanted Orbs",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Short route (own Voucher of Nulgath and Oblivion Blade of Nulgath (Sword))",
+    "ingredients": [
+     [
+      "Unidentified 25",
+      1
+     ],
+     [
+      "Death's Power",
+      1
+     ],
+     [
+      "Law of Conservation of Energy",
+      1
+     ],
+     [
+      "Fresh Soul",
+      100
+     ],
+     [
+      "Unidentified 36",
+      1
+     ],
+     [
+      "ArchFiend Enchanted Orbs",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Short route (own Voucher of Nulgath and Dual Oblivion Blade of Nulgath)",
+    "ingredients": [
+     [
+      "Unidentified 25",
+      1
+     ],
+     [
+      "Death's Power",
+      1
+     ],
+     [
+      "Law of Conservation of Energy",
+      1
+     ],
+     [
+      "Fresh Soul",
+      100
+     ],
+     [
+      "Unidentified 36",
+      1
+     ],
+     [
+      "ArchFiend Enchanted Orbs",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Makai Bloodtaker",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/carnage-s-quests",
+  "kind": "quest-choice",
+  "title": "Survival of the Deadliest",
+  "ingredients": [],
+  "gates": [
+   "Check Tercessuinotlim quest access"
+  ],
+  "note": "Random extra; Makai Backbone guaranteed; other NPC routes not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Survival of the Deadliest (random)",
+    "ingredients": [
+     [
+      "Mangled Makai",
+      25
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Makai Eradicator",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/carnage-s-quests",
+  "kind": "quest-choice",
+  "title": "Survival of the Deadliest",
+  "ingredients": [],
+  "gates": [
+   "Check Tercessuinotlim quest access"
+  ],
+  "note": "Random extra; Makai Backbone guaranteed; other NPC routes not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Survival of the Deadliest (random)",
+    "ingredients": [
+     [
+      "Mangled Makai",
+      25
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Makai Savager",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/carnage-s-quests",
+  "kind": "quest-choice",
+  "title": "Survival of the Deadliest",
+  "ingredients": [],
+  "gates": [
+   "Check Tercessuinotlim quest access"
+  ],
+  "note": "Random extra; Makai Backbone guaranteed; other NPC routes not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Survival of the Deadliest (random)",
+    "ingredients": [
+     [
+      "Mangled Makai",
+      25
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Level 10+ Shop Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/the-ogre-s-quests",
+  "kind": "quest-choice",
+  "title": "The Ogre arena quests",
+  "ingredients": [],
+  "gates": [
+   "Meet quest-specific minimum level"
+  ],
+  "note": "Random rewards; minimum level differs from suggested level.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Minimize the Maxmum Slugfit (level 8; random 1)",
+    "ingredients": [
+     [
+      "Maximum Slugfit Minimized",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Defeat the Dire Groglurk (level 10; random 2)",
+    "ingredients": [
+     [
+      "Dire Groglurk Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Level 30+ Shop Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/the-ogre-s-quests",
+  "kind": "quest-choice",
+  "title": "The Ogre arena quests",
+  "ingredients": [],
+  "gates": [
+   "Meet quest-specific minimum level"
+  ],
+  "note": "Random rewards; minimum level differs from suggested level.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Oust the Grievous Inbunche (level 30; random 2)",
+    "ingredients": [
+     [
+      "Grievous Inbunche Ousted",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Smush the Hulking Castle Spider (level 35; random 2)",
+    "ingredients": [
+     [
+      "Hulking Castle Spider Smushed",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Level 40+ Shop Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/the-ogre-s-quests",
+  "kind": "quest-choice",
+  "title": "The Ogre arena quests",
+  "ingredients": [],
+  "gates": [
+   "Meet quest-specific minimum level"
+  ],
+  "note": "Random rewards; minimum level differs from suggested level.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Smush the Hulking Castle Spider (level 35; random 2)",
+    "ingredients": [
+     [
+      "Hulking Castle Spider Smushed",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Subdue the Supreme Shadowscythe (level 40; random 2)",
+    "ingredients": [
+     [
+      "Supreme Shadowscythe Subdued",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Melt the Ancient Horror (level 45; random 2)",
+    "ingredients": [
+     [
+      "Ancient Horror Melted",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Level 50+ Shop Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/the-ogre-s-quests",
+  "kind": "quest-choice",
+  "title": "The Ogre arena quests",
+  "ingredients": [],
+  "gates": [
+   "Meet quest-specific minimum level"
+  ],
+  "note": "Random rewards; minimum level differs from suggested level.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Melt the Ancient Horror (level 45; random 2)",
+    "ingredients": [
+     [
+      "Ancient Horror Melted",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Void the Mutated Dragon (level 50; random 5)",
+    "ingredients": [
+     [
+      "Mutated Void Dragon - Voided",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Crush the Colossal Primarch (level 55; random 6)",
+    "ingredients": [
+     [
+      "Colossal Primarch Crushed",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Destroy Graveclaw (member monster) (level 60; random 10)",
+    "ingredients": [
+     [
+      "Graveclaw Destroyed",
+      1
+     ]
+    ]
+   }
+  ]
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
