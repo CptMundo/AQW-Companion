@@ -26,13 +26,14 @@ async function main(){
    const w=document.documentElement.clientWidth,nav=document.querySelector('.primarynav');
    const r=nav.getBoundingClientRect(),current=[...nav.querySelectorAll('[aria-current="page"]')];
    const navButtons=[...nav.querySelectorAll('button')].filter(e=>e.getClientRects().length);
-   return {width:w,documentOverflow:Math.max(0,document.documentElement.scrollWidth-w),navFits:r.left>=-1&&r.right<=w+1&&navButtons.every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1}),navCount:navButtons.length,current:current.map(e=>e.dataset.group),subCurrent:[...document.querySelectorAll('.subnav [aria-current="page"]')].map(e=>e.dataset.tab)};
+   return {width:w,documentOverflow:Math.max(0,document.documentElement.scrollWidth-w),navFits:r.left>=-1&&r.right<=w+1&&navButtons.every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1}),navCount:navButtons.length,navRows:new Set(navButtons.map(e=>Math.round(e.getBoundingClientRect().top))).size,current:current.map(e=>e.dataset.group),subCurrent:[...document.querySelectorAll('.subnav [aria-current="page"]')].map(e=>e.dataset.tab)};
   });
   for(const width of [1360,390]){
    await page.setViewportSize({width,height:width===390?844:900});
    for(const theme of themes){
     await selectTheme(theme);
-    const d=await dimensions();assert.ok(d.navFits&&d.navCount===9);assert.deepEqual(d.current,['home']);
+    const d=await dimensions();assert.ok(d.navFits&&d.navCount===9);assert.equal(d.navRows,width===1360?1:3);assert.deepEqual(d.current,['home']);
+    if(theme==='light')assert.ok(await page.locator('#aqwc-start-title').evaluate(e=>getComputedStyle(e).color===getComputedStyle(document.querySelector('#aqwc-getting-started')).color),'Light mode title must use readable card text color');
     assert.ok(await page.locator('#welcome').isHidden(),'Duplicate guest welcome visible');
     assert.equal(await page.locator('.aqwc-start-option:visible').count(),3);
     const fit=await page.locator('#aqwc-getting-started').evaluate(e=>e.scrollWidth<=e.clientWidth+2);assert.ok(fit,theme+' guest '+width);
@@ -65,16 +66,17 @@ async function main(){
     for(const [group,tabs] of Object.entries(views))for(const tab of tabs){
      await go(group,tab);
      const d=await dimensions();assert.ok(d.navFits&&d.navCount===9,group+' '+theme+' '+width);
-     assert.deepEqual(d.current,[group]);assert.deepEqual(d.subCurrent,tab==='overview'?[]:[tab]);
+     assert.equal(d.navRows,width===1360?1:3);assert.deepEqual(d.current,[group]);assert.deepEqual(d.subCurrent,tab==='overview'?[]:[tab]);
      rows.push({group,tab,theme,...d});
      if(theme==='companion')await capture(tab+'-'+width);
     }
    }
   }
-  const report={scope:'Synthetic inventory; external requests blocked; 1360/390 viewport widths, not physical device. Hidden/internal views invoked through existing handlers. Page overflow is a review signal, not an automatic failure; intentional scroll regions are not certified.',guest,rows,errors};
+  const report={scope:'Synthetic inventory; external requests blocked; 1360/390 viewport widths, not physical device. Hidden/internal views invoked through existing handlers. Whole-page horizontal overflow is a release regression; intentional internal scroll regions are not certified.',guest,rows,errors};
   fs.writeFileSync(path.join(out,'matrix.json'),JSON.stringify(report,null,2)+'\n');
   console.log('UX_MATRIX '+JSON.stringify({guest:guest.length,views:rows.length,overflow:rows.filter(r=>r.documentOverflow>2).map(r=>[r.tab,r.theme,r.width,r.documentOverflow]),errors}));
   assert.deepEqual(errors,[],'Unhandled browser errors');
+  assert.deepEqual([...guest,...rows].filter(r=>r.documentOverflow>2),[],'Unexpected horizontal page overflow');
  }finally{await browser.close();server.close()}
 }
 main().catch(e=>{console.error(e);server.close();process.exitCode=1});
