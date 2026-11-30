@@ -120,7 +120,7 @@ assert.ok(html.includes('id="stack-alert-list"'));
 assert.ok(html.includes('id="home-stack-card"'));
 assert.ok(html.includes('id="stack-cap-save"'));
 assert.ok(html.includes('id="stack-cap-clear"'));
-assert.ok(html.includes('src="js/stack-alerts.js?v=142"'));
+assert.ok(html.includes('src="js/stack-alerts.js?v=143"'));
 assert.ok(html.includes('href="css/stack-alerts.css?v=140"'));
 assert.ok(html.includes("renderUnlocks();renderStackAlerts();showUnlockSuggestions()"),"Alerts refresh with inventory snapshots");
 assert.ok(html.includes("initStackAlerts();"));
@@ -209,4 +209,6 @@ for(const [name,cap] of [["Dage the Evil Insignia",1000],["Champion Drakath Insi
  assert.equal(at.maxed,1,name);assert.equal(at.alerts[0].sourceUrl,caps.get(name).url,name);
  assert.equal(api.analyze([item(250,name,cap-1)]).maxed,0,name);
 }
-assert.equal(api.knownCaps.length,41);
+assert.equal(api.knownCaps.length,53);
+
+for(const [name,cap] of [["Shadow Shield",500],["Lothian's Lightning",100],["Void Remnant",500],["A Whisper",2000],["Flame-Forged Metal",500],["Brilliant Aura",10000],["Cinders of a Champion",100],["Prismatic Seams",2000],["Enchanted Scale",250],["Undead Essence",1000],["Bone Dust",10000],["Undead Energy",10000]]){assert.equal(caps.get(name).cap,cap,name);assert.equal(api.analyze([item(260,name,cap)]).maxed,1,name);assert.equal(api.analyze([item(260,name,cap-1)]).maxed,0,name);}
