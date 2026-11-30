@@ -7945,7 +7945,7 @@ function plannerFrontRoutes(t,info){
  if(routes.size<2&&maps.size===1)add([...maps.values()][0],'Farm / boss');
  return routes;
 }
-function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t);
+function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t),renderedPeriod=taskPeriod(t.freq);
  const card=node('article',undefined,'task-card planner-quest-card'+(done?' done':''));card.dataset.questId=t.id;
  const category=plannerCategory(t),art=plannerArt(t);
  const visual=node('div',undefined,'planner-quest-art');
@@ -8002,7 +8002,7 @@ function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t);
  if(pinned){const action=node('button',done?'×':'✓','smallbutton planner-complete-action'+(done?' is-complete':''));
  action.type='button';action.disabled=!!conflict;action.title=conflict?'Alternative already completed':done?'Undo completion':'Mark complete';
  action.setAttribute('aria-label',(done?'Undo completion of ':'Complete ')+t.name);action.setAttribute('aria-pressed',String(done));
- action.onclick=()=>{if(done&&$('plannerstatus').value==='completed')$('plannerstatus').value='all';toggleTask(t,!done)};
+ action.onclick=()=>{if(taskPeriod(t.freq)!==renderedPeriod){renderPlanner();renderHomeInsights();message('Tracking period changed. Check the refreshed quest before marking it complete.');return}if(done&&$('plannerstatus').value==='completed')$('plannerstatus').value='all';toggleTask(t,!done)};
  actions.append(action)}
  const button=node('button',pinned?undefined:'✓ Add quest','smallbutton planner-pin-action '+(pinned?'is-pinned':'is-unpinned'));
  button.type='button';button.title=pinned?'Unpin '+t.name:'Add quest: '+t.name;button.setAttribute('aria-label',button.title);
@@ -8018,6 +8018,7 @@ function renderPlanner(){const suggested=$('planner-suggestions'),my=$('planner-
  // Refresh library metadata without resetting completion history or custom tasks.
  const reconciled=reconcileRoutineState(pinnedTasks,taskChecks);pinnedTasks=reconciled.pins;taskChecks=reconciled.checks;if(reconciled.changed)savePlanner();
  const activeCatalog=taskCatalog.filter(routineIsRecurring);
+ const resetNote=document.querySelector('.planner-reset-note');if(resetNote)resetNote.textContent=pinnedTasks.length>plannerPinLimit?'Saved tracker exceeds 250 quests. Existing pins are preserved; unpin to 250 or fewer before syncing or restoring this backup.':'Checks reset automatically; history remains available.';
  $('plannerbrowse').textContent='+ Search more quests ('+activeCatalog.length+')';
  const query=$('plannersearch').value.trim().toLowerCase(),freq=$('plannerfilter').value;
  const cat=$('plannercategory'),pinFilter=$('plannerpinfilter').value;const selected=cat.value;const categories=[...new Set(activeCatalog.flatMap(taskCategories))].sort();cat.replaceChildren(new Option('All categories','all'),...categories.map(c=>new Option(c,c)));cat.value=categories.includes(selected)?selected:'all';
