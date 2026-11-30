@@ -18976,7 +18976,1255 @@ const equipmentBatch8=[
   ]
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8];
+const equipmentBatch9=[
+ {
+  "name": "Battle Sassafras 12 (Quest)",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose",
+   "Rare reward; current availability not established"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mana for the Magi (random)",
+    "ingredients": [
+     [
+      "Potent Dried Slime",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Ballista Cables (choose one)",
+    "ingredients": [
+     [
+      "Taunt Rope",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Cute Santa",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose",
+   "Membership required for reward"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Gathering Spell Components (random)",
+    "ingredients": [
+     [
+      "Magic Embers",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Arrowheads for Archers (random)",
+    "ingredients": [
+     [
+      "Arrowhead",
+      25
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Long Cute Santa's Hat",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose",
+   "Membership required for reward"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Looking for Loggers (random)",
+    "ingredients": [
+     [
+      "Large Logs",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Fetching Fletching Feathers (random)",
+    "ingredients": [
+     [
+      "Bundle of Feathers",
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Reindeer Beanie",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose",
+   "Membership required for reward"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Looking for Loggers (random)",
+    "ingredients": [
+     [
+      "Large Logs",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Ballista Cables (choose one)",
+    "ingredients": [
+     [
+      "Taunt Rope",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Reindeer Beanie Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose",
+   "Membership required for reward"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Gathering Spell Components (random)",
+    "ingredients": [
+     [
+      "Magic Embers",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Arrowheads for Archers (random)",
+    "ingredients": [
+     [
+      "Arrowhead",
+      25
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Reindeer Locks with Nose",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Gathering Spell Components (random)",
+    "ingredients": [
+     [
+      "Magic Embers",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Arrowheads for Archers (random)",
+    "ingredients": [
+     [
+      "Arrowhead",
+      25
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Reindeer Shag with Nose",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mana for the Magi (random)",
+    "ingredients": [
+     [
+      "Potent Dried Slime",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Fetching Fletching Feathers (random)",
+    "ingredients": [
+     [
+      "Bundle of Feathers",
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Sassafras' War Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mana for the Magi (random)",
+    "ingredients": [
+     [
+      "Potent Dried Slime",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Ballista Cables (choose one)",
+    "ingredients": [
+     [
+      "Taunt Rope",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Short Cute Santa's Hat",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Looking for Loggers (random)",
+    "ingredients": [
+     [
+      "Large Logs",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Fetching Fletching Feathers (random)",
+    "ingredients": [
+     [
+      "Bundle of Feathers",
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Sub-Zero Axe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose",
+   "Membership required for reward"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Mana for the Magi (random)",
+    "ingredients": [
+     [
+      "Potent Dried Slime",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Ballista Cables (choose one)",
+    "ingredients": [
+     [
+      "Taunt Rope",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Sub-Zero Hatchet",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlefield — Athon",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sword Of Hope",
+   "Quest offered randomly until Quetzal's Power exhausted; then choose"
+  ],
+  "note": "Source lists random rewards and selectable rewards separately. One eligible route per completion; verify seasonal access.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Gathering Spell Components (random)",
+    "ingredients": [
+     [
+      "Magic Embers",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Arrowheads for Archers (random)",
+    "ingredients": [
+     [
+      "Arrowhead",
+      25
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Harvest Hunter Horns",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+  "kind": "quest-choice",
+  "title": "Feast War Good — Brentan",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; verify availability"
+  ],
+  "note": "One selected reward per completion.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Piles of Food (choose one)",
+    "ingredients": [
+     [
+      "Pile of Food",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Piles of Food (choose one)",
+    "ingredients": [
+     [
+      "Mega Pile of Food",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Harvest Hunter Hair",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+  "kind": "quest-choice",
+  "title": "Feast War Good — Brentan",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; verify availability"
+  ],
+  "note": "One selected reward per completion.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Piles of Food (choose one)",
+    "ingredients": [
+     [
+      "Pile of Food",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Piles of Food (choose one)",
+    "ingredients": [
+     [
+      "Mega Pile of Food",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Harvest Hunter Quiver Cape",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+  "kind": "quest",
+  "title": "Just Had to be Doom Knights",
+  "ingredients": [
+   [
+    "Doom Knight Badge",
+    3
+   ]
+  ],
+  "gates": [
+   "Complete Piles of Food",
+   "Seasonal; verify availability",
+   "Choose Harvest Hunter Quiver Cape as reward"
+  ],
+  "note": "One selected reward; other faction routes not reviewed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Harvest Hunter Bow",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+  "kind": "quest",
+  "title": "Just Had to be Doom Knights",
+  "ingredients": [
+   [
+    "Doom Knight Badge",
+    3
+   ]
+  ],
+  "gates": [
+   "Complete Piles of Food",
+   "Seasonal; verify availability",
+   "Choose Harvest Hunter Bow as reward"
+  ],
+  "note": "One selected reward; other faction routes not reviewed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Harvest Hunter Bow + Quiver",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+  "kind": "quest",
+  "title": "Take Out the Commanders",
+  "ingredients": [
+   [
+    "Commander's Helmet",
+    3
+   ]
+  ],
+  "gates": [
+   "Complete Just Had to be Doom Knights",
+   "Seasonal; verify availability",
+   "Choose Harvest Hunter Bow + Quiver as reward",
+   "Membership required for reward"
+  ],
+  "note": "One selected reward; other faction routes not reviewed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Hunter's Gutter Daggers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+  "kind": "quest",
+  "title": "Take Out the Commanders",
+  "ingredients": [
+   [
+    "Commander's Helmet",
+    3
+   ]
+  ],
+  "gates": [
+   "Complete Just Had to be Doom Knights",
+   "Seasonal; verify availability",
+   "Choose Hunter's Gutter Daggers as reward"
+  ],
+  "note": "One selected reward; other faction routes not reviewed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Harvest Hunter's Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+  "kind": "quest",
+  "title": "Take Out the Commanders",
+  "ingredients": [
+   [
+    "Commander's Helmet",
+    3
+   ]
+  ],
+  "gates": [
+   "Complete Just Had to be Doom Knights",
+   "Seasonal; verify availability",
+   "Choose Harvest Hunter's Blade as reward"
+  ],
+  "note": "One selected reward; other faction routes not reviewed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Harvest Hunter's Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+  "kind": "quest",
+  "title": "Take Out the Commanders",
+  "ingredients": [
+   [
+    "Commander's Helmet",
+    3
+   ]
+  ],
+  "gates": [
+   "Complete Just Had to be Doom Knights",
+   "Seasonal; verify availability",
+   "Choose Dual Harvest Hunter's Blade as reward",
+   "Membership required for reward"
+  ],
+  "note": "One selected reward; other faction routes not reviewed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Good Defender Badge",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+  "kind": "quest-choice",
+  "title": "Grim Attack — Brentan",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; verify availability"
+  ],
+  "note": "Guaranteed output per eligible completion; inventory currency, not a character achievement.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Time To Think (3 badges)",
+    "ingredients": [
+     [
+      "Bad Dreams",
+      9
+     ]
+    ]
+   },
+   {
+    "name": "Know First, Then Do (member; 5 badges)",
+    "ingredients": [
+     [
+      "Intel Doc",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Curved Beastbow of the Underworld",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+  "kind": "quest-choice",
+  "title": "Legion Weaponscrafter",
+  "ingredients": [],
+  "gates": [
+   "For this route: own Legion Weaponscrafter (no longer obtainable)"
+  ],
+  "note": "Random reward; per-attempt ingredients only. Undead Weaponscrafter route exists but not verified in this batch.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Legion Weaponscrafter (random reward)",
+    "ingredients": [
+     [
+      "Red Dragon's Fang",
+      1
+     ],
+     [
+      "Kathool Scale",
+      1
+     ],
+     [
+      "Blood Titan's Badge",
+      1
+     ],
+     [
+      "Desterrat Moya tentacle",
+      1
+     ],
+     [
+      "Fluffy's Wishbone",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dual Underworld Reavers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+  "kind": "quest-choice",
+  "title": "Legion Weaponscrafter",
+  "ingredients": [],
+  "gates": [
+   "For this route: own Legion Weaponscrafter (no longer obtainable)"
+  ],
+  "note": "Random reward; per-attempt ingredients only. Undead Weaponscrafter route exists but not verified in this batch.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Legion Weaponscrafter (random reward)",
+    "ingredients": [
+     [
+      "Red Dragon's Fang",
+      1
+     ],
+     [
+      "Kathool Scale",
+      1
+     ],
+     [
+      "Blood Titan's Badge",
+      1
+     ],
+     [
+      "Desterrat Moya tentacle",
+      1
+     ],
+     [
+      "Fluffy's Wishbone",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Eye of the Underworld",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+  "kind": "quest-choice",
+  "title": "Legion Weaponscrafter",
+  "ingredients": [],
+  "gates": [
+   "For this route: own Legion Weaponscrafter (no longer obtainable)"
+  ],
+  "note": "Random reward; per-attempt ingredients only. Undead Weaponscrafter route exists but not verified in this batch.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Legion Weaponscrafter (random reward)",
+    "ingredients": [
+     [
+      "Red Dragon's Fang",
+      1
+     ],
+     [
+      "Kathool Scale",
+      1
+     ],
+     [
+      "Blood Titan's Badge",
+      1
+     ],
+     [
+      "Desterrat Moya tentacle",
+      1
+     ],
+     [
+      "Fluffy's Wishbone",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Eye of the Underworld Scythe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+  "kind": "quest-choice",
+  "title": "Legion Weaponscrafter",
+  "ingredients": [],
+  "gates": [
+   "For this route: own Legion Weaponscrafter (no longer obtainable)"
+  ],
+  "note": "Random reward; per-attempt ingredients only. Undead Weaponscrafter route exists but not verified in this batch.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Legion Weaponscrafter (random reward)",
+    "ingredients": [
+     [
+      "Red Dragon's Fang",
+      1
+     ],
+     [
+      "Kathool Scale",
+      1
+     ],
+     [
+      "Blood Titan's Badge",
+      1
+     ],
+     [
+      "Desterrat Moya tentacle",
+      1
+     ],
+     [
+      "Fluffy's Wishbone",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Menacing Underworld Dagger",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+  "kind": "quest-choice",
+  "title": "Legion Weaponscrafter",
+  "ingredients": [],
+  "gates": [
+   "For this route: own Legion Weaponscrafter (no longer obtainable)"
+  ],
+  "note": "Random reward; per-attempt ingredients only. Undead Weaponscrafter route exists but not verified in this batch.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Legion Weaponscrafter (random reward)",
+    "ingredients": [
+     [
+      "Red Dragon's Fang",
+      1
+     ],
+     [
+      "Kathool Scale",
+      1
+     ],
+     [
+      "Blood Titan's Badge",
+      1
+     ],
+     [
+      "Desterrat Moya tentacle",
+      1
+     ],
+     [
+      "Fluffy's Wishbone",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shadow Eye of the Underworld",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+  "kind": "quest-choice",
+  "title": "Legion Weaponscrafter",
+  "ingredients": [],
+  "gates": [
+   "For this route: own Legion Weaponscrafter (no longer obtainable)"
+  ],
+  "note": "Random reward; per-attempt ingredients only. Undead Weaponscrafter route exists but not verified in this batch.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Legion Weaponscrafter (random reward)",
+    "ingredients": [
+     [
+      "Red Dragon's Fang",
+      1
+     ],
+     [
+      "Kathool Scale",
+      1
+     ],
+     [
+      "Blood Titan's Badge",
+      1
+     ],
+     [
+      "Desterrat Moya tentacle",
+      1
+     ],
+     [
+      "Fluffy's Wishbone",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Underworld Reavers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+  "kind": "quest-choice",
+  "title": "Legion Weaponscrafter",
+  "ingredients": [],
+  "gates": [
+   "For this route: own Legion Weaponscrafter (no longer obtainable)"
+  ],
+  "note": "Random reward; per-attempt ingredients only. Undead Weaponscrafter route exists but not verified in this batch.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Legion Weaponscrafter (random reward)",
+    "ingredients": [
+     [
+      "Red Dragon's Fang",
+      1
+     ],
+     [
+      "Kathool Scale",
+      1
+     ],
+     [
+      "Blood Titan's Badge",
+      1
+     ],
+     [
+      "Desterrat Moya tentacle",
+      1
+     ],
+     [
+      "Fluffy's Wishbone",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ancient Artifact",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+  "kind": "quest-choice",
+  "title": "Artifact Hunter dailies",
+  "ingredients": [],
+  "gates": [
+   "Rare historical quest; confirm access",
+   "Daily limit per quest"
+  ],
+  "note": "Guaranteed yield per eligible completion.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Artifact Hunter Quest Legend (4; member)",
+    "ingredients": [
+     [
+      "Rare Artifact",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Artifact Class Daily (2)",
+    "ingredients": [
+     [
+      "Rare Artifact",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C-Armor Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+  "kind": "quest-choice",
+  "title": "Deadmoor daily quests",
+  "ingredients": [],
+  "gates": [
+   "Complete The Confrontation",
+   "Daily limit per quest"
+  ],
+  "note": "Guaranteed token output; choose eligible route.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nightmare Fire (1)",
+    "ingredients": [
+     [
+      "Nightmare Fire",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Naturally Unlucky (2; member)",
+    "ingredients": [
+     [
+      "Unlucky Horseshoe",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "C-Hammer Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+  "kind": "quest-choice",
+  "title": "Deadmoor daily quests",
+  "ingredients": [],
+  "gates": [
+   "Complete The Confrontation",
+   "Own Mad Weaponsmith",
+   "Daily limit per quest"
+  ],
+  "note": "Guaranteed token output; armor possession is an access requirement.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Links To The Past (1)",
+    "ingredients": [
+     [
+      "Geist's Chain Link",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Spooky Lint (2; member)",
+    "ingredients": [
+     [
+      "Geist's Pocket Lint",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Soulflare (Misc)",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+  "kind": "quest",
+  "title": "Cyser-Os!",
+  "ingredients": [
+   [
+    "Box of Cyser-Os",
+    3
+   ]
+  ],
+  "gates": [
+   "Have A Golden Blade quest accepted"
+  ],
+  "note": "Source links the Soulflare reward; exact raw Misc label retained.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Temporal Sock Fiber",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+  "kind": "quest-choice",
+  "title": "Cysero — Sys-Zero quests",
+  "ingredients": [],
+  "gates": [
+   "Choose eligible variant; verify quest access"
+  ],
+  "note": "Guaranteed reward quantities, not cumulative requirements.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Sys-Zero Goggles turn-in (1 fiber)",
+    "ingredients": [
+     [
+      "Sys-Zero Goggles",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Member turn-in (2 fibers)",
+    "ingredients": [
+     [
+      "Sys-Zero Goggles",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Star Captain ownership route (2 fibers)",
+    "ingredients": [
+     [
+      "Sys-Zero Goggles",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Chaorrupted Gem",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+  "kind": "quest-choice",
+  "title": "The Span — historical Warlic quests",
+  "ingredients": [],
+  "gates": [
+   "Rare quests; membership required; current availability not established"
+  ],
+  "note": "Source's Items Required gives one Chaorrupted Shard for both historical quests. No inference from flavor text.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Chaorrupted Golem quest (6 gems)",
+    "ingredients": [
+     [
+      "Chaorrupted Shard",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Shadowscythe Golem quest (6 gems)",
+    "ingredients": [
+     [
+      "Chaorrupted Shard",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Mystic Shards",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+  "kind": "quest-choice",
+  "title": "Help Professor Warlic",
+  "ingredients": [],
+  "gates": [
+   "Complete Welcome to Dragonrune Hall"
+  ],
+  "note": "One source-confirmed route; no guaranteed random bonus. Other quests not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Help Professor Warlic (4 guaranteed)",
+    "ingredients": [
+     [
+      "Water Core",
+      1
+     ],
+     [
+      "Fire Core",
+      1
+     ],
+     [
+      "Air Core",
+      1
+     ],
+     [
+      "Earth Core",
+      1
+     ],
+     [
+      "Mana Core",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Mystic Quills",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+  "kind": "quest-choice",
+  "title": "Help Professor Warlic",
+  "ingredients": [],
+  "gates": [
+   "Complete Welcome to Dragonrune Hall"
+  ],
+  "note": "One source-confirmed route; no guaranteed random bonus. Other quests not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Help Professor Warlic (random 4)",
+    "ingredients": [
+     [
+      "Water Core",
+      1
+     ],
+     [
+      "Fire Core",
+      1
+     ],
+     [
+      "Air Core",
+      1
+     ],
+     [
+      "Earth Core",
+      1
+     ],
+     [
+      "Mana Core",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Mystic Parchment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+  "kind": "quest-choice",
+  "title": "Help Professor Warlic",
+  "ingredients": [],
+  "gates": [
+   "Complete Welcome to Dragonrune Hall"
+  ],
+  "note": "One source-confirmed route; no guaranteed random bonus. Other quests not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Help Professor Warlic (random 4)",
+    "ingredients": [
+     [
+      "Water Core",
+      1
+     ],
+     [
+      "Fire Core",
+      1
+     ],
+     [
+      "Air Core",
+      1
+     ],
+     [
+      "Earth Core",
+      1
+     ],
+     [
+      "Mana Core",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Steel Ingot",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+  "kind": "quest-choice",
+  "title": "Mount Maleno — Warlic",
+  "ingredients": [],
+  "gates": [
+   "Verify quest access"
+  ],
+  "note": "Guaranteed yield per eligible completion; no additive cost.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Standard quest (1 ingot)",
+    "ingredients": [
+     [
+      "Elemental Ferrum",
+      3
+     ],
+     [
+      "Ferrum Blood",
+      12
+     ],
+     [
+      "Maleno Flicker",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Member quest (2 ingots)",
+    "ingredients": [
+     [
+      "Elemental Ferrum",
+      3
+     ],
+     [
+      "Ferrum Blood",
+      12
+     ],
+     [
+      "Maleno Flicker",
+      1
+     ]
+    ]
+   }
+  ]
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
