@@ -5208,7 +5208,370 @@ const equipmentBatch1=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1];
+// Final 25 raw catalog class-category variants, preserving legacy labels.
+const remainingClassVariants=[
+ {
+  "name": "Arachnomancer (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/arachnomancer-shop",
+  "kind": "purchase",
+  "title": "Arachnomancer Shop",
+  "ingredients": [],
+  "gates": [
+   "Ravenloss Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "ArchPaladin (Class) (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/archpaladin-ac",
+  "kind": "purchase",
+  "title": "ArchPaladin Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "BeastMaster (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/beastmaster-class",
+  "kind": "purchase",
+  "title": "BeastMaster Class — Northpointe",
+  "ingredients": [],
+  "gates": [
+   "BeastMaster Rank 10",
+   "Listed price: 0 AC",
+   "Check Northpointe shop access"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos Slayer Berserker (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chaos-slayer-class",
+  "kind": "purchase",
+  "title": "Chaos Slayer Class",
+  "ingredients": [],
+  "gates": [
+   "Chaos Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos Slayer Cleric (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chaos-slayer-class",
+  "kind": "purchase",
+  "title": "Chaos Slayer Class",
+  "ingredients": [],
+  "gates": [
+   "Chaos Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos Slayer Mystic (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chaos-slayer-class",
+  "kind": "purchase",
+  "title": "Chaos Slayer Class",
+  "ingredients": [],
+  "gates": [
+   "Chaos Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaos Slayer Thief (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/chaos-slayer-class",
+  "kind": "purchase",
+  "title": "Chaos Slayer Class",
+  "ingredients": [],
+  "gates": [
+   "Chaos Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Classic DoomKnight (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/classic-doomknight-0-ac",
+  "kind": "purchase",
+  "title": "Classic DoomKnight Shop — Shadowfall",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Evil Rank 5",
+   "Have Rank 10 Healer and Rank 10 Warrior (or rare variants) in inventory",
+   "Check Classic DoomKnight Shop access",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Darkblood StormKing (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/darkblood-stormking-0-ac",
+  "kind": "purchase",
+  "title": "Thunderforge Rep",
+  "ingredients": [],
+  "gates": [
+   "Thunderforge Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "DeathKnight (Class) (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/deathknight-class-0-ac",
+  "kind": "purchase",
+  "title": "Doomwood reputation shops",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Doomwood Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "DeathKnight Lord (Class) (AC) (1)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/deathknight-lord-ac-1",
+  "kind": "purchase",
+  "title": "Member Class Shop — historical discount",
+  "ingredients": [],
+  "gates": [
+   "Rare original discount offer; no current availability assumed",
+   "Original listed price: 1,600 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "DeathKnight Lord (Class) (AC) (2)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/deathknight-lord-ac-2",
+  "kind": "purchase",
+  "title": "Class Shop",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "DoomKnight (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/doomknight-0-ac",
+  "kind": "purchase",
+  "title": "DoomKnight Shop — Shadowfall",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Evil Rank 5",
+   "Have Rank 10 Healer and Rank 10 Warrior (or rare variants) in inventory",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Drakel Warlord (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/drakel-warlord-non-legend",
+  "kind": "purchase",
+  "title": "Class Shop / Death Pit Arena Rep",
+  "ingredients": [],
+  "gates": [
+   "Listed price: 2,000 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Elemental Dracomancer (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/earth-rep-shop",
+  "kind": "purchase",
+  "title": "Earth Rep Shop",
+  "ingredients": [],
+  "gates": [
+   "EtherStorm Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Eternal Inversionist (Class) (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/4d-pyramid-rep",
+  "kind": "purchase",
+  "title": "4D Pyramid Rep",
+  "ingredients": [],
+  "gates": [
+   "Eternal Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Evolved Shaman (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/arcangrove-rep-shop",
+  "kind": "purchase",
+  "title": "Arcangrove Rep Shop",
+  "ingredients": [],
+  "gates": [
+   "Arcangrove Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Glacial Berserker (Class) (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/glacial-berserker-class-0-ac",
+  "kind": "purchase",
+  "title": "Northern Defense Rep",
+  "ingredients": [],
+  "gates": [
+   "Glacera Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "SkyGuard Grenadier (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/skyguard-rep-shop",
+  "kind": "purchase",
+  "title": "Skyguard Rep Shop",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Skyguard Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Thief of Hours (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/thief-of-hours-0-ac",
+  "kind": "purchase",
+  "title": "The Span Rep Shop",
+  "ingredients": [],
+  "gates": [
+   "ChronoSpan Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Troll Spellsmith (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/troll-rep-shop",
+  "kind": "purchase",
+  "title": "Troll Rep Shop",
+  "ingredients": [],
+  "gates": [
+   "Troll Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "UndeadSlayer (Non-AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/undeadslayer-0-ac",
+  "kind": "purchase",
+  "title": "Doomwood reputation shops",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Doomwood Rank 10",
+   "Listed price: 0 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Unlucky Leperchaun (AC)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/unlucky-leperchaun-non-legend",
+  "kind": "purchase",
+  "title": "Dark Carnival Rares",
+  "ingredients": [],
+  "gates": [
+   "Rare historical shop; do not assume obtainable",
+   "Original listed price: 2,000 AC"
+  ],
+  "note": "Current Wiki source lists the corresponding acquisition variant under a different label. Catalog name retained for exact lookup; item-ID equivalence and current availability are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "CTR Aegis",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/ctr-aegis",
+  "kind": "legacy",
+  "title": "Class Testing Realm — historical test",
+  "ingredients": [],
+  "gates": [
+   "Historical test class; changed to Limited Event Coin on January 20, 2023",
+   "Not usable outside CTR; no current live farm"
+  ],
+  "note": "Historical listing only, not a playable class to farm.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "DeathKnight Lord (Class) (Merge)",
+  "type": "Class",
+  "source": "https://aqwwiki.wikidot.com/bonecastle-merge",
+  "kind": "merge",
+  "title": "Bonecastle Merge",
+  "ingredients": [
+   [
+    "Shadow Skull",
+    30
+   ]
+  ],
+  "gates": [
+   "Confirm shop access in game"
+  ],
+  "note": "Current shop lists DeathKnight Lord (Merge); exact catalog label retained. Direct material count only.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
