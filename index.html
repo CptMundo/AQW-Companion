@@ -7185,6 +7185,8 @@ for(const t of taskCatalog){
   Object.assign(t,{join:legionFarmMaps[n],acceptJoin:'/join underworld',group:'Legion',npc:'Dage the Evil',categories:[...new Set([...(t.categories||[]),'Legion','Endgame','Materials'])],packs:[...new Set([...(t.packs||[]),'legion'])],targets:[legionObjectives[n]+' ×1 — '+legionBossNames[n]],note:'Requires Legion Promotion'+(n===4?' and level 80':'')+'.',farmJoin:legionFarmMaps[n]});
  }
  if(t.id==='mining'||t.id==='hardcore')t.farmJoin='/join stalagbite';
+ // Gravelyn's two ShadowScythe dailies: accept/return in Shadowfall, Broken Blade in Lightguard War.
+ if(['wiki-gravelyn-s-quests-shadowscythe-class-daily','wiki-gravelyn-s-quests-shadowscythe-quest-legend'].includes(t.id)){t.acceptJoin='/join shadowfall';t.farmJoin='/join lightguardwar';}
  if(t.id==='guide-ultra-ezrajal'||t.id==='guide-ultra-warden'||t.id==='guide-ultra-engineer')t.acceptJoin='/join timeinn';
  if(t.sourceName&&t.group==='Ultra Boss')t.searchName=t.name+' · '+t.sourceName;
  if(t.id==='gramiel-echoes-weekly'||t.id==='gramiel-weekly')t.exclusiveGroup='gramiel-hub-weekly';
