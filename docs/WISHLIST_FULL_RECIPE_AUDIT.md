@@ -195,3 +195,33 @@ Nine class variants and eight related dependencies checked 2026-11-30. Source li
 - ProtoSartorium (Class) — https://aqwwiki.wikidot.com/protosartorium-class — drop; Dropped by ProtoSartorium (Monster)
 - Pumpkin Lord — https://aqwwiki.wikidot.com/pumpkin-lord — drop; Membership required; Seasonal — confirm event availability; Dropped by Great Pumpkin King or StalkWalker
 - Northlands Monk (Class) (Free Player) — https://aqwwiki.wikidot.com/northlands-monk-class-free-player — drop; Seasonal — confirm event availability; Dropped by FrozenSoul Queen (Level 50 or 100)
+
+
+## Massive class audit — Batch 3 (2026-11-30)
+
+20 previously unverified exact catalog rows from the Batch 2 CI queue. Expected registry coverage 149/256 (8 direct, 12 method additions); confirm against fresh full resolver audit. The prior exact Batch 2 head passed all four workflows. No merge or recursive farm certification.
+
+| Class | Reviewed route / quantities | Source |
+|---|---|---|
+| Classic Paladin (Class) | Rank 10 Healer Medal ×1, Rank 10 Warrior Medal ×1; Good alignment and member item | https://aqwwiki.wikidot.com/classic-paladin-shop |
+| Dark Caster (Class) | Legion Token ×200, Tasty Cookie ×1; Classic Dark Caster possession gate and reward choice | https://aqwwiki.wikidot.com/dage-the-evil-s-quests |
+| Enforcer | ProtoSartorium Parts ×1; prior quests | https://aqwwiki.wikidot.com/taravya-s-quests |
+| Grim Necromancer (Class) | Grim Skull (Misc) ×50; armor possession and prior quests | https://aqwwiki.wikidot.com/sally-s-quests |
+| HighSeas Commander | Enchanted Token ×50; Enchanted Pirate possession and prior quests | https://aqwwiki.wikidot.com/elissa-keelhaul-s-quests |
+| SkyCharged Grenadier | Charged Grenade ×50; Evolved Grenadier armor possession and prior quests | https://aqwwiki.wikidot.com/captain-stratos-quests |
+| Mystical Dark Caster | Arcane Class Token ×1; legacy access | https://aqwwiki.wikidot.com/mystical-dark-caster |
+| Great Thief | HeroPoint ×10, promotional entitlement; historical quest not an additional cost | https://aqwwiki.wikidot.com/great-thief |
+| Empyrean Chronomancer | Alternative HeroPoint ×5 merge or eligible 0 AC claim; do not force both | https://aqwwiki.wikidot.com/empyrean-chronomancer |
+| King's Echo | 0 AC shop after quest; four possession gates, level 80, Good Rank 10, prior story | https://aqwwiki.wikidot.com/queen-victoria-alteon-s-quests ; https://aqwwiki.wikidot.com/alteon-s-gear |
+| Evolved Shaman (AC) | 2,000 AC | https://aqwwiki.wikidot.com/evolved-shaman-ac |
+| Acolyte | Member, 0 AC | https://aqwwiki.wikidot.com/acolyte |
+| Warlord | Member, 0 AC | https://aqwwiki.wikidot.com/warlord |
+| Sorcerer | Member, 0 AC | https://aqwwiki.wikidot.com/arcana-s-shop |
+| ChronoCommander | 2014 Calendar entitlement, 0 AC | https://aqwwiki.wikidot.com/chronocommander |
+| ChronoCorruptor | Original shop entitlement, 0 AC | https://aqwwiki.wikidot.com/chronocorruptor |
+| TimeKiller | 2013 Calendar entitlement, 0 AC | https://aqwwiki.wikidot.com/timekiller |
+| Chronomancer | Original calendar shop entitlement, 0 AC | https://aqwwiki.wikidot.com/chronomancer |
+| Dark Master of Moglins | Eligible Book of Lore shop claim | https://aqwwiki.wikidot.com/dark-master-of-moglins |
+| Master of Moglins (Class) (2) | 2018 Kickstarter entitlement, 0 AC | https://aqwwiki.wikidot.com/master-of-moglins-class-2 |
+
+King's Echo: quest lists no consumed turn-in; inventory prerequisites intentionally modeled as manual gates, not material totals. Enforcer: current Wiki lists one part; older official guide lists five and old drop acquisition; official balance update confirms changed method (https://www.aq.com/gamedesignnotes/aqw-classbalance-patchnotes-8927). Current quantity still needs live confirmation. Empyrean: separate choices remain informational. PaladinSlayer, Ranger, Silver Paladin, Soul Cleaver and other variants with unresolved alternatives remain pending. New regression checks verify transcription, runtime, exact names, alternate route not forced and possession gates. No extension version change. Review unresolved candidate mismatches before merge.
