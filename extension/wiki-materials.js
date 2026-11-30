@@ -103,7 +103,7 @@
    if(notes)continue;
    const kind=acquisitionKind(row.text);
    if(kind==='stop'){active=null;continue}
-   if(kind)active=kind;else if(!row.listDepth){active=null;continue}
+   if(kind)active=kind;else if(/^(?:Reward(?:ed)? from|Received from|Obtained from)\b/i.test(row.text)){active=null;continue}else if(!row.listDepth){active=null;continue}
    if(!active)continue;
    for(const a of row.links){const item=sourceLink(a,origin);if(!item)continue;
     const bucket=active==='locations'&&(/\b(?:shop|merge)\b/i.test(item.name)||/(?:-merge|-shop)$/.test(item.slug))?'shops':active;
@@ -114,7 +114,7 @@
  }
  // Read only native, explicitly labelled item fields. Never infer acquisition from Notes.
  function itemSummary(rows,origin,slug){
-  const descriptions=[],locations=[],prices=[],methods=[],shopLinks=[];let active='',merge=false,priceFields=0,locationFields=0;
+  const descriptions=[],locations=[],prices=[],methods=[],shopLinks=[],fields={};let active='',merge=false;const priceFields=new Set(),locationFields=new Set();
   const text=s=>clean(s);
   const unique=(a,key)=>[...new Map(a.map(x=>[key(x),x])).values()];
   const links=row=>unique((row.links||[]).map(a=>sourceLink(a,origin)).filter(Boolean),x=>x.slug+(x.hash||''));
@@ -129,20 +129,25 @@
    if(/^\d[\d,]*(?:\.\d+)?\s*(?:ACs?|Gold)(?:\s*\([^)]{1,60}\))?$/i.test(v))prices.push(v);
   };
   for(const row of rows){
-   const t=text(row.text);if(/^Notes?\s*:/i.test(t))break;
-   const m=t.match(/^(Locations?|Price|Description|Sellback|Rarity|Base Damage|Type|Level|Stack|Quantity)\s*:\s*(.*)$/i);
+   const t=text(row.text);if(/^(?:Notes?|Skills)\s*:/i.test(t))break;
+   const m=t.match(/^(Locations?|Price|Description|Sellback|Rarity|Base Damage|Weapon Damage|Stat Model|Special Effects|Type|Level|Stack|Quantity)\s*:\s*(.*)$/i);
    if(m){
     active=m[1].toLowerCase();const v=m[2];
     if(active==='description'&&v&&!/^(?:no description|n\/a)[.!]?$/i.test(v))descriptions.push(v);
-    else if(active.startsWith('location')){locationFields++;addLocation(v,row)}
-    else if(active==='price'){priceFields++;price(v,row)}
+    else if(active.startsWith('location')){locationFields.add(v);addLocation(v,row)}
+    else if(active==='price'){priceFields.add(v);price(v,row)}
+    else if(['weapon damage','stat model','special effects'].includes(active)&&v){(fields[active]??=new Set()).add(v)}
     continue;
    }
    if(active.startsWith('location')&&row.listDepth>0)addLocation(t,row);
    else if(active==='price'&&(row.listDepth>0||/^Merge the following\s*:/i.test(t)))price(t,row);
    else if(!row.listDepth)active='';
   }
-  if(new Set(descriptions).size>1||locationFields>1||priceFields>1)return null;
+  if(new Set(descriptions).size>1||locationFields.size>1||priceFields.size>1||Object.values(fields).some(v=>v.size>1))return null;
+  // Nested reward lists have the acquisition label on their parent, not each link.
+  const sources=parseAcquisitionLines(rows,origin);
+  if(sources.quests.length){const existing=methods.filter(m=>m.label==='Quest reward').flatMap(m=>m.links);const all=unique([...existing,...sources.quests],x=>x.slug+(x.hash||'')+'|'+x.name);for(let i=methods.length-1;i>=0;i--)if(methods[i].label==='Quest reward')methods.splice(i,1);methods.unshift({label:'Quest reward',links:all})}
+  if(sources.drops.length&&!methods.some(m=>m.label==='Dropped by'))methods.push({label:'Dropped by',links:sources.drops});
   const distinctPrices=[...new Set(prices)],shops=unique(shopLinks,x=>x.slug);
   if(slug==='blinding-light-of-destiny-axe'){
    methods.unshift({label:'Quest unlock',links:[{name:'The Blinding Light of Destiny',slug:'artix-s-quests',hash:''}]});
@@ -157,7 +162,7 @@
    else if(shops.length)methods.push({label:'Acquisition',links:shops});
    else methods.push({label:'Merge',links:[]});
   }
-  return {description:descriptions[0]||'',locations,prices:distinctPrices,methods:unique(methods,x=>x.label+'|'+x.links.map(l=>l.slug+l.hash).join('|'))};
+  return {description:descriptions[0]||'',locations:unique(locations,x=>x.text+'|'+x.links.map(l=>l.slug+l.hash).join('|')),fields:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,[...v][0]])),prices:distinctPrices,methods:unique(methods,x=>x.label+'|'+x.links.map(l=>l.slug+l.hash).join('|'))};
  }
  function parseSources(content,origin){
   if(content.childNodes)return parseAcquisitionLines(acquisitionLines(content),origin);
@@ -377,6 +382,17 @@
  ];
  return groups.filter(g=>g.items.length);
  }
+ // Explicit reviewed acceptance locations, not monster farming maps. Never infer a quest-to-map relationship merely from co-occurrence on an item page.
+ function questAcceptanceMaps(slug,quest){
+  if(slug!=='void-aura')return [];
+  const name=clean(quest.name).toLowerCase();
+  const shadow={name:'Shadowfall',slug:'shadowfall',join:'shadowfall'},yulgar={name:"Yulgar’s Inn",slug:'yulgar-s-inn',join:'yulgar'};
+  // Sources: /void-aura, /braeus-quests, /daily-quest-board-s-quests.
+  if(['the encroaching shadows (daily)','glimpse into the dark (daily)'].includes(name))return [shadow,yulgar];
+  if(['commanding shadow essences','gathering unstable essences','retrieve void auras'].includes(name))return [shadow];
+  return [];
+ }
+ function groupQuestAcceptance(slug,items){const grouped=new Map(),unknown=[];for(const x of items){const maps=questAcceptanceMaps(slug,x);if(!maps.length){unknown.push(x);continue}for(const map of maps){if(!grouped.has(map.slug))grouped.set(map.slug,{map,items:[]});grouped.get(map.slug).items.push(x)}}return {groups:[...grouped.values()],unknown}}
  function renderAcquisitionGuide(container,slug,recipe,origin){
   const groups=acquisitionGroups(compactData(slug,recipe));if(!groups.length)return false;
   const guide=document.createElement('div');guide.className='aqwc-acquisition-guide';
@@ -385,7 +401,9 @@
   for(const g of groups){const card=document.createElement('section');card.className='aqwc-acquisition-card';card.dataset.kind=g.kind;
    const h=document.createElement('strong');h.textContent=g.title;const p=document.createElement('p');p.textContent=g.description;card.append(h,p);
    const list=document.createElement('ul');
-   for(const x of g.items){const li=document.createElement('li'),el=document.createElement(x.slug?'a':'span');el.textContent=x.name;if(x.slug)el.href=origin+'/'+x.slug+(x.hash||'');li.append(el);
+   const grouped=g.kind==='quest'?groupQuestAcceptance(slug,g.items):null;
+   if(grouped?.groups.length){p.textContent='Accept these quests at the verified locations below. Shared daily quests are the same quest, not additional completions.';for(const entry of grouped.groups){const li=document.createElement('li'),head=document.createElement('div'),a=document.createElement('a');a.href=origin+'/'+entry.map.slug;a.textContent=entry.map.name;head.append(a);joinControl(head,entry.map,origin);li.append(head);const nested=document.createElement('ul');for(const x of entry.items){const row=document.createElement('li'),link=document.createElement('a');link.href=origin+'/'+x.slug+(x.hash||'');link.textContent=x.name;row.append(link);nested.append(row)}li.append(nested);list.append(li)}if(grouped.unknown.length){const note=document.createElement('li');note.textContent='Acceptance location not verified';list.append(note)}}
+   for(const x of grouped?.groups.length?grouped.unknown:g.items){const li=document.createElement('li'),el=document.createElement(x.slug?'a':'span');el.textContent=x.name;if(x.slug)el.href=origin+'/'+x.slug+(x.hash||'');li.append(el);
     if(g.kind==='location'&&x.slug)joinControl(li,x,origin);list.append(li)}
    card.append(list);grid.append(card);
   }
@@ -531,5 +549,5 @@
   }
   draw();lookup().catch(()=>{statusLine.textContent='Inventory unavailable. Sync in Companion and refresh this page.'}).finally(()=>{busy=false;draw()});return panel;
  }
- globalThis.AQWCWikiMaterials=Object.freeze({parse,parseRow,plan,render,parseSources,reviewedSources,mergeSources,renderSources,mapCommand,joinControl,recipeLabel,reviewedRoutes,sourceLink,compactData,acquisitionKind,parseAcquisitionLines,acquisitionLines,itemSummary,acquisitionGroups,monsterPreview,monsterImage,monsterImages,itemImages,normalizeItemArtworkUrl,itemPreview,previewCacheRequest,previewPool});
+ globalThis.AQWCWikiMaterials=Object.freeze({parse,parseRow,plan,render,parseSources,reviewedSources,mergeSources,renderSources,mapCommand,joinControl,recipeLabel,reviewedRoutes,sourceLink,compactData,acquisitionKind,parseAcquisitionLines,acquisitionLines,itemSummary,acquisitionGroups,groupQuestAcceptance,monsterPreview,monsterImage,monsterImages,itemImages,normalizeItemArtworkUrl,itemPreview,previewCacheRequest,previewPool});
 })();

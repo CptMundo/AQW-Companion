@@ -95,7 +95,7 @@
     const detailHead=details.querySelector('.aqwc-item-section-label');
     const fragment=doc.createDocumentFragment();for(const n of originals)fragment.append(n);
     if(detailHead)detailHead.after(fragment);else details.prepend(fragment);
-    function link(x){const a=doc.createElement('a');a.href=location.origin+'/'+x.slug+(x.hash||'');a.textContent=x.name;return a}
+    function link(x){const a=doc.createElement('a');a.href=location.origin+'/'+x.slug+(x.hash||'');a.textContent=x.name;const originals=[...details.querySelectorAll('a[href]')].filter(el=>el.href===a.href&&el.textContent.trim().replace(/^['‘“]+|['’”]+$/g,'')===x.name);const seen=new Set();for(const original of originals){let sibling=original.nextSibling;for(let i=0;sibling&&i<4;i++,sibling=sibling.nextSibling){if(sibling.nodeType===3){if(sibling.textContent.trim())break;continue}if(sibling.nodeType!==1||sibling.tagName==='BR'||sibling.tagName==='A'&&!sibling.querySelector('img')||sibling.textContent.trim())break;for(const img of sibling.tagName==='IMG'?[sibling]:sibling.querySelectorAll('img')){const src=img.getAttribute('src')||'';if(!/\/image-tags\//i.test(src)||seen.has(src))continue;seen.add(src);const copy=doc.createElement('img');copy.src=img.src;copy.alt=img.alt||img.title||'Wiki tag';copy.title=img.title||copy.alt;copy.style.cssText='max-height:16px;max-width:100px;vertical-align:middle;margin-left:4px';a.append(copy)}}}return a}
     function row(label){const n=doc.createElement('div');n.className='aqwc-info-line';const k=doc.createElement('strong');k.textContent=label+': ';n.append(k);info.append(n);return n}
     function linkedText(n,value,links){
       // Preserve the original shop/location pairing and punctuation, without cloning arbitrary HTML.
@@ -103,10 +103,11 @@
       for(const x of links){const i=rest.indexOf(x.name);if(i<0)continue;n.append(doc.createTextNode(rest.slice(0,i)),link(x));rest=rest.slice(i+x.name.length)}
       if(rest)n.append(doc.createTextNode(rest));
     }
+    for(const [key,label] of [['weapon damage','Weapon damage'],['stat model','Stat model'],['special effects','Special effects']])if(summary.fields?.[key]){const n=row(label);n.append(doc.createTextNode(summary.fields[key]))}
     if(summary.description){const d=doc.createElement('p');d.className='aqwc-item-description';d.textContent=summary.description;d.title=summary.description;info.append(d)}
-    if(summary.locations.length){const n=row(summary.locations.length>1?'Locations':'Location');summary.locations.forEach((l,i)=>{if(i)n.append(doc.createTextNode(' · '));linkedText(n,l.text,l.links)})}
+    if(summary.locations.length){const n=row(summary.locations.length>1?'Locations':'Location');if(summary.locations.length>1){const list=doc.createElement('ul');list.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:4px 12px;padding-left:18px;margin:6px 0';for(const l of summary.locations){const li=doc.createElement('li');linkedText(li,l.text,l.links);list.append(li)}n.append(list)}else linkedText(n,summary.locations[0].text,summary.locations[0].links)}
     if(summary.prices.length){const n=row('Price');n.append(doc.createTextNode(summary.prices.join(' / ')))}
-    for(const method of summary.methods){const n=row(method.label);if(method.links.length)method.links.forEach((x,i)=>{if(i)n.append(doc.createTextNode(' · '));n.append(link(x))});else n.append(doc.createTextNode('See Farming Progress or Wiki details'))}
+    for(const method of summary.methods){const n=row(method.label);if(method.links.length>3){const box=doc.createElement('details');box.style.cssText='margin-top:6px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;padding:8px';const h=doc.createElement('summary');h.textContent=method.links.length+' sources · expand';h.style.cursor='pointer';const list=doc.createElement('ul');list.style.cssText='margin:6px 0;padding-left:18px';for(const x of method.links){const li=doc.createElement('li');li.append(link(x));list.append(li)}box.append(h,list);n.append(box)}else if(method.links.length)method.links.forEach((x,i)=>{if(i)n.append(doc.createTextNode(' · '));n.append(link(x))});else n.append(doc.createTextNode('See Farming Progress or Wiki details'))}
     return true;
   }
   function styleItem(content,providedStatus){
@@ -137,10 +138,22 @@
     const ambiguous=!summary;
     const fallback={description:itemField(info,'Description')||'',locations:[],prices:[],methods:[]};
     compactItemInformation(info,details,summary||fallback);
-    // Surface explicit native notes, including bank/shop/quest access, with original links.
-    // Do not merge notes across ambiguous item variants: their full native widget remains available.
-    if(summary){let inNotes=false;const notes=[];for(const line of sourceRows){const match=line.text.match(/^Notes?\s*:\s*(.*)$/i);if(match){inNotes=true;if(match[1])notes.push({...line,text:match[1]});continue}if(!inNotes)continue;if(/^Thanks to\b|^(?:Location|Price|Sellback|Rarity|Description|Base Damage)\s*:/i.test(line.text))break;if(line.listDepth>0)notes.push(line);else if(line.text)break}
-     if(notes.length){const box=doc.createElement('div');box.className='aqwc-info-line aqwc-item-notes';const heading=doc.createElement('strong');heading.textContent='Notes';box.append(heading);const list=doc.createElement('ul');for(const line of notes){const li=doc.createElement('li');let rest=line.text;for(const a of line.links||[]){const x=api.sourceLink(a,location.origin);if(!x)continue;const i=rest.indexOf(x.name);if(i<0)continue;li.append(doc.createTextNode(rest.slice(0,i)));const anchor=doc.createElement('a');anchor.href=location.origin+'/'+x.slug+(x.hash||'');anchor.textContent=x.name;li.append(anchor);rest=rest.slice(i+x.name.length)}if(rest)li.append(doc.createTextNode(rest));list.append(li)}box.append(list);info.append(box)}
+    // Keep native link tags and list hierarchy; separate bonuses, prerequisites and usage.
+    if(summary&&!sourceRows.some(r=>/^Skills\s*:/i.test(r.text))){
+      let inNotes=false;const notes=[];for(const line of sourceRows){const match=line.text.match(/^Notes?\s*:\s*(.*)$/i);if(match){inNotes=true;if(match[1])notes.push({...line,text:match[1]});continue}if(!inNotes)continue;if(/^Thanks to\b|^(?:Location|Price|Sellback|Rarity|Description|Base Damage)\s*:/i.test(line.text))break;if(line.listDepth>0)notes.push(line);else if(line.text)break}
+      const tags=(original,target)=>{for(let n=original.nextSibling,i=0;n&&i++<4;n=n.nextSibling){if(n.nodeType===3){if(n.textContent.trim())break;continue}if(n.nodeType!==1||n.tagName==='BR'||n.tagName==='A'&&!n.querySelector('img')||n.textContent.trim())break;for(const img of n.tagName==='IMG'?[n]:n.querySelectorAll('img')){if(!/\/image-tags\//i.test(img.getAttribute('src')||''))continue;const copy=doc.createElement('img');copy.src=img.src;copy.alt=img.alt||img.title||'Wiki tag';copy.title=img.title||copy.alt;copy.style.cssText='max-height:16px;max-width:100px;vertical-align:middle;margin-left:4px';target.append(copy)}}};
+      const renderLine=(line,li)=>{let rest=line.text;for(const a of line.links||[]){const x=api.sourceLink(a,location.origin);if(!x)continue;const i=rest.indexOf(x.name);if(i<0)continue;li.append(doc.createTextNode(rest.slice(0,i)));const link=doc.createElement('a');link.href=location.origin+'/'+x.slug+(x.hash||'');link.textContent=x.name;li.append(link);tags(a,li);rest=rest.slice(i+x.name.length)}if(rest)li.append(doc.createTextNode(rest))};
+      const buckets=new Map();let current='Notes';let depth=0;
+      for(const line of notes){const t=line.text;
+        if(!depth||line.listDepth<=depth){current='Notes';depth=0}
+        const match=t.match(/^(Required to accept(?: the following quests?)?|Used to merge items in the following shops|Used to merge|Used in the following quests|Also see|Drop quantities are periodically boosted.*)\s*:/i);
+        if(match){current=match[1];depth=line.listDepth; if(!buckets.has(current))buckets.set(current,[]);if(t.slice(match[0].length).trim())buckets.get(current).push({...line,text:t.slice(match[0].length).trim()});continue}
+        const key=/^When equipped\b/i.test(t)?'Equipment bonus':/^Stacks up to\b/i.test(t)?'Stack limit':/^Must have\b|^Requires?\b/i.test(t)?'Requirements':current;
+        if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(line);
+      }
+      const groups=doc.createElement('div');groups.className='aqwc-info-groups';groups.style.cssText='display:grid;gap:7px;margin-top:10px;min-width:0';
+      for(const [label,rows] of buckets){if(!rows.length)continue;const box=doc.createElement('details');box.className='aqwc-info-group';box.style.cssText='border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;padding:8px 10px;min-width:0';box.open=['Equipment bonus','Stack limit','Requirements'].includes(label)||label==='Notes'&&rows.length<=3;const h=doc.createElement('summary');h.textContent=label+' ('+rows.length+')';h.style.cssText='cursor:pointer;font-weight:700;color:var(--aqwc-theme-txt,#e5f5ff)';const list=doc.createElement('ul');list.style.cssText='margin:7px 0 0;padding-left:20px';for(const line of rows){const li=doc.createElement('li');li.style.cssText='overflow-wrap:anywhere;padding:2px 0';renderLine(line,li);list.append(li)}box.append(h,list);groups.append(box)}
+      if(groups.children.length)info.append(groups);
     }
     if(meta.length){const fields=doc.createElement('div');fields.className='aqwc-item-meta-grid';for(const [label,value] of meta){const field=doc.createElement('div'),key=doc.createElement('strong'),val=doc.createElement('span');key.textContent=label;val.textContent=value;field.append(key,val);fields.append(field)}info.append(fields)}
     const tagRow=info.querySelector('.aqwc-item-tags')||doc.createElement('div');tagRow.className='aqwc-item-tags';if(!tagRow.parentNode)info.querySelector('.aqwc-item-section-label').after(tagRow);
