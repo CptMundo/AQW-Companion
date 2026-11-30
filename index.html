@@ -1338,7 +1338,7 @@ function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStock
  }
  const browse=node('button','⌕ How to obtain','smallbutton');browse.onclick=()=>openItemDetails(project.name,project.id);card.append(browse);appendWishlistReviewedSource(card,project);appendWishlistRouteChoices(card,project);const integratedSteps=appendWishlistGuidance(card,project,delta)||new Set();
  const matchedTasks=relevantProjectTasks(project);
- if(matchedTasks.length){const plannerActions=node('div',undefined,'project-planner');const pbtn=node('button','▣ Pin '+matchedTasks.length+' relevant daily / weekly task'+(matchedTasks.length>1?'s':''),'smallbutton');pbtn.onclick=()=>{let added=0;for(const t of matchedTasks){const existing=pinnedTasks.find(x=>x.id===t.id);if(!existing){pinnedTasks.push({...t,sourceProjects:[project.name]});added++}else{existing.sourceProjects=[...new Set([...(existing.sourceProjects||[]),project.name])] }}savePlanner();renderPlanner();message(added+' task(s) pinned from '+project.name+'. Review availability in game.')};plannerActions.append(pbtn);const go=node('button','Daily / Weekly ↗','smallbutton');go.onclick=()=>selectTab('planner');plannerActions.append(go);card.append(plannerActions)}
+ if(matchedTasks.length){const plannerActions=node('div',undefined,'project-planner');const pbtn=node('button','▣ Pin '+matchedTasks.length+' relevant daily / weekly task'+(matchedTasks.length>1?'s':''),'smallbutton');pbtn.onclick=()=>{let added=0;for(const t of matchedTasks){const existing=pinnedTasks.find(x=>x.id===t.id);if(!existing){if(canPinRoutine(pinnedTasks,t)){pinnedTasks.push({...t,sourceProjects:[project.name]});added++}}else{existing.sourceProjects=[...new Set([...(existing.sourceProjects||[]),project.name])] }}savePlanner();renderPlanner();message(added+' task(s) pinned from '+project.name+'. '+(pinnedTasks.length>=plannerPinLimit?'Tracker limit reached; unpin a quest to add more. ':'')+'Review availability in game.')};plannerActions.append(pbtn);const go=node('button','Daily / Weekly ↗','smallbutton');go.onclick=()=>selectTab('planner');plannerActions.append(go);card.append(plannerActions)}
  if(project.parentName){const backrow=node('div',undefined,'recipecontext');backrow.append(node('span','↳ Sub-branch of '+project.parentName+' '));const back=node('button','← Back to '+project.parentName,'smallbutton');back.onclick=()=>{$('unlocksearch').value=project.parentName;$('unlockfilter').value='all';renderUnlocks();const target=$('unlocklist');target.scrollIntoView({behavior:'smooth',block:'start'})};backrow.append(back);card.append(backrow)}const stepRead=reviewedDependencyRoute(project.name)||window.AQWCDependencies?.matches(project.name)?read:null;const pr=projectProgress(project,stepRead);card.append(progressLabel('Checklist progress',pr.trackedPct,'overallbar'));card.append(node('div',`${pr.complete} / ${pr.trackedTotal} steps complete`,'muted tiny wishlist-progress-note'));const totalMaterials=new Map(),visitedBranches=new Set();
  const collectMaterials=(goal,depth=0)=>{
    const key=normalizedName(goal.name);
@@ -7202,7 +7202,7 @@ for(const boss of ultraGuides){
 }
 // Expand the existing catalog without changing pinned task IDs.
 const routineAliases={'Experiment 107: Elder\'s Blood Potion':'ex107','Experiment 231: Sparrow Blood Potion':'ex231','Dage, Lord of the Undead Legion':'ultra-dage','Nulgath, the Archfiend':'ultra-nulgath','Drakath, Champion of Chaos':'drakath','Malgor, The First Speaker':'ultra-speaker','Drago, Tyrant of Astravia':'guide-ultra-drago','Darkon, the Conductor':'guide-ultra-darkon','Resuscitated Hope':'guide-ultra-gramiel'};
-const routineIdAliases={};
+const routineIdAliases=Object.create(null);
 for(const entry of window.AQWCRoutineLibrary?.indexedEntries||[]){
  const match=taskCatalog.find(t=>t.freq===entry.freq&&(t.id===routineAliases[entry.name]||t.name.toLowerCase().replace(/\s*\((daily|weekly)( quest| bonus)?\)$/i,'')===entry.name.toLowerCase().replace(/\s*\((daily|weekly)( quest| bonus)?\)$/i,'')));
  if(match){if(entry.id!==match.id)routineIdAliases[entry.id]=match.id;Object.assign(match,{rewards:entry.rewards,categories:[...new Set([...(match.categories||[]),...entry.categories])],targets:entry.targets,npc:entry.npc,location:entry.location,note:entry.note||match.note,wiki:entry.wiki,sourceName:entry.name,acceptJoin:entry.join});if(!match.join)match.join=entry.join}
@@ -7224,7 +7224,7 @@ function routineReviewReason(t){
  return '';
 }
 function routineIsRecurring(t){return !routineReviewReason(t)}
-function routineCanonicalId(id){return routineIdAliases[id]||id}
+function routineCanonicalId(id){return Object.hasOwn(routineIdAliases,id)?routineIdAliases[id]:id}
 function reconcileRoutineState(pins,checks){
  const byId=new Map(),newChecks={...checks};let changed=false;
  for(const old of pins){
@@ -7412,8 +7412,9 @@ function relevantProjectTasks(project){
  const found=new Set();for(const rel of projectRoutines){if(rel.terms.some(t=>names.includes(t)))rel.ids.forEach(x=>found.add(x))}
  return taskCatalog.filter(t=>routineIsRecurring(t)&&found.has(t.id))
 }
-let pinnedTasks=[],taskChecks={};const plannerKey='aqw-companion-planner-v09';
-function loadPlanner(){try{const v=JSON.parse(localStorage.getItem(plannerKey)||'{}');pinnedTasks=Array.isArray(v.pinned)?v.pinned.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string').slice(0,250):[];taskChecks=v.checks&&typeof v.checks==='object'?v.checks:{}}catch{pinnedTasks=[];taskChecks={}}}
+let pinnedTasks=[],taskChecks={};const plannerKey='aqw-companion-planner-v09',plannerPinLimit=250;
+function canPinRoutine(pins,t){return !!t&&['daily','weekly'].includes(t.freq)&&routineIsRecurring(t)&&pins.length<plannerPinLimit&&!pins.some(x=>routineCanonicalId(x.id)===routineCanonicalId(t.id))}
+function loadPlanner(){try{const v=JSON.parse(localStorage.getItem(plannerKey)||'{}');pinnedTasks=Array.isArray(v.pinned)?v.pinned.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'):[];taskChecks=v.checks&&typeof v.checks==='object'?v.checks:{}}catch{pinnedTasks=[];taskChecks={}}}
 function savePlanner(){localStorage.setItem(plannerKey,JSON.stringify({pinned:pinnedTasks,checks:taskChecks}))}
 function zurichParts(){const str=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const o=Object.fromEntries(parts.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return {date:`${o.year}-${o.month}-${o.day}`,utc:new Date(`${o.year}-${o.month}-${o.day}T12:00:00Z`)}}
 
@@ -7773,8 +7774,8 @@ function resetUltraChecks(freq){
  savePlanner();renderPlanner();renderHomeInsights();message('Reset '+done.length+' local Ultra check(s).');
 }
 
-function toggleTask(t,done){if(!routineIsRecurring(t))return;const conflict=done&&routineConflict(t);if(conflict){message('Only one of these quests can be completed this week. Undo '+conflict.name+' first.');renderPlanner();return}taskChecks[taskKey(t)]=done;savePlanner();renderPlanner();renderHomeInsights()}
-function pinTask(t){if(!routineIsRecurring(t)||pinnedTasks.some(x=>x.id===t.id))return;pinnedTasks.push({...t});savePlanner();renderPlanner();renderHomeInsights();renderCleanupAlerts()}
+function toggleTask(t,done){if(!routineIsRecurring(t)||!pinnedTasks.some(p=>p.id===t.id&&p.freq===t.freq))return;const conflict=done&&routineConflict(t);if(conflict){message('Only one of these quests can be completed this week. Undo '+conflict.name+' first.');renderPlanner();return}taskChecks[taskKey(t)]=done;savePlanner();renderPlanner();renderHomeInsights()}
+function pinTask(t){if(!canPinRoutine(pinnedTasks,t)){if(pinnedTasks.length>=plannerPinLimit)message('Tracker limit: unpin a quest before adding another (250 maximum).');return}pinnedTasks.push({...t});savePlanner();renderPlanner();renderHomeInsights();renderCleanupAlerts()}
 function unpinTask(t){pinnedTasks=pinnedTasks.filter(x=>x.id!==t.id);savePlanner();renderPlanner();renderHomeInsights();renderCleanupAlerts()}
 function copyJoin(txt){if(!txt)return;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(txt).then(()=>message(txt+' copied')).catch(()=>message('Copy '+txt));else message('Copy '+txt)}
 // Static public boss illustrations from the linked AQWorlds Wiki monster pages.
@@ -7944,7 +7945,7 @@ function plannerFrontRoutes(t,info){
  if(routes.size<2&&maps.size===1)add([...maps.values()][0],'Farm / boss');
  return routes;
 }
-function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t);
+function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t),renderedPeriod=taskPeriod(t.freq);
  const card=node('article',undefined,'task-card planner-quest-card'+(done?' done':''));card.dataset.questId=t.id;
  const category=plannerCategory(t),art=plannerArt(t);
  const visual=node('div',undefined,'planner-quest-art');
@@ -8001,7 +8002,7 @@ function taskCard(t,pinned){const done=taskDone(t),conflict=routineConflict(t);
  if(pinned){const action=node('button',done?'×':'✓','smallbutton planner-complete-action'+(done?' is-complete':''));
  action.type='button';action.disabled=!!conflict;action.title=conflict?'Alternative already completed':done?'Undo completion':'Mark complete';
  action.setAttribute('aria-label',(done?'Undo completion of ':'Complete ')+t.name);action.setAttribute('aria-pressed',String(done));
- action.onclick=()=>{if(done&&$('plannerstatus').value==='completed')$('plannerstatus').value='all';toggleTask(t,!done)};
+ action.onclick=()=>{if(taskPeriod(t.freq)!==renderedPeriod){renderPlanner();renderHomeInsights();message('Tracking period changed. Check the refreshed quest before marking it complete.');return}if(done&&$('plannerstatus').value==='completed')$('plannerstatus').value='all';toggleTask(t,!done)};
  actions.append(action)}
  const button=node('button',pinned?undefined:'✓ Add quest','smallbutton planner-pin-action '+(pinned?'is-pinned':'is-unpinned'));
  button.type='button';button.title=pinned?'Unpin '+t.name:'Add quest: '+t.name;button.setAttribute('aria-label',button.title);
@@ -8017,6 +8018,7 @@ function renderPlanner(){const suggested=$('planner-suggestions'),my=$('planner-
  // Refresh library metadata without resetting completion history or custom tasks.
  const reconciled=reconcileRoutineState(pinnedTasks,taskChecks);pinnedTasks=reconciled.pins;taskChecks=reconciled.checks;if(reconciled.changed)savePlanner();
  const activeCatalog=taskCatalog.filter(routineIsRecurring);
+ const resetNote=document.querySelector('.planner-reset-note');if(resetNote)resetNote.textContent=pinnedTasks.length>plannerPinLimit?'Saved tracker exceeds 250 quests. Existing pins are preserved; unpin to 250 or fewer before syncing or restoring this backup.':'Checks reset automatically; history remains available.';
  $('plannerbrowse').textContent='+ Search more quests ('+activeCatalog.length+')';
  const query=$('plannersearch').value.trim().toLowerCase(),freq=$('plannerfilter').value;
  const cat=$('plannercategory'),pinFilter=$('plannerpinfilter').value;const selected=cat.value;const categories=[...new Set(activeCatalog.flatMap(taskCategories))].sort();cat.replaceChildren(new Option('All categories','all'),...categories.map(c=>new Option(c,c)));cat.value=categories.includes(selected)?selected:'all';
@@ -8066,8 +8068,8 @@ $('plannerbrowse').onclick=()=>openPlannerLibrary(plannerMyFrequency);
 $('planneropenhistory').onclick=()=>selectTab('planner-history');
 $('plannerbackfromhistory').onclick=()=>selectTab('planner');
 document.querySelectorAll('[data-planner-frequency]').forEach(btn=>btn.addEventListener('click',()=>{plannerMyFrequency=btn.dataset.plannerFrequency;document.querySelectorAll('[data-planner-frequency]').forEach(x=>{const active=x===btn;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});renderPlanner()}));
-document.querySelectorAll('[data-pack]').forEach(btn=>btn.addEventListener('click',()=>{const pack=btn.dataset.pack;for(const t of taskCatalog.filter(t=>routineIsRecurring(t)&&t.packs.includes(pack)))if(!pinnedTasks.some(x=>x.id===t.id))pinnedTasks.push({...t});savePlanner();renderPlanner();message('Starter pack pinned. Customize your checklist anytime.')}));
-$('addcustomtask').onclick=()=>{const name=$('customtask').value.trim();if(!name){message('Enter a task name first.');return}let join=$('customjoin').value.trim();if(join&&!/^\/join [a-z0-9_-]+$/i.test(join)){message('Use /join mapname or leave the field empty.');return}const freq=$('customfrequency').value;pinnedTasks.push({id:'user-'+crypto.randomUUID(),name:name.slice(0,120),group:'Custom',freq,join,packs:[]});$('customtask').value='';$('customjoin').value='';savePlanner();renderPlanner()};
+document.querySelectorAll('[data-pack]').forEach(btn=>btn.addEventListener('click',()=>{const pack=btn.dataset.pack;let added=0;for(const t of taskCatalog.filter(t=>routineIsRecurring(t)&&t.packs.includes(pack)))if(canPinRoutine(pinnedTasks,t)){pinnedTasks.push({...t});added++}savePlanner();renderPlanner();renderHomeInsights();renderCleanupAlerts();message(added+' task(s) pinned. '+(pinnedTasks.length>=plannerPinLimit?'Tracker limit reached; unpin a quest to add more.':'Customize your checklist anytime.'))}));
+$('addcustomtask').onclick=()=>{const name=$('customtask').value.trim();if(!name){message('Enter a task name first.');return}let join=$('customjoin').value.trim();if(join&&!/^\/join [a-z0-9_-]+$/i.test(join)){message('Use /join mapname or leave the field empty.');return}const freq=$('customfrequency').value;const task={id:'user-'+crypto.randomUUID(),name:name.slice(0,120),group:'Custom',freq,join,packs:[]};if(!canPinRoutine(pinnedTasks,task)){message('Cannot add task: check frequency or unpin a quest (250 maximum).');return}pinnedTasks.push(task);$('customtask').value='';$('customjoin').value='';savePlanner();renderPlanner();renderHomeInsights();renderCleanupAlerts()};
 const groupDefaults={home:'overview',explore:'discover',projects:'unlocks',story:'story',inventory:'account-stats',ultras:'ultras',planner:'planner',builds:'builds',badges:'badge-hunter'};
 let lastTabByGroup={};
 
@@ -8812,7 +8814,7 @@ function initWikiWishlistQueue(){
      const wiki='https://aqwwiki.wikidot.com/'+source,normalizeQuest=s=>String(s||'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
      const matches=taskCatalog.filter(t=>routineIsRecurring(t)&&['daily','weekly'].includes(t.freq)&&[t.wiki,taskRoutes[t.id]?.wiki].some(u=>typeof u==='string'&&u.split('#')[0]===wiki)&&[t.name,t.searchName].some(n=>normalizeQuest(n)===normalizeQuest(name)));
      if(matches.length!==1){unmatched++;ids.push(entry.id);continue}
-     const t=matches[0];if(!pins.some(p=>routineCanonicalId(p.id)===routineCanonicalId(t.id))){if(pins.length>=250){unmatched++;continue}pins.push({...t});pinned++}
+     const t=matches[0];if(!pins.some(p=>routineCanonicalId(p.id)===routineCanonicalId(t.id))){if(!canPinRoutine(pins,t)){unmatched++;continue}pins.push({...t});pinned++}
      ids.push(entry.id);continue;
     }
     const target=api.target(entry.item);if(!target||target.variant)continue;

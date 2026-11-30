@@ -325,10 +325,10 @@ assert.ok(ultraCSS.includes("@container (max-width:480px)"));
 console.log("Ultra layout: right gutter removed, four enhancement slots, responsive controls and no bottom footer.");
 
 const plannerCardCode=html.slice(html.indexOf("const plannerBossArt="),html.indexOf("let plannerShowAll=",html.indexOf("const plannerBossArt=")));
-let completed=false,unpins=0,pins=0,toggles=0,conflict=null;
+let completed=false,unpins=0,pins=0,toggles=0,conflict=null,cardPeriod='d:2026-11-29',staleRefresh=0,staleMessage='';
 const makeNode=(tag,text,cls)=>({tag,text,cls,dataset:{},children:[],append(...nodes){this.children.push(...nodes)},setAttribute(k,v){this[k]=v}});
 const status={value:"all"};
-const renderCard=vm.runInNewContext(plannerCardCode+"\ntaskCard",{node:makeNode,taskDone:()=>completed,routineConflict:()=>conflict,taskRoutes:{},taskCategories:()=>["Materials"],makeCopyJoin:join=>makeNode("button",join),unpinTask:()=>unpins++,pinTask:()=>pins++,toggleTask:(t,done)=>{completed=done;toggles++},$:()=>status});
+const renderCard=vm.runInNewContext(plannerCardCode+"\ntaskCard",{node:makeNode,taskDone:()=>completed,routineConflict:()=>conflict,taskPeriod:()=>cardPeriod,renderPlanner:()=>staleRefresh++,renderHomeInsights:()=>{},message:s=>staleMessage=s,taskRoutes:{},taskCategories:()=>["Materials"],makeCopyJoin:join=>makeNode("button",join),unpinTask:()=>unpins++,pinTask:()=>pins++,toggleTask:(t,done)=>{completed=done;toggles++},$:()=>status});
 const task109={id:"test",name:"Test Quest",freq:"daily",group:"Legion",rewards:["Material ×1","50000 Gold","50000 XP"],join:"/join farm",acceptJoin:"/join accept",note:"Requires an unlock",targets:["Defeat the monster"]};
 const flatten109=n=>[n,...n.children.flatMap(flatten109)];
 let tree109=flatten109(renderCard(task109,true));
@@ -344,6 +344,7 @@ tree109=flatten109(renderCard(task109,true));
 assert.ok(tree109[0].cls.includes("done"));
 status.value="completed";const undo109=tree109.find(n=>n.tag==="button"&&n.text==="×");assert.equal(undo109.title,"Undo completion");assert.equal(undo109["aria-pressed"],"true");assert.ok(undo109.cls.includes("is-complete"));undo109.onclick();
 assert.equal(completed,false);assert.equal(status.value,"all");assert.equal(toggles,2);
+ const stale109=flatten109(renderCard(task109,true)).find(n=>n.tag==='button'&&n.text==='✓');cardPeriod='d:2026-11-30';stale109.onclick();assert.equal(toggles,2);assert.equal(completed,false);assert.equal(staleRefresh,1);assert.match(staleMessage,/Tracking period changed/);
 const removePin114=tree109.find(n=>n.tag==="button"&&String(n.cls||"").includes("planner-pin-action is-pinned"));assert.ok(removePin114);assert.match(removePin114.title,/^Unpin /);removePin114.onclick();assert.equal(unpins,1);
 conflict={name:"Other weekly"};tree109=flatten109(renderCard(task109,true));
 assert.ok(tree109.find(n=>n.tag==="button"&&n.text==="✓").disabled);
@@ -402,7 +403,7 @@ assert.ok(plannerCSS.includes(".planner-quest-actions .planner-complete-action.i
 assert.ok(html.includes("actions.append(action)"));
 
 const portraitCode=html.slice(html.indexOf("const plannerBossArt="),html.indexOf("let plannerShowAll=",html.indexOf("const plannerBossArt=")));
-const portrait=vm.runInNewContext(portraitCode+"\n({taskCard,plannerArt,plannerCategory,plannerRewardParts,plannerTitle})",{node:makeNode,taskDone:()=>completed,routineConflict:()=>null,taskRoutes:{},taskCategories:t=>t.categories||[t.group||"Other"],makeCopyJoin:join=>makeNode("button",join),unpinTask:()=>{},pinTask:()=>{},toggleTask:()=>{},$:()=>status});
+const portrait=vm.runInNewContext(portraitCode+"\n({taskCard,plannerArt,plannerCategory,plannerRewardParts,plannerTitle})",{node:makeNode,taskDone:()=>completed,routineConflict:()=>null,taskPeriod:clock.taskPeriod,taskRoutes:{},taskCategories:t=>t.categories||[t.group||"Other"],makeCopyJoin:join=>makeNode("button",join),unpinTask:()=>{},pinTask:()=>{},toggleTask:()=>{},$:()=>status});
 const boss110={name:"Ultra Ezrajal",sourceName:"Ultra Ezrajal",group:"Ultra Boss",freq:"daily",join:"/join ultraezrajal",acceptJoin:"/join timeinn",rewards:["Ezrajal Insignia ×1","250000 Gold","500000 XP"]};
 assert.equal(portrait.plannerTitle(boss110),"Ultra Ezrajal");
 assert.equal(portrait.plannerCategory(boss110),"Ultras");
