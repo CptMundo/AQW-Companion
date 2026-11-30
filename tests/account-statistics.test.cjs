@@ -33,8 +33,8 @@ const navEnd=html.indexOf("document.querySelectorAll('[data-group]').forEach(b=>
 assert.ok(navStart>0&&navEnd>navStart,"Navigation function exists");
 const classList=()=>({set:new Set(),toggle(name,on){if(on)this.set.add(name);else this.set.delete(name);return !!on},
   contains(name){return this.set.has(name)}});
-const makeNav=(id,group)=>({dataset:{tab:id,group:group||id,parent:group},classList:classList()});
-const groupButtons=["home","projects","planner","ultras","builds","story","explore","inventory"].map(g=>makeNav(g));
+const makeNav=(id,group)=>({dataset:{tab:id,group:group||id,parent:group},classList:classList(),attrs:{},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]}});
+const groupButtons=["home","projects","planner","ultras","builds","story","explore","inventory","badges"].map(g=>makeNav(g));
 const tabButtons=tabs.map(({tab,group})=>makeNav(tab,group));
 const views=[...html.matchAll(/<section\s+id="([^"]+)"\s+class="view\b/g)]
   .map(m=>({id:m[1],classList:classList()}));
@@ -63,6 +63,8 @@ assert.equal(tabButtons.filter(x=>x.classList.contains("group-visible")).length,
 navigate("inventory");
 assert.equal(activeGroup(),"inventory");
 assert.equal(activeView(),"inventory");
+assert.deepEqual(groupButtons.filter(b=>b.attrs["aria-current"]==="page").map(b=>b.dataset.group),["inventory"]);
+assert.deepEqual(tabButtons.filter(b=>b.attrs["aria-current"]==="page").map(b=>b.dataset.tab),["inventory"]);
 assert.deepEqual(tabButtons.filter(x=>x.classList.contains("group-visible")).map(x=>x.dataset.tab),
   ["account-stats","alerts","milestones","inventory","compare","history"]);
 navigate("alerts");
@@ -77,6 +79,7 @@ navigate("overview");
 assert.equal(activeGroup(),"home");
 assert.equal(activeView(),"overview");
 assert.equal(statsRenderCount,1,"Returning Home should not reopen statistics");
+assert.equal(tabButtons.filter(b=>b.attrs["aria-current"]==="page").length,0);
 
 assert.ok(html.includes('<section id="account-stats" class="view">'));
 assert.match(html,/href="css\/account-statistics\.css\?v=\d+"/);
