@@ -656,3 +656,28 @@ assert.equal(gateRow19.status,'direct-source-match');
 assert.deepEqual(JSON.parse(JSON.stringify(gateRow19.possessionSteps)),[["Drakath's Sword (Free Player)",1],["Drakath Armor (Permanent)",1]]);
 assert.deepEqual(JSON.parse(JSON.stringify(gateRow19.steps)),priorityBatch19Inputs['Drakath the Eternal']);
 console.log('PRIORITY_POSSESSION_GATE_REGRESSION_PASSED');
+
+
+ // Batch 20 — independently checked direct merge and selected quest methods.
+const priorityBatch20Expected=[["Divina Voluntas","aranx-s-quests"],["Pristine Skull","grimskull-noxus-quests"],["Skye's Lightning","felix-taylor-s-quests"],["ShadowFlame War Medal","drakath-s-quests"],["Scroll of Cure Petrification","scroll-of-cure-petrification"],["Village's Grace","yiren-s-quests"],["Yang's Favor","yang-s-quests"],["Sobekemsaph's Hieroglyph","djeba-s-quests"],["Thronekeeper's Rune","richard-vaughn-s-quests"]];
+const priorityRuntime20=runtime(db);
+const scrollInputs20=[["Basilisk's Scale",1],["Scroll of Magic Inversion",1]];
+for(const [name,slug] of priorityBatch20Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);
+ const ingredients=name==='Scroll of Cure Petrification'?scrollInputs20:[];
+ assert.equal(row.kind,ingredients.length?'merge':'quest-choice',name);assert.deepEqual(row.ingredients,ingredients,name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=priorityRuntime20.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),ingredients,name);
+ if(!ingredients.length)assert.ok(row.alternatives.length,name);
+}
+assert.deepEqual(api.reviewedData('Divina Voluntas').alternatives.map(a=>a.ingredients),[[["Azalith's Horn",1]],[["Azalith's Infernal Horn",1]]]);
+assert.ok(api.reviewedData('Divina Voluntas').alternatives[1].name.includes('Daily; 5'));
+assert.deepEqual(api.reviewedData('Pristine Skull').alternatives.map(a=>a.ingredients),[[["Colossal Vordred's Skull",15]],[["Colossal Vordred's Skull",15]]]);
+assert.ok(api.reviewedData("Skye's Lightning").alternatives[1].name.includes('historical'));
+assert.deepEqual(api.reviewedData('ShadowFlame War Medal').alternatives[2].ingredients,[['Goldun Defeated',1],['Minion Quelled',30]]);
+assert.ok(api.reviewedData("Village's Grace").alternatives.every(a=>a.name.includes('random')));
+assert.equal(api.reviewedData("Yang's Favor").alternatives.length,5);
+assert.deepEqual(api.reviewedData("Sobekemsaph's Hieroglyph").alternatives[1].ingredients,[['Hieroglyph Ruby',1],['Flame Glyph',6]]);
+assert.deepEqual(api.reviewedData("Thronekeeper's Rune").alternatives.map(a=>a.ingredients),[[['Black Armorial Fleur',1]],[['Black Armorial Fleur',1]]]);
+console.log('PRIORITY_BATCH20_PASSED '+priorityBatch20Expected.length);
