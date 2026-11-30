@@ -1,0 +1,25 @@
+name: UX release matrix
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/review_ux_matrix.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux-release-matrix
+          path: review_output/ux-polish/
+          retention-days: 14
+          if-no-files-found: warn
