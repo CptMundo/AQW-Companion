@@ -40,3 +40,18 @@ Integrated main e71574776ea9e800d80a27959cb14fce49b37b1c contains #329, #330, #3
 - Confirm daily/weekly tracker reset and pin persistence, Legend/Daily badges on actual Wiki pages, and known stack limits. Do not claim all game data validated.
 - Package from the exact tested release tree; check manifest/version, hash, permissions, guide assets, source freshness and publication. Keep current 0.13.19 label until release approval. No Chrome Store submission here.
 - Community review of Ultra strategies and manual device/network tests are separate gates.
+
+
+## Integrated #333 results — 2026-11-30
+CI 46468602766, job 142024003456, checkout bc87610898c85ac992839c15928ba07e489cbd9c. Same Node and Chromium versions, platform and CPU count. Median milliseconds:
+| Viewport | Rows | Guest ready | Import ready | Reload ready |
+|---|---:|---:|---:|---:|
+| 1360x900 | 400 | 691 | 329 | 615 |
+| 1360x900 | 1800 | 675 | 468 | 731 |
+| 390x844 | 400 | 851 | 184 | 501 |
+| 390x844 | 1800 | 820 | 285 | 477 |
+
+All 12 samples and persistence assertions passed; all five PR workflows passed. All observed medians were lower, but this is not proof of a causal performance improvement: runner variability and small sample counts remain. #333 merged as b082f8a0287481152d72ef69c05d13275b701ae5.
+
+## Package verification — PR334
+The build now verifies an explicit 60-entry allowlist derived from the last tested package; every archived byte must match the current source, the checksum must match, duplicate entries and unexpected paths are rejected, and manifest-declared resources must exist. Existing required and optional host permissions, content script scopes and web-accessible resource scopes are guarded. Intentional future package additions and permission changes require explicit review and update of the guard. Eleven positive/negative test cases run in the visual/package workflow before generating the package. This guards the distribution structure; it does not prove absence of sensitive data inside approved files or exhaustive extension security. No production changes, version bump, new permissions, release or store submission. Manual gates remain open.

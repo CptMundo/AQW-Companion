@@ -30,4 +30,7 @@ with zipfile.ZipFile(zip_path) as z:
     assert '__GUIDE_VERSION__' not in z.read('quick-start.html').decode()
 digest=hashlib.sha256(zip_path.read_bytes()).hexdigest()
 (OUT/'AQW_Companion.sha256').write_text(digest+'  AQW_Companion.zip\n')
+from verify_public_extension import verify_package
+integrity=verify_package(zip_path, EXT, OUT/'AQW_Companion.sha256')
+print('PACKAGE_INTEGRITY '+json.dumps(integrity,sort_keys=True))
 print('Manual ZIP:',version,zip_path.stat().st_size,'bytes',digest)
