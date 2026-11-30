@@ -26,7 +26,16 @@
   ["Fiend Token",30,"fiend-token"],
   ["Dark Token",10000,"dark-token"],
   ["Essence of Nulgath",100,"essence-of-nulgath"],
-  ["Fresh Soul",1000,"fresh-soul"]
+  ["Fresh Soul",1000,"fresh-soul"],
+  // Daily and recurring rewards: explicit AQWWiki stack notes checked 2026-11-30.
+  ["Dage's Scroll Fragment",13,"dage-s-scroll-fragment"],
+  ["Sparrow's Blood",3,"sparrow-s-blood"],
+  ["Gear of Doom",3,"gear-of-doom"],
+  ["Treasure Potion",20000,"treasure-potion"],
+  ["Glacera Ice Token",300,"glacera-ice-token"],
+  ["Ezrajal Insignia",1000,"ezrajal-insignia"],
+  ["Warden Insignia",1000,"warden-insignia"],
+  ["Engineer Insignia",1000,"engineer-insignia"]
  ];
  const normalize=s=>String(s||"").trim().toLowerCase()
   .replace(/[’‘]/g,"'").replace(/^elders' blood$/,"elder's blood")
