@@ -648,7 +648,7 @@ console.log('Import & Sync primary action, advanced tools and confirmed sync fee
 {
  const bridge=read('extension/bridge.js'),quest=read('extension/wiki-quest-shop.js'),materials=read('extension/wiki-materials.js');
  assert.ok(bridge.includes('display:none;width:fit-content'));
- assert.ok(quest.includes('panel.append(cards,selected)'));
+ assert.ok(quest.includes('layout.append(sidebar,selected);panel.append(layout)'));assert.ok(quest.includes('Find a quest…'));assert.ok(quest.includes('max-height: min(58vh,520px)'));
  assert.ok(quest.includes('content.hidden=!content.hidden'));
  assert.ok(materials.includes('Show less'));
  assert.ok(read('extension/wiki-theme.js').includes('aqwc-banner-backdrop'));
