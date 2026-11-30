@@ -29140,7 +29140,611 @@ const equipmentBatch21=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21];
+// Batch 22: source-backed closeout recipes and methods.
+const equipmentBatch22=[
+ {
+  "name": "Love Hurts (Sword)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/mia-s-quests",
+  "kind": "quest-choice",
+  "title": "Mia's quest rewards",
+  "ingredients": [],
+  "gates": [
+   "Membership; complete You Only Get One Shot at True Love; first route also requires Good Rank 9"
+  ],
+  "alternatives": [
+   {
+    "name": "Philemon and Baucis quest",
+    "ingredients": [
+     [
+      "Scared Wood",
+      10
+     ],
+     [
+      "Fine Stone",
+      15
+     ]
+    ]
+   },
+   {
+    "name": "Oberon and Titania quest",
+    "ingredients": [
+     [
+      "Pansy Seed",
+      10
+     ],
+     [
+      "Rich, rich soil",
+      10
+     ],
+     [
+      "Purest Water",
+      10
+     ],
+     [
+      "Crystal Vial of Love",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Two listed guaranteed reward routes; descriptive labels; check event access.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Lunar Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/yue-huang-s-quests",
+  "kind": "quest-choice",
+  "title": "Yokai Hunt",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; complete Etokoun Captured; later quests require previous quest"
+  ],
+  "alternatives": [
+   {
+    "name": "Vitamoon (1)",
+    "ingredients": [
+     [
+      "Angler Oil",
+      7
+     ],
+     [
+      "Draconian Oil",
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Fill'er Up (1)",
+    "ingredients": [
+     [
+      "Lotus Seeds",
+      10
+     ],
+     [
+      "Chickencow Egg",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Mirror Flowers (1)",
+    "ingredients": [
+     [
+      "Fresh Blossoms",
+      8
+     ],
+     [
+      "Fresh Seeds",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Moon's Reflection (1)",
+    "ingredients": [
+     [
+      "Sparkling Water",
+      9
+     ],
+     [
+      "Boiling Water",
+      9
+     ]
+    ]
+   }
+  ],
+  "note": "Sequential rewards, not independent farms. Repeatability not assumed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sword and Scroll Badge",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/arlen-s-quests",
+  "kind": "quest-choice",
+  "title": "Class Hall studies",
+  "ingredients": [],
+  "gates": [
+   "Individual level requirements are listed per quest; check access"
+  ],
+  "alternatives": [
+   {
+    "name": "Studying the Bard (1; level 15)",
+    "ingredients": [
+     [
+      "Lo-Fi Recording",
+      4
+     ],
+     [
+      "Scroll: O'Carolan's Reel",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Berserker (1; level 20)",
+    "ingredients": [
+     [
+      "Potion of Rage",
+      4
+     ],
+     [
+      "Scroll: Blood For Blood",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Blood Ancient (1; level 15)",
+    "ingredients": [
+     [
+      "Vial Of O-Negative",
+      4
+     ],
+     [
+      "Scroll: Regeneration",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Blood Titan (2; level 20)",
+    "ingredients": [
+     [
+      "Venom Sac",
+      4
+     ],
+     [
+      "Scroll: Blood Thief",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the DragonSlayer (1)",
+    "ingredients": [
+     [
+      "Unbreakable Scale",
+      4
+     ],
+     [
+      "Scroll: Bane of Scales",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Healer (2; level 25)",
+    "ingredients": [
+     [
+      "Potion of Intellect",
+      4
+     ],
+     [
+      "Scroll: Healing Word",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Legendary Hero (1)",
+    "ingredients": [
+     [
+      "Medal of Heroism",
+      4
+     ],
+     [
+      "Scroll: Legacy Crater",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Mage (3; level 50)",
+    "ingredients": [
+     [
+      "Magic Wand",
+      4
+     ],
+     [
+      "Scroll: Arcane Shield",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Ninja (3; level 50)",
+    "ingredients": [
+     [
+      "Mote of Shadow",
+      4
+     ],
+     [
+      "Scroll: Shadowburn",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Ranger (2; level 40)",
+    "ingredients": [
+     [
+      "Gunpowder",
+      4
+     ],
+     [
+      "Scroll: Mark for Death",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Rogue (1; level 15)",
+    "ingredients": [
+     [
+      "Poisoned Dagger",
+      4
+     ],
+     [
+      "Scroll: Opportunity's Strike",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Oracle (1; level 45)",
+    "ingredients": [
+     [
+      "Divining Crystal",
+      4
+     ],
+     [
+      "Scroll: Group Divination",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Thief of Hours (2; level 45)",
+    "ingredients": [
+     [
+      "Spacetime Anomaly",
+      4
+     ],
+     [
+      "Scroll: Sonic Piledriver",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Studying the Warrior (1; level 20)",
+    "ingredients": [
+     [
+      "Golden Shield",
+      4
+     ],
+     [
+      "Scroll: On Guard",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "14 separate quest routes; guaranteed listed quantities. No level gate asserted where absent.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Venomous Rose",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/yulgar-s-quests",
+  "kind": "quest-choice",
+  "title": "Sunlight Zone",
+  "ingredients": [],
+  "gates": [
+   "Complete The Sea's Commitment; later quests require previous quest"
+  ],
+  "alternatives": [
+   {
+    "name": "Octotree (1)",
+    "ingredients": [
+     [
+      "Chewy Tentacles",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Thirsty Roots (1)",
+    "ingredients": [
+     [
+      "Blighted Water",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Dollar Store Mogloween Costume (1)",
+    "ingredients": [
+     [
+      "Astravian Dispersed",
+      4
+     ],
+     [
+      "Infernal Dispersed",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Sea Snow Angels (3)",
+    "ingredients": [
+     [
+      "Marine Waste",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Ten Klicks (4)",
+    "ingredients": [
+     [
+      "Leviathan's Tendril",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Five sequential rewards; no assumption of repeatability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Shadowscythe Templar",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/darkness-quests",
+  "kind": "quest-choice",
+  "title": "Noxus Tower",
+  "ingredients": [],
+  "gates": [
+   "Check Noxus Tower quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Fight the Light, Strengthen the Shadow (choose armor)",
+    "ingredients": [
+     [
+      "Life Energy",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Power UP! (choose armor)",
+    "ingredients": [
+     [
+      "Arcane Energy",
+      6
+     ]
+    ]
+   }
+  ],
+  "note": "Select the armor from either quest reward pool; other choices not guaranteed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ruby Focus Stone",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/benet-s-quests",
+  "kind": "quest-choice",
+  "title": "Twilight Slums B",
+  "ingredients": [],
+  "gates": [
+   "Membership; check quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Benet — Biscuits and a Side of Bacon",
+    "ingredients": [
+     [
+      "Sliced Bacon",
+      10
+     ],
+     [
+      "Finely Sifted Flour",
+      10
+     ],
+     [
+      "Water",
+      5
+     ],
+     [
+      "Eggs",
+      15
+     ]
+    ]
+   },
+   {
+    "name": "Benet — A Stronger Truncheon",
+    "ingredients": [
+     [
+      "Scrap Metal",
+      10
+     ],
+     [
+      "Hardy Wood",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Rowan — reflective lantern quest",
+    "ingredients": [
+     [
+      "Lighting Bolt",
+      5
+     ],
+     [
+      "Set of Scorpion Eyes",
+      5
+     ],
+     [
+      "Jars of Mummy Glue",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "Third route from https://aqwwiki.wikidot.com/rowan-s-quests lines 315–330; descriptive label. Membership reward.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sapphires (1)",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/constantin-s-quests",
+  "kind": "quest-choice",
+  "title": "Blood War",
+  "ingredients": [],
+  "gates": [
+   "Complete An End To This Threat; Saros routes require membership; historical mega war gate at 25%"
+  ],
+  "alternatives": [
+   {
+    "name": "Constantin — Vampire Medals (random)",
+    "ingredients": [
+     [
+      "Vampire Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Constantin — Mega Vampire Medals (random)",
+    "ingredients": [
+     [
+      "Mega Vampire Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Constantin — Blood Rage (random 2)",
+    "ingredients": [
+     [
+      "Ruby Crest",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Saros — Vampire Medals (random)",
+    "ingredients": [
+     [
+      "Vampire Medal",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Saros — Mega Vampire Medals (random)",
+    "ingredients": [
+     [
+      "Mega Vampire Medal",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Saros source https://aqwwiki.wikidot.com/saros-quests lines 241–299. Random drops, no guaranteed yield.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Stories of the Forest",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aelfred-s-quests",
+  "kind": "quest-choice",
+  "title": "Rivensylth farming quests",
+  "ingredients": [],
+  "gates": [
+   "Complete the corresponding preceding story quest"
+  ],
+  "alternatives": [
+   {
+    "name": "Ælfred — Story Time (complete Zero Tolerance for Nature)",
+    "ingredients": [
+     [
+      "Stolen Storybook",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Bealu — Extra Credit",
+    "ingredients": [
+     [
+      "Stolen Storybook",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Rinnan — Cleaning the Grove",
+    "ingredients": [
+     [
+      "Stolen Storybook",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Same costs; different faction reputation rewards. Additional sources https://aqwwiki.wikidot.com/bealu-s-quests lines 441–474 and https://aqwwiki.wikidot.com/rinnan-s-quests lines 443–475.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "The Seekers of Chaos (AC)",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/the-seekers-of-chaos-ac",
+  "kind": "merge",
+  "title": "Northpointe Dye Shop",
+  "ingredients": [
+   [
+    "The Seekers of Chaos (Legend)",
+    1
+   ],
+   [
+    "Transmutation Dye",
+    1
+   ]
+  ],
+  "gates": [
+   "Check Northpointe Dye Shop access; Legend armor required as merge input"
+  ],
+  "alternatives": [],
+  "note": "Item page lists one of each unnumbered ingredient under Merge the following. Shop page redirected; independent shop corroboration not available.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
