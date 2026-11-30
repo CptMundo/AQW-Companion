@@ -107,7 +107,10 @@ async function run(){
   assert.ok(await hierarchy.locator('.aqwc-primary-band [data-info-kind="Used to merge"]').evaluate(e=>e.open));
   assert.ok(await hierarchy.locator('.aqwc-secondary-band [data-info-kind="Periodic drop boosts"]').evaluate(e=>!e.open));
   assert.ok(await hierarchy.locator('.aqwc-item-quick-facts [data-info-kind="Stack limit"]').count());
-  await hierarchy.getByLabel('Filter quests by acceptance location').selectOption('shadowfall');
+  await hierarchy.getByRole('group',{name:'Filter quests by acceptance location'}).getByRole('button',{name:/Shadowfall/}).click();
+  assert.equal(await hierarchy.getByRole('group',{name:'Filter quests by acceptance location'}).getByRole('button',{name:/Shadowfall/}).getAttribute('aria-pressed'),'true');
+  assert.ok(await hierarchy.locator('.aqwc-primary-preview').count());
+  const heights=await hierarchy.locator('.aqwc-primary-band>*').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().height));assert.ok(heights.every(h=>Math.abs(h-heights[0])<2),JSON.stringify(heights));
   assert.ok(await hierarchy.locator('.aqwc-primary-quests').getByText('Retrieve Void Auras',{exact:true}).isVisible());
   assert.equal(await hierarchy.locator('[data-info-kind="Quest uses"]').getByText('Example quest',{exact:true}).isVisible(),false);
   await hierarchy.locator('[data-info-kind="Quest uses"] summary').click();
