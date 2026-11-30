@@ -27,3 +27,6 @@ const p={name:'Sovereign of Storms',steps:[original,{kind:'manual',label:api.UNK
 assert.ok(api.fill(p,api.reviewed(p.name),s=>({...s,id:s.label,status:'unknown'})));assert.equal(p.steps[0],original);assert.equal(p.steps.length,9);assert.equal(api.fill(p,api.reviewed(p.name),s=>s),false);
 const custom={name:p.name,steps:[original,{kind:'manual',label:'My custom step',status:'done'}]};const before=JSON.stringify(custom);assert.equal(api.fill(custom,api.reviewed(custom.name),s=>s),false);assert.equal(JSON.stringify(custom),before);
 console.log('WISHLIST_ROUTE_RESOLUTION_PASSED');
+
+assert.equal(api.select('Other item','Misc',{complete:'community-merge',wiki:source,ingredients:[['Token A',2]],questRoutes:[{source,quest:'Unparsed alternate',ingredients:[]}]},null).steps[0].target,2);
+assert.equal(api.select('Other item','Misc',{complete:'community-merge',wiki:source,ingredients:[['Token A',2]],cleanupMergeRoutes:[{source,ingredients:[['Token A',1],['Token A',3]]}]},null),null);
