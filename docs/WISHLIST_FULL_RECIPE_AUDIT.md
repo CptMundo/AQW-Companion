@@ -72,3 +72,164 @@ Nine class variants and eight related dependencies checked 2026-11-30. Source li
 - Fragment of the Queen — https://aqwwiki.wikidot.com/fragment-of-the-queen — Stack cap 13.
 - Condensed Grace — https://aqwwiki.wikidot.com/mysterious-figure-s-quests — Trial of the Vessel: Death's Power ×1, Hollow Soul (Misc) ×1,500, Vindicator Badge ×200, Grace Orb ×400, Gramiel's Emblem ×300, Vindicator Crest ×100. Echoes of a Forgotten Fate: Death's Power ×1, Hollow Soul (Misc) ×75, Vindicator Badge ×10, Grace Orb ×20, Gramiel's Emblem ×15, Vindicator Crest ×5, Gramiel the Graceful's Insignia ×5. Never add both routes.
 - Champion Drakath Insignia — https://aqwwiki.wikidot.com/hero-s-quests — Five insignias per weekly completion; this is a reward quantity, not an input ingredient.
+
+## Massive class audit — batch 1 (2026-11-30)
+53 distinct catalog names individually compared against AQWWiki item pages. Direct merge/purchase price or listed alternative acquisition method only; shop access and all deeper dependencies are not certified. Rare/seasonal flags are not current availability claims. Calendar 0 AC access and HeroPoint exchanges kept separate. Exact variants remain distinct. The BladeMaster catalog label maps to the verified BladeMaster (Class) (AC) page, not a different 0 AC variant. Existing source-reviewed modules retain precedence. No new runtime network requests or extension version change. Source transcription regression tests are not fresh source verification.
+
+- Blaze Binder (Merge) — https://aqwwiki.wikidot.com/blaze-binder-merge — merge; Darkness Sigil ×1, Flame Sigil ×1
+- Blood Ancient (Merge) — https://aqwwiki.wikidot.com/blood-ancient-merge — merge; Ancient Vitae ×1
+- Chrono Assassin (Merge) — https://aqwwiki.wikidot.com/chrono-assassin-merge — merge; Saeculum Gem ×12
+- Chunin (Merge) — https://aqwwiki.wikidot.com/chunin-merge — merge; Chunin Token ×300
+- Cryomancer (Merge) — https://aqwwiki.wikidot.com/cryomancer-merge — merge; Glacera Ice Token ×84
+- Necromancer (Merge) — https://aqwwiki.wikidot.com/necromancer-merge — merge; NUE Necronomicon ×1, Creature Shard ×1
+- StoneCrusher (Merge) — https://aqwwiki.wikidot.com/stonecrusher-merge — merge; Earth's Song Token ×1, Shaman Armor ×1
+- The Collector (Class) (Merge) — https://aqwwiki.wikidot.com/the-collector-class-merge — merge; Token of Collection ×90
+- Royal Vampire Lord (Class) (Merge) — https://aqwwiki.wikidot.com/royal-vampire-lord-class-merge — merge; Blood Moon Token ×300
+- Shadow Dragon Shinobi (Class) (Merge) — https://aqwwiki.wikidot.com/shadow-dragon-shinobi-class-merge — merge; Dragon Shinobi Token ×300
+- ShadowScythe General (Class) (Merge) — https://aqwwiki.wikidot.com/shadowscythe-general-class-merge — merge; Shadow Shield ×100
+- Ultra OmniKnight (Merge) — https://aqwwiki.wikidot.com/ultra-omniknight-merge — merge; Ultra OmniKnight Token ×300
+- Vampire Lord (Class) (Merge) — https://aqwwiki.wikidot.com/vampire-lord-class-merge — merge; Blood Moon Token ×300
+- Vindicator Of They (Merge) — https://aqwwiki.wikidot.com/vindicator-of-they-merge — merge; Token of Vindication ×90
+- Timeless Chronomancer (Class) (Merge) — https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge — merge; HeroPoint ×5
+- Artifact Hunter (Class) (Merge) — https://aqwwiki.wikidot.com/artifact-hunter-class-merge — merge; Ancient Artifact ×100
+- Classic Legion DoomKnight (Merge) (1) — https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1 — merge; Legion Token ×2000, Sepulchure's Legion Badge ×13
+- Classic Legion DoomKnight (Merge) (2) — https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2 — merge; Dark Sepulchure's Badge ×100
+- Legion DoomKnight (Class) (Merge) (1) — https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1 — merge; Legion Token ×2000
+- Legion DoomKnight (Class) (Merge) (2) — https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2 — merge; Dark Sepulchure's Badge ×100
+- Alpha Pirate (Class) — https://aqwwiki.wikidot.com/alpha-pirate-class — merge; Alpha Pirate Class Token ×1
+- Alpha DOOMmega — https://aqwwiki.wikidot.com/alpha-doommega — quest-choice; Choose one eligible acquisition route — alternatives: Doom Merge / Wheel of Doom reward
+- Chrono Chaorruptor — https://aqwwiki.wikidot.com/chrono-chaorruptor — quest-choice; Choose one eligible route; check entitlement or key access — alternatives: HeroPoints Merge / 2012 Timelock Key shop — 0 AC claim after access / ChronoCorruptor Shop — eligible 0 AC claim
+- Chrono Commandant — https://aqwwiki.wikidot.com/chrono-commandant — quest-choice; Choose one eligible route; check entitlement or key access — alternatives: HeroPoints Merge / 2014 Timelock Key shop — 0 AC claim after access / 2014 Calendar — eligible 0 AC claim
+- Chrono DataKnight — https://aqwwiki.wikidot.com/chrono-dataknight — quest-choice; Choose one eligible route; check entitlement or key access — alternatives: HeroPoints Merge / 2015 Timelock Key shop — 0 AC claim after access / 2015 Calendar — eligible 0 AC claim
+- Chronomancer Prime — https://aqwwiki.wikidot.com/chronomancer-prime — quest-choice; Choose one eligible route; check entitlement or key access — alternatives: HeroPoints Merge / 2011 Timelock Key shop — 0 AC claim after access / AE Calendar Shop — eligible 0 AC claim
+- Necrotic Chronomancer — https://aqwwiki.wikidot.com/necrotic-chronomancer — quest-choice; Choose one eligible route; check entitlement or key access — alternatives: HeroPoints Merge / 2021 Timelock Key shop — 0 AC claim after access / 2021 Calendar / Collector's Calendar — eligible 0 AC claim
+- TimeKeeper — https://aqwwiki.wikidot.com/timekeeper — quest-choice; Choose one eligible route; check entitlement or key access — alternatives: HeroPoints Merge / 2013 Timelock Key shop — 0 AC claim after access / 2013 Calendar Shop — eligible 0 AC claim
+- ShadowWeaver of Time — https://aqwwiki.wikidot.com/shadowweaver-of-time — quest-choice; Choose one eligible route; check entitlement or key access — alternatives: HeroPoints Merge / 2017 Timelock Key shop — 0 AC claim after access / 2017 Calendar / Shadow Stalker Set — eligible 0 AC claim
+- Alpha Omega (Non-Legend) — https://aqwwiki.wikidot.com/alpha-omega-non-legend — purchase; Listed price: 1,000 AC
+- ArchFiend (AC) — https://aqwwiki.wikidot.com/archfiend-ac — purchase; Listed price: 2,000 AC
+- Classic Legion DoomKnight (AC) — https://aqwwiki.wikidot.com/classic-legion-doomknight-ac — purchase; Rare variant: listed historical exchange; check current availability before farming; Listed price: 2,000 AC
+- Pyromancer (Class) (AC) — https://aqwwiki.wikidot.com/pyromancer-class-ac — purchase; Listed price: 2,000 AC
+- SwordMaster (Class) (AC) — https://aqwwiki.wikidot.com/swordmaster-class-ac — purchase; Listed price: 2,000 AC
+- SwordMaster Assassin (AC) — https://aqwwiki.wikidot.com/swordmaster-assassin-ac — purchase; Seasonal variant: check event availability before farming; Listed price: 2,000 AC
+- BladeMaster (AC) — https://aqwwiki.wikidot.com/blademaster-class-ac — purchase; Rare variant: listed historical exchange; check current availability before farming; Listed price: 2,000 AC
+- Arachnomancer (AC) — https://aqwwiki.wikidot.com/arachnomancer-ac — purchase; Listed price: 2,000 AC
+- BeastMaster (AC) — https://aqwwiki.wikidot.com/beastmaster-ac — purchase; Listed price: 2,000 AC
+- Darkblood StormKing (AC) — https://aqwwiki.wikidot.com/darkblood-stormking-ac — purchase; Listed price: 2,000 AC
+- DeathKnight (Class) (AC) — https://aqwwiki.wikidot.com/deathknight-class-ac — purchase; Listed price: 2,000 AC
+- Lycan (Class) (AC) — https://aqwwiki.wikidot.com/lycan-class-ac — purchase; Listed price: 2,000 AC
+- Thief of Hours (AC) — https://aqwwiki.wikidot.com/thief-of-hours-ac — purchase; Listed price: 2,000 AC
+- Troll Spellsmith (AC) — https://aqwwiki.wikidot.com/troll-spellsmith-ac — purchase; Listed price: 2,000 AC
+- UndeadSlayer (AC) — https://aqwwiki.wikidot.com/undeadslayer-ac — purchase; Listed price: 2,000 AC
+- Chaos Slayer Berserker (AC) — https://aqwwiki.wikidot.com/chaos-slayer-berserker-ac — purchase; Listed price: 2,000 AC
+- Chaos Slayer Cleric (AC) — https://aqwwiki.wikidot.com/chaos-slayer-cleric-ac — purchase; Listed price: 2,000 AC
+- Chaos Slayer Mystic (AC) — https://aqwwiki.wikidot.com/chaos-slayer-mystic-ac — purchase; Listed price: 2,000 AC
+- Chaos Slayer Thief (AC) — https://aqwwiki.wikidot.com/chaos-slayer-thief-ac — purchase; Listed price: 2,000 AC
+- Legion DoomKnight (Class) (AC) — https://aqwwiki.wikidot.com/legion-doomknight-class-ac — purchase; Seasonal variant: check event availability before farming; Listed price: 2,000 AC
+- Lord Of Order (AC) — https://aqwwiki.wikidot.com/lord-of-order-ac — purchase; Rare variant: listed historical exchange; check current availability before farming; Listed price: 2,000 AC
+- Northlands Monk (Class) (AC) — https://aqwwiki.wikidot.com/northlands-monk-class-ac — purchase; Rare variant: listed historical exchange; check current availability before farming; Listed price: 2,000 AC
+- Abyssal Angel's Shadow (AC) — https://aqwwiki.wikidot.com/abyssal-angel-s-shadow-ac — purchase; Seasonal variant: check event availability before farming; Listed price: 2,000 AC
+- Scarlet Sorceress (AC) — https://aqwwiki.wikidot.com/scarlet-sorceress-ac — purchase; Base equip level 10; Listed price: 2,000 AC
+
+### Shop cross-checks
+- Blood Ancient ×1 confirmed independently on item and shop: https://aqwwiki.wikidot.com/blood-ancient-merge-shop (catalog previously ×25).
+- StoneCrusher final merge also costs 100,000 Gold and requires Brightoak Rank 10 and Defeat the Gaiazor; precursor purchases require 50,000 Gold each and Arcangrove/Mythsong Rank 10 respectively: https://aqwwiki.wikidot.com/stonecrusher-class-merge-shop.
+- Necromancer shop access requires eyeCOM quests and Necro Tower Elevator: https://aqwwiki.wikidot.com/necromancer-class.
+- Initial batch audit 72/256 (53 new). 599 ignored-ingredient alerts vs 589 previously: some arise from reviewed alternatives (HeroPoint, Treasure Potion) or incorrect compiled AC variant merge recipes (Alpha Omega, ArchFiend). Do not suppress these signals or claim full recursive coverage. Blood Ancient quantity discrepancy is intentional and independently cross-checked.
+
+## Massive class audit — batch 2 (2026-11-30)
+57 additional exact class names compared to item or shop listings. Direct exchange, one listed price, drop source or alternative method; full quest chains and deeper prerequisites not certified. Alternative branches remain informational. Where only the item page identifies a quest and turn-in is unresolved, leave the existing entry for later review. Shop listing is not live availability evidence. Three shop-only candidates (Ranger, Soul Cleaver, Silver Paladin) deferred pending exact-item alternative checks.
+- Dragonslayer General (Class) (Merge) — https://aqwwiki.wikidot.com/dragonslayer-general-class-merge — merge; Enchanted Scale ×75, Dragon Claw ×100
+- Dragon Shinobi (Class) (Merge) — https://aqwwiki.wikidot.com/dragon-shinobi-class-merge — merge; Dragon Shinobi Token ×300
+- DragonSoul Shinobi (Class) — https://aqwwiki.wikidot.com/dragonsoul-shinobi-class — merge; Dragon Shinobi Token ×300
+- Evolved Leprechaun (Merge) — https://aqwwiki.wikidot.com/evolved-leprechaun-merge — merge; Lucky Clover ×12, Rainbow Shard ×20, Golden Ticket ×2000
+- Legion BladeMaster Assassin — https://aqwwiki.wikidot.com/legion-blademaster-assassin — merge; Legion Token ×5000, Obsidian Rock ×300
+- Infinite Legion Dark Caster — https://aqwwiki.wikidot.com/infinite-legion-dark-caster — merge; Legion Token ×2000
+- Legion Evolved Dark Caster (Class) — https://aqwwiki.wikidot.com/legion-evolved-dark-caster-class — merge; Legion Token ×2000
+- Classic Exalted Soul Cleaver — https://aqwwiki.wikidot.com/classic-exalted-soul-cleaver — merge; Legion Token ×2000
+- Dark Metal Necro — https://aqwwiki.wikidot.com/dark-metal-necro — merge; Dark Metal Ore ×200, Rock Token ×200, Metal Badge ×200
+- Exalted Harbinger — https://aqwwiki.wikidot.com/exalted-harbinger — merge; Legion Token ×5000
+- Blood Titan (Legend) — https://aqwwiki.wikidot.com/blood-titan-legend — merge; Blood Titan Token ×200
+- Grunge Rocker — https://aqwwiki.wikidot.com/grunge-rocker — merge; Rock Token ×5, Metal Badge ×7
+- Shadow Ripper (Class) — https://aqwwiki.wikidot.com/shadow-ripper-class — merge; Dark Metal Ore ×200, Rock Token ×200, Metal Badge ×200
+- Shadow Rocker — https://aqwwiki.wikidot.com/shadow-rocker — merge; Rock Token ×7, Metal Badge ×5
+- Unchained Rockstar — https://aqwwiki.wikidot.com/unchained-rockstar — merge; Dark Metal Ore ×200, Rock Token ×200, Metal Badge ×200
+- Legendary Elemental Warrior — https://aqwwiki.wikidot.com/legendary-elemental-warrior — merge; Legendary Darkness Orb ×1, Legendary Earth Orb ×1, Legendary Energy Orb ×1, Legendary Fire Orb ×1, Legendary Ice Orb ×1, Legendary Light Orb ×1, Legendary Water Orb ×1, Legendary Wind Orb ×1
+- Ultra Elemental Warrior — https://aqwwiki.wikidot.com/ultra-elemental-warrior — merge; Darkness Orb ×1, Earth Orb ×1, Energy Orb ×1, Fire Orb (Cape) ×1, Ice Orb (Cape) ×1, Light Orb ×1, Water Orb ×1, Wind Orb ×1
+- Undead Goat — https://aqwwiki.wikidot.com/undead-goat — merge; Golden Goat Cheezburger ×1
+- Undead Leperchaun (Legend) — https://aqwwiki.wikidot.com/undead-leperchaun-legend — merge; Gold Voucher 100k ×1
+- Doom Metal Necro — https://aqwwiki.wikidot.com/johnny-trax-s-quest — quest; Darkness Sigil ×1, Arch DoomKnight ×1, Neverborn Ritual ×1, Bone Pick ×150, Doom Metal Ore ×200, Voiduminance Necrock-Morph Spell ×1, Rotting Ectoplasm ×100
+- Legion SwordMaster Assassin — https://aqwwiki.wikidot.com/legion-swordmaster-assassin — quest-choice; Choose one eligible route — Seasonal merge: Legion Token ×5000, Obsidian Rock ×300 / Legacy Legion SwordMaster Assassin Class quest: 
+- Dark Lord — https://aqwwiki.wikidot.com/dark-lord — quest-choice; Choose one eligible route — Murder Moon seasonal merge: Cyber Crystal ×66, S Ring ×15, Fifth Lord's Filtrinator ×15, Dark Helmet ×1, Dotty ×15, Gold Voucher 25k ×4 / Legacy Darkside Gear quest: 
+- Frostval Barbarian (0 AC) — https://aqwwiki.wikidot.com/frostval-barbarian-0-ac — quest-choice; Choose eligible seasonal quest or chest claim — Unleash the Frostvale Barbarian: Sword Of Hope (Sword) ×1, Sassafras' War Helm ×1, Fur Tuft ×1, Icy Holly ×1, Glaceran Key ×1, Infernal Ice Heart ×1 / Eligible IceStorm Collection Chest claim: 
+- Pirate — https://aqwwiki.wikidot.com/pirate — quest-choice; Choose one eligible acquisition route — Map Recovery quest:  / PirateShop — 0 AC:  / Seasonal Blazebeard exchange: Pirate Class Token ×1
+- Overworld Chronomancer (AC) — https://aqwwiki.wikidot.com/overworld-chronomancer-ac — quest-choice; Choose an eligible entitlement or 2020 Timelock Key (Misc), listed at 6,000 AC — 2020 Calendar Shop — eligible claim:  / 2020 Collector's Calendar — eligible claim:  / 2020 Timelock Key shop — 0 AC claim: 
+- Evolved Pumpkin Lord (Non-Legend) — https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend — purchase; Seasonal — confirm event availability; Listed price: 2,000 AC
+- Immortal Dark Caster (Class) (AC) — https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac — purchase; Listed price: 2,000 AC
+- Antique Hunter (Class) (AC) — https://aqwwiki.wikidot.com/antique-hunter-class-ac — purchase; Seasonal — confirm event availability; Listed price: 2,000 AC
+- Dark Harbinger (AC) — https://aqwwiki.wikidot.com/dark-harbinger-ac — purchase; Rare — original acquisition may no longer be available; Listed price: 2,000 AC
+- Dark Ultra OmniNight (AC) — https://aqwwiki.wikidot.com/dark-ultra-omninight-ac — purchase; Seasonal — confirm event availability; Listed price: 2,000 AC
+- Classic DoomKnight (AC) — https://aqwwiki.wikidot.com/classic-doomknight-ac — purchase; Membership required; Listed price: 2,000 AC
+- Abyssal Angel (Legend) — https://aqwwiki.wikidot.com/abyssal-angel-legend — purchase; Membership required; Listed price: 200,000 Gold
+- DoomKnight (AC) — https://aqwwiki.wikidot.com/class-shop — purchase; Membership required; Listed price: 2,000 AC
+- Elemental Dracomancer (AC) — https://aqwwiki.wikidot.com/class-shop — purchase; Listed price: 2,000 AC
+- Eternal Inversionist (Class) (AC) — https://aqwwiki.wikidot.com/class-shop — purchase; Listed price: 2,000 AC
+- Glacial Berserker (Class) (AC) — https://aqwwiki.wikidot.com/class-shop — purchase; Listed price: 2,000 AC
+- Horc Evader (AC) — https://aqwwiki.wikidot.com/class-shop — purchase; Listed price: 2,000 AC
+- SkyGuard Grenadier (AC) — https://aqwwiki.wikidot.com/class-shop — purchase; Membership required; Listed price: 2,000 AC
+- Oracle — https://aqwwiki.wikidot.com/oracle — purchase; Listed price: 0 AC
+- Battle Bard — https://aqwwiki.wikidot.com/pvp-trophy-shop — purchase; Membership required; PvP-only class; Listed price: 0 AC
+- Battle Healer — https://aqwwiki.wikidot.com/battle-healer — purchase; PvP-only class; Listed price: 0 AC
+- No Class — https://aqwwiki.wikidot.com/pvp-trophy-shop — purchase; Listed price: 0 AC
+- PvP Test - Bard — https://aqwwiki.wikidot.com/pvp-trophy-shop — purchase; Membership required; Rare — original acquisition may no longer be available; Listed price: 0 AC
+- PvP Test - Healer — https://aqwwiki.wikidot.com/pvp-trophy-shop — purchase; Membership required; Listed price: 0 AC
+- Warrior (Class) — https://aqwwiki.wikidot.com/warrior-class — purchase; Listed price: 0 AC
+- Mage — https://aqwwiki.wikidot.com/mage — purchase; Listed price: 0 AC
+- Healer — https://aqwwiki.wikidot.com/healer — purchase; Listed price: 0 AC
+- Rogue — https://aqwwiki.wikidot.com/rogue — purchase; Listed price: 0 AC
+- Ninja (Class) — https://aqwwiki.wikidot.com/ninja-class — purchase; Listed price: 0 AC
+- Barber — https://aqwwiki.wikidot.com/barber — purchase; Listed price: 0 AC
+- CardClasher (Class) — https://aqwwiki.wikidot.com/cardclasher-class — legacy; Eligible original Anything Goes Battleon Battlecards purchase; Claim for 0 AC
+- Chaos Shaper (Class) — https://aqwwiki.wikidot.com/chaos-shaper-class — legacy; Eligible 15 Month Legend Shop; Claim for 0 AC
+- Blood Sorceress — https://aqwwiki.wikidot.com/blood-sorceress — drop; Defeat Scarletta (Level 50); Base equip level 10
+- Hobo Highlord (Class) — https://aqwwiki.wikidot.com/hobo-highlord-class — drop; Rare — original acquisition may no longer be available; Dropped by Pal 9001 (Monster)
+- ProtoSartorium (Class) — https://aqwwiki.wikidot.com/protosartorium-class — drop; Dropped by ProtoSartorium (Monster)
+- Pumpkin Lord — https://aqwwiki.wikidot.com/pumpkin-lord — drop; Membership required; Seasonal — confirm event availability; Dropped by Great Pumpkin King or StalkWalker
+- Northlands Monk (Class) (Free Player) — https://aqwwiki.wikidot.com/northlands-monk-class-free-player — drop; Seasonal — confirm event availability; Dropped by FrozenSoul Queen (Level 50 or 100)
+
+
+## Massive class audit — Batch 3 (2026-11-30)
+
+20 previously unverified exact catalog rows from the Batch 2 CI queue. Expected registry coverage 149/256 (8 direct, 12 method additions); confirm against fresh full resolver audit. The prior exact Batch 2 head passed all four workflows. No merge or recursive farm certification.
+
+| Class | Reviewed route / quantities | Source |
+|---|---|---|
+| Classic Paladin (Class) | Rank 10 Healer Medal ×1, Rank 10 Warrior Medal ×1; Good alignment and member item | https://aqwwiki.wikidot.com/classic-paladin-shop |
+| Dark Caster (Class) | Legion Token ×200, Tasty Cookie ×1; Classic Dark Caster possession gate and reward choice | https://aqwwiki.wikidot.com/dage-the-evil-s-quests |
+| Enforcer | ProtoSartorium Parts ×1; prior quests | https://aqwwiki.wikidot.com/taravya-s-quests |
+| Grim Necromancer (Class) | Grim Skull (Misc) ×50; armor possession and prior quests | https://aqwwiki.wikidot.com/sally-s-quests |
+| HighSeas Commander | Enchanted Token ×50; Enchanted Pirate possession and prior quests | https://aqwwiki.wikidot.com/elissa-keelhaul-s-quests |
+| SkyCharged Grenadier | Charged Grenade ×50; Evolved Grenadier armor possession and prior quests | https://aqwwiki.wikidot.com/captain-stratos-quests |
+| Mystical Dark Caster | Arcane Class Token ×1; legacy access | https://aqwwiki.wikidot.com/mystical-dark-caster |
+| Great Thief | HeroPoint ×10, promotional entitlement; historical quest not an additional cost | https://aqwwiki.wikidot.com/great-thief |
+| Empyrean Chronomancer | Alternative HeroPoint ×5 merge or eligible 0 AC claim; do not force both | https://aqwwiki.wikidot.com/empyrean-chronomancer |
+| King's Echo | 0 AC shop after quest; four possession gates, level 80, Good Rank 10, prior story | https://aqwwiki.wikidot.com/queen-victoria-alteon-s-quests ; https://aqwwiki.wikidot.com/alteon-s-gear |
+| Evolved Shaman (AC) | 2,000 AC | https://aqwwiki.wikidot.com/evolved-shaman-ac |
+| Acolyte | Member, 0 AC | https://aqwwiki.wikidot.com/acolyte |
+| Warlord | Member, 0 AC | https://aqwwiki.wikidot.com/warlord |
+| Sorcerer | Member, 0 AC | https://aqwwiki.wikidot.com/arcana-s-shop |
+| ChronoCommander | 2014 Calendar entitlement, 0 AC | https://aqwwiki.wikidot.com/chronocommander |
+| ChronoCorruptor | Original shop entitlement, 0 AC | https://aqwwiki.wikidot.com/chronocorruptor |
+| TimeKiller | 2013 Calendar entitlement, 0 AC | https://aqwwiki.wikidot.com/timekiller |
+| Chronomancer | Original calendar shop entitlement, 0 AC | https://aqwwiki.wikidot.com/chronomancer |
+| Dark Master of Moglins | Eligible Book of Lore shop claim | https://aqwwiki.wikidot.com/dark-master-of-moglins |
+| Master of Moglins (Class) (2) | 2018 Kickstarter entitlement, 0 AC | https://aqwwiki.wikidot.com/master-of-moglins-class-2 |
+
+King's Echo: quest lists no consumed turn-in; inventory prerequisites intentionally modeled as manual gates, not material totals. Enforcer: current Wiki lists one part; older official guide lists five and old drop acquisition; official balance update confirms changed method (https://www.aq.com/gamedesignnotes/aqw-classbalance-patchnotes-8927). Current quantity still needs live confirmation. Empyrean: separate choices remain informational. PaladinSlayer, Ranger, Silver Paladin, Soul Cleaver and other variants with unresolved alternatives remain pending. New regression checks verify transcription, runtime, exact names, alternate route not forced and possession gates. No extension version change. Review unresolved candidate mismatches before merge.
+
+
+## 2026-11-30 — Batch 4: all 256 class catalog records
+Added the 107 remaining exact class names from Batch 2's machine-generated queue (after Batch 3's 20 additions). Includes historical and test entries, AC and member variants, entitlement claims, source-listed direct recipes and quest/shop alternatives. No live account or complete recursive dependency certification. Preserve existing curated guidance and the eight-stage Verus DoomKnight quest dependency tracker; exclude its canonical ownership target from direct material comparisons for the (Class) alias.
+
+Exact tested head `f8047fd472f10b229ea162c2a2901005dcefef6a`, Wishlist resolver audit run 46337608990, artifact 15340073371: 256 class records, 68 direct-source-match and 188 method-source-reviewed, zero direct-source-mismatch or unverified. Raw catalog discrepancy flags remain visible: 23 known-ingredients-not-in-checklist, 5 checklist-differs-from-all-catalog-candidates, 6 multiple-candidate-routes, 1 ownership-only (overlapping counts). These are not 35 failed class tests. Quantities in five direct conflicts were rechecked against item pages: Blood Ancient (Merge) 1 Ancient Vitae; Blood Titan (Legend) 200 Blood Titan Token; DragonSoul Shinobi (Class) 300 Dragon Shinobi Token; Exalted Harbinger 5,000 Legion Token; Legion Evolved Dark Caster (Class) 2,000 Legion Token. The last two variant examples illustrate why armor and class names must not be collapsed.
+
+Follow-up: alternative acquisition details visible as informational text, not combined checklist totals. Pirate Map Recovery requires 5 Map Fragment (Elissa Keelhaul's Quests); MechaJouster quest requires Jouster armor possession and 1 Energy Orb (Gerrick's Quest), separate from 30 Treasure Potion exchange; PaladinSlayer Gear merge uses both named halves, requires historical pack entitlement. LightMage three token exchanges are alternatives. Giftbox (Class) is historical, not the armor giftbox quests. AC purchases must not inherit different merge/quest variants. Naval Commander (Class) 0 AC shop requires Legendary Naval Commander possession; compiled Kaiju Corsair Chest quest remains an unconfirmed candidate (source redirect loop), not a required material list. Do not conceal raw discrepancy flags or claim every route/live availability verified. Final head must pass CI before merge; preserve stacked PR order.
