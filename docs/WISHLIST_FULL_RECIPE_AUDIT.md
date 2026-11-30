@@ -342,3 +342,15 @@ Sources inspected:
 - https://aqwwiki.wikidot.com/the-ogre-s-quests lines 247–503: four tokens, quest-specific level gates, random amounts, member Graveclaw monster.
 
 Verick's ID quest lines 402–424 has identical objective and output label; defer identity resolution. Underworld Pirate Caster pet and Legion Pirate Caster merge quest pages both redirected unsuccessfully; five rows deferred. No full alternative or recursive dependency certification. Fixtures test source transcription and runtime, not live game. No extension changes.
+
+## Priority equipment batch 12 — Seraphic War, festival and Coliseum (2026-11-30)
+
+Baseline PR #308 exact head 850371acf186af288c165281a4212d04467321b7, 4/4 CI success. Artifact 15367963900 SHA-256 verified locally: 4beba8c9ed5acb821363ee7c01b95d5d458cf7b3a22e15aa47b29396a11d43af. Exact queue 226 priority unverified, 341 direct, 516 methods, 47,767 unverified. All 14 distinct names matched the baseline priority queue. Expected 212 priority, 530 methods, 341 direct, 47,753 unverified, pending exact-head report.
+
+- https://aqwwiki.wikidot.com/j6-s-quests lines 336–399, 952–1070: two war reward methods (one random weapon), historical Nulgath's Bounty. Blood Token includes a distinct Caelgar route.
+- https://aqwwiki.wikidot.com/caelgar-s-quests lines 241–387: two additional distinct items; guaranteed token vs random weapon; prerequisite and historical war meter gates.
+- https://aqwwiki.wikidot.com/loremaster-maya-s-quests lines 795–983, 1435–1515: three historical methods; removed Chaos War Medal quests, rare Ravenbreak Ridge routes, standard/Legend token costs.
+- https://aqwwiki.wikidot.com/shorinzan-s-quests lines 241–513: three currencies across eight sequential story quests; not independent repeatable farms.
+- https://aqwwiki.wikidot.com/keelia-s-quests lines 243–404: three weekly laurel tiers; level 25–49, 50–74 and 75+; 10/15/20 per eligible quest; Legend variants separate and same yield.
+
+Phione quest page redirect loop; individual pages https://aqwwiki.wikidot.com/anti-au-crystals, https://aqwwiki.wikidot.com/crystallized-crowbar, https://aqwwiki.wikidot.com/enchanted-gauntlet-leather confirm acquisition names but not quest costs. Three items remain pending rather than mark those costs verified. Selected routes only, no recursive chain or live access certification. Tests compare runtime to transcribed evidence. No extension changes.
