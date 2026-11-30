@@ -653,6 +653,6 @@ assert.ok(gateRecipe19.steps.filter(s=>s.requirementKind==='possess').every(s=>s
 const gateAudit19=audit({...db,items:[...db.items,['drakath the eternal',{name:'Drakath the Eternal',type:'Armor'}]]});
 const gateRow19=gateAudit19.queue.find(r=>r.name==='Drakath the Eternal');
 assert.equal(gateRow19.status,'direct-source-match');
-assert.deepEqual(gateRow19.possessionSteps,[["Drakath's Sword (Free Player)",1],["Drakath Armor (Permanent)",1]]);
-assert.deepEqual(gateRow19.steps,priorityBatch19Inputs['Drakath the Eternal']);
+assert.deepEqual(JSON.parse(JSON.stringify(gateRow19.possessionSteps)),[["Drakath's Sword (Free Player)",1],["Drakath Armor (Permanent)",1]]);
+assert.deepEqual(JSON.parse(JSON.stringify(gateRow19.steps)),priorityBatch19Inputs['Drakath the Eternal']);
 console.log('PRIORITY_POSSESSION_GATE_REGRESSION_PASSED');
