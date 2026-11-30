@@ -1,0 +1,46 @@
+/* 0.15 UX polish: shared layout, no changes to encounter/quest artwork or data. */
+#overview:has(#aqwc-getting-started:not([hidden])) #welcome{display:none}
+#overview #aqwc-getting-started:not([hidden]){display:grid;gap:16px;padding:clamp(14px,2vw,24px);margin:0 0 14px;min-width:0}
+#aqwc-getting-started .aqwc-start-intro{display:flex;align-items:center;gap:12px;min-width:0}
+#aqwc-getting-started .aqwc-start-intro>div:last-child{min-width:0}
+#aqwc-getting-started .aqwc-start-kicker{color:var(--cyan);font-size:10px;font-weight:750;letter-spacing:.09em;margin:0 0 5px}
+#aqwc-getting-started h2{font-size:clamp(19px,2.3vw,25px);line-height:1.2;margin:0 0 6px}
+#aqwc-getting-started .aqwc-start-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+#aqwc-getting-started .aqwc-start-option{display:grid;grid-template-rows:auto 1fr auto;gap:7px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);min-width:0}
+#aqwc-getting-started .aqwc-start-option strong{font-size:14px;overflow-wrap:anywhere}
+#aqwc-getting-started .aqwc-start-option p{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#aqwc-getting-started .aqwc-start-option :is(button,a){display:inline-flex;justify-content:center;align-items:center;min-height:36px;width:100%;max-width:100%;white-space:normal;text-align:center;line-height:1.3;font-size:12px;padding:7px 8px;border-radius:8px}
+#aqwc-getting-started .aqwc-start-option button{background:var(--panel);color:var(--txt);border:1px solid var(--line)}
+/* Unified section headers. Leave nested feature-specific components alone. */
+.view.active{min-width:0}
+.view>.card>.unlocktop{gap:10px;align-items:flex-start;margin-bottom:12px}
+.view>.card>.unlocktop>div{min-width:0;flex:1}
+.view>.card>.unlocktop .sectiontitle,.aqwc-view-intro .sectiontitle{font-size:clamp(17px,1.4vw,20px);line-height:1.3;margin:0 0 5px}
+.view>.card>.unlocktop p,.aqwc-view-intro p{margin:0;line-height:1.5}
+.view>.card>.unlocktop>.pill{flex:0 1 auto;max-width:40%;white-space:normal;overflow-wrap:anywhere;text-align:right;line-height:1.4}
+.aqwc-view-intro{margin:0 0 12px}
+.view>.card>.toolbar{gap:8px;margin-bottom:12px}
+.view>.card>.toolbar :is(input,select){max-width:100%;min-width:0}
+.view>.card>.toolbar input[type="search"]{flex:1 1 200px}
+.view>.card>.toolbar select{flex:0 1 auto}
+/* Keep navigation dense without hiding categories or forcing horizontal page scroll. */
+.primarynav button[aria-current="page"],.subnav button[aria-current="page"]{font-weight:750}
+:where(.primarynav,.subnav,.aqwc-start-options,.inventory-filter-toolbar,.inventory-advanced-menu) :is(button,a,input,select,summary):focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:700px){
+ .primarynav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:7px!important;margin:12px 0 8px!important}
+ .primarynav button{min-width:0!important;min-height:40px!important;padding:6px 3px!important;font-size:12px!important;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+ .subnav{gap:5px;padding:3px 0 10px;margin-bottom:12px}
+ .subnav button{white-space:normal;min-height:34px;padding:6px 8px;font-size:12px;line-height:1.25}
+ .view>.card>.unlocktop{flex-wrap:wrap;gap:6px;margin-bottom:10px}
+ .view>.card>.unlocktop>div{flex:1 1 100%}
+ .view>.card>.unlocktop>.pill{max-width:100%;text-align:left}
+ .view>.card>.toolbar select{flex:1 1 120px}
+ #aqwc-getting-started .aqwc-start-options{grid-template-columns:minmax(0,1fr);gap:7px}
+ #aqwc-getting-started .aqwc-start-option{padding:10px;gap:5px}
+ #aqwc-getting-started .aqwc-start-intro{align-items:flex-start}
+ .historyitem>div{min-width:0;overflow-wrap:anywhere}
+ .historyitem>button{flex:none}
+ .tablebox{max-width:100%;min-width:0}
+}
+@media(max-width:340px){.primarynav{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){:where(.primarynav,.subnav,.aqwc-start-options) :is(button,a){transition:none}}
