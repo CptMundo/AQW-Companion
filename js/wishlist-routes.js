@@ -15254,7 +15254,1764 @@ const equipmentBatch6=[
   ]
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6];
+const equipmentBatch7=[
+ {
+  "name": "Oblivion Wrath Blade Of Nulgath",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest",
+  "title": "Oblivion Blade of Fighting",
+  "ingredients": [
+   [
+    "Gem of Nulgath",
+    10
+   ],
+   [
+    "Blade Master Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Oblivion Blade of Nulgath (Pet) or eligible rare pet",
+   "Membership required for the reward"
+  ],
+  "note": "One source-listed direct quest route; access and other alternatives are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Phoenix Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest",
+  "title": "Phoenix Blade of Nulgath",
+  "ingredients": [
+   [
+    "Phoenix Blade",
+    1
+   ],
+   [
+    "Diamond of Nulgath",
+    10
+   ],
+   [
+    "Dark Crystal Shard",
+    5
+   ],
+   [
+    "Tainted Gem",
+    5
+   ],
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Undead Bruiser Sigil",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Oblivion Blade of Nulgath (Pet) or eligible rare pet",
+   "Membership required for the reward"
+  ],
+  "note": "One source-listed direct quest route; access and other alternatives are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sinister Leech Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest",
+  "title": "The Weapon Parasite",
+  "ingredients": [
+   [
+    "Parasitic Hacker",
+    1
+   ],
+   [
+    "Dark Crystal Shard",
+    10
+   ],
+   [
+    "Tainted Gem",
+    10
+   ],
+   [
+    "Skull Warrior Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Oblivion Blade of Nulgath (Pet) or eligible rare pet"
+  ],
+  "note": "One source-listed direct quest route; access and other alternatives are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dread Heads of Nulgath",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest",
+  "title": "Doom Worm Creepers",
+  "ingredients": [
+   [
+    "Doom Worm Creepers",
+    1
+   ],
+   [
+    "Tainted Gem",
+    10
+   ],
+   [
+    "Legion Fenrir Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Oblivion Blade of Nulgath (Pet) or eligible rare pet",
+   "Membership required for the reward"
+  ],
+  "note": "One source-listed direct quest route; access and other alternatives are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Champion Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest",
+  "title": "Voucher item: Champion of Nulgath",
+  "ingredients": [
+   [
+    "Voucher of Nulgath",
+    1
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Tainted Rune of Evil",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Oblivion Blade of Nulgath (Pet) or eligible rare pet",
+   "Warlord Rank 10",
+   "Membership required for the reward"
+  ],
+  "note": "One source-listed direct quest route; access and other alternatives are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Archfiend Cloak of Nulgath",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest",
+  "title": "Archfiend Cloak",
+  "ingredients": [
+   [
+    "Fiend Cloak of Nulgath",
+    1
+   ],
+   [
+    "Voucher of Nulgath",
+    1
+   ],
+   [
+    "Tainted Gem",
+    7
+   ],
+   [
+    "Dark Crystal Shard",
+    7
+   ],
+   [
+    "Diamond of Nulgath",
+    3
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Oblivion Blade of Nulgath (Pet) or eligible rare pet",
+   "Membership required for the reward"
+  ],
+  "note": "One source-listed direct quest route; access and other alternatives are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Unholy Reaper of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest",
+  "title": "The Marks",
+  "ingredients": [
+   [
+    "The Secret 1",
+    1
+   ],
+   [
+    "The Secret 2",
+    1
+   ],
+   [
+    "Death Scythe of Nulgath",
+    1
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "The Contract of Nulgath",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Oblivion Blade of Nulgath (Pet) or eligible rare pet",
+   "Membership required for the reward"
+  ],
+  "note": "One source-listed direct quest route; access and other alternatives are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Bane of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible quest source",
+   "Repeat until the exact item drops"
+  ],
+  "note": "Random reward in Oblivion pet quest; the listed turn-in is per attempt, not a guaranteed acquisition. Mini King Klunk and house variants may also be eligible.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune (one attempt; own eligible quest pet or house)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hex Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible quest source",
+   "Repeat until the exact item drops"
+  ],
+  "note": "Random reward in Oblivion pet quest; the listed turn-in is per attempt, not a guaranteed acquisition. Mini King Klunk and house variants may also be eligible.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune (one attempt; own eligible quest pet or house)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Nulgath Horns",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible quest source",
+   "Repeat until the exact item drops"
+  ],
+  "note": "Random reward in Oblivion pet quest; the listed turn-in is per attempt, not a guaranteed acquisition. Mini King Klunk and house variants may also be eligible.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune (one attempt; own eligible quest pet or house)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shifter Helm of Nulgath",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible quest source",
+   "Repeat until the exact item drops"
+  ],
+  "note": "Random reward in Oblivion pet quest; the listed turn-in is per attempt, not a guaranteed acquisition. Mini King Klunk and house variants may also be eligible.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune (one attempt; own eligible quest pet or house)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Voidfangs of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible quest source",
+   "Repeat until the exact item drops"
+  ],
+  "note": "Random reward in Oblivion pet quest; the listed turn-in is per attempt, not a guaranteed acquisition. Mini King Klunk and house variants may also be eligible.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune (one attempt; own eligible quest pet or house)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Wrought Ironblood Armblade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible quest source",
+   "Repeat until the exact item drops"
+  ],
+  "note": "Random reward in Oblivion pet quest; the listed turn-in is per attempt, not a guaranteed acquisition. Mini King Klunk and house variants may also be eligible.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune (one attempt; own eligible quest pet or house)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Wrought Ironblood Armblades",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune",
+  "ingredients": [],
+  "gates": [
+   "Choose an eligible quest source",
+   "Repeat until the exact item drops"
+  ],
+  "note": "Random reward in Oblivion pet quest; the listed turn-in is per attempt, not a guaranteed acquisition. Mini King Klunk and house variants may also be eligible.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune (one attempt; own eligible quest pet or house)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Godly Golden Dragon Axe",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+  "kind": "quest",
+  "title": "The Leery Contract",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Undead Legend Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Enchanted Nulgath Nation House",
+   "Membership required",
+   "Choose Godly Golden Dragon Axe as reward"
+  ],
+  "note": "One chosen reward per completion; contract is consumed. Other NPC variants may exist.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Corpse Maker of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+  "kind": "quest",
+  "title": "The Leery Contract",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Undead Legend Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Enchanted Nulgath Nation House",
+   "Membership required",
+   "Choose Corpse Maker of Nulgath as reward"
+  ],
+  "note": "One chosen reward per completion; contract is consumed. Other NPC variants may exist.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ddog Sea Serpent Sword",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+  "kind": "quest",
+  "title": "The Leery Contract",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Undead Legend Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Enchanted Nulgath Nation House",
+   "Membership required",
+   "Choose Ddog Sea Serpent Sword as reward"
+  ],
+  "note": "One chosen reward per completion; contract is consumed. Other NPC variants may exist.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cold Maw Bow",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+  "kind": "quest",
+  "title": "The Leery Contract",
+  "ingredients": [
+   [
+    "The Contract of Nulgath",
+    1
+   ],
+   [
+    "Undead Legend Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Enchanted Nulgath Nation House",
+   "Membership required",
+   "Choose Cold Maw Bow as reward"
+  ],
+  "note": "One chosen reward per completion; contract is consumed. Other NPC variants may exist.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nulgath Nation House",
+  "type": "House",
+  "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+  "kind": "quest",
+  "title": "Void Destroyer Diamond Quest",
+  "ingredients": [
+   [
+    "Small Hammer",
+    1
+   ],
+   [
+    "Tainted Gem",
+    1
+   ],
+   [
+    "Dark Crystal Shard",
+    1
+   ],
+   [
+    "Essence of Nulgath",
+    1
+   ],
+   [
+    "Gem of Nulgath",
+    1
+   ]
+  ],
+  "gates": [
+   "For this route: own Enchanted Nulgath Nation House"
+  ],
+  "note": "Guaranteed house and guest in this quest, distinct from random equipment drops.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Guardian Crystal Phoenix Blade of Nulgath",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests",
+  "kind": "quest",
+  "title": "Phoenix Blade battle pets",
+  "ingredients": [
+   [
+    "Gem of Nulgath",
+    10
+   ],
+   [
+    "Dark Makai Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Have Crystal Phoenix Blade of Nulgath in inventory",
+   "Choose Guardian Crystal Phoenix Blade of Nulgath as reward"
+  ],
+  "note": "Crystal Phoenix Blade is a possession gate, not a turn-in.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Tainted Phoenix Blade of Nulgath",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests",
+  "kind": "quest",
+  "title": "Phoenix Blade battle pets",
+  "ingredients": [
+   [
+    "Gem of Nulgath",
+    10
+   ],
+   [
+    "Dark Makai Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Have Crystal Phoenix Blade of Nulgath in inventory",
+   "Choose Tainted Phoenix Blade of Nulgath as reward"
+  ],
+  "note": "Crystal Phoenix Blade is a possession gate, not a turn-in.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void BattleMage Stare",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random rewards. Mega medal list does not explicitly list Wrap Runes; it remains excluded for that route.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Defender Medals",
+    "ingredients": [
+     [
+      "Defender Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Mega Defender Medals",
+    "ingredients": [
+     [
+      "Mega Defender Medal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void BattleMage Female Hood",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random rewards. Mega medal list does not explicitly list Wrap Runes; it remains excluded for that route.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Defender Medals",
+    "ingredients": [
+     [
+      "Defender Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Mega Defender Medals",
+    "ingredients": [
+     [
+      "Mega Defender Medal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void BattleMage Crown",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random rewards. Mega medal list does not explicitly list Wrap Runes; it remains excluded for that route.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Defender Medals",
+    "ingredients": [
+     [
+      "Defender Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Mega Defender Medals",
+    "ingredients": [
+     [
+      "Mega Defender Medal",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void BattleMage Wrap Runes",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random rewards. Mega medal list does not explicitly list Wrap Runes; it remains excluded for that route.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Defender Medals",
+    "ingredients": [
+     [
+      "Defender Medal",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void BattleMage Male Hood",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random reward; listed inputs per attempt.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Magic and Mayhem (complete either medal quest)",
+    "ingredients": [
+     [
+      "Dracomancer Captured",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void BattleMage Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random reward; listed inputs per attempt.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Magic and Mayhem (complete either medal quest)",
+    "ingredients": [
+     [
+      "Dracomancer Captured",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void BattleMage Male Crown",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random reward; listed inputs per attempt.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Magic and Mayhem (complete either medal quest)",
+    "ingredients": [
+     [
+      "Dracomancer Captured",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void BattleMage Female Crown",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random reward; listed inputs per attempt.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Magic and Mayhem (complete either medal quest)",
+    "ingredients": [
+     [
+      "Dracomancer Captured",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void Battlemage Runes",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random reward; listed inputs per attempt.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Defender (complete Magic and Mayhem)",
+    "ingredients": [
+     [
+      "Slayer Badge",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void BattleMage Wrap",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random reward; listed inputs per attempt.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Defender (complete Magic and Mayhem)",
+    "ingredients": [
+     [
+      "Slayer Badge",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void BattleMage Spear",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random reward; listed inputs per attempt.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Defender (complete Magic and Mayhem)",
+    "ingredients": [
+     [
+      "Slayer Badge",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void Battlemage Nation Staff",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+  "kind": "quest-choice",
+  "title": "Raask — Vasalkar Lair Attack (2)",
+  "ingredients": [],
+  "gates": [
+   "Repeat eligible quest until the reward drops"
+  ],
+  "note": "Random reward; listed inputs per attempt.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Dragon Defender (complete Magic and Mayhem)",
+    "ingredients": [
+     [
+      "Slayer Badge",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "The Flame Dragon (complete The Dragon Defender)",
+    "ingredients": [
+     [
+      "Flame Dragon General Defeated",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Arsenic",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest",
+  "title": "Hard Core Metals",
+  "ingredients": [
+   [
+    "Axe of the Prospector",
+    1
+   ],
+   [
+    "Raw Ore",
+    30
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete Dark Spirit Donation",
+   "Daily limit",
+   "Choose Arsenic as reward"
+  ],
+  "note": "Source lists Axe of the Prospector and Raw Ore as required; one chosen metal per completion. Other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Beryllium",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest",
+  "title": "Hard Core Metals",
+  "ingredients": [
+   [
+    "Axe of the Prospector",
+    1
+   ],
+   [
+    "Raw Ore",
+    30
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete Dark Spirit Donation",
+   "Daily limit",
+   "Choose Beryllium as reward"
+  ],
+  "note": "Source lists Axe of the Prospector and Raw Ore as required; one chosen metal per completion. Other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chromium",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest",
+  "title": "Hard Core Metals",
+  "ingredients": [
+   [
+    "Axe of the Prospector",
+    1
+   ],
+   [
+    "Raw Ore",
+    30
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete Dark Spirit Donation",
+   "Daily limit",
+   "Choose Chromium as reward"
+  ],
+  "note": "Source lists Axe of the Prospector and Raw Ore as required; one chosen metal per completion. Other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Palladium",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest",
+  "title": "Hard Core Metals",
+  "ingredients": [
+   [
+    "Axe of the Prospector",
+    1
+   ],
+   [
+    "Raw Ore",
+    30
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete Dark Spirit Donation",
+   "Daily limit",
+   "Choose Palladium as reward"
+  ],
+  "note": "Source lists Axe of the Prospector and Raw Ore as required; one chosen metal per completion. Other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Rhodium",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest",
+  "title": "Hard Core Metals",
+  "ingredients": [
+   [
+    "Axe of the Prospector",
+    1
+   ],
+   [
+    "Raw Ore",
+    30
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete Dark Spirit Donation",
+   "Daily limit",
+   "Choose Rhodium as reward"
+  ],
+  "note": "Source lists Axe of the Prospector and Raw Ore as required; one chosen metal per completion. Other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Thorium",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest",
+  "title": "Hard Core Metals",
+  "ingredients": [
+   [
+    "Axe of the Prospector",
+    1
+   ],
+   [
+    "Raw Ore",
+    30
+   ]
+  ],
+  "gates": [
+   "Membership required",
+   "Complete Dark Spirit Donation",
+   "Daily limit",
+   "Choose Thorium as reward"
+  ],
+  "note": "Source lists Axe of the Prospector and Raw Ore as required; one chosen metal per completion. Other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Elders' Blood",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest",
+  "title": "Experiment 107: Elder's Blood Potion",
+  "ingredients": [
+   [
+    "Slain Gorillaphant",
+    50
+   ]
+  ],
+  "gates": [
+   "Daily limit"
+  ],
+  "note": "One guaranteed Elders' Blood per completion; exact catalog spelling retained. Do not silently alias Elder's Blood.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Glacera Ice Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest-choice",
+  "title": "Glacera Ice Token",
+  "ingredients": [],
+  "gates": [
+   "Only one of the two quests per day",
+   "Level 50"
+  ],
+  "note": "Choose the eligible daily, not both. Quantity is output per completion.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Glacera Ice Token (12 tokens; Complete Drive Back the Invaders)",
+    "ingredients": [
+     [
+      "Dark Ice",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "LEGEND: Glacera Ice Token (18 tokens; member; Complete Defeat the FrostSpawn Invaders)",
+    "ingredients": [
+     [
+      "Dark Ice",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shurpu Blaze Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest-choice",
+  "title": "Shurpu Blaze Tokens",
+  "ingredients": [],
+  "gates": [
+   "Only one of the two quests per day"
+  ],
+  "note": "Choose the eligible daily, not both. Quantity is output per completion.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Shurpu Blaze Tokens (12 tokens; Complete Face Xan)",
+    "ingredients": [
+     [
+      "Guardian Shale",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "MEMBER: Shurpu Blaze Tokens (18 tokens; member; Complete Face Xan)",
+    "ingredients": [
+     [
+      "Guardian Shale",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Token of Collection",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest-choice",
+  "title": "Collection dailies",
+  "ingredients": [],
+  "gates": [
+   "Each listed quest is daily"
+  ],
+  "note": "Guaranteed one token from each eligible completion.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Tokens of Collection (1 token)",
+    "ingredients": [
+     [
+      "This Might Be A Token",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Bugged by Rares! (member; 1 token)",
+    "ingredients": [
+     [
+      "This Is Definitely A Token",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Rarely Defeated! (member; 1 token)",
+    "ingredients": [
+     [
+      "This Could Be A Token",
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Super-Fan Swag Token D",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest-choice",
+  "title": "Collection dailies",
+  "ingredients": [],
+  "gates": [
+   "Membership required for these routes",
+   "Daily limit per quest"
+  ],
+  "note": "Random bonus, not guaranteed. Other sources not certified.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Bugged by Rares! (member; random 40 Swag Token D)",
+    "ingredients": [
+     [
+      "This Is Definitely A Token",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Rarely Defeated! (member; random 40 Swag Token D)",
+    "ingredients": [
+     [
+      "This Could Be A Token",
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Void Aura",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest-choice",
+  "title": "Selected daily Void Aura routes",
+  "ingredients": [],
+  "gates": [
+   "Level 75 for these routes",
+   "Each listed quest is daily"
+  ],
+  "note": "Base guaranteed yields, not temporary boosts. Repeatable farm quests also exist; these are selected routes, not a mandatory recipe.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Encroaching Shadows (Daily) — 50 Void Aura",
+    "ingredients": [
+     [
+      "Glacial Pinion",
+      1
+     ],
+     [
+      "Hydra Eyeball",
+      3
+     ],
+     [
+      "Flibbitigiblets",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Glimpse Into The Dark (Daily) — 100 Void Aura; member",
+    "ingredients": [
+     [
+      "Kraken Doubloon",
+      13
+     ],
+     [
+      "Ancient Trigora's Horns",
+      3
+     ],
+     [
+      "Graveclaw's Broken Axe",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "(Necro) Scroll of Dark Arts",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest-choice",
+  "title": "Daily Void Aura quests",
+  "ingredients": [],
+  "gates": [
+   "Level 75",
+   "Daily limit per quest"
+  ],
+  "note": "Random scroll reward; materials per attempt.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Encroaching Shadows (Daily) (random scroll)",
+    "ingredients": [
+     [
+      "Glacial Pinion",
+      1
+     ],
+     [
+      "Hydra Eyeball",
+      3
+     ],
+     [
+      "Flibbitigiblets",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Glimpse Into The Dark (Daily) (member; random scroll)",
+    "ingredients": [
+     [
+      "Kraken Doubloon",
+      13
+     ],
+     [
+      "Ancient Trigora's Horns",
+      3
+     ],
+     [
+      "Graveclaw's Broken Axe",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Unidentified 13",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest-choice",
+  "title": "Wrong Turn at Voidbuquerque",
+  "ingredients": [],
+  "gates": [
+   "Level 80",
+   "Complete Break their Muti-kneecaps",
+   "Daily limit"
+  ],
+  "note": "Source uses this raw label. No silent inventory alias to The Contract of Nulgath; other acquisition routes exist.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Wrong Turn at Voidbuquerque (1 guaranteed)",
+    "ingredients": [
+     [
+      "Flibbitiestgibbet's ??? Essence",
+      1
+     ],
+     [
+      "Nightbane's ??? Essence",
+      1
+     ],
+     [
+      "Xyfrag's ??? Essence",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Burn it Down",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+  "kind": "quest",
+  "title": "Fire Gem",
+  "ingredients": [
+   [
+    "Fire Gem",
+    1
+   ]
+  ],
+  "gates": [
+   "Previous Dailies section; check current availability from Cleric Dawn"
+  ],
+  "note": "Historical board listing; do not assert current board availability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Greater Creep Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Greater Creep reward",
+  "ingredients": [
+   [
+    "Creep Blade",
+    1
+   ],
+   [
+    "Creep Guard",
+    1
+   ]
+  ],
+  "gates": [
+   "Choose Greater Creep Blade as reward"
+  ],
+  "note": "One source-listed direct quest route; access and other alternatives are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Greater Creep Head",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Greater Creep reward",
+  "ingredients": [
+   [
+    "Creep Blade",
+    1
+   ],
+   [
+    "Creep Guard",
+    1
+   ]
+  ],
+  "gates": [
+   "Choose Greater Creep Head as reward"
+  ],
+  "note": "One source-listed direct quest route; access and other alternatives are not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sword of Nulgath",
+  "type": "Other",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Voucher sword reward",
+  "ingredients": [
+   [
+    "Dark Crystal",
+    1
+   ],
+   [
+    "Voucher of Nulgath",
+    1
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Dark Makai Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Exact raw catalog label retained; distinct from Oblivion Blade sword and pet.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Empowered Charged Oblivion Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Empowered Charged Oblivion Blade",
+  "ingredients": [
+   [
+    "Dark Crystal Shard",
+    150
+   ],
+   [
+    "Diamond of Nulgath",
+    500
+   ],
+   [
+    "Totem of Nulgath",
+    30
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Bane of Nulgath",
+    1
+   ],
+   [
+    "Nulgath Insignia",
+    25
+   ]
+  ],
+  "gates": [
+   "Level 95",
+   "Own Oblivion Blade of Nulgath (Sword) AND either eligible Oblivion Blade of Nulgath pet variant"
+  ],
+  "note": "Both source-listed pet variants use identical turn-ins; sword and pet possession gates are not consumed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Crimson Face Plate of Nulgath",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "legacy",
+  "title": "Rare historical Nulgath quest",
+  "ingredients": [],
+  "gates": [
+   "Rare quest; current availability not established"
+  ],
+  "note": "Historical chosen reward only. Do not infer current farm.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Historical turn-in (choose one reward)",
+    "ingredients": [
+     [
+      "Totem of Nulgath",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Crimson Plate of Nulgath",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "legacy",
+  "title": "Rare historical Nulgath quest",
+  "ingredients": [],
+  "gates": [
+   "Rare quest; current availability not established"
+  ],
+  "note": "Historical chosen reward only. Do not infer current farm.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Historical turn-in (choose one reward)",
+    "ingredients": [
+     [
+      "Totem of Nulgath",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DragonFire of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "legacy",
+  "title": "Rare historical Nulgath quest",
+  "ingredients": [],
+  "gates": [
+   "Rare quest; current availability not established",
+   "Membership required for the reward"
+  ],
+  "note": "Historical chosen reward only. Do not infer current farm.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Historical turn-in (choose one reward)",
+    "ingredients": [
+     [
+      "Totem of Nulgath",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DragonBlade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "legacy",
+  "title": "Rare historical Nulgath quest",
+  "ingredients": [],
+  "gates": [
+   "Rare quest; current availability not established"
+  ],
+  "note": "Historical chosen reward only; do not assume availability.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Historical turn-in",
+    "ingredients": [
+     [
+      "Totem of Nulgath",
+      3
+     ],
+     [
+      "Crimson Plate of Nulgath",
+      1
+     ],
+     [
+      "Crimson Face Plate of Nulgath",
+      1
+     ],
+     [
+      "DragonFire of Nulgath",
+      1
+     ],
+     [
+      "Behemoth Blade of Light",
+      1
+     ],
+     [
+      "Behemoth Blade of Shadow",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Spinal Tap of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "legacy",
+  "title": "Rare historical Nulgath quest",
+  "ingredients": [],
+  "gates": [
+   "Rare quest; current availability not established",
+   "Membership required for the reward"
+  ],
+  "note": "Historical source only.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Historical turn-in",
+    "ingredients": [
+     [
+      "Spinal Tap",
+      1
+     ],
+     [
+      "Diamond of Nulgath",
+      7
+     ],
+     [
+      "Tainted Rune of Evil",
+      1
+     ]
+    ]
+   }
+  ]
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
