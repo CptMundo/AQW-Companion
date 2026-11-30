@@ -44,3 +44,13 @@
 }
 @media(max-width:340px){.primarynav{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(prefers-reduced-motion:reduce){:where(.primarynav,.subnav,.aqwc-start-options) :is(button,a){transition:none}}
+
+/* Snapshot labels can contain long export filenames; keep the select inside its card. */
+#compare .comparecontrols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end;gap:8px}
+#compare .comparecontrols label{display:grid;gap:4px;min-width:0;font-size:12px;color:var(--muted)}
+#compare .comparecontrols select{width:100%;min-width:0;max-width:100%}
+#compare #compareresult{min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){
+ #compare .comparecontrols{grid-template-columns:minmax(0,1fr)}
+ #compare .comparecontrols button{justify-self:start}
+}
