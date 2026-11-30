@@ -617,3 +617,42 @@ assert.deepEqual(api.reviewedData('River Glowstone').alternatives.map(a=>a.ingre
 assert.ok(api.reviewedData('Glowing Pumpkinseed').alternatives[2].name.includes('random'));
 assert.deepEqual(api.reviewedData('Enchanted Token').alternatives[1].ingredients,[['Chaos Kraken Defeated',1]]);
 console.log('PRIORITY_BATCH18_PASSED '+priorityBatch18Expected.length);
+
+// Batch 19 — exact item identity, consumed inputs and selected quest methods.
+const priorityBatch19Expected=[["Dark Corsair","captain-rhubarb-s-quests"],["Fame Token","arctikiller-s-quests"],["Grief Medal","blizzy-s-quests"],["Militia Merit","iaste-s-quests"],["Nation Defender Medal","skew-s-quests"],["Odd Coin","mysterious-johnson-s-quests"],["Realm Gem","realm-gem-quests"],["Reality Shard","hero-s-quests"],["Drakath the Eternal","hero-s-quests"],["Unseen Essence","crulon-s-quests"],["Meresankh's Forbidden Gem","crulon-s-quests"],["Unitas Fragment","vokun-s-quests"],["Tachyon Core Piece","kairos-quests"],["Sin of the Abyss","sin-of-the-abyss"],["Void Crystal B","void-crystal-b"]];
+const priorityBatch19Inputs={"Drakath the Eternal":[["Spirit Orb (Misc)",2000],["Crystallized Chaos",800],["Star Fragment",33],["Death's Oversight",5],["Reality Shard",200]],"Sin of the Abyss":[["Blood Gem of the Archfiend",50],["Dark Crystal Shard",200],["Diamond of Nulgath",500],["Gem of Nulgath",150],["Nulgath Insignia",20],["Sin of Revontheus (Sword)",1],["Tainted Gem",300],["Totem of Nulgath",50]],"Void Crystal B":[["Diamond of Nulgath",200],["Blood Gem of the Archfiend",30],["Totem of Nulgath",15],["Elders' Blood",2]]};
+assert.equal(priorityBatch19Expected.length,15);
+const priorityRuntime19=runtime(db);
+for(const [name,slug] of priorityBatch19Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.source,'https://aqwwiki.wikidot.com/'+slug,name);
+ const ingredients=priorityBatch19Inputs[name]||[];
+ assert.equal(row.kind,ingredients.length?(name==='Drakath the Eternal'?'quest':'merge'):'quest-choice',name);
+ assert.deepEqual(row.ingredients,ingredients,name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=priorityRuntime19.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name&&s.requirementKind!=='possess').map(s=>[s.item,s.target]))),ingredients,name);
+ if(!ingredients.length)assert.ok(row.alternatives.length,name);
+}
+assert.ok(api.reviewedData('Drakath the Eternal').gates[0].includes('Drakath Armor (Permanent)'));
+assert.ok(api.reviewedData('Drakath the Eternal').ingredients.every(([n])=>!n.includes('Drakath')));
+assert.ok(api.reviewedData('Sin of the Abyss').ingredients.some(([n])=>n==='Sin of Revontheus (Sword)'));
+assert.ok(api.reviewedData('Void Crystal B').ingredients.some(([n,q])=>n==="Elders' Blood"&&q===2));
+assert.equal(api.reviewedData('Realm Gem').alternatives.length,5);
+assert.ok(api.reviewedData('Realm Gem').gates[0].includes('one of these quests per day'));
+assert.equal(api.reviewedData('Militia Merit').alternatives.length,5);
+assert.equal(api.reviewedData('Grief Medal').alternatives.length,4);
+assert.ok(api.reviewedData('Grief Medal').alternatives[3].name.includes('once only'));
+assert.ok(api.reviewedData('Dark Corsair').alternatives.every(a=>a.name.includes('random')));
+assert.ok(api.reviewedData('Tachyon Core Piece').alternatives.every(a=>a.name.includes('random')));
+assert.deepEqual(api.reviewedData("Meresankh's Forbidden Gem").alternatives.map(a=>a.ingredients),[[['Meresankh Defeated',1]],[['Meresankh Defeated',1]]]);
+console.log('PRIORITY_BATCH19_PASSED '+priorityBatch19Expected.length);
+
+const gateRecipe19=priorityRuntime19.getRecipe('Drakath the Eternal');
+assert.deepEqual(JSON.parse(JSON.stringify(gateRecipe19.steps.filter(s=>s.requirementKind==='possess').map(s=>[s.item,s.target]))),[["Drakath's Sword (Free Player)",1],["Drakath Armor (Permanent)",1]]);
+assert.ok(gateRecipe19.steps.filter(s=>s.requirementKind==='possess').every(s=>s.kind==='owned'));
+const gateAudit19=audit({...db,items:[...db.items,['drakath the eternal',{name:'Drakath the Eternal',type:'Armor'}]]});
+const gateRow19=gateAudit19.queue.find(r=>r.name==='Drakath the Eternal');
+assert.equal(gateRow19.status,'direct-source-match');
+assert.deepEqual(JSON.parse(JSON.stringify(gateRow19.possessionSteps)),[["Drakath's Sword (Free Player)",1],["Drakath Armor (Permanent)",1]]);
+assert.deepEqual(JSON.parse(JSON.stringify(gateRow19.steps)),priorityBatch19Inputs['Drakath the Eternal']);
+console.log('PRIORITY_POSSESSION_GATE_REGRESSION_PASSED');

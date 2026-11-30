@@ -538,7 +538,7 @@ function audit(db,resolver=runtime(db)){
  const resolve=name=>{if(!resolved.has(name)){try{resolved.set(name,{recipe:resolver.getRecipe(name)})}catch(e){resolved.set(name,{error:String(e.message)})}}return resolved.get(name)};
  for(const v of names.values()){
   const entry=acq.get(resolver.communityKey(v.name)),ref=resolver.acquisitionFor(v.name),routes=candidates(entry),result=resolve(v.name),steps=rows(result.recipe?.steps);
-  const actual=steps.filter(s=>s&&['material','owned'].includes(s.kind)&&s.item&&norm(s.item)!==norm(v.name)&&!(s.kind==='owned'&&/^verus doomknight(?: \(class\))?$/.test(norm(v.name))&&/^verus doomknight(?: \(class\))?$/.test(norm(s.item)))).map(s=>[s.item,s.target??1]);
+  const actual=steps.filter(s=>s&&s.requirementKind!=='possess'&&['material','owned'].includes(s.kind)&&s.item&&norm(s.item)!==norm(v.name)&&!(s.kind==='owned'&&/^verus doomknight(?: \(class\))?$/.test(norm(v.name))&&/^verus doomknight(?: \(class\))?$/.test(norm(s.item)))).map(s=>[s.item,s.target??1]);
   const findings=[];const flag=x=>{if(!findings.includes(x))findings.push(x)};
   if(result.error)flag('resolver-error');
   if(!result.recipe)flag('no-resolved-checklist');
@@ -561,7 +561,7 @@ function audit(db,resolver=runtime(db)){
   const priority=verified||result.error||findings.includes('known-ingredients-not-in-checklist')?1:isClass(v.type)?2:findings.length?3:4;
   for(const f of findings)counts[f]=(counts[f]||0)+1;
   const type=v.type||'Unknown';const bucket=byType[type]??(byType[type]={total:0,withFindings:0});bucket.total++;if(findings.length)bucket.withFindings++;
-  queue.push({...v,priority,status,findings,source:ref?.wiki||entry?.wiki||null,steps:actual,manualSteps:steps.filter(s=>s?.kind==='manual').map(s=>s.label),candidateRoutes:comparisons,sourceComparison,reviewedSource:verified?.source||reviewedRow?.source||null,reviewScope:verified?.scope||reviewedRow?.note||null,sourceComparisonAliases:verified?.aliases||null});
+  queue.push({...v,priority,status,findings,source:ref?.wiki||entry?.wiki||null,steps:actual,possessionSteps:steps.filter(s=>s?.requirementKind==='possess').map(s=>[s.item,s.target??1]),manualSteps:steps.filter(s=>s?.kind==='manual').map(s=>s.label),candidateRoutes:comparisons,sourceComparison,reviewedSource:verified?.source||reviewedRow?.source||null,reviewScope:verified?.scope||reviewedRow?.note||null,sourceComparisonAliases:verified?.aliases||null});
  }
  queue.sort((a,b)=>a.priority-b.priority||a.name.localeCompare(b.name)||String(a.type).localeCompare(String(b.type)));
  return {schemaVersion:1,scope:'Full public catalog and curated resolver coverage; structural and runtime audit, not full live source review',catalogHash:base.publicationDataSha256,metrics:base.metrics,total:queue.length,counts,byType,evidence,queue,structuralIssues:base.issues};

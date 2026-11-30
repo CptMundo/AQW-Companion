@@ -25,7 +25,7 @@
    ["Unidentified 10",200],["Gem of Nulgath",150],["Dark Crystal Shard",200],["Tainted Gem",200]
   ]},
   {name:"Void Crystal B",type:"Misc",ingredients:[
-   ["Diamond of Nulgath",200],["Blood Gem of the Archfiend",30],["Totem of Nulgath",15],["Elder's Blood",2]
+   ["Diamond of Nulgath",200],["Blood Gem of the Archfiend",30],["Totem of Nulgath",15],["Elders' Blood",2]
   ]}
  ];
  const SIN=[
@@ -34,7 +34,7 @@
   ["Diamond of Nulgath",500],
   ["Gem of Nulgath",150],
   ["Nulgath Insignia",20],
-  ["Sin of Revontheus",1],
+  ["Sin of Revontheus (Sword)",1],
   ["Tainted Gem",300],
   ["Totem of Nulgath",50]
  ];
@@ -80,7 +80,9 @@
   };
  }
  function stepMatches(step,item){
-  return !!step&&["material","owned"].includes(step.kind)&&normalize(step.item)===normalize(item);
+  const actual=normalize(step?.item),expected=normalize(item);
+  const oldAlias=(expected==="sin of revontheus (sword)"&&actual==="sin of revontheus")||(expected==="elders' blood"&&actual==="elder's blood");
+  return !!step&&["material","owned"].includes(step.kind)&&(actual===expected||oldAlias);
  }
  function inspect(project,reference){
   const steps=Array.isArray(project?.steps)?project.steps:[];
@@ -156,8 +158,8 @@
   for(const expected of toSteps(entry)){
    const existing=project.steps.find(step=>stepMatches(step,expected.item));
    if(existing){
-    if(existing.kind!==expected.kind||Number(existing.target)!==expected.target||existing.label!==expected.label){
-     Object.assign(existing,{label:expected.label,kind:expected.kind,target:expected.target});
+    if(existing.kind!==expected.kind||Number(existing.target)!==expected.target||existing.label!==expected.label||existing.item!==expected.item){
+     Object.assign(existing,{label:expected.label,kind:expected.kind,target:expected.target,item:expected.item});
      updated++;
     }
    }else{project.steps.push(makeStep(expected));added++}
@@ -187,7 +189,7 @@
  function guidanceRecipe(name){
   const g=getGuidance(name);if(!g)return null;
   const own=item=>({label:"Own "+item,kind:"owned",item,target:1});
-  if(g.kind==="quest")return {name:g.name,type:g.type,steps:[...g.requirements.map(own),...toSteps(g),{label:"Complete Eternal Drakath Set (confirm in game)",kind:"manual"}]};
+  if(g.kind==="quest")return {name:g.name,type:g.type,steps:[...g.requirements.map(item=>({...own(item),requirementKind:"possess"})),...toSteps(g),{label:"Complete Eternal Drakath Set (confirm in game)",kind:"manual"}]};
   return {name:g.name,type:g.type,steps:[...g.requirements.map(label=>({label,kind:"manual"})),own(g.name)]};
  }
  function guidanceAcquisition(name){
