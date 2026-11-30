@@ -400,3 +400,19 @@ Sources directly inspected:
 - https://aqwwiki.wikidot.com/bamboozle-s-quests lines 516–785: eleven sequential one-voidstone rewards with explicit once-only restrictions for Mana Crystal, Songstone and Time Quartz.
 
 Brute Cutters, Cutlass of the Dead, Spear of Hail and Staff of Hail returned redirect loops; A Blade too Cold to Hold item page did not establish full quest inputs. Leave pending. Selected routes only; full dependency chains, alternative sources and live access not certified. Regression fixtures test runtime against transcription, not live Wiki. No extension changes.
+
+## Priority equipment batch 16 — endgame currencies and gated quest rewards (2026-11-30)
+
+Baseline #312 head 2ee05f10b01bd4e0fe09ea3173e9c56f0383e113, all four CI workflows passed. Artifact 15372316013 SHA-256 locally verified 79dc122681a5c25b247c52ef0988d790f07754934e65a21ac6ea1b62b6ec2714; 170 priority unverified, 343 direct and 570 method rows per previous checkpoint. 13 distinct names present in exact baseline queue, all selected method routes. Expected 157 priority, 583 method, 343 direct pending exact-head report.
+
+Sources inspected:
+- https://aqwwiki.wikidot.com/axeros-quests lines 241–324 and https://aqwwiki.wikidot.com/dage-s-quests lines 243–270: four Bone Sigil routes, 1/3/5/15 guaranteed, separate War Horror gate.
+- https://aqwwiki.wikidot.com/darkon-s-quests lines 475–554: three Receipt routes with random cosmetic bonuses separate.
+- https://aqwwiki.wikidot.com/dr-neelo-s-quests lines 241–282, https://aqwwiki.wikidot.com/l-dia-s-quests lines 241–288, https://aqwwiki.wikidot.com/hel-fo-s-quests lines 241–287: four Hollowborn currencies, separate guaranteed yields.
+- https://aqwwiki.wikidot.com/fiend-token lines 241–267: 100,000 Gold purchase; selected quest alternatives https://aqwwiki.wikidot.com/tendurrr-the-assistant-s-quests lines 314–354, https://aqwwiki.wikidot.com/oblivion-s-quests lines 549–579, https://aqwwiki.wikidot.com/bounty-hunter-blade-pet-s-quests lines 241–289, https://aqwwiki.wikidot.com/ceremonial-void-blade-of-nulgath-s-quests lines 241–289. Choice of 10 vs random rewards; owner and membership restrictions. Other alternatives not certified.
+- https://aqwwiki.wikidot.com/kyron-s-quests lines 565–680: rare historical Akriloth's Scale, 10 guaranteed with separate random bonus.
+- https://aqwwiki.wikidot.com/arcane-paragon-pet-npc-s-quests lines 245–373: four Arcane Class Token routes, separate armor access and fourth AC token cost.
+- https://aqwwiki.wikidot.com/paragon-pet-s-quests lines 241–304: two Thanatos rewards, random, rare pet access.
+- https://aqwwiki.wikidot.com/adam1a1-s-quests lines 241–333: two currencies and three sequential quests.
+
+Hollow Essence deferred: Shadowslayer D page lines 255–267 uses identical objective/reward label, identity not resolved. Angelina Rayder page redirect loop, Ancient Sigil deferred. Selected methods only; no live availability, fastest route or recursive chain certification. Tests compare runtime with transcription, not fresh Wiki fetch. No extension changes.
