@@ -5002,7 +5002,213 @@ const massiveBatch4=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4];
+// Equipment audit batch 1: exact Light Merge pet rows and Ultra Nulgath component.
+const equipmentBatch1=[
+ {
+  "name": "Armored Daimyo Battlepet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/armored-daimyo-battlepet",
+  "kind": "merge",
+  "title": "Light Merge — Necropolis",
+  "ingredients": [
+   [
+    "Golden Daimyo Armor",
+    1
+   ],
+   [
+    "Daimyo (Pet)",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct merge only; check access in game.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Twig MoglinRider Daimyo",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "kind": "merge",
+  "title": "Light Merge — Necropolis",
+  "ingredients": [
+   [
+    "Twig Puppy Saddle",
+    1
+   ],
+   [
+    "Daimyo (Pet)",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct merge; the saddle is one choice reward from MoglinRider Daimyo quest, not all three saddles.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Twilly MoglinRider Daimyo",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "kind": "merge",
+  "title": "Light Merge — Necropolis",
+  "ingredients": [
+   [
+    "Twilly Puppy Saddle",
+    1
+   ],
+   [
+    "Daimyo (Pet)",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct merge; the saddle is one choice reward from MoglinRider Daimyo quest, not all three saddles.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Zorbak MoglinRider Daimyo",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/light-merge",
+  "kind": "merge",
+  "title": "Light Merge — Necropolis",
+  "ingredients": [
+   [
+    "Zorbak Puppy Saddle",
+    1
+   ],
+   [
+    "Daimyo (Pet)",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct merge; the saddle is one choice reward from MoglinRider Daimyo quest, not all three saddles.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Golden Daimyo Armor",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "Golden Armored Daimyo",
+  "ingredients": [
+   [
+    "Golden Scarab (Pet)",
+    1
+   ],
+   [
+    "Heart of Flame",
+    15
+   ],
+   [
+    "Black Metal Armor",
+    1
+   ]
+  ],
+  "gates": [
+   "Membership required"
+  ],
+  "note": "Direct quest turn-in, not a claim that the pet is consumed by this quest unless the game confirms.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Twig Puppy Saddle",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "MoglinRider Daimyo",
+  "ingredients": [
+   [
+    "Undead Head",
+    10
+   ]
+  ],
+  "gates": [
+   "Have Daimyo (Pet) to accept quest",
+   "Choose Twig Puppy Saddle as reward"
+  ],
+  "note": "One reward choice per turn-in, not three simultaneous rewards.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Twilly Puppy Saddle",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "MoglinRider Daimyo",
+  "ingredients": [
+   [
+    "Undead Head",
+    10
+   ]
+  ],
+  "gates": [
+   "Have Daimyo (Pet) to accept quest",
+   "Choose Twilly Puppy Saddle as reward"
+  ],
+  "note": "One reward choice per turn-in, not three simultaneous rewards.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Zorbak Puppy Saddle",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+  "kind": "quest",
+  "title": "MoglinRider Daimyo",
+  "ingredients": [
+   [
+    "Undead Head",
+    10
+   ]
+  ],
+  "gates": [
+   "Have Daimyo (Pet) to accept quest",
+   "Choose Zorbak Puppy Saddle as reward"
+  ],
+  "note": "One reward choice per turn-in, not three simultaneous rewards.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Daimyo (Pet)",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/daimyo-pet",
+  "kind": "purchase",
+  "title": "Light Merge — Necropolis",
+  "ingredients": [],
+  "gates": [
+   "Membership required",
+   "Listed price: 620 Gold"
+  ],
+  "note": "Current shop listing; check access.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sin of Revontheus (Sword)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/sin-of-revontheus-sword",
+  "kind": "merge",
+  "title": "Nulgath's Merge Shop — Ultra Nulgath",
+  "ingredients": [
+   [
+    "Nulgath Insignia",
+    5
+   ]
+  ],
+  "gates": [
+   "Base equip level 95"
+  ],
+  "note": "Sword variant only, not the pet. Direct merge only.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
