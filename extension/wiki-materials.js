@@ -217,7 +217,18 @@
   if(mapPending.size>=10)return Promise.resolve(null);
   const task=mapQueue.then(()=>verifyMap(origin,slug)).catch(()=>null);mapPending.set(slug,task);mapQueue=task.then(()=>{});return task;
  }
+ function ensurePageJoinStyle(doc){
+  if(doc.getElementById('aqwc-join-theme'))return;
+  const style=doc.createElement('style');style.id='aqwc-join-theme';style.textContent=`
+  #page-content .aqwc-copy-join{display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;background:var(--aqwc-theme-panel2,#1b3041);color:var(--aqwc-theme-cyan,#91dfff);font:600 11px/1.3 system-ui;white-space:nowrap;cursor:pointer}
+  #page-content .aqwc-copy-join:hover:not(:disabled),#page-content .aqwc-copy-join:focus-visible{border-color:var(--aqwc-theme-cyan,#91dfff)}
+  #page-content .aqwc-copy-join:disabled{opacity:.6;cursor:default}
+  .aqwc-shop-locations-card{border:1px solid var(--aqwc-theme-line,#38566d);border-radius:10px;background:var(--aqwc-theme-panel,#172128);padding:12px 15px;margin:12px 0;min-width:0}
+  .aqwc-shop-locations-card>ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 18px;padding-left:18px;align-items:start}
+  `;doc.head.append(style)
+ }
  function joinControl(line,x,origin){
+  ensurePageJoinStyle(line.ownerDocument||document);
   const known=x.join||(Object.hasOwn(verifiedMaps,x.slug)?verifiedMaps[x.slug]:null)||mapCache.get(x.slug);
   const copy=document.createElement('button');copy.type='button';copy.className='aqwc-copy-join';
   function ready(command){if(!command){copy.remove();return}copy.textContent='/join '+command;copy.title='Copy /join '+command;copy.disabled=false;copy.addEventListener('click',async e=>{if(!e.isTrusted)return;try{await navigator.clipboard.writeText('/join '+command);copy.textContent='Copied /join '+command}catch{copy.textContent='/join '+command+' (copy manually)'}})}
@@ -402,7 +413,7 @@
    const h=document.createElement('strong');h.textContent=g.title;const p=document.createElement('p');p.textContent=g.description;card.append(h,p);
    const list=document.createElement('ul');
    const grouped=g.kind==='quest'?groupQuestAcceptance(slug,g.items):null;
-   if(grouped?.groups.length){p.textContent='Accept these quests at the verified locations below. Shared daily quests are the same quest, not additional completions.';for(const entry of grouped.groups){const li=document.createElement('li'),head=document.createElement('div'),a=document.createElement('a');a.href=origin+'/'+entry.map.slug;a.textContent=entry.map.name;head.append(a);joinControl(head,entry.map,origin);li.append(head);const nested=document.createElement('ul');for(const x of entry.items){const row=document.createElement('li'),link=document.createElement('a');link.href=origin+'/'+x.slug+(x.hash||'');link.textContent=x.name;row.append(link);nested.append(row)}li.append(nested);list.append(li)}if(grouped.unknown.length){const note=document.createElement('li');note.textContent='Acceptance location not verified';list.append(note)}}
+   if(grouped?.groups.length){p.textContent='Accept these quests at the verified locations below. Shared daily quests are the same quest, not additional completions.';for(const entry of grouped.groups){const li=document.createElement('li'),head=document.createElement('div'),a=document.createElement('a');a.href=origin+'/'+entry.map.slug;a.textContent=entry.map.name;head.append(a);joinControl(head,entry.map,origin);li.style.cssText='padding:9px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:8px;min-width:0';head.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px';li.append(head);const nested=document.createElement('ul');nested.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:5px;padding-left:18px';for(const x of entry.items){const row=document.createElement('li'),link=document.createElement('a');link.href=origin+'/'+x.slug+(x.hash||'');link.textContent=x.name;row.append(link);nested.append(row)}li.append(nested);list.append(li)}if(grouped.unknown.length){const note=document.createElement('li');note.textContent='Acceptance location not verified';list.append(note)}}
    for(const x of grouped?.groups.length?grouped.unknown:g.items){const li=document.createElement('li'),el=document.createElement(x.slug?'a':'span');el.textContent=x.name;if(x.slug)el.href=origin+'/'+x.slug+(x.hash||'');li.append(el);
     if(g.kind==='location'&&x.slug)joinControl(li,x,origin);list.append(li)}
    card.append(list);grid.append(card);
