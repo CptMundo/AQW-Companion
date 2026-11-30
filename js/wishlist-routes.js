@@ -27565,7 +27565,773 @@ const equipmentBatch18=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18];
+// Batch 19: verified endgame recipes and selected quest methods.
+const equipmentBatch19=[
+ {
+  "name": "Dark Corsair",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/captain-rhubarb-s-quests",
+  "kind": "quest-choice",
+  "title": "Kaiju War",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; check access"
+  ],
+  "alternatives": [
+   {
+    "name": "Plunder Me Some HUGE Booty! (random)",
+    "ingredients": [
+     [
+      "HUGE Kaiju Booty",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Call In An Airstrike! (random)",
+    "ingredients": [
+     [
+      "Pilfered Cannon Balls",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Two separate random reward pools; no guaranteed armor.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Fame Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/arctikiller-s-quests",
+  "kind": "quest-choice",
+  "title": "HeroSmash trials",
+  "ingredients": [],
+  "gates": [
+   "Complete Super Death"
+  ],
+  "alternatives": [
+   {
+    "name": "Normal and shadow monster trial (1)",
+    "ingredients": [
+     [
+      "Normal Monsters Defeated",
+      5
+     ],
+     [
+      "Shadow Monsters Defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Five trials (5)",
+    "ingredients": [
+     [
+      "Volcano Trial",
+      1
+     ],
+     [
+      "Mall Trial",
+      1
+     ],
+     [
+      "Tradertown Trial",
+      1
+     ],
+     [
+      "Ingiru Trial",
+      1
+     ],
+     [
+      "Super Death Trial",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed amounts per eligible completion; descriptive quest labels.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Grief Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/blizzy-s-quests",
+  "kind": "quest-choice",
+  "title": "Winter Horror",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; complete Howard's Grief; later quests require preceding quests"
+  ],
+  "alternatives": [
+   {
+    "name": "Monster Gems (1)",
+    "ingredients": [
+     [
+      "Monster Gem",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Monster Gems (1)",
+    "ingredients": [
+     [
+      "Mega Monster Gem",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Oh Heck! (3; historical 75% war gate)",
+    "ingredients": [
+     [
+      "Arthur & Elise Slain",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "He's Ragin' (25; once only; historical 100% war gate)",
+    "ingredients": [
+     [
+      "Howard's Rage Slain",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Separate rewards; no repeatability assumption for other variants.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Militia Merit",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/iaste-s-quests",
+  "kind": "quest-choice",
+  "title": "Crownsreach",
+  "ingredients": [],
+  "gates": [
+   "First four quests require Chaos rank 10; Digging for Recruits is listed separately"
+  ],
+  "alternatives": [
+   {
+    "name": "Sparring with Chaos (1)",
+    "ingredients": [
+     [
+      "Chaos Rogue Defeated",
+      3
+     ],
+     [
+      "Chaos Mage Defeated",
+      3
+     ],
+     [
+      "Chaos Virago Defeated",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Expect the Inquisitors (1)",
+    "ingredients": [
+     [
+      "Inquisitor's Tabard",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "A Bounty on Evil (1)",
+    "ingredients": [
+     [
+      "Doomwood Tabard",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Impress the Militia (1)",
+    "ingredients": [
+     [
+      "Dire Razorclaw's Horn",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Digging for Recruits (1)",
+    "ingredients": [
+     [
+      "Chaos Tunneler Hunted",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Do not apply rank 10 gate to separately listed recruitment quest.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nation Defender Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/skew-s-quests",
+  "kind": "quest-choice",
+  "title": "Nation war",
+  "ingredients": [],
+  "gates": [
+   "Check war quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Legion Badge turn-in (1)",
+    "ingredients": [
+     [
+      "Legion Badge",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Mega Legion Badge turn-in (1)",
+    "ingredients": [
+     [
+      "Mega Legion Badge",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed one per eligible turn-in; descriptive titles.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Odd Coin",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/mysterious-johnson-s-quests",
+  "kind": "quest-choice",
+  "title": "Mysterious Johnson's shop",
+  "ingredients": [],
+  "gates": [
+   "Check event quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Artifact Chips (1)",
+    "ingredients": [
+     [
+      "Artifact Chips",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Forbidden Invoices (1)",
+    "ingredients": [
+     [
+      "Forbidden Invoices",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Frankensteined Teddy (1)",
+    "ingredients": [
+     [
+      "Frankensteined Teddy",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected routes, descriptive titles; explicit item counts used.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Realm Gem",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/realm-gem-quests",
+  "kind": "quest-choice",
+  "title": "Realm Gem Quests",
+  "ingredients": [],
+  "gates": [
+   "Only one of these quests per day; each later quest requires previous quest"
+  ],
+  "alternatives": [
+   {
+    "name": "Your First Quest: Frogzards! (3)",
+    "ingredients": [
+     [
+      "Frogzard Defeated",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Your Second Quest: Slimes! (5)",
+    "ingredients": [
+     [
+      "Slime Defeated",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Your Third Quest: Spiders! (7)",
+    "ingredients": [
+     [
+      "Spider Defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Your Fourth Quest: Wolves! (10)",
+    "ingredients": [
+     [
+      "Wolf Defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Your Fifth Quest: Water Creature (15)",
+    "ingredients": [
+     [
+      "Kuro Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Shared daily restriction, sequential access. Not five independently available daily rewards.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Reality Shard",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/hero-s-quests",
+  "kind": "quest-choice",
+  "title": "Eternal Chaos",
+  "ingredients": [],
+  "gates": [
+   "Check Eternal Chaos quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "The First (1)",
+    "ingredients": [
+     [
+      "Dragon Drakath Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Second (1)",
+    "ingredients": [
+     [
+      "Bandit Drakath Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The One You Know (1)",
+    "ingredients": [
+     [
+      "Prime Drakath Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "What Could Have Been (3)",
+    "ingredients": [
+     [
+      "Eternal Drakath Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "A Learning Experience (2)",
+    "ingredients": [
+     [
+      "Preserved Chaos Fairy Wing",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Five separate guaranteed reward routes.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Drakath the Eternal",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/hero-s-quests",
+  "kind": "quest",
+  "title": "Eternal Drakath Set",
+  "ingredients": [
+   [
+    "Spirit Orb (Misc)",
+    2000
+   ],
+   [
+    "Crystallized Chaos",
+    800
+   ],
+   [
+    "Star Fragment",
+    33
+   ],
+   [
+    "Death's Oversight",
+    5
+   ],
+   [
+    "Reality Shard",
+    200
+   ]
+  ],
+  "gates": [
+   "Own Drakath's Sword (Free Player) and Drakath Armor (Permanent)"
+  ],
+  "alternatives": [],
+  "note": "Both original equipment pieces are explicitly listed as inventory requirements, not Items Required. Five quest ingredients; no recursive total.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Unseen Essence",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/crulon-s-quests",
+  "kind": "quest-choice",
+  "title": "Crulon's Djinn quests",
+  "ingredients": [],
+  "gates": [
+   "Complete previous quest for each selected later route"
+  ],
+  "alternatives": [
+   {
+    "name": "Reavers of the Gilded Sun fragments (3)",
+    "ingredients": [
+     [
+      "Fragment 21",
+      1
+     ],
+     [
+      "Fragment 22",
+      1
+     ],
+     [
+      "Fragment 23",
+      1
+     ],
+     [
+      "Fragment 24",
+      1
+     ],
+     [
+      "Fragment 25",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Potent Mana restoration (6)",
+    "ingredients": [
+     [
+      "Potent Doomkitten Mana",
+      1
+     ],
+     [
+      "Potent Blood Titan Mana",
+      1
+     ],
+     [
+      "Potent Trigoras Mana",
+      1
+     ],
+     [
+      "Potent Cinderclaw Mana",
+      1
+     ],
+     [
+      "Potent Reaper Mana",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Armor of Zular (3)",
+    "ingredients": [
+     [
+      "Djinn's Essence",
+      100
+     ]
+    ]
+   },
+   {
+    "name": "Gedoz, Geddout! (3)",
+    "ingredients": [
+     [
+      "Gedoz the Malignant Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Harpy and Lamia mana exchange (5)",
+    "ingredients": [
+     [
+      "Potent Harpy Mana",
+      2
+     ],
+     [
+      "Potent Lamia Mana",
+      2
+     ]
+    ]
+   }
+  ],
+  "note": "Selected later routes; earlier fragment quests and monster drops not exhaustively reviewed. Descriptive titles.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Meresankh's Forbidden Gem",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/crulon-s-quests",
+  "kind": "quest-choice",
+  "title": "Meresankh Chambers",
+  "ingredients": [],
+  "gates": [
+   "Legend variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "The Ninth Queen's Curse (1)",
+    "ingredients": [
+     [
+      "Meresankh Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "The Ninth Queen's Curse (Legend; 2)",
+    "ingredients": [
+     [
+      "Meresankh Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected guaranteed rewards; catalog type Other retained by audit.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Unitas Fragment",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/vokun-s-quests",
+  "kind": "quest-choice",
+  "title": "Underworld",
+  "ingredients": [],
+  "gates": [
+   "Legendary Unity requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Soul Dealer (5)",
+    "ingredients": [
+     [
+      "Warrior Claymore Blade",
+      1
+     ],
+     [
+      "Dark Crown Axe",
+      1
+     ],
+     [
+      "Undead Energy",
+      50
+     ]
+    ]
+   },
+   {
+    "name": "Twisted Trust (7)",
+    "ingredients": [
+     [
+      "Burn it Down",
+      1
+     ],
+     [
+      "Escherion's Robe",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Skull and Bones (2)",
+    "ingredients": [
+     [
+      "Living Skull",
+      28
+     ]
+    ]
+   },
+   {
+    "name": "Legendary Unity (8)",
+    "ingredients": [
+     [
+      "Bone Axe",
+      1
+     ],
+     [
+      "Helm of the Dark Lord",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed fragments, random cosmetic extras separate.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Tachyon Core Piece",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/kairos-quests",
+  "kind": "quest-choice",
+  "title": "Deep Portalspace",
+  "ingredients": [],
+  "gates": [
+   "Complete Opening the Megaportal; blue weapon variant requires Orange Tachyon Blade in inventory"
+  ],
+  "alternatives": [
+   {
+    "name": "Orange weapon parts (random 1, 2 or 3)",
+    "ingredients": [
+     [
+      "Svelgr the Devourer Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Blue weapon parts (random 2, 3 or 5)",
+    "ingredients": [
+     [
+      "Svelgr the Devourer Defeated",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Core materials (random 1, 2 or 5)",
+    "ingredients": [
+     [
+      "Void Serpent Venom",
+      6
+     ],
+     [
+      "Void Crystal",
+      4
+     ],
+     [
+      "Spacetime Energy",
+      3
+     ],
+     [
+      "Timestream Energy",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Random quantities, not guaranteed; descriptive titles.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sin of the Abyss",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/sin-of-the-abyss",
+  "kind": "merge",
+  "title": "Nulgath's Merge Shop",
+  "ingredients": [
+   [
+    "Blood Gem of the Archfiend",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    200
+   ],
+   [
+    "Diamond of Nulgath",
+    500
+   ],
+   [
+    "Gem of Nulgath",
+    150
+   ],
+   [
+    "Nulgath Insignia",
+    20
+   ],
+   [
+    "Sin of Revontheus (Sword)",
+    1
+   ],
+   [
+    "Tainted Gem",
+    300
+   ],
+   [
+    "Totem of Nulgath",
+    50
+   ]
+  ],
+  "gates": [
+   "Check Ultra Nulgath merge access; base equip level 95"
+  ],
+  "alternatives": [],
+  "note": "Exact sword identity, not pet or generic name. Direct merge only.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Crystal B",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/void-crystal-b",
+  "kind": "merge",
+  "title": "Void Highlord Merge Shop",
+  "ingredients": [
+   [
+    "Diamond of Nulgath",
+    200
+   ],
+   [
+    "Blood Gem of the Archfiend",
+    30
+   ],
+   [
+    "Totem of Nulgath",
+    15
+   ],
+   [
+    "Elders' Blood",
+    2
+   ]
+  ],
+  "gates": [
+   "Check Tercessuinotlim shop access"
+  ],
+  "alternatives": [],
+  "note": "Exact linked item name Elders' Blood; confirmed by item and shop pages. No recursive total.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
