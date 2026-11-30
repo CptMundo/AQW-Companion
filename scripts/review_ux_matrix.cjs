@@ -13,10 +13,11 @@ async function main(){
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const rows=[],errors=[],guest=[];
  try{
-  const context=await browser.newContext({viewport:{width:1360,height:900},deviceScaleFactor:1});
+  const context=await browser.newContext({viewport:{width:1360,height:900},deviceScaleFactor:1,serviceWorkers:'block'});
   await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>!document.querySelector('#overview').hasAttribute('data-inventory-booting'),null,{timeout:45000});
   await page.locator('#aqwc-getting-started').waitFor({state:'visible',timeout:45000});
   await page.locator('#aqwc-privacy-notice-close').click();
   const selectTheme=async theme=>{await page.locator('#aqwc-site-theme').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))},theme);assert.equal(await page.locator('html').getAttribute('data-aqwc-background'),theme)};
@@ -44,7 +45,7 @@ async function main(){
   await page.locator('.primarynav [data-group="home"]').click();
   const chooser=page.waitForEvent('filechooser');await page.locator('#aqwc-start-import').click();const file=await chooser;
   const items=[{ID:'demo1',Name:'Void Aura',Type:'Misc',Count:180,Bank:0},{ID:'demo2',Name:'Diamond of Nulgath',Type:'Misc',Count:1000,Bank:0},{ID:'demo3',Name:'Gem of Nulgath',Type:'Misc',Count:75,Bank:1},{ID:'demo4',Name:'Legion Revenant',Type:'Class',Count:1,Bank:0},{ID:'demo5',Name:'ArchPaladin',Type:'Class',Count:1,Bank:0}];
-  await file.setFiles({name:'Synthetic_UX_Inventory.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(items))});
+  await file.setFiles({name:'Synthetic_UX_Inventory.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({items:items.map((x,i)=>({...x,ID:String(900000000+i)})),reportedTotal:items.length,exportedAt:'2026-01-01T12:00:00Z'}))});
   await page.locator('#dashboard').waitFor({state:'visible',timeout:45000});await page.locator('#aqwc-tour').waitFor({state:'visible'});await page.keyboard.press('Escape');
   assert.ok(await page.locator('#aqwc-getting-started').isHidden());
   // Navigate using the app's existing controls. Internal views use the corresponding
