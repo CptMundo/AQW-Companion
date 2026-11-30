@@ -396,6 +396,26 @@
  }
  // Explicit reviewed acceptance locations, not monster farming maps. Never infer a quest-to-map relationship merely from co-occurrence on an item page.
  function questAcceptanceMaps(slug,quest){
+  const map=(name,slug)=>({name,slug}),pet=map('Pet / inventory','pet-inventory'),house=map('Enchanted Nulgath Nation House','enchanted-nulgath-nation-house'),tercess=map('Tercessuinotlim','tercessuinotlim');
+  // Reviewed explicit Quest Location(s) and Quest Begun From headers.
+  // N/A pet or house routes are not map commands. Never infer from monster locations.
+  if(slug==='gem-of-nulgath'){
+   const name=clean(quest.name).toLowerCase();
+   if(['tendurrr-the-assistant-s-quests','gemstone-of-nulgath-s-quests','drudgen-the-assistant-s-quests','bamboozle-s-quests','oblivion-blade-of-nulgath-s-quests'].includes(quest.slug))return [pet];
+   if(quest.slug==='enchanted-nulgath-nation-house-s-quests')return [house];
+   if(quest.slug==='swindle-bilk-s-to-go-hut-s-quests')return [pet];
+   if(quest.slug==='swindle-bilk-s-quests'&&name==="swindle's return policy")return [tercess,pet];
+   if(quest.slug==='swindle-bilk-s-quests'&&name==="swindle's bonus deal")return [pet];
+   if(quest.slug==='swindle-bilk-s-quests'&&name==='swindle bilk')return [tercess];
+   if(quest.slug==='nulgath-s-quests'&&name==='nulgath (npc)')return [tercess,house];
+   return [];
+  }
+  if(slug==='legion-token'){
+   if(quest.slug==='axeros-quests'&&clean(quest.name).toLowerCase()==='first class entertainment')return [map('Legion Arena','legion-arena')];
+   if(quest.slug==='rogath-s-quests')return [map('Evil War','evil-war-location'),map('Evil War Dage','evil-war-dage')];
+   if(quest.slug==='dage-the-evil-s-champion-quests')return [map('8-Bit Battleon Town','8-bit-battleon-town'),map("Dage's House",'dage-s-house'),map('Dark Birthday','dark-birthday'),map('Legion Castle','legion-castle'),map('Underworld','underworld')];
+   if(['shogun-paragon-pet-s-quests','shogun-dage-pet-s-quests','hollowborn-paragon-quest-pet-s-quests','paragon-ringbearer-s-quests'].includes(quest.slug))return [pet];
+  }
   if(slug==='legion-token'){
    // Explicit Quest Location headers on /gresk-s-quests and /sirenia-s-quests.
    if(quest.slug==='gresk-s-quests'&&clean(quest.name).toLowerCase()==='legion loyalty rewarded')return [{name:'ShadowBlast Arena',slug:'shadowblast-arena',join:'shadowblast'}];
@@ -420,7 +440,7 @@
    const h=document.createElement('strong');h.textContent=g.title;const p=document.createElement('p');p.textContent=g.description;card.append(h,p);
    const list=document.createElement('ul');
    const grouped=g.kind==='quest'?groupQuestAcceptance(slug,g.items):null;
-   if(grouped?.groups.length){p.textContent='Accept these quests at the verified locations below. Shared daily quests are the same quest, not additional completions.';for(const entry of grouped.groups){const li=document.createElement('li'),head=document.createElement('div'),a=document.createElement('a');a.href=origin+'/'+entry.map.slug;a.textContent=entry.map.name;head.append(a);joinControl(head,entry.map,origin);li.style.cssText='padding:9px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:8px;min-width:0';head.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px';li.append(head);const nested=document.createElement('ul');nested.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:5px;padding-left:18px';for(const x of entry.items){const row=document.createElement('li'),link=document.createElement('a');link.href=origin+'/'+x.slug+(x.hash||'');link.textContent=x.name;row.append(link);nested.append(row)}li.append(nested);list.append(li)}if(grouped.unknown.length){const note=document.createElement('li');note.textContent='Acceptance location not verified';list.append(note)}}
+   if(grouped?.groups.length){p.textContent='Accept these quests at the verified locations below. Shared daily quests are the same quest, not additional completions.';for(const entry of grouped.groups){const li=document.createElement('li'),head=document.createElement('div'),a=document.createElement('a');if(entry.map.slug==='pet-inventory'){a.removeAttribute('href');a.textContent=entry.map.name;head.append(a)}else{a.href=origin+'/'+entry.map.slug;a.textContent=entry.map.name;head.append(a);if(entry.map.join)joinControl(head,entry.map,origin)}li.style.cssText='padding:9px;border:1px solid var(--aqwc-theme-line,#38566d);border-radius:8px;min-width:0';head.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px';li.append(head);const nested=document.createElement('ul');nested.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:5px;padding-left:18px';for(const x of entry.items){const row=document.createElement('li'),link=document.createElement('a');link.href=origin+'/'+x.slug+(x.hash||'');link.textContent=x.name;row.append(link);nested.append(row)}li.append(nested);list.append(li)}if(grouped.unknown.length){const note=document.createElement('li');note.textContent='Acceptance location not verified';list.append(note)}}
    for(const x of grouped?.groups.length?grouped.unknown:g.items){const li=document.createElement('li'),el=document.createElement(x.slug?'a':'span');el.textContent=x.name;if(x.slug)el.href=origin+'/'+x.slug+(x.hash||'');li.append(el);
     if(g.kind==='location'&&x.slug)joinControl(li,x,origin);list.append(li)}
    card.append(list);grid.append(card);
