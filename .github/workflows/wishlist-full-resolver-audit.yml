@@ -13,7 +13,9 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test_audit_wishlist_resolver.cjs
+      - run: node scripts/test_verify_recipe_release.cjs
       - run: node scripts/audit_wishlist_resolver.cjs
+      - run: node scripts/verify_recipe_release.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: wishlist-resolver-audit
