@@ -385,3 +385,18 @@ Sources directly inspected:
 - https://aqwwiki.wikidot.com/faith-s-quests lines 243–388: four Fishin' Chips quests, daily and membership gates, random Treasure Chest bonus.
 
 Selected methods only; no certification of all alternatives, full chains or live access. Regression fixtures test runtime versus transcription. No extension changes.
+
+## Priority equipment batch 15 — Evolved Nulgath and gemstone methods (2026-11-30)
+
+Baseline #311 head ed95832d1881fcf76932667e0e9c3ec1809661c8, 4/4 workflows passed. Artifact 15371502836 SHA-256 verified locally bac5d025adb0df62cd0cae8bf4d29266c35dfc29c35481367f458c875a64794c. 48,624 catalog rows; 181 priority unverified, 343 direct, 559 methods, 47,722 unverified. 11 exact baseline priority names added as reviewed methods, expected 170 priority, 343 direct, 570 methods pending new report.
+
+Sources directly inspected:
+- https://aqwwiki.wikidot.com/evolved-blood-orb-s-quests lines 241–341; https://aqwwiki.wikidot.com/evolved-hex-orb-s-quests lines 241–340; https://aqwwiki.wikidot.com/evolved-shadow-orb-s-quests lines 241–344: three alternate paths per armor, distinct class rank or possession gates, shared coin and orb access not consumed. Linked item names for numbered reagents.
+- https://aqwwiki.wikidot.com/evolved-warlord-orb-s-quest lines 241–274: two random weapons from same quest, owner-only rare access, guaranteed Bag of Dirt. Other Warlord Orb page redirected unsuccessfully.
+- https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests lines 243–307: two chosen weapons, two access variants and three identical inputs.
+- https://aqwwiki.wikidot.com/klunk-s-quests lines 265–348: rare random Vamp Blade, standard/Legend alternatives.
+- https://aqwwiki.wikidot.com/nulgath-s-minions-quests lines 241–318: historical Drudgen exchanges, membership and voucher access; no current availability claim.
+- https://aqwwiki.wikidot.com/gemstone-of-nulgath-s-quests lines 281–424: five random gemstone routes, distinct hammer gates.
+- https://aqwwiki.wikidot.com/bamboozle-s-quests lines 516–785: eleven sequential one-voidstone rewards with explicit once-only restrictions for Mana Crystal, Songstone and Time Quartz.
+
+Brute Cutters, Cutlass of the Dead, Spear of Hail and Staff of Hail returned redirect loops; A Blade too Cold to Hold item page did not establish full quest inputs. Leave pending. Selected routes only; full dependency chains, alternative sources and live access not certified. Regression fixtures test runtime against transcription, not live Wiki. No extension changes.
