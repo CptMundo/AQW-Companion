@@ -138,16 +138,19 @@
 #page-content .aqwc-info-groups:empty{display:none!important}
 `;hierarchyStyle.textContent+=`
 #page-content .aqwc-primary-band{align-items:start}
-#page-content .aqwc-primary-band>*{box-sizing:border-box;height:268px;display:flex;flex-direction:column}
+#page-content .aqwc-primary-band>*{box-sizing:border-box;height:210px;display:block;overflow:hidden}
 #page-content .aqwc-primary-band>*.aqwc-preview-unlimited{height:auto}
 #page-content .aqwc-primary-band>details:not([open]){height:auto;min-height:0}
 #page-content .aqwc-primary-band>details:not([open])>.aqwc-primary-preview,#page-content .aqwc-primary-band>details:not([open])>.aqwc-item-show-more{display:none!important}
-#page-content .aqwc-primary-preview{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin}
-#page-content .aqwc-primary-band>*:has(.aqwc-preview-expanded){height:auto;min-height:268px}
-#page-content .aqwc-primary-preview.aqwc-preview-expanded{overflow:visible;flex:none}
-#page-content .aqwc-primary-preview>ul{margin:6px 0!important}
+#page-content .aqwc-primary-preview{display:block;box-sizing:border-box;max-height:132px;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#page-content .aqwc-primary-band>*:has(.aqwc-preview-expanded){height:auto;min-height:210px;overflow:visible}
+#page-content .aqwc-primary-preview.aqwc-preview-expanded{max-height:none;overflow:visible}
+#page-content .aqwc-primary-preview>ul{margin:4px 0!important}
+#page-content .aqwc-primary-band>details>summary,#page-content .aqwc-primary-band>section>strong{line-height:1.3;overflow-wrap:anywhere}
+#page-content .aqwc-primary-band .aqwc-info-link-list{gap:2px 8px}
+#page-content .aqwc-primary-band .aqwc-info-link-list>li{padding:1px 0}
 #page-content .aqwc-item-show-more,#page-content .aqwc-location-filter{border:1px solid var(--aqwc-theme-line,#38566d);border-radius:7px;padding:5px 8px;background:var(--aqwc-theme-panel,#172128);color:var(--aqwc-theme-cyan,#91dfff);font:600 11px/1.4 system-ui;cursor:pointer;white-space:normal}
-#page-content .aqwc-item-show-more{margin-top:6px;align-self:flex-start;flex:none}
+#page-content .aqwc-item-show-more{margin-top:4px;align-self:flex-start;flex:none}
 #page-content .aqwc-item-show-more[hidden]{display:none!important}
 #page-content .aqwc-location-filter-area{margin:10px 0 4px;display:grid;gap:6px}
 #page-content .aqwc-location-filter-title{font-size:12px}
