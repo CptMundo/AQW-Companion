@@ -17947,7 +17947,7 @@ const equipmentBatch8=[
   "type": "Misc",
   "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
   "kind": "quest",
-  "title": "Evolution of Awe",
+  "title": "Evolve Your Awe Weapon",
   "ingredients": [
    [
     "Evolution of Awe",
@@ -17955,7 +17955,8 @@ const equipmentBatch8=[
    ]
   ],
   "gates": [
-   "Complete Find the Runes!"
+   "Complete Find the Runes!",
+   "Membership required for this quest"
   ],
   "note": "Direct reward; no claim about all monster drop rates.",
   "checked": "2026-11-30"
@@ -18546,6 +18547,24 @@ const equipmentBatch8=[
       3
      ]
     ]
+   },
+   {
+    "name": "Aloe Gel cleanup (random reward)",
+    "ingredients": [
+     [
+      "Aloe Gel",
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Clean Rag cleanup (random reward)",
+    "ingredients": [
+     [
+      "Clean Rag",
+      7
+     ]
+    ]
    }
   ]
  },
@@ -18637,13 +18656,13 @@ const equipmentBatch8=[
   "ingredients": [],
   "gates": [
    "Complete preceding story quests as required",
-   "Verify April Fools event access"
+   "Available at Magic Meadow or seasonal Magic MeaDerp; confirm access"
   ],
   "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Initial story quest (1 ticket)",
+    "name": "Initial story quest (once only; 1 ticket)",
     "ingredients": [
      [
       "Furball",
@@ -18679,13 +18698,13 @@ const equipmentBatch8=[
   "ingredients": [],
   "gates": [
    "Complete preceding story quests as required",
-   "Verify April Fools event access"
+   "Available at Magic Meadow or seasonal Magic MeaDerp; confirm access"
   ],
   "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Initial story quest (1 ticket)",
+    "name": "Initial story quest (once only; 1 ticket)",
     "ingredients": [
      [
       "Slobber Ball",
@@ -18721,13 +18740,13 @@ const equipmentBatch8=[
   "ingredients": [],
   "gates": [
    "Complete preceding story quests as required",
-   "Verify April Fools event access"
+   "Available at Magic Meadow or seasonal Magic MeaDerp; confirm access"
   ],
   "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Initial story quest (1 ticket)",
+    "name": "Initial story quest (once only; 1 ticket)",
     "ingredients": [
      [
       "Foxy Floof",
@@ -18763,13 +18782,13 @@ const equipmentBatch8=[
   "ingredients": [],
   "gates": [
    "Complete preceding story quests as required",
-   "Verify April Fools event access"
+   "Available at Magic Meadow or seasonal Magic MeaDerp; confirm access"
   ],
   "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Initial story quest (1 ticket)",
+    "name": "Initial story quest (once only; 1 ticket)",
     "ingredients": [
      [
       "Fancy Feather",
@@ -18805,13 +18824,13 @@ const equipmentBatch8=[
   "ingredients": [],
   "gates": [
    "Complete preceding story quests as required",
-   "Verify April Fools event access"
+   "Available at Magic Meadow or seasonal Magic MeaDerp; confirm access"
   ],
   "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Initial story quest (1 ticket)",
+    "name": "Initial story quest (once only; 1 ticket)",
     "ingredients": [
      [
       "Gold Carrot",
@@ -18847,13 +18866,13 @@ const equipmentBatch8=[
   "ingredients": [],
   "gates": [
    "Complete preceding story quests as required",
-   "Verify April Fools event access"
+   "Available at Magic Meadow or seasonal Magic MeaDerp; confirm access"
   ],
   "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Initial story quest (1 ticket)",
+    "name": "Initial story quest (once only; 1 ticket)",
     "ingredients": [
      [
       "Toadstool",
@@ -18889,13 +18908,13 @@ const equipmentBatch8=[
   "ingredients": [],
   "gates": [
    "Complete preceding story quests as required",
-   "Verify April Fools event access"
+   "Available at Magic Meadow or seasonal Magic MeaDerp; confirm access"
   ],
   "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Initial story quest (1 ticket)",
+    "name": "Initial story quest (once only; 1 ticket)",
     "ingredients": [
      [
       "Skeleton Key",
@@ -18927,13 +18946,13 @@ const equipmentBatch8=[
   "ingredients": [],
   "gates": [
    "Complete preceding story quests as required",
-   "Verify April Fools event access"
+   "Available at Magic Meadow or seasonal Magic MeaDerp; confirm access"
   ],
   "note": "Initial quest and post-story group turn-in are separate methods. The latter grants multiple tickets; no additive recipe.",
   "checked": "2026-11-30",
   "alternatives": [
    {
-    "name": "Initial story quest (1 ticket)",
+    "name": "Initial story quest (once only; 1 ticket)",
     "ingredients": [
      [
       "The MANE Culprit",
