@@ -432,3 +432,16 @@ Sources inspected:
 - https://aqwwiki.wikidot.com/kervaal-s-quests lines 755–912: Pirate Mage Token, six alternatives, Pirate Booty XV possession gate and member variants.
 
 Scope: selected source-transcribed methods, not all alternatives, full dependency trees or live availability. Regression fixtures check runtime against transcribed evidence. No extension changes. No merge.
+
+## Expanded priority batch 18 — selected quest currencies (2026-11-30)
+
+Baseline #314 head 2913768d2a8df23fb54d8c2745143a7282f53624, all four CI workflows success. Artifact 15373534049 SHA-256 locally confirmed a18a10ca7c823c3920322dbbaf1c5b7cc08fe13615e9f025071719b62ad49106. Baseline 149 priority, 343 direct, 591 method. 31 selected priority records (1 direct, 30 methods), projected 118 priority, 344 direct, 621 method pending new artifact. Do not treat count as all possible methods verified.
+
+Source evidence inspected directly this turn (all URLs under https://aqwwiki.wikidot.com/; titles may be descriptive where exact quest names were not retrieved):
+- dedara-s-quests 339–408 (Lorekeeper Token); loremaster-anka-s-quests 394–658 (Chaotic Bookmark); lorentz-s-quests 250–319 and syrrus-quests 1252–1326 (Frozen Tower Merge Token).
+- general-phyrz-s-quests 404–552 and high-adept-caustus-quests 278–332 (Forge Token guaranteed base plus random bonus); issik-the-vile-s-quests 554–609, yorumi-eienyuki-s-quests 559–614 (Good/Evil Soul); commander-rand-s-quests 756–798 (Legion Defender Medal).
+- general-hun-gar-s-quests 241–354; bido-s-quests 340–406; vulcar-s-quest 241–268 (Soul Sand, level 65); voltabolt-s-quests 241–308; sally-s-quests 375–425; wraith-s-quests 821–924; vordred-s-quests 496–547.
+- khaollater-s-quests 248–294 (only unambiguous first route); clara-s-quests 465–586; gole-den-s-quests 243–290; bro-nez-ty-tanium-s-quests 241–290; gardenquest-announcer-s-quests 241–364; lolosia-s-quests 254–299; x-dir-s-quests 1054–1114 (24 member, 12 standard).
+- mirror-drakath-s-quests 480–594 (two selected routes; omit contradictory variants); moonwrath-s-quests 253–289; kylokos-quests 725–765; holothurian-s-quests 273–345; iamus-quests 271–380 (two Linen and two Glowstone routes); inevitabilis-quests 253–287; lady-elodie-clere-s-quests 253–289; juvania-s-quests 603–644; elissa-keelhaul-s-quests 478–529.
+
+Quality exclusions: Guard's Key and Key to Valhalla share objective/output labels; defer identity resolution. Bachius page redirect loop. Defend Castle appears as minigame link, not an inventory reward; defer structural fix. Chaos Defender Badge: omit Grimspawn Blade variant (narrative 10 vs explicit 7). Dungeon Token: omit Paladin Totem (3 vs 5) and Shadow Serpent Scythe/Fang discrepancies rather than assuming. Remaining selected routes are not full dependency chains or independently tested in live game. Tests verify runtime and transcription; no extension changes, no merge.
