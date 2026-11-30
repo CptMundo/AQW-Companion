@@ -25857,7 +25857,364 @@ const equipmentBatch16=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16];
+// Batch 17: selected currency routes, story access and random yields.
+const equipmentBatch17=[
+ {
+  "name": "Black Flame of Maleno",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/aleister-s-quests",
+  "kind": "quest-choice",
+  "title": "Argyria",
+  "ingredients": [],
+  "gates": [
+   "Complete Sal Volatile; Legend variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Argyria (random 1, 2, 3 or 4)",
+    "ingredients": [
+     [
+      "Lapis Infernalis",
+      9
+     ],
+     [
+      "Plumbago",
+      3
+     ],
+     [
+      "Powder of Algaroth",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Argyria (Legend; random 2, 4, 6 or 8)",
+    "ingredients": [
+     [
+      "Lapis Infernalis",
+      9
+     ],
+     [
+      "Plumbago",
+      3
+     ],
+     [
+      "Powder of Algaroth",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Random extra reward; no guaranteed amount or fixed attempt count.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Charged Grenade",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/captain-stratos-quests",
+  "kind": "quest-choice",
+  "title": "SkyCharged Grenadier farming",
+  "ingredients": [],
+  "gates": [
+   "Complete Gladius and some Jelly; Ultra Exos variant requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Chase off Sky Pirate Draconians (4)",
+    "ingredients": [
+     [
+      "Sky Pirate Draconian Chased Off",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Defeat Ultra Exos (Legend; 10)",
+    "ingredients": [
+     [
+      "Ultra Exos Defeated",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Descriptive quest labels; guaranteed yields, not combined requirements. Evolved Grenadier possession is a gate for the armor reward, not these grenade quests.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Credits",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/kotaro-s-quests",
+  "kind": "quest-choice",
+  "title": "Shinkansen",
+  "ingredients": [],
+  "gates": [
+   "Complete Snack Run; both routes become inaccessible after Get a Ticket"
+  ],
+  "alternatives": [
+   {
+    "name": "Clean Up Crew (1)",
+    "ingredients": [
+     [
+      "Perfect Recyclables",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Asking \"Nicely\" (1)",
+    "ingredients": [
+     [
+      "Credits \"Donated\"",
+      4
+     ]
+    ]
+   }
+  ],
+  "note": "Story-specific alternatives; do not assume availability after ticket quest.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Crystal of Hatoth",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/ptahmun-s-quests",
+  "kind": "quest-choice",
+  "title": "Guardian story route",
+  "ingredients": [],
+  "gates": [
+   "Complete An Offering to the Baboon Guardian"
+  ],
+  "alternatives": [
+   {
+    "name": "Scout Human Guardian area (once only; 1)",
+    "ingredients": [
+     [
+      "Human Guardian's Area Scouted",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Selected once-only story route. Separate once-per-login pedestal quest has an identically named click objective and reward; its identity remains unresolved and is not treated as an inventory input.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Darkblood War Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/madra-s-quests",
+  "kind": "quest-choice",
+  "title": "Battlegrounds",
+  "ingredients": [],
+  "gates": [
+   "Complete Smash the Hive"
+  ],
+  "alternatives": [
+   {
+    "name": "Acolyte's Medallions (5)",
+    "ingredients": [
+     [
+      "Acolyte's Medallion",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Acolyte's Mega Medallions (10)",
+    "ingredients": [
+     [
+      "Acolyte's Mega Medallion",
+      2
+     ]
+    ]
+   }
+  ],
+  "note": "Use explicit Items Required quantity of 2 mega medallions; narrative text says 5. Verify in game if discrepancy persists.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Deadtech War Medal",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/stellaria-s-quests",
+  "kind": "quest-choice",
+  "title": "Tech Fortress",
+  "ingredients": [],
+  "gates": [
+   "Complete Never Give Up; later quests require preceding quest; check availability at current story stage"
+  ],
+  "alternatives": [
+   {
+    "name": "I CPU U! (1)",
+    "ingredients": [
+     [
+      "Crypthacker CPU",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Keep Droning On (1)",
+    "ingredients": [
+     [
+      "NecroDrone Slain",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Gathering Data (2)",
+    "ingredients": [
+     [
+      "Crypthacker Data",
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Medal Time (2; after Signal Flare)",
+    "ingredients": [
+     [
+      "NecroMedals",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Hidden Data (3; once only)",
+    "ingredients": [
+     [
+      "NecroMech Data",
+      3
+     ]
+    ]
+   }
+  ],
+  "note": "Selected routes only; story progression affects quest access, some war unlocks and turn-in buttons differ. No claim of unlimited repeatability.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Phoenix Gate Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/draden-s-quests",
+  "kind": "quest-choice",
+  "title": "Phoenixrise",
+  "ingredients": [],
+  "gates": [
+   "Check quest access; Hottest Gear in Town requires membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Arm the Firestorm (1)",
+    "ingredients": [
+     [
+      "Tigerskin",
+      5
+     ],
+     [
+      "Strips of Goblin Leather",
+      3
+     ],
+     [
+      "Lava Globule",
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Hottest Gear in Town (Legend; 2)",
+    "ingredients": [
+     [
+      "Minotiger Horn",
+      1
+     ],
+     [
+      "Stone Shard",
+      1
+     ],
+     [
+      "Crystal Pommel",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Separate guaranteed yields and input sets.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Pirate Mage Token",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/kervaal-s-quests",
+  "kind": "quest-choice",
+  "title": "Blazebeard / Mana Cannon",
+  "ingredients": [],
+  "gates": [
+   "Own Pirate Booty XV; last three routes require membership"
+  ],
+  "alternatives": [
+   {
+    "name": "Cull the Crew (1)",
+    "ingredients": [
+     [
+      "Crew Member Beaten",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Battle for Bullets (1)",
+    "ingredients": [
+     [
+      "Bullets Gathered",
+      20
+     ]
+    ]
+   },
+   {
+    "name": "Pirate Caster Hunting (2)",
+    "ingredients": [
+     [
+      "Pirate Caster Beaten",
+      10
+     ],
+     [
+      "Pirate Caster Research Clue",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Undead Pirate Hordes (Legend; 2)",
+    "ingredients": [
+     [
+      "Undead Pirate Defeated",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Cursed Pirate Medallions (Legend; 3)",
+    "ingredients": [
+     [
+      "Cursed Medallion",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Plunderer's Loot (Legend; 5)",
+    "ingredients": [
+     [
+      "Plunderer's Treasure",
+      25
+     ]
+    ]
+   }
+  ],
+  "note": "Six guaranteed alternatives; Pirate Booty XV is a possession gate, not consumed.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
