@@ -29744,7 +29744,397 @@ const equipmentBatch22=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22];
+// Batch 23: selected verified routes, entitlement gates and event restrictions.
+const equipmentBatch23=[
+ {
+  "name": "Non-Melt Ice",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/blank-reflection-s-quests",
+  "kind": "quest-choice",
+  "title": "Unsung Heroes",
+  "ingredients": [],
+  "gates": [
+   "Complete The Right to Choose; seasonal Frostval; Legend membership or Dragonlord class for corresponding variants"
+  ],
+  "alternatives": [
+   {
+    "name": "Unsung Heroes (random 1, 2, 3 or 4)",
+    "ingredients": [
+     [
+      "Unsung's Vision",
+      1
+     ],
+     [
+      "Warrior's Arrow",
+      6
+     ],
+     [
+      "Dragonling Arrow",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Unsung Heroes (Legend; random 2, 4, 6 or 8)",
+    "ingredients": [
+     [
+      "Unsung's Vision",
+      1
+     ],
+     [
+      "Warrior's Arrow",
+      6
+     ],
+     [
+      "Dragonling Arrow",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "Unsung Heroes (Dragonlord; random 2, 4, 6 or 8)",
+    "ingredients": [
+     [
+      "Unsung's Vision",
+      1
+     ],
+     [
+      "Warrior's Arrow",
+      6
+     ],
+     [
+      "Dragonling Arrow",
+      6
+     ]
+    ]
+   }
+  ],
+  "note": "Random reward quantities; Dragonlord variant has a separate cosmetic choice.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Opal Focus Stone",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/conn-s-quests",
+  "kind": "quest-choice",
+  "title": "Conn's quests",
+  "ingredients": [],
+  "gates": [
+   "Membership reward; check quest access"
+  ],
+  "alternatives": [
+   {
+    "name": "Slimey Staff quest",
+    "ingredients": [
+     [
+      "Slimey Staff",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Biscuit quest",
+    "ingredients": [
+     [
+      "Stirring Spoon",
+      1
+     ],
+     [
+      "All-Purpose Flour",
+      2
+     ],
+     [
+      "Pinch of Salt",
+      1
+     ],
+     [
+      "Teaspoon of Bee's Wing",
+      4
+     ],
+     [
+      "Teaspoon of Sugar",
+      2
+     ],
+     [
+      "Stick of Butter",
+      2
+     ],
+     [
+      "1/3 Cup of Milk",
+      2
+     ],
+     [
+      "Drizzle of Honey",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Two listed item rewards. Descriptive quest labels; use explicit item list; no repeatability assertion.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Phedra Feather",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/pyralis-quests",
+  "kind": "quest-choice",
+  "title": "LavaRun",
+  "ingredients": [],
+  "gates": [
+   "The Onslaught Fights On requires Defeat Mega Tyndarius"
+  ],
+  "alternatives": [
+   {
+    "name": "Gather Phedra Feathers (1 guaranteed, possible bonus 3)",
+    "ingredients": [
+     [
+      "Firestorm defeated",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "The Onslaught Fights On (1 guaranteed, possible bonus 3)",
+    "ingredients": [
+     [
+      "Firestorm Army defeated",
+      10
+     ]
+    ]
+   }
+  ],
+  "note": "Separate guaranteed base from random extra; Ultra Tyndarius quest does not list this feather.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Limited Event Coin",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/yoshino-s-quests",
+  "kind": "quest-choice",
+  "title": "Yoshino event quests",
+  "ingredients": [],
+  "gates": [
+   "Seasonal; quests may not be available; daily route includes rare monster proofs; monthly route in one session"
+  ],
+  "alternatives": [
+   {
+    "name": "Yoshino's Limited Time Event (daily; 2)",
+    "ingredients": [
+     [
+      "Green Limited Event Monster Proof",
+      1
+     ],
+     [
+      "Pink Limited Event Monster Proof",
+      1
+     ],
+     [
+      "Limited Event Monster Proof",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Yoshino's Heroic Quest (monthly; 5)",
+    "ingredients": [
+     [
+      "Dahlia's Special Hairpin",
+      20
+     ],
+     [
+      "Anethyx'o's Absolution Orbs",
+      4
+     ],
+     [
+      "Astral Stars",
+      6
+     ]
+    ]
+   }
+  ],
+  "note": "Daily and monthly restrictions; rare proofs may prevent current completion.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Legion Token Pile",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/bright-paragon-pet-s-quests",
+  "kind": "quest-choice",
+  "title": "Bright Paragon Pet",
+  "ingredients": [],
+  "gates": [
+   "Owner only; access pet no longer obtainable per Wiki; complete Fail to the King"
+  ],
+  "alternatives": [
+   {
+    "name": "Legion Quest: Overworld Free for All (random pile; 20 Legion Tokens guaranteed)",
+    "ingredients": [
+     [
+      "Dark Heart",
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Legion Quest: Light vs Dark (random pile; 50 Legion Tokens guaranteed)",
+    "ingredients": [
+     [
+      "Badge of Loyalty",
+      10
+     ],
+     [
+      "Badge of Corruption",
+      8
+     ],
+     [
+      "Twisted Light Token",
+      6
+     ]
+    ]
+   }
+  ],
+  "note": "Pile is a separate random reward, not equivalent to guaranteed Legion Tokens; no drop rate assumed.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Time Piece",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/quinton-s-quest",
+  "kind": "quest-choice",
+  "title": "Time to Train",
+  "ingredients": [],
+  "gates": [
+   "Check Chronomancy Hub access"
+  ],
+  "alternatives": [
+   {
+    "name": "Time to Train (2)",
+    "ingredients": [
+     [
+      "Pactagonal Knights Trained",
+      20
+     ]
+    ]
+   }
+  ],
+  "note": "Selected guaranteed route; other Chronomancy quests not certified here.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Eternal Skull Pirate Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/dread-pirate-king-skull-s-quest",
+  "kind": "quest-choice",
+  "title": "Dread Pirate King's Skull",
+  "ingredients": [],
+  "gates": [
+   "Owner of Dread Pirate King Skull; access item no longer obtainable per Wiki"
+  ],
+  "alternatives": [
+   {
+    "name": "Dread Pirate King's Skull",
+    "ingredients": [
+     [
+      "Pirate Skull",
+      1
+     ],
+     [
+      "Ruby of DOOM",
+      2
+     ]
+    ]
+   }
+  ],
+  "note": "Guaranteed selected route; other Pirate King Skull page returned redirect loop.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Legion Retreat",
+  "type": "House",
+  "source": "https://aqwwiki.wikidot.com/bonefire-warlord-s-wolf-pet-s-quest",
+  "kind": "quest-choice",
+  "title": "BoneFire Wolf pet quests",
+  "ingredients": [],
+  "gates": [
+   "Own corresponding pet; both access pets no longer obtainable per Wiki"
+  ],
+  "alternatives": [
+   {
+    "name": "Bonefire Wolf's House Quest (Warlord pet)",
+    "ingredients": [
+     [
+      "Legion Gladiator Slain",
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Dage's 2021 Collection Quest (Wolf pet)",
+    "ingredients": [
+     [
+      "Legion Gladiator Slain",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Both quests list house as reward; second also grants a character page badge. Second source https://aqwwiki.wikidot.com/bonefire-wolf-pet-s-quest.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nulgath Larvae's Prize",
+  "type": "House",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-prize-quest-s-quest",
+  "kind": "quest-choice",
+  "title": "Nulgath's Prize",
+  "ingredients": [],
+  "gates": [
+   "Own corresponding Nulgath's Prize Quest pet; access pets no longer obtainable per Wiki"
+  ],
+  "alternatives": [
+   {
+    "name": "Nulgath's Prize (AC pet)",
+    "ingredients": [
+     [
+      "Dark Makai beaten up",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Nulgath's Prize (Badge Quest; 0 AC pet)",
+    "ingredients": [
+     [
+      "Dark Makai beaten up",
+      5
+     ]
+    ]
+   }
+  ],
+  "note": "Separate owner-specific quests; 0 AC variant additionally grants character page badge; reward is floor item.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Golden Item of Digital Awesomeness",
+  "type": "Misc",
+  "source": "https://aqwwiki.wikidot.com/platinum-twilly-s-gift-pet-s-quest",
+  "kind": "quest",
+  "title": "Platinum Twilly's Gift",
+  "ingredients": [
+   [
+    "Lore's Champion Seal",
+    1
+   ]
+  ],
+  "gates": [
+   "Own Platinum Twilly's Gift Pet; level 50; complete Chaos Realm Saga; once only"
+  ],
+  "alternatives": [],
+  "note": "One unnumbered seal explicitly in Items Required; reward redeemed via Account Manager.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
