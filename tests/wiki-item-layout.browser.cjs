@@ -79,6 +79,14 @@ async function run(){
    assert.equal(result.columns,width>1050?'"left right"':'"left" "right"',name+' responsive columns');
    console.log('PASS',name,width);count++;
   }
+  // Class info must stop before skill descriptions rather than treating them as item variants.
+  await page.goto(origin+'/legion-revenant-class');await page.setContent('<div id="page-title">Legion Revenant (Class)</div><div id="page-content"><p><strong>Location:</strong> <a href="/revenant-location">Revenant (Location)</a><br><strong>Price:</strong> N/A (Reward from the <a href="/legion-fealty-quests#4">Legion Fealty 4</a> quest)<br><strong>Weapon Damage:</strong> 57%, 1.5 speed<br><strong>Description:</strong> Recommended enhancement: Wizard.<br><strong>Stat Model:</strong> Offensive Caster<br><strong>Special Effects:</strong> Regains mana from hits.<br><strong>Skills:</strong></p><div class="collapsible-block"><strong>Description:</strong> Different skill description.</div></div>');
+  await page.evaluate(()=>{globalThis.chrome={runtime:{getManifest:()=>({version:'test'}),getURL:()=>'/boost-index.json'}}});
+  for(const name of ['companion-theme.js','bridge.js','wiki-materials.js'])await page.addScriptTag({path:path.join(root,name)});
+  await page.evaluate(()=>AQWCWikiUI.styleItem(document.querySelector('#page-content')));
+  const classInfo=page.locator('.aqwc-item-info');for(const phrase of ['Revenant (Location)','Legion Fealty 4','57%, 1.5 speed','Recommended enhancement: Wizard.','Offensive Caster','Regains mana from hits.'])assert.ok(await classInfo.getByText(phrase,{exact:false}).first().isVisible(),phrase);
+  assert.ok(!(await classInfo.innerText()).includes('Different skill description.'));
+  console.log('CLASS_METADATA_BROWSER_PASSED');
   // Full item entry-point fixture with a synced snapshot and contextual response.
   await page.setViewportSize({width:1440,height:900});await page.goto(origin+'/example-sword');
   await page.setContent('<div id="page-title">Example Sword</div><div id="breadcrumbs"><a href="/items">Items</a> <a href="/swords">Swords</a></div><div id="page-content">'+basic+'<p>'+pic('art')+'</p><ul><li>Also see:<ul><li><a href="/related-sword">Related Sword</a></li></ul></li></ul></div>');
@@ -91,6 +99,8 @@ async function run(){
   });
   for(const name of ['companion-theme.js','bridge.js','wishlist-link.js','wiki-materials.js','wiki-items.js'])await page.addScriptTag({path:path.join(root,name)});
   const host=page.locator('#aqwc-item-status');await host.getByText('Used in recipes (1)').waitFor();
+  assert.equal(await host.getByText('New sword',{exact:true}).isVisible(),false,'Owned item recipe details collapsed by default');await host.getByText('Used in recipes (1)',{exact:true}).click();
+  assert.equal(await host.getByText('Your gear',{exact:true}).count(),0,'No redundant owned equipment card');
   assert.ok(await host.getByText('New sword',{exact:true}).isVisible());
   assert.ok(await host.getByText('1/2 ingredients ready',{exact:true}).isVisible());
   assert.equal(await host.locator('.aqwc-insights').evaluate(n=>getComputedStyle(n).borderLeftWidth),'0px');
