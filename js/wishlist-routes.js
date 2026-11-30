@@ -7767,7 +7767,2339 @@ const equipmentBatch3=[
   ]
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3];
+const equipmentBatch4=[
+ {
+  "name": "Alchemist's Dual Repeaters",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    1
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ancient Wanderer's Armaments",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Apocryphal Destroyer's Daggers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Armscythes of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Berimbau + Baqueta",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Blazing Summer Zilla Floaties",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    7
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Blazing Zilla Purses",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    7
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Carotene Hull Breakers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Chaotic WarMage Dagger",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    13
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Cyber Samurai Katanas",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    7
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Daggers of the Forsaken",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    1
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Doom Dynamite",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Ancient Wanderer's Long Guns",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual ArachnoFury Blades",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Blades of Doomination",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    10
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Blades of the Forsaken",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Crystallis Kunai",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Devourer Claws",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    17
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Devourer Stingers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    17
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Doom Epic Flails",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    6
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Doom Fail-Flails",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    6
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Dread Captain Pistols (Merge)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    12
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Fiend's BladeMaster Katanas",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Infernal Warlord Blades",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Intergalactic Revolvers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Kogane no Ha",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    6
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Mystic Sigil Blades",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Shadow's Aura Orb",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    10
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Siege Mauls",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Thronetaker's Blade",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    17
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Frozen Fire Dagger",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    7
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Galactic Discs of Light",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Gilded Heartbreaker Daggers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    10
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Honorable Koi Ningyo Tachis",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Intergalactic Revolver + Kitten Gun",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Iridescent Party Flames (0 AC)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    20
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Midnight Masquerade Polearm",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Mystic Sigil Daggers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nebula Trident and Shield",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nobles Cinquedea",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Personater's Daggers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Personater's Dual Swords",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Rabid Spring Rockstar's Blades",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Sandsea Strider Crys Knives",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Solo Ship Captain's Cutlasses",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Spectrum Daggers",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    3
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Stained Glass Faerie's Claymores",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Stained Glass Faerie's Scythes",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "TigerClaw Talons",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    18
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Underworld Dagger",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Underworld Dagger of Courage",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    5
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Underworld Mecha Ghoul's Rifles",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Pirate's Dagger",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/doom-merge-2",
+  "kind": "merge",
+  "title": "Doom Merge (2) — /join doom",
+  "ingredients": [
+   [
+    "Treasure Potion",
+    15
+   ]
+  ],
+  "gates": [
+   "Choose the direct Treasure Potion exchange; confirm shop access"
+  ],
+  "note": "Direct exchange from Daggers (1) or (2); other routes not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "1st Betrayal Blade of Nulgath (Sword)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Kiss the Void — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Own Tendurrr The Assistant",
+   "Repeat Kiss the Void until this exact sword drops"
+  ],
+  "note": "80 Fragment of Chaos and 8 Broken Betrayal Blade per attempt, not guaranteed; fragments in /join blindingsnow and broken blades in /join evilwarnul. Do not confuse sword with pet.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Kiss the Void (one attempt)",
+    "ingredients": [
+     [
+      "Fragment of Chaos",
+      80
+     ],
+     [
+      "Broken Betrayal Blade",
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "1st Betrayal Blade of Nulgath Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+  "kind": "quest-choice",
+  "title": "The Assistant — random reward",
+  "ingredients": [],
+  "gates": [
+   "Own Crag & Bamboozle",
+   "Complete Dragonslayer Reward",
+   "Membership required for the reward",
+   "Repeat eligible quest until this exact pet drops"
+  ],
+  "note": "One source-confirmed random reward route, not guaranteed. Other quest versions may exist; not all independently checked.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Assistant — random reward (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2nd Betrayal Blade of Nulgath (Sword)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Kiss the Void — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Own Tendurrr The Assistant",
+   "Repeat Kiss the Void until this exact sword drops",
+   "Membership required for the reward"
+  ],
+  "note": "80 Fragment of Chaos and 8 Broken Betrayal Blade per attempt, not guaranteed; fragments in /join blindingsnow and broken blades in /join evilwarnul. Do not confuse sword with pet.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Kiss the Void (one attempt)",
+    "ingredients": [
+     [
+      "Fragment of Chaos",
+      80
+     ],
+     [
+      "Broken Betrayal Blade",
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2nd Betrayal Blade of Nulgath Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+  "kind": "quest-choice",
+  "title": "The Assistant — random reward",
+  "ingredients": [],
+  "gates": [
+   "Own Crag & Bamboozle",
+   "Complete Dragonslayer Reward",
+   "Membership required for the reward",
+   "Repeat eligible quest until this exact pet drops"
+  ],
+  "note": "One source-confirmed random reward route, not guaranteed. Other quest versions may exist; not all independently checked.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Assistant — random reward (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "3rd Betrayal Blade of Nulgath (Sword)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Kiss the Void — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Own Tendurrr The Assistant",
+   "Repeat Kiss the Void until this exact sword drops",
+   "Membership required for the reward"
+  ],
+  "note": "80 Fragment of Chaos and 8 Broken Betrayal Blade per attempt, not guaranteed; fragments in /join blindingsnow and broken blades in /join evilwarnul. Do not confuse sword with pet.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Kiss the Void (one attempt)",
+    "ingredients": [
+     [
+      "Fragment of Chaos",
+      80
+     ],
+     [
+      "Broken Betrayal Blade",
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "3rd Betrayal Blade of Nulgath Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+  "kind": "quest-choice",
+  "title": "The Assistant — random reward",
+  "ingredients": [],
+  "gates": [
+   "Own Crag & Bamboozle",
+   "Complete Dragonslayer Reward",
+   "Membership required for the reward",
+   "Repeat eligible quest until this exact pet drops"
+  ],
+  "note": "One source-confirmed random reward route, not guaranteed. Other quest versions may exist; not all independently checked.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Assistant — random reward (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "4th Betrayal Blade of Nulgath (Sword)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Kiss the Void — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Own Tendurrr The Assistant",
+   "Repeat Kiss the Void until this exact sword drops"
+  ],
+  "note": "80 Fragment of Chaos and 8 Broken Betrayal Blade per attempt, not guaranteed; fragments in /join blindingsnow and broken blades in /join evilwarnul. Do not confuse sword with pet.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Kiss the Void (one attempt)",
+    "ingredients": [
+     [
+      "Fragment of Chaos",
+      80
+     ],
+     [
+      "Broken Betrayal Blade",
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "4th Betrayal Blade of Nulgath Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+  "kind": "quest-choice",
+  "title": "The Assistant — random reward",
+  "ingredients": [],
+  "gates": [
+   "Own Crag & Bamboozle",
+   "Complete Dragonslayer Reward",
+   "Membership required for the reward",
+   "Repeat eligible quest until this exact pet drops"
+  ],
+  "note": "One source-confirmed random reward route, not guaranteed. Other quest versions may exist; not all independently checked.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "The Assistant — random reward (one attempt)",
+    "ingredients": [
+     [
+      "War-Torn Memorabilia",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "5th Betrayal Blade of Nulgath (Sword)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Kiss the Void — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Own Tendurrr The Assistant",
+   "Repeat Kiss the Void until this exact sword drops",
+   "Membership required for the reward"
+  ],
+  "note": "80 Fragment of Chaos and 8 Broken Betrayal Blade per attempt, not guaranteed; fragments in /join blindingsnow and broken blades in /join evilwarnul. Do not confuse sword with pet.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Kiss the Void (one attempt)",
+    "ingredients": [
+     [
+      "Fragment of Chaos",
+      80
+     ],
+     [
+      "Broken Betrayal Blade",
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "5th Betrayal Blade of Nulgath Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Membership required for the reward",
+   "Repeat eligible quest until this exact pet drops"
+  ],
+  "note": "One source-confirmed random reward route, not guaranteed. Other quest versions may exist; not all independently checked.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune — random reward (one attempt)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "6th Betrayal Blade of Nulgath (Sword)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Kiss the Void — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Own Tendurrr The Assistant",
+   "Repeat Kiss the Void until this exact sword drops",
+   "Membership required for the reward"
+  ],
+  "note": "80 Fragment of Chaos and 8 Broken Betrayal Blade per attempt, not guaranteed; fragments in /join blindingsnow and broken blades in /join evilwarnul. Do not confuse sword with pet.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Kiss the Void (one attempt)",
+    "ingredients": [
+     [
+      "Fragment of Chaos",
+      80
+     ],
+     [
+      "Broken Betrayal Blade",
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "6th Betrayal Blade of Nulgath Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Membership required for the reward",
+   "Repeat eligible quest until this exact pet drops"
+  ],
+  "note": "One source-confirmed random reward route, not guaranteed. Other quest versions may exist; not all independently checked.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune — random reward (one attempt)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "7th Betrayal Blade of Nulgath (Sword)",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Kiss the Void — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Own Tendurrr The Assistant",
+   "Repeat Kiss the Void until this exact sword drops",
+   "Membership required for the reward"
+  ],
+  "note": "80 Fragment of Chaos and 8 Broken Betrayal Blade per attempt, not guaranteed; fragments in /join blindingsnow and broken blades in /join evilwarnul. Do not confuse sword with pet.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Kiss the Void (one attempt)",
+    "ingredients": [
+     [
+      "Fragment of Chaos",
+      80
+     ],
+     [
+      "Broken Betrayal Blade",
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "7th Betrayal Blade of Nulgath Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Membership required for the reward",
+   "Repeat eligible quest until this exact pet drops"
+  ],
+  "note": "One source-confirmed random reward route, not guaranteed. Other quest versions may exist; not all independently checked.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune — random reward (one attempt)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "8th Betrayal Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Kiss the Void — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Own Tendurrr The Assistant",
+   "Repeat Kiss the Void until this exact sword drops"
+  ],
+  "note": "80 Fragment of Chaos and 8 Broken Betrayal Blade per attempt, not guaranteed; fragments in /join blindingsnow and broken blades in /join evilwarnul. Do not confuse sword with pet.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Kiss the Void (one attempt)",
+    "ingredients": [
+     [
+      "Fragment of Chaos",
+      80
+     ],
+     [
+      "Broken Betrayal Blade",
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "8th Betrayal Blade of Nulgath Pet",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest-choice",
+  "title": "Nulgath's Roulette of Misfortune — random reward",
+  "ingredients": [],
+  "gates": [
+   "Complete Contract With the Abyss",
+   "Membership required for the reward",
+   "Repeat eligible quest until this exact pet drops"
+  ],
+  "note": "One source-confirmed random reward route, not guaranteed. Other quest versions may exist; not all independently checked.",
+  "checked": "2026-11-30",
+  "alternatives": [
+   {
+    "name": "Nulgath's Roulette of Misfortune — random reward (one attempt)",
+    "ingredients": [
+     [
+      "Mana Energy for Nulgath",
+      1
+     ],
+     [
+      "Charged Mana Energy for Nulgath",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Oblivion of Nulgath",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Oblivion of Nulgath as the reward",
+   "Membership required for the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Ungodly Reavers of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Ungodly Reavers of Nulgath as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Warlord of Nulgath",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Warlord of Nulgath as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Arcane of Nulgath",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Arcane of Nulgath as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dimensional Champion of Nulgath",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Dimensional Champion of Nulgath as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Crystal Phoenix Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Crystal Phoenix Blade of Nulgath as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Overfiend Blade of Nulgath",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Overfiend Blade of Nulgath as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Battlefiend Blade of Nulgath",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Battlefiend Blade of Nulgath as the reward",
+   "Membership required for the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dark Makai of Nulgath",
+  "type": "Pet",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Dark Makai of Nulgath as the reward",
+   "Membership required for the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Nulgath Armor",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Nulgath Armor as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Polish Hussar",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Polish Hussar as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Polish Hussar Helm",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Polish Hussar Helm as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Polish Hussar Spear",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Polish Hussar Spear as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Polish Hussar Wings",
+  "type": "Cape",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Polish Hussar Wings as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Cowboy",
+  "type": "Armor",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Void Cowboy as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Cowboy Hat",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Void Cowboy Hat as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Cowboy Morph",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Void Cowboy Morph as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Cowboy's Mask + Locks",
+  "type": "Helm",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Void Cowboy's Mask + Locks as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Void Cowboy's Pistol",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Void Cowboy's Pistol as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ },
+ {
+  "name": "Dual Void Cowboy Pistols",
+  "type": "Weapon",
+  "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+  "kind": "quest",
+  "title": "Juggernaut Items of Nulgath",
+  "ingredients": [
+   [
+    "Tainted Gem",
+    50
+   ],
+   [
+    "Dark Crystal Shard",
+    50
+   ],
+   [
+    "Diamond of Nulgath",
+    13
+   ],
+   [
+    "Voucher of Nulgath (non-mem)",
+    1
+   ],
+   [
+    "Totem of Nulgath",
+    3
+   ],
+   [
+    "Gem of Nulgath",
+    20
+   ],
+   [
+    "Undead Bruiser Rune",
+    1
+   ]
+  ],
+  "gates": [
+   "Reach level 30",
+   "Complete Contract With the Abyss",
+   "Have Unidentified 13: The Contract of Nulgath in inventory",
+   "Choose Dual Void Cowboy Pistols as the reward"
+  ],
+  "note": "Direct turn-in for one chosen reward; not all rewards per completion. Access contract is not consumed. Alternative sources and full dependency chains not certified.",
+  "checked": "2026-11-30"
+ }
+];
+const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;
