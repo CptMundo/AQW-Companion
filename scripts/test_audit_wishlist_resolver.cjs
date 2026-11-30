@@ -454,3 +454,31 @@ for(const [name,gate,level,yieldCount] of [['Silver Victory Laurel','Levels 25â€
  assert.deepEqual(row.alternatives.map(a=>a.ingredients),[[['Level '+level+' Boss Defeated',1]],[['Level '+level+' Boss Defeated',1]]]);
 }
 console.log('PRIORITY_BATCH12_PASSED '+priorityBatch12Expected.length);
+
+// Priority batch 13: selected seasonal, Nation and dragon quest routes.
+const priorityBatch13Expected=[["Heart of Steel","https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests","quest-choice"],["Nightmare Medal","https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests","quest-choice"],["Twisted Monkey Paw","https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests","quest"],["Henry Hat","https://aqwwiki.wikidot.com/robert-parker-s-quests","quest-choice"],["Poker Hand","https://aqwwiki.wikidot.com/robert-parker-s-quests","quest-choice"],["Robert Hat","https://aqwwiki.wikidot.com/robert-parker-s-quests","quest-choice"],["Icy Bone","https://aqwwiki.wikidot.com/lady-celestia-s-quests","quest-choice"],["Pirate Remains","https://aqwwiki.wikidot.com/lady-celestia-s-quests","quest-choice"],["Termina Sigil","https://aqwwiki.wikidot.com/lady-celestia-s-quests","quest-choice"],["A Memory","https://aqwwiki.wikidot.com/zhoom-s-quests","quest-choice"],["Anqa's Feather","https://aqwwiki.wikidot.com/zhoom-s-quests","quest-choice"],["Abyssal Lore Scrap","https://aqwwiki.wikidot.com/jadzia-s-quests","quest-choice"],["Blood From the Void","https://aqwwiki.wikidot.com/jadzia-s-quests","quest-choice"],["Aiwass Diamond","https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests","quest-choice"],["Doom Sigil","https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests","quest-choice"],["Archfiend's Favor","https://aqwwiki.wikidot.com/dirtlicker-s-quests","quest-choice"],["Nulgath's Approval","https://aqwwiki.wikidot.com/dirtlicker-s-quests","quest-choice"],["Baoyu's Red Envelope","https://aqwwiki.wikidot.com/baoyu-lin-s-quests","quest-choice"],["Baoyu's Flaming Envelope","https://aqwwiki.wikidot.com/baoyu-lin-s-quests","quest-choice"]];
+const monkeyIngredients=[["Good Soldier's Face",1],["Evil Soldier's Skull",1],["Whablobble Tongue",1],["Minx Fairy Wings",1],["Evil Con Corny",1],["Lemurphant's Peanuts",1],["Fresh Gorilla Paw",1],["Chickencow Head",1],["Scoria Serpent Charmer",1],["Grief's Tears",1],["Kathoolâ€¦ All of him",1],["Bananas in pajamas",1],["Candy from a Sweetish Fish",1]];
+assert.equal(priorityBatch13Expected.length,19);
+const celestiaRuntime=runtime(db);
+for(const [name,source,kind] of priorityBatch13Expected){
+ const row=api.reviewedData(name);assert.ok(row,name);assert.equal(row.kind,kind,name);assert.equal(row.source,source,name);const expectedInputs=kind==='quest'?monkeyIngredients:[];
+ assert.deepEqual(row.ingredients,expectedInputs,name);
+ assert.equal(api.reviewedNames.filter(n=>n===name).length,1,name);
+ const p=celestiaRuntime.getRecipe(name);assert.ok(p,name);
+ assert.deepEqual(JSON.parse(JSON.stringify(p.steps.filter(s=>s.item&&s.item!==p.name).map(s=>[s.item,s.target]))),expectedInputs,name);
+}
+assert.equal(api.reviewedData('Nightmare Medal').alternatives.length,5);
+assert.ok(api.reviewedData('Nightmare Medal').alternatives[4].name.includes('once only'));
+assert.equal(api.reviewedData('Robert Hat').alternatives[0].ingredients[0][1],3);
+assert.ok(api.reviewedData('Robert Hat').gates.includes('Member reward'));
+assert.ok(api.reviewedData('Poker Hand').note.includes('Cyclops Warlord, Warden Elfis and Big Jack Sprat'));
+assert.deepEqual(api.reviewedData('Pirate Remains').alternatives.map(a=>a.ingredients),[[['Brine Bucket',8]],[['Glowing Eel Liver',8]],[['Nerites Shell Shard',1]]]);
+assert.ok(api.reviewedData('Pirate Remains').alternatives[2].name.includes('level 50'));
+assert.ok(api.reviewedData('A Memory').alternatives[0].name.includes('random'));
+assert.ok(api.reviewedData('A Memory').alternatives[1].name.includes('guaranteed'));
+assert.equal(api.reviewedData('Abyssal Lore Scrap').alternatives.length,6);
+assert.ok(api.reviewedData('Blood From the Void').alternatives[1].name.includes('2, 4, 8, 16'));
+assert.deepEqual(api.reviewedData('Doom Sigil').alternatives.map(a=>a.ingredients),[[['Life Force',10]],[['Imp Slain',8]]]);
+assert.deepEqual(api.reviewedData("Archfiend's Favor").alternatives[0].ingredients,[['Fiend Seal',15],['Emblem of Nulgath',1],['Defeat the TR8T0R',15]]);
+assert.deepEqual(api.reviewedData("Baoyu's Flaming Envelope").alternatives.map(a=>a.ingredients),[[['Burning Charcoal',30]],[["Smoldur's Scale",1]]]);
+console.log('PRIORITY_BATCH13_PASSED '+priorityBatch13Expected.length);
