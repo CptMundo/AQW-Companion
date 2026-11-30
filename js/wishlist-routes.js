@@ -26357,9 +26357,22 @@ const equipmentBatch18=[
   "title": "Frozen Tower",
   "ingredients": [],
   "gates": [
-   "Check respective quest access"
+   "Check Lorentz quest access; Syrrus routes require FrostSpawn General Takedown"
   ],
   "alternatives": [
+   {
+    "name": "Lorentz — warm the shelter (2)",
+    "ingredients": [
+     [
+      "Monster Slain",
+      10
+     ],
+     [
+      "Heart of Fire Found",
+      10
+     ]
+    ]
+   },
    {
     "name": "Lorentz — Ice Wolf hunt (1)",
     "ingredients": [
@@ -26399,9 +26412,18 @@ const equipmentBatch18=[
       1
      ]
     ]
+   },
+   {
+    "name": "Syrrus — Flame of Courage (1)",
+    "ingredients": [
+     [
+      "Spark of Courage",
+      1
+     ]
+    ]
    }
   ],
-  "note": "Syrrus evidence: https://aqwwiki.wikidot.com/syrrus-quests lines 1281–1326. Descriptive labels; selected alternatives.",
+  "note": "Syrrus evidence: https://aqwwiki.wikidot.com/syrrus-quests lines 1252–1326. Descriptive labels; selected alternatives.",
   "checked": "2026-11-30"
  },
  {
@@ -26644,11 +26666,11 @@ const equipmentBatch18=[
   "title": "Bido birthday quests",
   "ingredients": [],
   "gates": [
-   "Check birthday event access"
+   "Seasonal birthday event; check access"
   ],
   "alternatives": [
    {
-    "name": "Gift boxes (guaranteed 1)",
+    "name": "Hide and Seek (guaranteed 1)",
     "ingredients": [
      [
       "Hidden Giftbox",
@@ -26661,7 +26683,7 @@ const equipmentBatch18=[
     ]
    },
    {
-    "name": "Piggy bank (random 3)",
+    "name": "Debt Collection (random 3)",
     "ingredients": [
      [
       "Broken Piggy Bank",
@@ -26878,7 +26900,7 @@ const equipmentBatch18=[
   "title": "Infernal invasion",
   "ingredients": [],
   "gates": [
-   "Check quest access; second variant member"
+   "Check quest access"
   ],
   "alternatives": [
    {
@@ -26889,18 +26911,9 @@ const equipmentBatch18=[
       9
      ]
     ]
-   },
-   {
-    "name": "Grimspawn Blade hunt (5)",
-    "ingredients": [
-     [
-      "Grimspawn Blade Horn",
-      7
-     ]
-    ]
    }
   ],
-  "note": "Explicit item count 7 used; narrative says 10 horns. Flag in-game confirmation; other routes not certified.",
+  "note": "Selected unambiguous guaranteed route. Omitted member Grimspawn Blade route because narrative says 10 horns and Items Required says 7; confirm in game.",
   "checked": "2026-11-30"
  },
  {
@@ -27120,11 +27133,11 @@ const equipmentBatch18=[
   "title": "Desoloth allegiance",
   "ingredients": [],
   "gates": [
-   "Check quest access and variant eligibility"
+   "Check Etherstorm War Desoloth access; Dragon Sacrifice for Desoloth! requires membership"
   ],
   "alternatives": [
    {
-    "name": "Elemental dragon hunt (24)",
+    "name": "Dragon Sacrifice for Desoloth! (Legend; 24)",
     "ingredients": [
      [
       "Water Dragon Tears",
@@ -27145,7 +27158,7 @@ const equipmentBatch18=[
     ]
    },
    {
-    "name": "Elemental dragon hunt (12)",
+    "name": "Defend Your Master! (12)",
     "ingredients": [
      [
       "Water Dragon Tears",
@@ -27202,23 +27215,6 @@ const equipmentBatch18=[
     ]
    },
    {
-    "name": "Study darkness (Legend; 2)",
-    "ingredients": [
-     [
-      "Mantle of Shadow",
-      1
-     ],
-     [
-      "Shadow Serpent Fang",
-      1
-     ],
-     [
-      "Midnight Claw",
-      5
-     ]
-    ]
-   },
-   {
     "name": "Undead hunt (Legend; 2)",
     "ingredients": [
      [
@@ -27236,7 +27232,7 @@ const equipmentBatch18=[
     ]
    }
   ],
-  "note": "Selected confirmed input lists; omitted conflicting Minion Skull / Paladin Totem variant (narrative 3, explicit 5). Descriptive labels.",
+  "note": "Omitted two contradictory variants: Paladin Totem quantity (3 versus 5) and Shadow Serpent Scythe versus Fang. Remaining selected routes have explicit requirements. Descriptive titles.",
   "checked": "2026-11-30"
  },
  {
@@ -27342,19 +27338,41 @@ const equipmentBatch18=[
   "name": "Underworld Linen",
   "type": "Misc",
   "source": "https://aqwwiki.wikidot.com/iamus-quests",
-  "kind": "quest",
-  "title": "Catch-Up Work",
-  "ingredients": [
-   [
-    "Legionnaire's Account",
-    21
-   ]
-  ],
+  "kind": "quest-choice",
+  "title": "Legion Library",
+  "ingredients": [],
   "gates": [
-   "Check Legion Library access"
+   "Complete Catch-Up Work for Underworld Judicial System"
   ],
-  "alternatives": [],
-  "note": "One selected direct quest reward; no full dependency chain.",
+  "alternatives": [
+   {
+    "name": "Catch-Up Work (1)",
+    "ingredients": [
+     [
+      "Legionnaire's Account",
+      21
+     ]
+    ]
+   },
+   {
+    "name": "Underworld Judicial System (3)",
+    "ingredients": [
+     [
+      "Aeacus' Marrow",
+      1
+     ],
+     [
+      "Minos' Scylla",
+      1
+     ],
+     [
+      "Rhadamanthys' Asterion",
+      1
+     ]
+    ]
+   }
+  ],
+  "note": "Two sequential guaranteed quest rewards; no assumption of immediate access.",
   "checked": "2026-11-30"
  },
  {
