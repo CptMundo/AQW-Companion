@@ -188,7 +188,7 @@ if(typeof document==='undefined'){
    }
    if(kind==='public')await chrome.storage.local.set({[PUBLIC]:snapshot});
    const count=kind==='inventory'||kind==='public'?snapshot.items.length:reply.count;
-   await progress('done',kind==='inventory'?'✓ '+count+' records synced':kind==='public'?'✓ '+count+' public items · Bank unknown':kind==='progress'?'✓ Progress saved · review in Companion':'✓ '+count+' badges matched · Story updated'+(reply.ambiguous||reply.unknown?' · '+reply.ambiguous+' ambiguous, '+reply.unknown+' unrecognized':''),count,count);
+   await progress('done',kind==='inventory'?'✓ '+count+' records synced':kind==='public'?'✓ '+count+' public items · Bank unknown':kind==='progress'?'✓ Progress saved · review in Companion':'✓ '+count+' badges matched'+(Number.isSafeInteger(reply.declaredTotal)?' / '+reply.declaredTotal+' official':'')+(Number.isSafeInteger(reply.detected)?' · '+reply.detected+' references detected':'')+' · Story updated'+(reply.ambiguous||reply.unknown?' · '+reply.ambiguous+' ambiguous, '+reply.unknown+' unrecognized':'')+(Number.isSafeInteger(reply.declaredTotal)&&reply.declaredTotal!==count?' · Review required':''),count,count);
    return {ok:true,count};
   }catch(e){const error=String(e?.message||e);await progress('error',error+(saved?' Website data was saved; sync not fully confirmed.':' Check Companion before retrying; staged data is retained if captured.')).catch(()=>{});return {ok:false,error}}
   finally{job=null}
@@ -224,7 +224,7 @@ if(location.protocol==='chrome-extension:'||location.protocol==='moz-extension:'
    btn.disabled=busy;btn.textContent=s&&running.includes(s.phase)&&busy?'Syncing…':kind==='inventory'?'↻ Full Sync':kind==='public'?'↻ Public Sync':'↻ Sync Badges';
    if(!s)continue;
    const stale=running.includes(s.phase)&&!localBusy&&!active(s);
-   const compact=kind==='badges'&&!stale&&s.phase==='done'&&Number.isSafeInteger(s.read);status.textContent=stale?'Sync interrupted. Check Companion before retrying. Any staged inventory or badges are preserved.':compact?'✓ '+s.read+' badges':s.text;status.title=compact?s.text:'';if(compact)status.setAttribute('aria-label',s.text);else status.removeAttribute('aria-label');status.dataset.state=stale?'error':s.phase==='done'&&kind==='inventory'&&s.text.includes('not synced')?'partial':s.phase;
+   const compact=kind==='badges'&&!stale&&s.phase==='done'&&Number.isSafeInteger(s.read);status.textContent=stale?'Sync interrupted. Check Companion before retrying. Any staged inventory or badges are preserved.':compact?(s.text.includes(' ambiguous')||s.text.includes('Review required')?'⚠ '+s.read+' matched · review':'✓ '+s.read+' badges'):s.text;status.title=compact?s.text:'';if(compact)status.setAttribute('aria-label',s.text);else status.removeAttribute('aria-label');status.dataset.state=stale?'error':s.phase==='done'&&kind==='inventory'&&s.text.includes('not synced')?'partial':s.phase;
    bar.hidden=stale||s.phase==='error';
    if(s.phase==='done'){bar.max=1;bar.value=1}
    else if(s.phase==='reading'&&s.total>0){bar.max=s.total;bar.value=s.read}
