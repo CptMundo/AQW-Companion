@@ -7,7 +7,7 @@ function captureCharacterBadges(doc=document,href=location.href,autoExpand=false
  const character=(u.searchParams.get('id')||'').trim();
  if(!character||character.length>80||/[\u0000-\u001f\u007f]/.test(character))throw Error('Character name missing from the page URL.');
  function readBadges(){
- const badges=[],seen=new Set();
+ const badges=[],seen=new Set(),seenPopovers=new Set();
  for(const img of doc.querySelectorAll('img')){
   for(const raw of [img.getAttribute('src'),img.getAttribute('data-src'),img.currentSrc]){
    if(!raw)continue;
@@ -23,6 +23,8 @@ function captureCharacterBadges(doc=document,href=location.href,autoExpand=false
    const labels=[...new Set([img,popover].filter(Boolean).flatMap(node=>attributes.map(k=>String(node.getAttribute(k)||'').trim())).filter(v=>v&&v.length<=500))].sort();
    const label=(img.getAttribute('title')||img.getAttribute('alt')||popover?.getAttribute('aria-label')||popover?.getAttribute('data-bs-original-title')||'').trim().slice(0,200);
    const key=JSON.stringify([file,label.toLowerCase(),labels.map(v=>v.toLowerCase()).sort()]);
+   // One record per real achievement anchor, not per shared image or URL attribute.
+   if(popover){if(!seenPopovers.has(popover)){seenPopovers.add(popover);badges.push({file,label,labels,popover:true})}break}
    if(!seen.has(key)){seen.add(key);badges.push({file,label,labels})}
   }
  }
