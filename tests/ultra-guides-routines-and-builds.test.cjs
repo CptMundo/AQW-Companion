@@ -674,7 +674,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(html.includes('id="badge-hunter-availability"')&&html.includes('id="badge-hunter-more"'));
  assert.ok(html.includes("if(tab==='badge-hunter')window.AQWCBadgeHunter?.render?.()"));
  const hunterSource=fs.readFileSync(path.join(__dirname,'../js/badge-hunter.js'),'utf8');
- assert.ok(hunterSource.includes("img.loading='lazy'")&&hunterSource.includes("img.src=b.image")&&hunterSource.includes("result.slice(0,limit)"));
+ assert.ok(hunterSource.includes("img.loading='lazy'")&&hunterSource.includes("img.src=b.image")&&hunterSource.includes("result.slice(0,limit-(familyEligible?1:0))"));
  assert.equal(badgeHunter.availability({kind:'unknown'},'2026-11-26'),'Availability unconfirmed');
  console.log('All seven badge index categories, exact source IDs, artwork URLs, filters and seasonal boundaries verified.');
 }
