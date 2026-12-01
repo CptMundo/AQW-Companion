@@ -487,6 +487,18 @@ function renderAlert(){
  const alert=$('badge-hunter-home'),list=opportunities(catalog,state);if(!alert)return;
  alert.classList.toggle('hidden',!list.length);const content=$('badge-hunter-home-text');content.replaceChildren();for(const b of list){const row=el('span',undefined,'calendar-badge-entry');const name=el('strong',b.name);const end=el('time',b.window.end);end.dateTime=b.window.end;row.append(name,end);content.append(row)}
 }
+// A confirmed family is an owned achievement, not an owned catalog variant.
+function renderConfirmedChaosFamily(variants){
+ const card=el('article',null,'badge-hunter-card badge-owned');card.dataset.badgeId='champion-of-chaos-family';
+ const heading=el('div',null,'badge-hunter-heading'),art=el('div',null,'badge-hunter-art');
+ if(variants[0]?.image){const img=el('img');img.src=variants[0].image;img.alt='Champion of Chaos badge';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';art.append(img)}
+ heading.append(art,el('h3','Champion of Chaos'),el('span','✓','badge-hunter-symbol'));
+ card.append(heading,el('div','Epic Hero · Confirmed achievement','muted tiny'),el('span','Owned · variant unknown','badge-hunter-tag'),el('p','Confirmed on your Character Page. Counts once toward your total; the public page does not distinguish the original and remake variants.'));
+ const detail=el('details');detail.append(el('summary','Compare the two variants'));
+ for(const v of variants){const row=el('div');row.append(el('strong','#'+v.id.slice(3)+' · '+(v.id==='cp-29'?'Original':'Remake')),el('p',v.requirement||'See the badge source.'),link(v.source,'Badge source ↗'));detail.append(row)}
+ detail.append(el('p','Neither specific catalog entry is marked owned automatically.','muted tiny'));card.append(detail);
+ return card;
+}
 function render(){
  read();const list=$('badge-hunter-list'),day=serverDay();
  const exactOwned=catalog.filter(b=>state[b.id]==='owned').length;
@@ -501,15 +513,24 @@ function render(){
  // Distinguish latest scan from cumulative ownership and expose candidate identities.
  if(storageOK&&capture&&Number.isSafeInteger(capture.detected)){
   const message=$('badge-hunter-message');const declared=Number.isSafeInteger(capture.declaredTotal)?capture.declaredTotal:null;
-  message.append(el('p',(declared===null?'Official total unavailable':declared+' official achievements')+' · '+capture.detected+' achievement references · '+capture.matchedLatest+' exact catalog matches'+(capture.confirmedFamilyCount?' · '+capture.confirmedFamilyCount+' confirmed achievement family (variant unknown)':'')+(declared!==null&&(declared!==capture.detected||declared!==capture.matchedLatest+(capture.confirmedFamilyCount||0)||capture.unknown||capture.ambiguous>(capture.confirmedFamilyCount||0))?' · Count mismatch: review required.':declared!==null&&capture.confirmedFamilyCount?' · All achievements accounted for; exact variant unresolved.':''),'muted tiny'));
+  const confirmed=capture.matchedLatest+(capture.confirmedFamilyCount||0);
+  const needsReview=declared!==null&&(declared!==capture.detected||declared!==confirmed||capture.unknown||capture.ambiguous>(capture.confirmedFamilyCount||0));
+  message.append(el('p',confirmed+' confirmed'+(declared===null?' · Official total unavailable':' / '+declared+' official')+' · '+capture.matchedLatest+' exact matches'+(capture.confirmedFamilyCount?' · 1 Champion of Chaos (variant unresolved)':'')+(needsReview?' · Count mismatch: review required.':declared!==null&&capture.confirmedFamilyCount?' · All achievements accounted for.':''),'muted tiny'));
+  if(familyCredit)message.append(button('View confirmed Champion of Chaos ↗',()=>{$('badge-hunter-search').value='Champion of Chaos';$('badge-hunter-category').value='all';$('badge-hunter-status').value='owned';$('badge-hunter-availability').value='all';$('badge-hunter-tag-filter').value='all';limit=48;render()}));
   if(Array.isArray(capture.unresolved)&&capture.unresolved.length){const details=el('details');details.append(el('summary','Review unresolved badge references ('+capture.unresolved.length+')'));const list=el('ul');for(const row of capture.unresolved){if(!row||typeof row.file!=='string')continue;list.append(el('li',(row.label||'No label')+' · '+row.file+(row.occurrences>1?' ×'+row.occurrences:'')+' — '+(Array.isArray(row.candidates)&&row.candidates.length?row.candidates.map(b=>b.name+' ('+b.id+')').join(' / '):'No catalog match')))}details.append(list);message.append(details)}
  }
  const dates=capture?badgeDetectionDates(capture,capture):{};
- const result=filterBadges(catalog,state,$('badge-hunter-search').value,$('badge-hunter-category').value,$('badge-hunter-status').value,day).filter(b=>(availabilityFilter==='all'||b.kind===availabilityFilter||(availabilityFilter==='active'&&availability(b,day)==='Within announced dates'))&&(tagFilter==='all'||(b.tags||[]).includes(tagFilter)));
- $('badge-hunter-results').textContent='Showing '+Math.min(limit,result.length)+' of '+result.length+' matching badges · '+catalog.length+' total';
- $('badge-hunter-more').hidden=result.length<=limit;
+ const query=$('badge-hunter-search').value,category=$('badge-hunter-category').value,status=$('badge-hunter-status').value;
+ const matchesFilters=b=>(availabilityFilter==='all'||b.kind===availabilityFilter||(availabilityFilter==='active'&&availability(b,day)==='Within announced dates'))&&(tagFilter==='all'||(b.tags||[]).includes(tagFilter));
+ const chaosVariants=catalog.filter(b=>['cp-29','cp-30'].includes(b.id));
+ const familyEligible=familyCredit&&['all','owned'].includes(status)&&filterBadges(chaosVariants,state,query,category,'all',day).some(matchesFilters);
+ const result=filterBadges(catalog,state,query,category,status,day).filter(matchesFilters).filter(b=>!(familyCredit&&['all','owned','unmarked'].includes(status)&&chaosVariants.includes(b)));
+ const visibleCount=result.length+(familyEligible?1:0);
+ $('badge-hunter-results').textContent='Showing '+Math.min(limit,visibleCount)+' of '+visibleCount+' matching badges · '+catalog.length+' total catalog entries';
+ $('badge-hunter-more').hidden=visibleCount<=limit;
  list.replaceChildren();
- for(const b of result.slice(0,limit)){
+ if(familyEligible)list.append(renderConfirmedChaosFamily(chaosVariants));
+ for(const b of result.slice(0,limit-(familyEligible?1:0))){
   const card=el('article',null,'badge-hunter-card');card.dataset.badgeId=b.id;card.classList.toggle('badge-owned',state[b.id]==='owned');
   const heading=el('div',null,'badge-hunter-heading'),art=el('div',null,'badge-hunter-art');
   const fallback=el('span','Artwork unavailable','muted tiny');fallback.hidden=!!b.image;art.append(fallback);
@@ -528,7 +549,7 @@ function render(){
   const control=el('select');control.setAttribute('aria-label','Progress for '+b.name);for(const [value,label] of [['unmarked','Not marked'],['tracked','Hunting'],['owned','Owned']]){const o=el('option',label);o.value=value;control.append(o)}
   control.value=manual[b.id]||'unmarked';control.setAttribute('aria-label','Manual progress for '+b.name);control.addEventListener('change',()=>save(b.id,control.value));if(capture?.ids.includes(b.id)){card.append(el('p','✓ Seen on Character Page · '+capture.character,'muted tiny'));const record=dates[b.id],label=badgeDetectionLabel(record);if(label){const observed=el('time',label,'muted tiny badge-detection-date');observed.dateTime=record.at;observed.title=record.exact?'First detection by Companion, not the in-game unlock date.':'Known to have been detected by this date; original first detection was not recorded.';card.append(observed)}control.value='owned';control.disabled=true}else if(capture?.storyGroups?.includes('champion-of-chaos')&&['cp-29','cp-30'].includes(b.id)&&!capture.ids.some(id=>['cp-29','cp-30'].includes(id)))card.append(el('p','Champion of Chaos confirmed on Character Page; exact variant unknown.','muted tiny'));else if(capture)card.append(el('p','Not observed in imported captures (not proof of absence).','muted tiny'));card.append(control);list.append(card);
  }
- if(!result.length)list.append(el('p','No badges match these filters.','muted'));
+ if(!visibleCount)list.append(el('p','No badges match these filters.','muted'));
  renderAlert();
 }
 for(const cat of [...new Set(catalog.map(b=>b.category))].sort()){const opt=el('option',cat);opt.value=cat;$('badge-hunter-category').append(opt)}
