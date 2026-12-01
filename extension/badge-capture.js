@@ -14,9 +14,11 @@ function captureCharacterBadges(doc=document,href=location.href,autoExpand=false
    let a;try{a=new URL(raw,u.href)}catch{continue}
    if(!['game.aq.com','www.aq.com','aq.com'].includes(a.hostname)||!/^https?:$/.test(a.protocol)||!/(?:^|\/)badges\/[^/]+\.(?:png|jpe?g|gif|webp)$/i.test(a.pathname))continue;
    const file=a.pathname.split('/').pop().toLowerCase();
+   // Keep independent public labels rather than letting title hide a more specific alt.
+   const labels=[...new Set(['title','alt','aria-label','data-original-title','data-bs-original-title','data-title'].map(k=>String(img.getAttribute(k)||'').trim()).filter(v=>v&&v.length<=500))].sort();
    const label=(img.getAttribute('title')||img.getAttribute('alt')||'').trim().slice(0,200);
-   const key=file+'|'+label.toLowerCase();
-   if(!seen.has(key)){seen.add(key);badges.push({file,label})}
+   const key=JSON.stringify([file,label.toLowerCase(),labels.map(v=>v.toLowerCase()).sort()]);
+   if(!seen.has(key)){seen.add(key);badges.push({file,label,labels})}
   }
  }
  if(!badges.length)throw Error('No recognized badge images found. Open the full badge list and try again.');
@@ -42,7 +44,7 @@ function captureCharacterBadges(doc=document,href=location.href,autoExpand=false
     if(expanded||el.disabled||el.getAttribute('aria-disabled')==='true'||el.getAttribute('aria-expanded')==='true'||(el.getClientRects&&el.getClientRects().length===0))return false;
     const label=String(el.textContent||'').replace(/\s+/g,' ').trim();
     const aria=String(el.getAttribute('aria-label')||'').trim();
-    return /^(?:\+\s*(?:achievement\s+)?badges|(?:show|expand|view)\s+(?:achievement\s+)?badges)$/i.test(label)||/^(?:show|expand)\s+(?:achievement\s+)?badges$/i.test(aria)||el.getAttribute('aria-expanded')==='false'&&/^(?:badges|achievements|achievement badges)$/i.test(label);
+    return /^\+\s*achievements(?:\s*\(\d{1,4}\))?$/i.test(label)||/^(?:\+\s*(?:achievement\s+)?badges|(?:show|expand|view)\s+(?:achievement\s+)?badges)$/i.test(label)||/^(?:show|expand)\s+(?:achievement\s+)?badges$/i.test(aria)||el.getAttribute('aria-expanded')==='false'&&/^(?:badges|achievements|achievement badges)$/i.test(label);
    });
    if(toggle){expanded=true;toggle.click();stable=0;lastSignature='';}
    else{try{const result=readBadges(),signature=JSON.stringify([result.declaredTotal,result.badges]);stable=signature===lastSignature?stable+1:0;lastSignature=signature;if(stable>=2)return result}catch(e){lastError=e;stable=0;lastSignature=''}}
