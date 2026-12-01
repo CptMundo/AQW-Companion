@@ -15,8 +15,13 @@ function captureCharacterBadges(doc=document,href=location.href,autoExpand=false
    if(!['game.aq.com','www.aq.com','aq.com'].includes(a.hostname)||!/^https?:$/.test(a.protocol)||!/(?:^|\/)badges\/[^/]+\.(?:png|jpe?g|gif|webp)$/i.test(a.pathname))continue;
    const file=a.pathname.split('/').pop().toLowerCase();
    // Keep independent public labels rather than letting title hide a more specific alt.
-   const labels=[...new Set(['title','alt','aria-label','data-original-title','data-bs-original-title','data-title'].map(k=>String(img.getAttribute(k)||'').trim()).filter(v=>v&&v.length<=500))].sort();
-   const label=(img.getAttribute('title')||img.getAttribute('alt')||'').trim().slice(0,200);
+   const attributes=['title','alt','aria-label','data-original-title','data-bs-original-title','data-title','data-bs-content'];
+   const parent=img.parentElement;
+   // The live Character Page uses a Bootstrap popover on the immediate anchor,
+   // with the image's own alt empty. Never inspect unrelated page containers.
+   const popover=parent?.tagName==='A'&&parent.getAttribute('data-bs-toggle')==='popover'?parent:null;
+   const labels=[...new Set([img,popover].filter(Boolean).flatMap(node=>attributes.map(k=>String(node.getAttribute(k)||'').trim())).filter(v=>v&&v.length<=500))].sort();
+   const label=(img.getAttribute('title')||img.getAttribute('alt')||popover?.getAttribute('aria-label')||popover?.getAttribute('data-bs-original-title')||'').trim().slice(0,200);
    const key=JSON.stringify([file,label.toLowerCase(),labels.map(v=>v.toLowerCase()).sort()]);
    if(!seen.has(key)){seen.add(key);badges.push({file,label,labels})}
   }
