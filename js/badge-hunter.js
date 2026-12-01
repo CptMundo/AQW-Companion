@@ -18,17 +18,32 @@ function opportunities(catalog,state,day=serverDay()){return catalog.filter(b=>[
 function filterBadges(catalog,state,query='',category='all',status='all',day=serverDay()){
  const q=query.trim().toLowerCase();return catalog.filter(b=>(category==='all'||b.category===category)&&(status==='all'||(status==='seasonal'?b.kind==='seasonal':status==='active'?availability(b,day)==='Within announced dates':(state[b.id]||'unmarked')===status))&&(!q||[b.name,b.requirement,b.category,b.join,b.guide,...(b.requirements||[]),...(b.tags||[]),...(b.requirementLinks||[]).map(x=>x.label)].filter(Boolean).join(' ').toLowerCase().includes(q)));
 }
+// Reviewed Character Page variant labels: AQWWiki charpage:718, :40, :428.
+// Exact matches only; identical labels/descriptions never imply a particular variant.
+const BADGE_VARIANT_LABELS={
+ 'cp-718': ['Awarded to players that helped test a new AQW game server with Captain Rhubarb.'],
+ 'cp-40': ['You were awarded this badge for helping test in the Server PTR, Phase 2 or found Bugs in the ServerTest server.'],
+ 'cp-428': ['Battle Gems Founder']
+};
 function matchCapture(snapshot,catalog){
  if(!snapshot||typeof snapshot.character!=='string'||!snapshot.character.trim()||snapshot.character.length>80||/[\u0000-\u001f\u007f]/.test(snapshot.character)||typeof snapshot.capturedAt!=='string'||!Number.isFinite(Date.parse(snapshot.capturedAt))||!Array.isArray(snapshot.badges)||!snapshot.badges.length||snapshot.badges.length>2000)throw Error('Invalid capture');
- const byFile=new Map(),norm=s=>String(s||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+ const byFile=new Map(),norm=s=>String(s||'').normalize('NFKC').replace(/[‘’]/g,"'").trim().toLowerCase().replace(/\s+/g,' ');
  for(const b of catalog){if(b.placeholder||!b.image)continue;const file=b.image.split(/[?#]/)[0].split('/').pop().toLowerCase();if(!byFile.has(file))byFile.set(file,[]);byFile.get(file).push(b)}
  const ids=new Set(),ambiguous=new Set(),unknown=new Set(),storyGroups=new Set(),unresolved=new Map();
  const record=(kind,file,label,matches)=>{const key=JSON.stringify([kind,file,label]);if(!unresolved.has(key))unresolved.set(key,{kind,file,label,candidates:matches.map(b=>({id:b.id,name:b.name}))})};
  for(const row of snapshot.badges){
  if(typeof row?.file!=='string'||! /^[a-z0-9_.%()-]{1,220}\.(?:png|jpe?g|gif|webp)$/i.test(row.file)||typeof row.label!=='string'||row.label.length>200)throw Error('Invalid badge image reference');
+ if(row.labels!==undefined&&(!Array.isArray(row.labels)||row.labels.length>6||row.labels.some(x=>typeof x!=='string'||x.length>500)))throw Error('Invalid badge labels');
  const file=row.file.toLowerCase(),matches=byFile.get(file)||[];
  if(matches.length===1)ids.add(matches[0].id);
- else if(matches.length>1){const named=matches.filter(b=>norm(b.name)===norm(row.label));if(named.length===1)ids.add(named[0].id);else {ambiguous.add(file);record('ambiguous',file,row.label,matches);if(matches.length===2&&matches.every(b=>['cp-29','cp-30'].includes(b.id))&&file==='chaos-champion.jpg'&&(!row.label||norm(row.label)==='champion of chaos'))storyGroups.add('champion-of-chaos')}}
+ else if(matches.length>1){
+  const labels=[row.label,...(Array.isArray(row.labels)?row.labels:[])].filter(x=>typeof x==='string'&&x.length<=500&&x.trim()).map(norm);
+  // Every recognized label must agree; unrecognized generic tooltips do not erase valid evidence.
+  const evidence=[...new Set(labels)].map(label=>matches.filter(b=>[b.name,...(Object.hasOwn(BADGE_VARIANT_LABELS,b.id)?BADGE_VARIANT_LABELS[b.id]:[])].some(v=>norm(v)===label))).filter(group=>group.length);
+  const named=matches.filter(b=>evidence.length&&evidence.every(group=>group.includes(b)));
+  if(named.length===1)ids.add(named[0].id);
+  else {ambiguous.add(file);record('ambiguous',file,labels.join(' | ').slice(0,500)||row.label,matches);if(matches.length===2&&matches.every(b=>['cp-29','cp-30'].includes(b.id))&&file==='chaos-champion.jpg'&&(!row.label||norm(row.label)==='champion of chaos'))storyGroups.add('champion-of-chaos')}
+ }
  else {unknown.add(file);record('unknown',file,row.label,[])}
  }
  return {character:snapshot.character.trim(),capturedAt:snapshot.capturedAt,ids:[...ids],storyGroups:[...storyGroups],ambiguous:ambiguous.size,unknown:unknown.size,declaredTotal:Number.isSafeInteger(snapshot.declaredTotal)&&snapshot.declaredTotal>=0&&snapshot.declaredTotal<=2000?snapshot.declaredTotal:null,detected:snapshot.badges.length,matchedLatest:ids.size,unresolved:[...unresolved.values()]};
