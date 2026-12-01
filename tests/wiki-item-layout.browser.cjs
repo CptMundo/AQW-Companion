@@ -117,6 +117,25 @@ async function run(){
   assert.ok(await hierarchy.locator('[data-info-kind="Quest uses"]').getByText('Example quest',{exact:true}).isVisible());
   assert.ok(await page.locator('.aqwc-native-details').count());
   console.log('ITEM_INFORMATION_HIERARCHY_PASSED');
+  // Regression for native DETAILS: flex children alone do not bound the list.
+  for(const width of [1440,1100,700]){
+   await page.setViewportSize({width,height:900});await page.goto(origin+'/legion-token');
+   const links=(prefix,n)=>Array.from({length:n},(_,i)=>'<li><a href="/'+prefix+'-'+i+'">'+prefix+' '+(i+1)+'</a></li>').join('');
+   await page.setContent('<div id="page-title">Legion Token</div><div id="page-content"><p><strong>Locations:</strong></p><ul><li><a href="/legionarena">Legion Arena</a></li></ul><p><strong>Price:</strong> N/A</p><ul><li>Reward from the following quests:<ul>'+links('quest',24)+'</ul></li></ul><p><strong>Description:</strong> Example token.<br><strong>Notes:</strong></p><ul><li>Used to merge items in the following shops:<ul>'+links('shop',37)+'</ul></li><li>Used to merge:<ul>'+links('item',2)+'</ul></li><li>Ordinary note below cards.</li></ul></div>');
+   await page.evaluate(()=>{globalThis.chrome={runtime:{getManifest:()=>({version:'test'}),getURL:()=>'/boost-index.json'}}});
+   for(const name of ['companion-theme.js','bridge.js','wiki-materials.js'])await page.addScriptTag({path:path.join(root,name)});
+   await page.evaluate(()=>AQWCWikiUI.styleItem(document.querySelector('#page-content')));
+   const merge=page.locator('.aqwc-primary-band [data-info-kind="Merge shops"]'),preview=merge.locator('.aqwc-primary-preview'),more=merge.locator('.aqwc-item-show-more');
+   await more.waitFor({state:'visible'});
+   assert.equal(await preview.locator('li').count(),37);
+   const measure=()=>merge.evaluate(n=>{const p=n.querySelector('.aqwc-primary-preview'),b=n.querySelector('.aqwc-item-show-more'),r=n.getBoundingClientRect();return {height:r.height,scroll:p.scrollHeight,client:p.clientHeight,previewBottom:p.getBoundingClientRect().bottom,buttonBottom:b.getBoundingClientRect().bottom,bottom:r.bottom}});
+   const compact=await measure();assert.ok(compact.height<=211&&compact.scroll>compact.client&&compact.previewBottom<=compact.bottom&&compact.buttonBottom<=compact.bottom,JSON.stringify(compact));
+   await more.click();const expanded=await measure();assert.ok(expanded.height>compact.height&&expanded.scroll<=expanded.client+2&&expanded.previewBottom<=expanded.bottom,JSON.stringify(expanded));
+   await more.click();assert.ok(Math.abs((await measure()).height-compact.height)<=1);
+   await merge.locator('summary').click();assert.ok(!(await preview.isVisible()));await merge.locator('summary').click();await more.waitFor({state:'visible'});
+   console.log('MATERIAL_OVERFLOW_PASSED',width);
+  }
+
   // Full item entry-point fixture with a synced snapshot and contextual response.
   await page.setViewportSize({width:1440,height:900});await page.goto(origin+'/example-sword');
   await page.setContent('<div id="page-title">Example Sword</div><div id="breadcrumbs"><a href="/items">Items</a> <a href="/swords">Swords</a></div><div id="page-content">'+basic+'<p>'+pic('art')+'</p><ul><li>Also see:<ul><li><a href="/related-sword">Related Sword</a></li></ul></li></ul></div>');
@@ -138,7 +157,7 @@ async function run(){
   assert.equal(await host.getByText('Boost upgrade check',{exact:true}).count(),0);
   assert.ok(await host.getByText('Inventory: 1 · Bank: 0 · Total: 1',{exact:true}).isVisible());
   await host.getByText('Best owned boost combination',{exact:true}).click();
-  await host.getByLabel('Choose boost or monster type').selectOption('undead');assert.ok(await host.getByText('+126.5% Undeadkind',{exact:true}).isVisible());
+  await host.getByLabel('Choose boost or monster type').selectOption('undead');await host.getByText('+126.5% Undeadkind',{exact:true}).waitFor({state:'visible'});assert.ok(await host.getByText('+126.5% Undeadkind',{exact:true}).isVisible());
   await host.getByText('My notes & priority',{exact:true}).click();await host.getByLabel('Personal item notes').fill('Test reminder');await host.getByLabel('Priority',{exact:true}).selectOption('high');await host.getByText('Save note',{exact:true}).click();
   assert.ok(await host.getByText('Saved locally.',{exact:true}).isVisible());assert.equal(await page.evaluate(()=>savedNote.text),'Test reminder');
   assert.ok(await page.evaluate(()=>requests.some(r=>r.type==='wiki-item-assistant'&&r.related.some(x=>x.slug==='related-sword'))));
