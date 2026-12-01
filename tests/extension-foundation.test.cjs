@@ -1270,3 +1270,27 @@ assert.ok(read("extension/popup.html").includes('id="account-progress"'));assert
  assert.equal(collections.badgeGroups(catalog,{...progress,manual:{'cp-29':'owned'}}).find(g=>g.category==='Epic Hero').family,undefined);
  assert.equal(collections.badgeGroups(catalog,{...progress,observed:[...one.ids,'cp-30']}).find(g=>g.category==='Epic Hero').family,undefined);
  console.log('BADGE_CARDINALITY_RECONCILIATION_PASSED');}
+
+
+ // Search branding contract and verified achievement family UI filters.
+ {const bh=require('../js/badge-hunter.js'),catalog=require('../js/badge-catalog.js'),h=read('index.html');
+ const base='https://cptmundo.github.io/AQW-Companion/',head=h.split('</head>')[0];
+ assert.ok(head.includes('itemtype="https://schema.org/WebPage"'));
+ assert.ok(head.includes('itemprop="primaryImageOfPage" href="'+base+'assets/brand-logo.png"'));
+ assert.ok(h.includes('itemtype="https://schema.org/WebSite"'));
+ assert.ok(h.includes('itemtype="https://schema.org/Organization"'));
+ assert.ok(h.includes('itemprop="logo" src="assets/brand-logo.png"'));
+ assert.ok(head.includes('sizes="64x64" href="'+base+'assets/brand-favicon.png"'));
+ assert.ok(head.includes('rel="apple-touch-icon" href="'+base+'assets/brand-logo.png"'));
+ const cap={storyGroups:['champion-of-chaos']},day='2026-12-02',query='Champion of Chaos';
+ const view=(state,status,q=query,category='all')=>bh.badgeFamilyView(catalog,state,cap,q,category,status,day);
+ assert.equal(view({},'owned').familyEligible,true);
+ assert.equal(view({},'all').familyEligible,true);
+ assert.ok(!view({},'all').result.some(b=>['cp-29','cp-30'].includes(b.id)));
+ assert.equal(view({},'unmarked').familyEligible,false);assert.ok(!view({},'unmarked').result.some(b=>['cp-29','cp-30'].includes(b.id)));
+ assert.equal(view({},'owned','Dragon of Time').familyEligible,false);
+ assert.equal(view({},'owned',query,'Battle').familyEligible,false);
+ assert.equal(view({'cp-30':'owned'},'owned').familyEligible,false);
+ assert.ok(view({'cp-30':'owned'},'owned').result.some(b=>b.id==='cp-30'));
+ assert.equal(bh.badgeFamilyView(catalog,{},null,query,'all','all',day).result.filter(b=>['cp-29','cp-30'].includes(b.id)).length,2);
+ console.log('SEARCH_BRANDING_AND_BADGE_FAMILY_VIEW_PASSED');}
