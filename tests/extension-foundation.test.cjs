@@ -1275,10 +1275,11 @@ assert.ok(read("extension/popup.html").includes('id="account-progress"'));assert
  // Search branding contract and verified achievement family UI filters.
  {const bh=require('../js/badge-hunter.js'),catalog=require('../js/badge-catalog.js'),h=read('index.html');
  const base='https://cptmundo.github.io/AQW-Companion/',head=h.split('</head>')[0];
- const ld=JSON.parse(head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
- assert.equal(ld.find(x=>x['@type']==='WebSite').name,'AQW Companion');
- assert.equal(ld.find(x=>x['@type']==='WebPage').primaryImageOfPage.url,base+'assets/brand-logo.png');
- assert.equal(ld.find(x=>x['@type']==='Organization').logo.url,base+'assets/brand-logo.png');
+ assert.ok(head.includes('itemtype="https://schema.org/WebPage"'));
+ assert.ok(head.includes('itemprop="primaryImageOfPage" href="'+base+'assets/brand-logo.png"'));
+ assert.ok(h.includes('itemtype="https://schema.org/WebSite"'));
+ assert.ok(h.includes('itemtype="https://schema.org/Organization"'));
+ assert.ok(h.includes('itemprop="logo" src="assets/brand-logo.png"'));
  assert.ok(head.includes('sizes="64x64" href="'+base+'assets/brand-favicon.png"'));
  assert.ok(head.includes('rel="apple-touch-icon" href="'+base+'assets/brand-logo.png"'));
  const cap={storyGroups:['champion-of-chaos']},day='2026-12-02',query='Champion of Chaos';
