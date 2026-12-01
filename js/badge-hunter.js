@@ -18,6 +18,15 @@ function opportunities(catalog,state,day=serverDay()){return catalog.filter(b=>[
 function filterBadges(catalog,state,query='',category='all',status='all',day=serverDay()){
  const q=query.trim().toLowerCase();return catalog.filter(b=>(category==='all'||b.category===category)&&(status==='all'||(status==='seasonal'?b.kind==='seasonal':status==='active'?availability(b,day)==='Within announced dates':(state[b.id]||'unmarked')===status))&&(!q||[b.name,b.requirement,b.category,b.join,b.guide,...(b.requirements||[]),...(b.tags||[]),...(b.requirementLinks||[]).map(x=>x.label)].filter(Boolean).join(' ').toLowerCase().includes(q)));
 }
+// Build display rows separately from exact catalog ownership.
+function badgeFamilyView(catalog,state,capture,query,category,status,day,availabilityFilter='all',tagFilter='all'){
+ const matchesFilters=b=>(availabilityFilter==='all'||b.kind===availabilityFilter||(availabilityFilter==='active'&&availability(b,day)==='Within announced dates'))&&(tagFilter==='all'||(b.tags||[]).includes(tagFilter));
+ const chaosVariants=catalog.filter(b=>['cp-29','cp-30'].includes(b.id));
+ const familyCredit=chaosVariants.length===2&&capture?.storyGroups?.includes('champion-of-chaos')&&!chaosVariants.some(b=>state[b.id]==='owned');
+ const familyEligible=!!(familyCredit&&['all','owned'].includes(status)&&filterBadges(chaosVariants,state,query,category,'all',day).some(matchesFilters));
+ const result=filterBadges(catalog,state,query,category,status,day).filter(matchesFilters).filter(b=>!(familyCredit&&['all','owned','unmarked'].includes(status)&&chaosVariants.includes(b)));
+ return {result,chaosVariants,familyEligible};
+}
 // Reviewed Character Page variant labels: AQWWiki charpage:718, :40, :428.
 // Exact matches only; identical labels/descriptions never imply a particular variant.
 const BADGE_VARIANT_LABELS={
@@ -453,7 +462,7 @@ function badgeDetectionDates(previous,next){
  return Object.fromEntries(result);
 }
 function badgeDetectionLabel(record){if(!record||!Number.isFinite(Date.parse(record.at)))return '';return (record.exact?'First seen ':'Detected by ')+new Date(record.at).toLocaleDateString();}
-const api={KEY,serverDay,availability,clean,update,opportunities,filterBadges,matchCapture,badgeSyncDelta,badgeDetectionDates,badgeDetectionLabel,storyEvidence,storyHints,storyRules:STORY_BADGES,storyHintRules:STORY_HINTS,storyInventoryEvidence,storyItemRules:STORY_ITEM_RULES,storyBookRules:STORY_BOOK_RULES,storyBookSelection};
+const api={KEY,serverDay,availability,clean,update,opportunities,filterBadges,badgeFamilyView,matchCapture,badgeSyncDelta,badgeDetectionDates,badgeDetectionLabel,storyEvidence,storyHints,storyRules:STORY_BADGES,storyHintRules:STORY_HINTS,storyInventoryEvidence,storyItemRules:STORY_ITEM_RULES,storyBookRules:STORY_BOOK_RULES,storyBookSelection};
 if(typeof module==='object'&&module.exports){module.exports=api;return}
 root.AQWCBadgeHunter=api;
 const d=root.document, catalog=root.AQWCBadgeCatalog||[];
@@ -521,10 +530,7 @@ function render(){
  }
  const dates=capture?badgeDetectionDates(capture,capture):{};
  const query=$('badge-hunter-search').value,category=$('badge-hunter-category').value,status=$('badge-hunter-status').value;
- const matchesFilters=b=>(availabilityFilter==='all'||b.kind===availabilityFilter||(availabilityFilter==='active'&&availability(b,day)==='Within announced dates'))&&(tagFilter==='all'||(b.tags||[]).includes(tagFilter));
- const chaosVariants=catalog.filter(b=>['cp-29','cp-30'].includes(b.id));
- const familyEligible=familyCredit&&['all','owned'].includes(status)&&filterBadges(chaosVariants,state,query,category,'all',day).some(matchesFilters);
- const result=filterBadges(catalog,state,query,category,status,day).filter(matchesFilters).filter(b=>!(familyCredit&&['all','owned','unmarked'].includes(status)&&chaosVariants.includes(b)));
+ const {result,chaosVariants,familyEligible}=badgeFamilyView(catalog,state,capture,query,category,status,day,availabilityFilter,tagFilter);
  const visibleCount=result.length+(familyEligible?1:0);
  $('badge-hunter-results').textContent='Showing '+Math.min(limit,visibleCount)+' of '+visibleCount+' matching badges · '+catalog.length+' total catalog entries';
  $('badge-hunter-more').hidden=visibleCount<=limit;
