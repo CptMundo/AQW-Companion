@@ -1206,3 +1206,13 @@ assert.ok(read("extension/popup.html").includes('id="account-progress"'));assert
 }
 
 ;{const m=vm.runInNewContext(read('extension/wiki-materials.js')+'\nAQWCWikiMaterials',{URL});const grouped=m.groupQuestAcceptance('gem-of-nulgath',[{name:'Nulgath (NPC)',slug:'nulgath-s-quests'},{name:'Assisting Drudgen',slug:'tendurrr-the-assistant-s-quests'},{name:'Unknown',slug:'unknown'}]);assert.equal(grouped.groups.find(g=>g.map.slug==='tercessuinotlim').items.length,1);assert.equal(grouped.groups.find(g=>g.map.slug==='pet-inventory').items.length,1);assert.equal(grouped.unknown.length,1);assert.equal(m.groupQuestAcceptance('legion-token',[{name:'First Class Entertainment',slug:'axeros-quests'}]).groups[0].map.slug,'legion-arena');console.log('Verified Gem and Legion acceptance filters passed.');}
+
+
+ // Badge reliability: explicit total, distinct references, unresolved candidates, no invented ownership.
+ {const bh=require('../js/badge-hunter.js');const catalog=[{id:'one',name:'One',image:'https://game.aq.com/badges/one.jpg'},{id:'a',name:'Shared',image:'https://game.aq.com/badges/shared.jpg'},{id:'b',name:'Shared',image:'https://game.aq.com/badges/shared.jpg'}];
+ const snapshot={character:'Example',capturedAt:'2026-12-01T12:00:00Z',declaredTotal:4,badges:[{file:'one.jpg',label:'One'},{file:'shared.jpg',label:'Shared'},{file:'missing.jpg',label:'Missing'}]};
+ const r=bh.matchCapture(snapshot,catalog);assert.deepEqual(r.ids,['one']);assert.equal(r.declaredTotal,4);assert.equal(r.detected,3);assert.equal(r.matchedLatest,1);assert.equal(r.ambiguous,1);assert.equal(r.unknown,1);assert.deepEqual(r.unresolved[0].candidates.map(x=>x.id),['a','b']);assert.deepEqual(r.unresolved[1].candidates,[]);assert.equal(bh.matchCapture({...snapshot,declaredTotal:undefined},catalog).declaredTotal,null);
+ const capture=require('../extension/badge-capture.js');const img={getAttribute:k=>k==='src'?'https://game.aq.com/badges/one.jpg':k==='alt'?'One':null,currentSrc:''};
+ const doc={querySelectorAll:sel=>sel==='img'?[img]:[{textContent:'− Achievements (77)'}]};assert.equal(capture(doc,'https://account.aq.com/CharPage?id=Example').declaredTotal,77);
+ const conflicting={querySelectorAll:sel=>sel==='img'?[img]:[{textContent:'Achievements (77)'},{textContent:'Achievements (78)'}]};assert.equal(capture(conflicting,'https://account.aq.com/CharPage?id=Example').declaredTotal,null);
+ console.log('BADGE_RELIABILITY_DIAGNOSTICS_PASSED');}
