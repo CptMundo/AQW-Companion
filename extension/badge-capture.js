@@ -21,7 +21,15 @@ function captureCharacterBadges(doc=document,href=location.href,autoExpand=false
  }
  if(!badges.length)throw Error('No recognized badge images found. Open the full badge list and try again.');
  if(badges.length>2000)throw Error('Unexpected badge count.');
- return {character,capturedAt:new Date().toISOString(),badges};
+ // Read only an explicit official heading. Unknown is not equivalent to zero.
+ const totals=new Set();
+ for(const el of doc.querySelectorAll('h1,h2,h3,h4,h5,h6,summary,button,[role="heading"]')){
+  const label=String(el.textContent||'').replace(/\s+/g,' ').trim();
+  const match=label.match(/^[+−–-]?\s*Achievements\s*\(\s*(\d{1,4})\s*\)$/i);
+  if(match&&Number(match[1])<=2000)totals.add(Number(match[1]));
+ }
+ const declaredTotal=totals.size===1?[...totals][0]:null;
+ return {character,capturedAt:new Date().toISOString(),badges,declaredTotal};
  }
  if(!autoExpand)return readBadges();
  // The Character Page can defer loading its badge list until the user opens it.
@@ -37,7 +45,7 @@ function captureCharacterBadges(doc=document,href=location.href,autoExpand=false
     return /^(?:\+\s*(?:achievement\s+)?badges|(?:show|expand|view)\s+(?:achievement\s+)?badges)$/i.test(label)||/^(?:show|expand)\s+(?:achievement\s+)?badges$/i.test(aria)||el.getAttribute('aria-expanded')==='false'&&/^(?:badges|achievements|achievement badges)$/i.test(label);
    });
    if(toggle){expanded=true;toggle.click();stable=0;lastSignature='';}
-   else{try{const result=readBadges(),signature=JSON.stringify(result.badges);stable=signature===lastSignature?stable+1:0;lastSignature=signature;if(stable>=2)return result}catch(e){lastError=e;stable=0;lastSignature=''}}
+   else{try{const result=readBadges(),signature=JSON.stringify([result.declaredTotal,result.badges]);stable=signature===lastSignature?stable+1:0;lastSignature=signature;if(stable>=2)return result}catch(e){lastError=e;stable=0;lastSignature=''}}
    await new Promise(resolve=>setTimeout(resolve,500));
   }
   throw Error('Badge list did not load. Open your Character Page, expand + Badges and retry. '+String(lastError?.message||''));
