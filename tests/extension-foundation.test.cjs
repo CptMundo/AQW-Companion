@@ -1234,3 +1234,21 @@ assert.ok(read("extension/popup.html").includes('id="account-progress"'));assert
  assert.ok(snapshot.badges[0].labels.includes('PTRrrrr Tester'));assert.deepEqual(bh.matchCapture(snapshot,catalog).ids,['cp-718']);
  assert.throws(()=>scan('ptr-server-tester.jpg','', ['x'.repeat(501)]),/Invalid badge labels/);
  console.log('BADGE_VARIANT_EVIDENCE_PASSED');}
+
+
+ // Regression reconstructed from CptMundo's live Character Page DOM, 2026-12-01.
+ {const bh=require('../js/badge-hunter.js'),catalog=require('../js/badge-catalog.js'),capture=require('../extension/badge-capture.js');
+ const node=(tagName,attrs)=>({tagName,getAttribute:k=>attrs[k]??null});
+ const badge=(file,title,desc,toggle='popover')=>({...node('IMG',{alt:'',src:'https://game.aq.com/game/gamefiles/badges/'+file}),currentSrc:'',parentElement:node('A',{'data-bs-toggle':toggle,'data-bs-trigger':'hover','data-bs-placement':'bottom','data-bs-content':desc,'aria-label':title,'data-bs-original-title':title})});
+ const chaos=badge('chaos-champion.jpg','Champion of Chaos',"You've beaten the Champion of Chaos... but that is not the end of the story! What comes next?!?!");
+ const ptr=badge('ptr-server-tester.jpg','Server Tester','You were awarded this badge for helping test in the Server PTR, Phase 2 or found Bugs in the ServerTest server.');
+ const unique=catalog.filter(b=>!b.placeholder&&b.image&&catalog.filter(x=>!x.placeholder&&x.image?.split('/').pop().toLowerCase()===b.image.split('/').pop().toLowerCase()).length===1).slice(0,75);
+ const images=[...unique.map(b=>({...node('IMG',{src:b.image,alt:b.name}),currentSrc:''})),chaos,ptr];
+ const doc={querySelectorAll:sel=>sel==='img'?images:[{textContent:'Achievements (77)'}]};
+ const snapshot=capture(doc,'https://account.aq.com/CharPage?id=Example');
+ const r=bh.matchCapture(snapshot,catalog);assert.equal(snapshot.declaredTotal,77);assert.equal(r.detected,77);assert.equal(r.matchedLatest,76);assert.equal(r.confirmedFamilyCount,1);assert.equal(r.ambiguous,1);assert.equal(r.unknown,0);
+ assert.ok(r.ids.includes('cp-40'));assert.ok(!r.ids.some(x=>['cp-29','cp-30','cp-718'].includes(x)));assert.deepEqual(r.storyGroups,['champion-of-chaos']);
+ assert.ok(snapshot.badges.find(b=>b.file==='ptr-server-tester.jpg').labels.includes(ptr.parentElement.getAttribute('data-bs-content')));
+ const unrelated=badge('ptr-server-tester.jpg','Server Tester',ptr.parentElement.getAttribute('data-bs-content'),'tooltip');
+ const isolated=capture({querySelectorAll:sel=>sel==='img'?[unrelated]:[]},'https://account.aq.com/CharPage?id=Example');assert.equal(bh.matchCapture(isolated,catalog).ids.length,0);
+ console.log('LIVE_BADGE_POPOVER_REGRESSION_PASSED');}

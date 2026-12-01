@@ -33,7 +33,7 @@ function matchCapture(snapshot,catalog){
  const record=(kind,file,label,matches)=>{const key=JSON.stringify([kind,file,label]);if(!unresolved.has(key))unresolved.set(key,{kind,file,label,candidates:matches.map(b=>({id:b.id,name:b.name}))})};
  for(const row of snapshot.badges){
  if(typeof row?.file!=='string'||! /^[a-z0-9_.%()-]{1,220}\.(?:png|jpe?g|gif|webp)$/i.test(row.file)||typeof row.label!=='string'||row.label.length>200)throw Error('Invalid badge image reference');
- if(row.labels!==undefined&&(!Array.isArray(row.labels)||row.labels.length>6||row.labels.some(x=>typeof x!=='string'||x.length>500)))throw Error('Invalid badge labels');
+ if(row.labels!==undefined&&(!Array.isArray(row.labels)||row.labels.length>14||row.labels.some(x=>typeof x!=='string'||x.length>500)))throw Error('Invalid badge labels');
  const file=row.file.toLowerCase(),matches=byFile.get(file)||[];
  if(matches.length===1)ids.add(matches[0].id);
  else if(matches.length>1){
@@ -46,7 +46,8 @@ function matchCapture(snapshot,catalog){
  }
  else {unknown.add(file);record('unknown',file,row.label,[])}
  }
- return {character:snapshot.character.trim(),capturedAt:snapshot.capturedAt,ids:[...ids],storyGroups:[...storyGroups],ambiguous:ambiguous.size,unknown:unknown.size,declaredTotal:Number.isSafeInteger(snapshot.declaredTotal)&&snapshot.declaredTotal>=0&&snapshot.declaredTotal<=2000?snapshot.declaredTotal:null,detected:snapshot.badges.length,matchedLatest:ids.size,unresolved:[...unresolved.values()]};
+ const confirmedFamilyCount=storyGroups.has('champion-of-chaos')&&!ids.has('cp-29')&&!ids.has('cp-30')?1:0;
+ return {character:snapshot.character.trim(),capturedAt:snapshot.capturedAt,ids:[...ids],storyGroups:[...storyGroups],confirmedFamilyCount,ambiguous:ambiguous.size,unknown:unknown.size,declaredTotal:Number.isSafeInteger(snapshot.declaredTotal)&&snapshot.declaredTotal>=0&&snapshot.declaredTotal<=2000?snapshot.declaredTotal:null,detected:snapshot.badges.length,matchedLatest:ids.size,unresolved:[...unresolved.values()]};
 }
 
 // Reviewed terminal story quests only. No name matching, paid badges or inferred access gates.
@@ -492,7 +493,7 @@ function render(){
  // Distinguish latest scan from cumulative ownership and expose candidate identities.
  if(storageOK&&capture&&Number.isSafeInteger(capture.detected)){
   const message=$('badge-hunter-message');const declared=Number.isSafeInteger(capture.declaredTotal)?capture.declaredTotal:null;
-  message.append(el('p',(declared===null?'Official total unavailable':declared+' official achievements')+' · '+capture.detected+' distinct image/label references · '+capture.matchedLatest+' matched in latest scan'+(declared!==null&&declared!==capture.matchedLatest?' · Count mismatch: review required.':''),'muted tiny'));
+  message.append(el('p',(declared===null?'Official total unavailable':declared+' official achievements')+' · '+capture.detected+' distinct image/label references · '+capture.matchedLatest+' exact catalog matches'+(capture.confirmedFamilyCount?' · '+capture.confirmedFamilyCount+' confirmed achievement family (variant unknown)':'')+(declared!==null&&(declared!==capture.detected||declared!==capture.matchedLatest+(capture.confirmedFamilyCount||0)||capture.unknown||capture.ambiguous>(capture.confirmedFamilyCount||0))?' · Count mismatch: review required.':declared!==null&&capture.confirmedFamilyCount?' · All achievements accounted for; exact variant unresolved.':''),'muted tiny'));
   if(Array.isArray(capture.unresolved)&&capture.unresolved.length){const details=el('details');details.append(el('summary','Review unresolved badge references ('+capture.unresolved.length+')'));const list=el('ul');for(const row of capture.unresolved){if(!row||typeof row.file!=='string')continue;list.append(el('li',(row.label||'No label')+' · '+row.file+' — '+(Array.isArray(row.candidates)&&row.candidates.length?row.candidates.map(b=>b.name+' ('+b.id+')').join(' / '):'No catalog match')))}details.append(list);message.append(details)}
  }
  const dates=capture?badgeDetectionDates(capture,capture):{};
@@ -517,7 +518,7 @@ function render(){
   if(b.join)detail.append(button(b.join+' ⧉',async e=>{const btn=e.currentTarget;try{await root.navigator.clipboard.writeText(b.join);btn.textContent='Copied ✓'}catch{btn.textContent=b.join+' (copy manually)'}}));
   const links=el('div',null,'badge-hunter-links');links.append(link(b.source,'Badge source ↗'));if(b.guideSource)links.append(link(b.guideSource,'Acquisition guide ↗'));if(b.categorySource)links.append(link(b.categorySource,'Category ↗'));if(b.announcement)links.append(link(b.announcement,'Official event ↗'));detail.append(links);card.append(detail);
   const control=el('select');control.setAttribute('aria-label','Progress for '+b.name);for(const [value,label] of [['unmarked','Not marked'],['tracked','Hunting'],['owned','Owned']]){const o=el('option',label);o.value=value;control.append(o)}
-  control.value=manual[b.id]||'unmarked';control.setAttribute('aria-label','Manual progress for '+b.name);control.addEventListener('change',()=>save(b.id,control.value));if(capture?.ids.includes(b.id)){card.append(el('p','✓ Seen on Character Page · '+capture.character,'muted tiny'));const record=dates[b.id],label=badgeDetectionLabel(record);if(label){const observed=el('time',label,'muted tiny badge-detection-date');observed.dateTime=record.at;observed.title=record.exact?'First detection by Companion, not the in-game unlock date.':'Known to have been detected by this date; original first detection was not recorded.';card.append(observed)}control.value='owned';control.disabled=true}else if(capture)card.append(el('p','Not observed in imported captures (not proof of absence).','muted tiny'));card.append(control);list.append(card);
+  control.value=manual[b.id]||'unmarked';control.setAttribute('aria-label','Manual progress for '+b.name);control.addEventListener('change',()=>save(b.id,control.value));if(capture?.ids.includes(b.id)){card.append(el('p','✓ Seen on Character Page · '+capture.character,'muted tiny'));const record=dates[b.id],label=badgeDetectionLabel(record);if(label){const observed=el('time',label,'muted tiny badge-detection-date');observed.dateTime=record.at;observed.title=record.exact?'First detection by Companion, not the in-game unlock date.':'Known to have been detected by this date; original first detection was not recorded.';card.append(observed)}control.value='owned';control.disabled=true}else if(capture?.storyGroups?.includes('champion-of-chaos')&&['cp-29','cp-30'].includes(b.id)&&!capture.ids.some(id=>['cp-29','cp-30'].includes(id)))card.append(el('p','Champion of Chaos confirmed on Character Page; exact variant unknown.','muted tiny'));else if(capture)card.append(el('p','Not observed in imported captures (not proof of absence).','muted tiny'));card.append(control);list.append(card);
  }
  if(!result.length)list.append(el('p','No badges match these filters.','muted'));
  renderAlert();
@@ -543,7 +544,7 @@ function applyCapture(snapshot,ask=false){
  if(capture?.character.toLowerCase()===next.character.toLowerCase()){next.ids=[...new Set([...capture.ids,...next.ids])];next.storyGroups=[...new Set([...(Array.isArray(capture.storyGroups)?capture.storyGroups:[]),...next.storyGroups])].filter(x=>x==='champion-of-chaos');}
  root.localStorage.setItem(CAPTURE_KEY,JSON.stringify(next));
  try{render();root.dispatchEvent(new Event('aqwc-story-badges-changed'))}catch(err){return {ok:false,saved:true,error:'Badge data saved, but redraw failed: '+String(err?.message||err)}}
- return {ok:true,saved:true,count,ambiguous:next.ambiguous,unknown:next.unknown,detected:next.detected,declaredTotal:next.declaredTotal};
+ return {ok:true,saved:true,count,ambiguous:next.ambiguous,unknown:next.unknown,detected:next.detected,declaredTotal:next.declaredTotal,confirmedFamilyCount:next.confirmedFamilyCount};
 }
 api.applyCapture=applyCapture;
 d.documentElement.dataset.aqwcBadgeReady='1';
