@@ -30,9 +30,11 @@ function matchCapture(snapshot,catalog){
  const byFile=new Map(),norm=s=>String(s||'').normalize('NFKC').replace(/[‘’]/g,"'").trim().toLowerCase().replace(/\s+/g,' ');
  for(const b of catalog){if(b.placeholder||!b.image)continue;const file=b.image.split(/[?#]/)[0].split('/').pop().toLowerCase();if(!byFile.has(file))byFile.set(file,[]);byFile.get(file).push(b)}
  const ids=new Set(),ambiguous=new Set(),unknown=new Set(),storyGroups=new Set(),unresolved=new Map();
- const record=(kind,file,label,matches)=>{const key=JSON.stringify([kind,file,label]);if(!unresolved.has(key))unresolved.set(key,{kind,file,label,candidates:matches.map(b=>({id:b.id,name:b.name}))})};
+ const chaosRows=[];const declaredTotal=Number.isSafeInteger(snapshot.declaredTotal)&&snapshot.declaredTotal>=0&&snapshot.declaredTotal<=2000?snapshot.declaredTotal:null;
+ const record=(kind,file,label,matches)=>{const key=JSON.stringify([kind,file,label]);if(!unresolved.has(key))unresolved.set(key,{kind,file,label,occurrences:0,candidates:matches.map(b=>({id:b.id,name:b.name}))});unresolved.get(key).occurrences++};
  for(const row of snapshot.badges){
  if(typeof row?.file!=='string'||! /^[a-z0-9_.%()-]{1,220}\.(?:png|jpe?g|gif|webp)$/i.test(row.file)||typeof row.label!=='string'||row.label.length>200)throw Error('Invalid badge image reference');
+ if(row.popover!==undefined&&typeof row.popover!=='boolean')throw Error('Invalid badge occurrence evidence');
  if(row.labels!==undefined&&(!Array.isArray(row.labels)||row.labels.length>14||row.labels.some(x=>typeof x!=='string'||x.length>500)))throw Error('Invalid badge labels');
  const file=row.file.toLowerCase(),matches=byFile.get(file)||[];
  if(matches.length===1)ids.add(matches[0].id);
@@ -42,12 +44,15 @@ function matchCapture(snapshot,catalog){
   const evidence=[...new Set(labels)].map(label=>matches.filter(b=>[b.name,...(Object.hasOwn(BADGE_VARIANT_LABELS,b.id)?BADGE_VARIANT_LABELS[b.id]:[])].some(v=>norm(v)===label))).filter(group=>group.length);
   const named=matches.filter(b=>evidence.length&&evidence.every(group=>group.includes(b)));
   if(named.length===1)ids.add(named[0].id);
-  else {ambiguous.add(file);record('ambiguous',file,labels.join(' | ').slice(0,500)||row.label,matches);if(matches.length===2&&matches.every(b=>['cp-29','cp-30'].includes(b.id))&&file==='chaos-champion.jpg'&&(!row.label||norm(row.label)==='champion of chaos'))storyGroups.add('champion-of-chaos')}
+  else {ambiguous.add(file);record('ambiguous',file,labels.join(' | ').slice(0,500)||row.label,matches);if(matches.length===2&&matches.every(b=>['cp-29','cp-30'].includes(b.id))&&file==='chaos-champion.jpg'&&(!row.label||norm(row.label)==='champion of chaos')){storyGroups.add('champion-of-chaos');chaosRows.push(row)}}
  }
  else {unknown.add(file);record('unknown',file,row.label,[])}
  }
+ // Both documented variants can coexist. Only infer both when two separate official
+ // popovers with the exact family label reconcile with the complete declared total.
+ if(chaosRows.length===2&&chaosRows.every(r=>r.popover===true&&norm(r.label)==='champion of chaos')&&declaredTotal===snapshot.badges.length&&unknown.size===0&&ambiguous.size===1&&ids.size+2===declaredTotal){ids.add('cp-29');ids.add('cp-30');ambiguous.delete('chaos-champion.jpg');for(const [key,row] of unresolved)if(row.file==='chaos-champion.jpg')unresolved.delete(key)}
  const confirmedFamilyCount=storyGroups.has('champion-of-chaos')&&!ids.has('cp-29')&&!ids.has('cp-30')?1:0;
- return {character:snapshot.character.trim(),capturedAt:snapshot.capturedAt,ids:[...ids],storyGroups:[...storyGroups],confirmedFamilyCount,ambiguous:ambiguous.size,unknown:unknown.size,declaredTotal:Number.isSafeInteger(snapshot.declaredTotal)&&snapshot.declaredTotal>=0&&snapshot.declaredTotal<=2000?snapshot.declaredTotal:null,detected:snapshot.badges.length,matchedLatest:ids.size,unresolved:[...unresolved.values()]};
+ return {character:snapshot.character.trim(),capturedAt:snapshot.capturedAt,ids:[...ids],storyGroups:[...storyGroups],confirmedFamilyCount,ambiguous:ambiguous.size,unknown:unknown.size,declaredTotal,detected:snapshot.badges.length,matchedLatest:ids.size,unresolved:[...unresolved.values()]};
 }
 
 // Reviewed terminal story quests only. No name matching, paid badges or inferred access gates.
@@ -484,17 +489,20 @@ function renderAlert(){
 }
 function render(){
  read();const list=$('badge-hunter-list'),day=serverDay();
- $('badge-hunter-count').textContent=catalog.filter(b=>state[b.id]==='owned').length+' / '+catalog.length;
+ const exactOwned=catalog.filter(b=>state[b.id]==='owned').length;
+ const familyCredit=capture?.storyGroups?.includes('champion-of-chaos')&&!['cp-29','cp-30'].some(id=>state[id]==='owned')?1:0;
+ $('badge-hunter-count').textContent=(exactOwned+familyCredit)+' / '+catalog.length;
+ $('badge-hunter-count').title=exactOwned+' exact catalog entries'+(familyCredit?' + 1 confirmed Champion of Chaos (variant unknown)':'');
  $('badge-hunter-tracked').textContent=String(catalog.filter(b=>state[b.id]==='tracked').length);
  $('badge-hunter-seasonal').textContent=String(opportunities(catalog,state,day).length);
- $('badge-hunter-progress').value=catalog.filter(b=>state[b.id]==='owned').length;$('badge-hunter-progress').max=Math.max(1,catalog.length);
+ $('badge-hunter-progress').value=exactOwned+familyCredit;$('badge-hunter-progress').max=Math.max(1,catalog.length);
  $('badge-hunter-message').textContent=storageOK?(capture?'Character Page: '+capture.character+' · '+capture.ids.length+' matched · Last import '+new Date(capture.capturedAt).toLocaleString()+' · '+capture.ambiguous+' ambiguous, '+capture.unknown+' unrecognized image references in latest scan. Not seen ≠ not owned.':'Manual tracking. Import a Character Page capture from the extension.'):'Local storage unavailable; changes may not be saved.';
  const availabilityFilter=$('badge-hunter-availability').value,tagFilter=$('badge-hunter-tag-filter').value;
  // Distinguish latest scan from cumulative ownership and expose candidate identities.
  if(storageOK&&capture&&Number.isSafeInteger(capture.detected)){
   const message=$('badge-hunter-message');const declared=Number.isSafeInteger(capture.declaredTotal)?capture.declaredTotal:null;
-  message.append(el('p',(declared===null?'Official total unavailable':declared+' official achievements')+' · '+capture.detected+' distinct image/label references · '+capture.matchedLatest+' exact catalog matches'+(capture.confirmedFamilyCount?' · '+capture.confirmedFamilyCount+' confirmed achievement family (variant unknown)':'')+(declared!==null&&(declared!==capture.detected||declared!==capture.matchedLatest+(capture.confirmedFamilyCount||0)||capture.unknown||capture.ambiguous>(capture.confirmedFamilyCount||0))?' · Count mismatch: review required.':declared!==null&&capture.confirmedFamilyCount?' · All achievements accounted for; exact variant unresolved.':''),'muted tiny'));
-  if(Array.isArray(capture.unresolved)&&capture.unresolved.length){const details=el('details');details.append(el('summary','Review unresolved badge references ('+capture.unresolved.length+')'));const list=el('ul');for(const row of capture.unresolved){if(!row||typeof row.file!=='string')continue;list.append(el('li',(row.label||'No label')+' · '+row.file+' — '+(Array.isArray(row.candidates)&&row.candidates.length?row.candidates.map(b=>b.name+' ('+b.id+')').join(' / '):'No catalog match')))}details.append(list);message.append(details)}
+  message.append(el('p',(declared===null?'Official total unavailable':declared+' official achievements')+' · '+capture.detected+' achievement references · '+capture.matchedLatest+' exact catalog matches'+(capture.confirmedFamilyCount?' · '+capture.confirmedFamilyCount+' confirmed achievement family (variant unknown)':'')+(declared!==null&&(declared!==capture.detected||declared!==capture.matchedLatest+(capture.confirmedFamilyCount||0)||capture.unknown||capture.ambiguous>(capture.confirmedFamilyCount||0))?' · Count mismatch: review required.':declared!==null&&capture.confirmedFamilyCount?' · All achievements accounted for; exact variant unresolved.':''),'muted tiny'));
+  if(Array.isArray(capture.unresolved)&&capture.unresolved.length){const details=el('details');details.append(el('summary','Review unresolved badge references ('+capture.unresolved.length+')'));const list=el('ul');for(const row of capture.unresolved){if(!row||typeof row.file!=='string')continue;list.append(el('li',(row.label||'No label')+' · '+row.file+(row.occurrences>1?' ×'+row.occurrences:'')+' — '+(Array.isArray(row.candidates)&&row.candidates.length?row.candidates.map(b=>b.name+' ('+b.id+')').join(' / '):'No catalog match')))}details.append(list);message.append(details)}
  }
  const dates=capture?badgeDetectionDates(capture,capture):{};
  const result=filterBadges(catalog,state,$('badge-hunter-search').value,$('badge-hunter-category').value,$('badge-hunter-status').value,day).filter(b=>(availabilityFilter==='all'||b.kind===availabilityFilter||(availabilityFilter==='active'&&availability(b,day)==='Within announced dates'))&&(tagFilter==='all'||(b.tags||[]).includes(tagFilter)));
@@ -566,6 +574,6 @@ $('badge-character-clear').addEventListener('click',e=>{if(e.isTrusted&&confirm(
 root.addEventListener('storage',e=>{if(e.key===CAPTURE_KEY)render()});
 function openFromHash(){if(location.hash==='#aqwc-badge-hunter')d.querySelector('[data-group="badges"]')?.click()}
 root.addEventListener('hashchange',openFromHash);
-api.collectionProgress=()=>{read();return {available:storageOK,observed:storageOK?[...(capture?.ids||[])]:[],manual:storageOK?{...manual}:{}}};
+api.collectionProgress=()=>{read();return {available:storageOK,observed:storageOK?[...(capture?.ids||[])]:[],manual:storageOK?{...manual}:{},confirmedFamilyCount:storageOK&&capture?.storyGroups?.includes('champion-of-chaos')&&!capture.ids.some(id=>['cp-29','cp-30'].includes(id))?1:0}};
 api.render=render;read();renderAlert();openFromHash();
 })(typeof globalThis==='object'?globalThis:this);

@@ -31,6 +31,9 @@ function badgeGroups(catalog,progress){
   else if(progress?.available&&manual[b.id]==='tracked')g.tracked++;
   else g.unconfirmed++;
  }
+ // The observed family is one achievement, never two catalog identities.
+ const epic=groups.get('Epic Hero'),chaos=['cp-29','cp-30'];
+ if(progress?.available&&progress.confirmedFamilyCount===1&&epic&&chaos.every(id=>seen.has(id)&&!observed.has(id)&&manual[id]!=='owned'))epic.family=1;
  return [...groups.values()].sort((a,b)=>a.category.localeCompare(b.category));
 }
 // Recorded dates are catalog metadata, not a verified live event feed.
