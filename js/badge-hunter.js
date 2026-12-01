@@ -495,7 +495,7 @@ function renderConfirmedChaosFamily(variants){
  heading.append(art,el('h3','Champion of Chaos'),el('span','✓','badge-hunter-symbol'));
  card.append(heading,el('div','Epic Hero · Confirmed achievement','muted tiny'),el('span','Owned · variant unknown','badge-hunter-tag'),el('p','Confirmed on your Character Page. Counts once toward your total; the public page does not distinguish the original and remake variants.'));
  const detail=el('details');detail.append(el('summary','Compare the two variants'));
- for(const v of variants){const row=el('div');row.append(el('strong','#'+v.id.slice(3)+' · '+(v.id==='cp-29'?'Original':'Remake')),el('p',v.requirement||'See the badge source.'),link(v.source,'Badge source ↗'));detail.append(row)}
+ for(const v of variants){const row=el('div');row.append(el('strong','#'+v.id.slice(3)+' · '+(v.id==='cp-29'?'Original':'Remake')),el('p',v.requirement||'See the badge source.'),link(v.source,'Badge source ↗'));const select=el('select');select.setAttribute('aria-label','Manual progress for variant '+v.id);for(const [value,label] of [['unmarked','Variant unconfirmed'],['tracked','Hunting this variant'],['owned','Manually confirmed variant']]){const opt=el('option',label);opt.value=value;select.append(opt)}select.value=manual[v.id]||'unmarked';select.addEventListener('change',()=>save(v.id,select.value));row.append(select);detail.append(row)}
  detail.append(el('p','Neither specific catalog entry is marked owned automatically.','muted tiny'));card.append(detail);
  return card;
 }
