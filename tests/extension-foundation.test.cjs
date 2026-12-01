@@ -1216,3 +1216,21 @@ assert.ok(read("extension/popup.html").includes('id="account-progress"'));assert
  const doc={querySelectorAll:sel=>sel==='img'?[img]:[{textContent:'− Achievements (77)'}]};assert.equal(capture(doc,'https://account.aq.com/CharPage?id=Example').declaredTotal,77);
  const conflicting={querySelectorAll:sel=>sel==='img'?[img]:[{textContent:'Achievements (77)'},{textContent:'Achievements (78)'}]};assert.equal(capture(conflicting,'https://account.aq.com/CharPage?id=Example').declaredTotal,null);
  console.log('BADGE_RELIABILITY_DIAGNOSTICS_PASSED');}
+
+
+ // Variant identity: exact evidence intersection; no guesses from shared image or title.
+ {const bh=require('../js/badge-hunter.js'),catalog=require('../js/badge-catalog.js'),capture=require('../extension/badge-capture.js');
+ const scan=(file,label,labels)=>bh.matchCapture({character:'Example',capturedAt:'2026-12-01T12:00:00Z',badges:[{file,label,labels}]},catalog);
+ assert.deepEqual(scan('ptr-server-tester.jpg','', ['Awarded to players that helped test a new AQW game server with Captain Rhubarb.']).ids,['cp-718']);
+ assert.deepEqual(scan('ptr-server-tester.jpg','generic', ['PTR Server Tester']).ids,['cp-40']);
+ assert.deepEqual(scan('ptr-server-tester.jpg','PTR Server Tester',['PTRrrrr Tester']).ids,[]);
+ assert.deepEqual(scan('nulgath-voidrider.jpg',"Nulgath's VoidRider and Pet",[]).ids,['cp-180']);
+ assert.deepEqual(scan('ultimatedragonslayer.jpg','Battle Gems Founder',[]).ids,['cp-428']);
+ assert.deepEqual(scan('chaos-champion.jpg','Champion of Chaos',[]).ids,[]);
+ assert.deepEqual(scan('draconic-doomknight.jpg','Draconic DoomKnight',[]).ids,[]);
+ assert.deepEqual(scan('ultimatedragonslayer.jpg','Ultimate DragonSlayer',[]).ids,[]);
+ const img={getAttribute:k=>({src:'https://game.aq.com/badges/ptr-server-tester.jpg',title:'Generic tooltip',alt:'PTRrrrr Tester','data-original-title':'Awarded to players that helped test a new AQW game server with Captain Rhubarb.'})[k]||null,currentSrc:''};
+ const snapshot=capture({querySelectorAll:sel=>sel==='img'?[img]:[]},'https://account.aq.com/CharPage?id=Example');
+ assert.ok(snapshot.badges[0].labels.includes('PTRrrrr Tester'));assert.deepEqual(bh.matchCapture(snapshot,catalog).ids,['cp-718']);
+ assert.throws(()=>scan('ptr-server-tester.jpg','', ['x'.repeat(501)]),/Invalid badge labels/);
+ console.log('BADGE_VARIANT_EVIDENCE_PASSED');}
