@@ -54,6 +54,10 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           test "$(find extension/guide-images -maxdepth 1 -name 'guide-*.png' | wc -l)" -eq 14
           (cd downloads && sha256sum -c AQW_Companion.sha256)
+          # Verify the downloaded package against the branch's exact source before publishing.
+          python3 scripts/verify_public_extension.py
+          # These generated resources are not staged below; refuse unexpected drift.
+          git diff --exit-code -- extension/quick-start.html extension/icons/icon128.png
           git add -f -- extension/guide-images/guide-*.png downloads/AQW_Companion.zip downloads/AQW_Companion.sha256
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
