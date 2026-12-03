@@ -30,8 +30,19 @@ jobs:
             downloads/AQW_Companion.sha256
           retention-days: 14
 
+  # Opt-in finalization: check the committed ZIP before any generation can overwrite it.
+  verify-committed-package:
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[verify-package]')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: python3 scripts/sync_release_version.py --check
+      - run: python3 scripts/verify_public_extension.py
+
   persist-preview-assets:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'feat/guide-assets-') || github.head_ref == 'fix/hide-class-builds-keep-forge' || github.head_ref == 'fix/guide-step-width-0134')
+    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.title, '[verify-package]') && github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'feat/guide-assets-') || github.head_ref == 'fix/hide-class-builds-keep-forge' || github.head_ref == 'fix/guide-step-width-0134')
     needs: preview
     runs-on: ubuntu-24.04
     permissions:
@@ -54,6 +65,10 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           test "$(find extension/guide-images -maxdepth 1 -name 'guide-*.png' | wc -l)" -eq 14
           (cd downloads && sha256sum -c AQW_Companion.sha256)
+          # Verify the downloaded package against the branch's exact source before publishing.
+          python3 scripts/verify_public_extension.py
+          # These generated resources are not staged below; refuse unexpected drift.
+          git diff --exit-code -- extension/quick-start.html extension/icons/icon128.png
           git add -f -- extension/guide-images/guide-*.png downloads/AQW_Companion.zip downloads/AQW_Companion.sha256
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
