@@ -53,7 +53,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p audit-seed
-          gh run download 47517427531 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
+          gh run download 47517693513 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
       - name: Restore cumulative state
         run: |
           if [ -f audit-seed/catalog-art-state.json ]; then cp audit-seed/catalog-art-state.json catalog-art-state.json; fi
@@ -106,7 +106,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p audit-seed
-          gh run download 47517427531 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
+          gh run download 47517693513 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
       - name: Restore cumulative state if absent
         run: |
           if [ ! -f audit-state/catalog-art-state.json ] && [ -f audit-seed/catalog-art-state.json ]; then cp audit-seed/catalog-art-state.json audit-state/catalog-art-state.json; fi
