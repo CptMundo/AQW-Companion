@@ -81,8 +81,12 @@ AMBIGUOUS_404={
 }
 def repair_spec(row):
  slug=urllib.parse.urlsplit(row.get('source') or '').path.strip('/')
- if row.get('group')=='Weapon' and slug=='1st-betrayal-blade-of-nulgath-sword' and art.norm(row['name'])=='1st betrayal blade of nulgath (sword)':
-  return ('1st Betrayal Blade of Nulgath (Sword)','1st-betrayal-blade-of-nulgath','1st Betrayal Blade of Nulgath')
+ if row.get('group')=='Weapon':
+  for ordinal in ('1st','2nd','3rd'):
+   title=ordinal+' Betrayal Blade of Nulgath'
+   dest=ordinal+'-betrayal-blade-of-nulgath'
+   if slug==dest+'-sword' and art.norm(row['name'])==art.norm(title+' (Sword)'):
+    return (title+' (Sword)',dest,title)
  if row.get('group')!='Class':return None
  spec=CLASS_REPAIRS.get(slug)
  return spec if spec and art.norm(row['name'])==art.norm(spec[0]) else None
@@ -186,6 +190,11 @@ def self_test():
  sword={'name':'1st Betrayal Blade of Nulgath (Sword)','group':'Weapon','source':art.WIKI+'1st-betrayal-blade-of-nulgath-sword'}
  assert repair_spec(sword)[1]=='1st-betrayal-blade-of-nulgath'
  assert repair_spec(dict(sword,group='Pet')) is None
+ for ordinal in ('2nd','3rd'):
+  blade=dict(sword,name=ordinal+' Betrayal Blade of Nulgath (Sword)',source=art.WIKI+ordinal+'-betrayal-blade-of-nulgath-sword')
+  assert repair_spec(blade)[1:]==(ordinal+'-betrayal-blade-of-nulgath',ordinal+' Betrayal Blade of Nulgath')
+  assert repair_spec(dict(blade,group='Pet')) is None
+  assert repair_spec(dict(blade,name=ordinal+' Betrayal Blade of Nulgath Pet')) is None
  example={'name':'Arachnomancer (Non-AC)','group':'Class','source':art.WIKI+'arachnomancer-non-ac'}
  assert repair_spec(example)[1:] == ('arachnomancer-0-ac','Arachnomancer (0 AC)')
  assert repair_spec(dict(example,name='Arachnomancer (AC)')) is None
