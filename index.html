@@ -995,7 +995,7 @@ function upgradeLegacyRecipes(){let changed=false;for(const p of unlocks){
  // Fix pre-existing saved Wishlist categories (e.g. Necrotic Sword of the Abyss
  // once displayed as Misc despite the reviewed recipe saying Weapon).
  // Leave IDs, requirements and all player progress exactly as they were.
- const verifiedType=canonicalWishlistType(p.name,p.type);
+ const verifiedType=normalizedName(p.name)==='hollowborn sword of doom (sword)'?'Weapon':(window.AQWCRecipeIntegrity?.getVerified(p.name)||window.AQWCRecipeIntegrity?.getGuidance(p.name))?.type;
  if(window.AQWCRecipeIntegrity?.upgradeGuidance(p,freshStep))changed=true;
  if(verifiedType&&p.type!==verifiedType){p.type=verifiedType;changed=true}
  // Only migrate an untouched Sin of the Abyss legacy template; retain custom entries.
@@ -1159,7 +1159,7 @@ function wishlistArtFor(name,type){
  if(exact)return exact;
  // Reuse existing class portraits for exact class names only. Never strip variant
  // suffixes or infer ownership/type from artwork; the linked page may be representative.
- if(group==='Class'){
+ if(group==='Class'&&typeof ultraPortraits!=='undefined'){
   const match=Object.keys(ultraPortraits).find(n=>normalizedName(n)===key);
   if(match){const art=ultraClassArt(match);if(art)return {...art,representative:true}}
  }
@@ -7604,7 +7604,7 @@ function renderSeasonalOpportunities(){
   known=feed.events.filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.name&&e.url);
   draw();
   const checked=feed.designNotesCheckedAt||feed.updatedAt;
-  const failed=/failed|unavailable/i.test(feed.status||'');
+  const failed=/failed|unavailable|incomplete|not yet verified/i.test(feed.status||'');
   feedStatus.textContent=(failed?'Source check incomplete · ':feed.designNotesCheckedAt?'Design Notes checked · ':'News feed checked · ')+(checked||'update time unknown')+' · not a live boost status';
   feedStatus.title=feed.status||'Dated announcements only';
  }).catch(error=>{
