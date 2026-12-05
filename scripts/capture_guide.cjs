@@ -278,8 +278,25 @@ async function main(){
   // Check reviewed merge and gate requirements against synthetic Wishlist entries.
   await page.evaluate(()=>{const key='aqw-companion-unlocks',all=JSON.parse(localStorage.getItem(key)||'[]');for(const name of ['Void Highlord','Drakath the Eternal','Necrotic Sword of the Abyss'])if(!all.some(p=>p.name===name))all.push({id:'dep-'+name,name,type:name==='Void Highlord'?'Class':'Armor',steps:[]});localStorage.setItem(key,JSON.stringify(all))});
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#dashboard').waitFor({state:'visible'});await go('projects','unlocks');
-  const reviewedVhl=page.locator('.unlockcard').filter({has:page.locator('h3').filter({hasText:/^\s*Void Highlord\s*$/})});await reviewedVhl.locator('.reviewed-merge-plan > summary').click();assert.ok(await reviewedVhl.getByText('Void Crystal A ×1',{exact:true}).first().isVisible());await reviewedVhl.locator('.nested-merge-plan > summary').click();assert.ok(await reviewedVhl.getByText('Inputs for this selected route',{exact:true}).isVisible());
-  const reviewedDrakath=page.locator('.unlockcard').filter({has:page.locator('h3').filter({hasText:/^\s*Drakath the Eternal\s*$/})});await reviewedDrakath.locator('.reviewed-merge-plan > summary').click();assert.ok(await reviewedDrakath.getByText('Possession requirements (not counted as ingredients)',{exact:true}).isVisible());
+  const reviewedVhl=page.locator('.unlockcard').filter({has:page.locator('h3').filter({hasText:/^\s*Void Highlord\s*$/})});
+   const reviewedDrakath=page.locator('.unlockcard').filter({has:page.locator('h3').filter({hasText:/^\s*Drakath the Eternal\s*$/})});
+   for(const card of [reviewedVhl,reviewedDrakath]){
+    assert.equal(await card.locator('.reviewed-merge-plan').count(),0,'Reviewed requirements must not clutter Wishlist cards');
+    assert.equal(await card.getByText(/^(Reviewed route · checklist differs|Reviewed direct route)$/).count(),0,'Reviewed source panel belongs in item details');
+   }
+   const detail=page.locator('#detailcontent');
+   await reviewedVhl.getByRole('button',{name:/How to obtain/}).click();
+   await detail.locator('.reviewed-merge-plan > summary').click();
+   assert.ok(await detail.getByText('Void Crystal A ×1',{exact:true}).first().isVisible());
+   await detail.locator('.nested-merge-plan > summary').click();
+   assert.ok(await detail.getByText('Inputs for this selected route',{exact:true}).isVisible());
+   await page.locator('#closedetails').click();
+   await reviewedDrakath.getByRole('button',{name:/How to obtain/}).click();
+   await detail.getByText(/^(Reviewed route · checklist differs|Reviewed direct route)$/).click();
+   assert.ok(await detail.getByText('Source: Eternal Drakath Set',{exact:true}).isVisible());
+   await detail.locator('.reviewed-merge-plan > summary').click();
+   assert.ok(await detail.getByText('Possession requirements (not counted as ingredients)',{exact:true}).isVisible());
+   await page.locator('#closedetails').click();
   // Combined requirements are opt-in and direct-only.
   const shared=page.locator('#shared-wishlist-plan');await shared.locator(':scope > summary').click();
   await shared.locator('input[data-goal="void highlord"]').check();await shared.locator('input[data-goal="necrotic sword of the abyss"]').check();
