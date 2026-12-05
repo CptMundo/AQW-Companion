@@ -72,7 +72,9 @@ def candidates(name,source,html):
 def audit(row):
  result=dict(row)
  if row.get('image'):
-  result['state']=image_status(row['image']);return result
+  result['state']=image_status(row['image'])
+  if row.get('alternates'):result['alternateResponses']=[{'url':u,'state':image_status(u)} for u in row['alternates']]
+  return result
  try:
   kind,data=read(row['source'],1_500_000)
   if kind!='text/html' or len(data)>1_500_000:raise ValueError('Unexpected page response')
