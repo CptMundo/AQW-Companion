@@ -158,6 +158,13 @@ async function run(){
   assert.ok(await host.getByText('Inventory: 1 · Bank: 0 · Total: 1',{exact:true}).isVisible());
   await host.getByText('Best owned boost combination',{exact:true}).click();
   await host.getByLabel('Choose boost or monster type').selectOption('undead');await host.getByText('+126.5% Undeadkind',{exact:true}).waitFor({state:'visible'});assert.ok(await host.getByText('+126.5% Undeadkind',{exact:true}).isVisible());
+  // The asynchronous focus refresh must not detach an unchanged loadout selector.
+  const loadoutSelector=await host.getByLabel('Choose boost or monster type').elementHandle();
+  await loadoutSelector.evaluate(el=>{window.testLoadoutSelector=el;window.testRefreshCount=requests.filter(r=>r.type==='wiki-item-assistant').length;window.dispatchEvent(new Event('focus'))});
+  await page.waitForFunction(()=>requests.filter(r=>r.type==='wiki-item-assistant').length>window.testRefreshCount);
+  assert.ok(await loadoutSelector.evaluate(el=>el.isConnected&&el===window.testLoadoutSelector&&el.value==='undead'),'Refresh preserves selector identity and selected monster type');
+  assert.ok(await host.getByText('+126.5% Undeadkind',{exact:true}).isVisible());
+  await host.getByLabel('Choose boost or monster type').selectOption('all');await host.getByText('+51% All monsters',{exact:true}).waitFor({state:'visible'});
   await host.getByText('My notes & priority',{exact:true}).click();await host.getByLabel('Personal item notes').fill('Test reminder');await host.getByLabel('Priority',{exact:true}).selectOption('high');await host.getByText('Save note',{exact:true}).click();
   assert.ok(await host.getByText('Saved locally.',{exact:true}).isVisible());assert.equal(await page.evaluate(()=>savedNote.text),'Test reminder');
   assert.ok(await page.evaluate(()=>requests.some(r=>r.type==='wiki-item-assistant'&&r.related.some(x=>x.slug==='related-sword'))));
