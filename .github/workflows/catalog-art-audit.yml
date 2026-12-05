@@ -10,6 +10,10 @@ on:
         description: 'Offset in selected category (snapshot-specific)'
         default: '0'
         required: true
+      after_key:
+        description: 'Resume after the last exact catalog key (leave empty for first batch)'
+        required: false
+        default: ''
       category:
         description: 'Audit category'
         type: choice
@@ -44,7 +48,11 @@ jobs:
         env:
           OFFSET: ${{ inputs.offset || '0' }}
           CATEGORY: ${{ inputs.category || 'all' }}
-        run: python scripts/audit_catalog_art.py --offset "$OFFSET" --category "$CATEGORY" --limit 64
+          AFTER_KEY: ${{ inputs.after_key || '' }}
+        run: |
+          args=()
+          if [ -n "$AFTER_KEY" ]; then args+=(--after-key "$AFTER_KEY"); fi
+          python scripts/audit_catalog_art.py --offset "$OFFSET" --category "$CATEGORY" --limit 64 "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-art-audit
