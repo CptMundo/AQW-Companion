@@ -17,13 +17,18 @@ function extract(start,end){
  return html.slice(a,b);
 }
 const canonicalSource=extract("function canonicalWishlistType(name,type){","function newProject(p)");
-const sandbox={window:{AQWCRecipeIntegrity:recipes}};
+const normalizeSource=html.match(/function normalizedName\(value\)\{[^\n]+\}/)[0];
+const normalizedName=vm.runInNewContext("("+normalizeSource+")");
+const sandbox={window:{AQWCRecipeIntegrity:recipes},normalizedName};
 const canonical=vm.runInNewContext("("+canonicalSource.trim()+")",sandbox);
 assert.equal(canonical(sword.name,"Misc"),"Weapon","Old Misc classification must be corrected");
 assert.equal(canonical(sword.name,"Other"),"Weapon");
 assert.equal(canonical("Sin of the Abyss","Other"),"Weapon");
 assert.equal(canonical("Drakath the Eternal","Armor"),"Armor","Don't override unreviewed categories");
 assert.equal(canonical("Custom goal",null),"Other");
+assert.equal(canonical("Hollowborn Sword of Doom (Sword)","Misc"),"Weapon");
+assert.equal(canonical("Hollowborn Sword of Doom","Misc"),"Misc");
+assert.equal(canonical("Hollowborn Sword of Doom (IoDA)","Misc"),"Misc");
 
 const originalSteps=[
  {id:"step-doom",kind:"owned",item:"Necrotic Sword of Doom",target:1,status:"done",label:"Necrotic Sword of Doom ×1"},
