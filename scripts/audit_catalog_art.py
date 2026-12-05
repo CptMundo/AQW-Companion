@@ -82,7 +82,7 @@ AMBIGUOUS_404={
 def repair_spec(row):
  slug=urllib.parse.urlsplit(row.get('source') or '').path.strip('/')
  if row.get('group')=='Weapon':
-  for ordinal in ('1st','2nd','3rd'):
+  for ordinal in ('1st','2nd','3rd','4th','5th','6th','7th'):
    title=ordinal+' Betrayal Blade of Nulgath'
    dest=ordinal+'-betrayal-blade-of-nulgath'
    if slug==dest+'-sword' and art.norm(row['name'])==art.norm(title+' (Sword)'):
@@ -190,7 +190,7 @@ def self_test():
  sword={'name':'1st Betrayal Blade of Nulgath (Sword)','group':'Weapon','source':art.WIKI+'1st-betrayal-blade-of-nulgath-sword'}
  assert repair_spec(sword)[1]=='1st-betrayal-blade-of-nulgath'
  assert repair_spec(dict(sword,group='Pet')) is None
- for ordinal in ('2nd','3rd'):
+ for ordinal in ('2nd','3rd','4th','5th','6th','7th'):
   blade=dict(sword,name=ordinal+' Betrayal Blade of Nulgath (Sword)',source=art.WIKI+ordinal+'-betrayal-blade-of-nulgath-sword')
   assert repair_spec(blade)[1:]==(ordinal+'-betrayal-blade-of-nulgath',ordinal+' Betrayal Blade of Nulgath')
   assert repair_spec(dict(blade,group='Pet')) is None
