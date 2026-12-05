@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/audit_wishlist_art.py'
+      - 'index.html'
+      - 'js/recipe-integrity.js'
       - '.github/workflows/wishlist-art-audit.yml'
   workflow_dispatch:
 permissions:
