@@ -69,7 +69,7 @@ def seed_state(state,seed):
  data=json.loads(pathlib.Path(seed).read_text(encoding='utf8'))
  for r in data.get('rows',[]):
   if r.get('catalogKey') and r.get('state') not in ('registered','unscanned',None):
-   state.setdefault(r['catalogKey'],dict(r,attempts=1,checkedAt=data.get('catalogGeneratedAt'),seeded=True))
+   state.setdefault(r['catalogKey'],dict(r,attempts=1,checkedAt=None,seeded=True))
  return state
 def reconcile(rows,state):
  # A changed name, type or exact page must be scanned again. Registered
