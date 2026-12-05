@@ -53,11 +53,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p audit-seed
-          gh run download 47519858379 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
+          gh run download 47520555512 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
       - name: Restore cumulative state
         run: |
           if [ -f audit-seed/catalog-art-state.json ]; then cp audit-seed/catalog-art-state.json catalog-art-state.json; fi
-      - name: Index all catalog entries and check 64 exact pages
+      - name: Index all catalog entries and check up to 100 exact pages
         env:
           OFFSET: ${{ inputs.offset || '0' }}
           CATEGORY: ${{ inputs.category || 'all' }}
@@ -65,7 +65,7 @@ jobs:
         run: |
           args=()
           if [ -n "$AFTER_KEY" ]; then args+=(--after-key "$AFTER_KEY"); fi
-          python scripts/audit_catalog_art.py --offset "$OFFSET" --category "$CATEGORY" --limit 64 --state catalog-art-state.json --seed audit-seed/catalog-art-batch.json "${args[@]}"
+          python scripts/audit_catalog_art.py --offset "$OFFSET" --category "$CATEGORY" --limit 100 --state catalog-art-state.json --seed audit-seed/catalog-art-batch.json "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-art-audit
@@ -106,7 +106,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p audit-seed
-          gh run download 47519858379 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
+          gh run download 47520555512 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
       - name: Restore cumulative state if absent
         run: |
           if [ ! -f audit-state/catalog-art-state.json ] && [ -f audit-seed/catalog-art-state.json ]; then cp audit-seed/catalog-art-state.json audit-state/catalog-art-state.json; fi
@@ -118,7 +118,7 @@ jobs:
         run: |
           args=()
           if [ -n "$AFTER_KEY" ]; then args+=(--after-key "$AFTER_KEY"); fi
-          python scripts/audit_catalog_art.py --offset "$OFFSET" --category "$CATEGORY" --limit 64 --state audit-state/catalog-art-state.json --seed audit-seed/catalog-art-batch.json "${args[@]}"
+          python scripts/audit_catalog_art.py --offset "$OFFSET" --category "$CATEGORY" --limit 100 --state audit-state/catalog-art-state.json --seed audit-seed/catalog-art-batch.json "${args[@]}"
       - name: Preserve observations without changing production assets
         working-directory: audit-state
         run: |
