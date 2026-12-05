@@ -87,6 +87,11 @@ def repair_spec(row):
    dest=ordinal+'-betrayal-blade-of-nulgath'
    if slug==dest+'-sword' and art.norm(row['name'])==art.norm(title+' (Sword)'):
     return (title+' (Sword)',dest,title)
+ if row.get('group')=='Other wearable/decor' and row.get('type')=='floor-items':
+  for old_side,new_side in (('Left','L'),('Right','R')):
+   title='8-Bit Alteon ('+old_side+')'
+   if slug=='8-bit-alteon-'+old_side.lower() and art.norm(row['name'])==art.norm(title):
+    return (title,'8-bit-alteon-'+new_side.lower(),'8-Bit Alteon ('+new_side+')')
  if row.get('group')!='Class':return None
  spec=CLASS_REPAIRS.get(slug)
  return spec if spec and art.norm(row['name'])==art.norm(spec[0]) else None
@@ -190,6 +195,11 @@ def self_test():
  sword={'name':'1st Betrayal Blade of Nulgath (Sword)','group':'Weapon','source':art.WIKI+'1st-betrayal-blade-of-nulgath-sword'}
  assert repair_spec(sword)[1]=='1st-betrayal-blade-of-nulgath'
  assert repair_spec(dict(sword,group='Pet')) is None
+ for old_side,new_side in (('Left','L'),('Right','R')):
+  statue={'name':'8-Bit Alteon ('+old_side+')','group':'Other wearable/decor','type':'floor-items','source':art.WIKI+'8-bit-alteon-'+old_side.lower()}
+  assert repair_spec(statue)[1:]==('8-bit-alteon-'+new_side.lower(),'8-Bit Alteon ('+new_side+')')
+  assert repair_spec(dict(statue,type='wall-items')) is None
+  assert repair_spec(dict(statue,group='Weapon')) is None
  for ordinal in ('2nd','3rd','4th','5th','6th','7th'):
   blade=dict(sword,name=ordinal+' Betrayal Blade of Nulgath (Sword)',source=art.WIKI+ordinal+'-betrayal-blade-of-nulgath-sword')
   assert repair_spec(blade)[1:]==(ordinal+'-betrayal-blade-of-nulgath',ordinal+' Betrayal Blade of Nulgath')
