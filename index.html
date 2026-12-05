@@ -1112,7 +1112,6 @@ function wishlistUnlistedRequirements(info,steps){
 }
 function appendWishlistGuidance(card,project,delta){
  if(window.AQWCDependencies?.matches(project.name))return appendDependencyStages(card,project,delta);
- const reviewedRoute=reviewedDependencyRoute(project.name);if(reviewedRoute)appendReviewedMergePlan(card,project,reviewedRoute);
  if(isBlodProject(project.name)){
   const panel=node('details',undefined,'wishlist-acquisition');
   panel.append(node('summary','Recommended farm route · Mace → Bow → Blade'));
@@ -1362,7 +1361,7 @@ function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStock
   };
   coverage.append(fix);card.append(coverage);
  }
- const browse=node('button','⌕ How to obtain','smallbutton');browse.onclick=()=>openItemDetails(project.name,project.id);card.append(browse);appendWishlistReviewedSource(card,project);appendWishlistRouteChoices(card,project);const integratedSteps=appendWishlistGuidance(card,project,delta)||new Set();
+ const browse=node('button','⌕ How to obtain','smallbutton');browse.onclick=()=>openItemDetails(project.name,project.id);card.append(browse);appendWishlistRouteChoices(card,project);const integratedSteps=appendWishlistGuidance(card,project,delta)||new Set();
  const matchedTasks=relevantProjectTasks(project);
  if(matchedTasks.length){const plannerActions=node('div',undefined,'project-planner');const pbtn=node('button','▣ Pin '+matchedTasks.length+' relevant daily / weekly task'+(matchedTasks.length>1?'s':''),'smallbutton');pbtn.onclick=()=>{let added=0;for(const t of matchedTasks){const existing=pinnedTasks.find(x=>x.id===t.id);if(!existing){if(canPinRoutine(pinnedTasks,t)){pinnedTasks.push({...t,sourceProjects:[project.name]});added++}}else{existing.sourceProjects=[...new Set([...(existing.sourceProjects||[]),project.name])] }}savePlanner();renderPlanner();message(added+' task(s) pinned from '+project.name+'. '+(pinnedTasks.length>=plannerPinLimit?'Tracker limit reached; unpin a quest to add more. ':'')+'Review availability in game.')};plannerActions.append(pbtn);const go=node('button','Daily / Weekly ↗','smallbutton');go.onclick=()=>selectTab('planner');plannerActions.append(go);card.append(plannerActions)}
  if(project.parentName){const backrow=node('div',undefined,'recipecontext');backrow.append(node('span','↳ Sub-branch of '+project.parentName+' '));const back=node('button','← Back to '+project.parentName,'smallbutton');back.onclick=()=>{$('unlocksearch').value=project.parentName;$('unlockfilter').value='all';renderUnlocks();const target=$('unlocklist');target.scrollIntoView({behavior:'smooth',block:'start'})};backrow.append(back);card.append(backrow)}const stepRead=reviewedDependencyRoute(project.name)||window.AQWCDependencies?.matches(project.name)?read:null;const pr=projectProgress(project,stepRead);card.append(progressLabel('Checklist progress',pr.trackedPct,'overallbar'));card.append(node('div',`${pr.complete} / ${pr.trackedTotal} steps complete`,'muted tiny wishlist-progress-note'));const totalMaterials=new Map(),visitedBranches=new Set();
@@ -1540,6 +1539,8 @@ function openItemDetails(name,parentId=null){lastDetailFocus=document.activeElem
  if(m.details)card.append(node('div',m.details,'methodinfo'));
  const actions=node('div',undefined,'methodbuttons');
  if(m.url){const wikiBtn=node('button','↗ Source on AQWWiki','smallbutton');wikiBtn.onclick=()=>window.open(m.url,'_blank','noopener,noreferrer');actions.append(wikiBtn)}card.append(actions);section.append(card)}root.append(section);
+ const reviewedProject=unlocks.find(p=>p.id===parentId&&normalizedName(p.name)===normalizedName(name))||unlocks.find(p=>normalizedName(p.name)===normalizedName(name));
+ if(reviewedProject){appendWishlistReviewedSource(root,reviewedProject);const reviewedRoute=reviewedDependencyRoute(reviewedProject.name);if(reviewedRoute)appendReviewedMergePlan(root,reviewedProject,reviewedRoute);}
  if(data?.questRoutes?.length){const panel=node('section',undefined,'detailsection');panel.append(node('h3','Quest unlock requirements (community data)'));if(data.questRoutes.length>1)panel.append(node('p','Multiple possible quest routes found. Requirements below belong to individual quests and are not all mandatory.','muted tiny'));for(const route of data.questRoutes.slice(0,8)){const box=node('div',undefined,'unlockstep');box.append(node('strong',route.quest));for(const req of route.prerequisites||[])box.append(node('div','• '+req.label,'muted tiny'));if(!(route.prerequisites||[]).length)box.append(node('div','No explicit quest prerequisites detected in imported data.','muted tiny'));if(route.source){const a=document.createElement('a');a.href=route.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Check source ↗';box.append(a)}panel.append(box)}root.append(panel)}
  if(data?.ingredients?.length){const section=node('section',undefined,'detailsection');section.append(node('h3','Ingredients'));
  if(ownedItem)section.append(node('div','You already own the reward. Ingredients may have been used during crafting; low stock does not mean the completed item is incomplete.','recipecontext'));
