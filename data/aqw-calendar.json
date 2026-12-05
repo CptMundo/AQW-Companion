@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-04T18:04:16+00:00",
-  "status": "Official AQWorlds news page checked; calendar boosts require explicit confirmation",
+  "status": "Previous automatic news check; December 4 Design Notes manually reviewed December 5; automated Design Notes import not yet verified",
   "sources": [
     "https://www.artix.com/calendar/",
     "https://www.artix.com/games/aqworlds/",
@@ -170,9 +170,75 @@
       "endDate": "2027-01-08",
       "name": "Frostval AC gifting event",
       "desc": "Official announcement: gifting runs Dec 4 through Jan 8; sign up in game.",
-      "url": "https://www.aq.com/gamedesignnotes/",
+      "url": "https://www.aq.com/gamedesignnotes/aqw-frostvalgifting2026-4dec26-10545",
       "category": "seasonal",
       "source": "curated"
+    },
+    {
+      "date": "2026-12-04",
+      "name": "Release: CrysTech Warden Upgrade Bonus set",
+      "desc": "Listed in the dated Design Notes New Game Release section.",
+      "url": "https://www.aq.com/gamedesignnotes/about",
+      "category": "release",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-04",
+      "name": "Release: December holiday hub town in /eventhub",
+      "desc": "Listed in the dated Design Notes New Game Release section.",
+      "url": "https://www.aq.com/gamedesignnotes/about",
+      "category": "release",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-04",
+      "name": "Release: Polar Bear Deity Boss Battle in /Nanurluk",
+      "desc": "Listed in the dated Design Notes New Game Release section.",
+      "url": "https://www.aq.com/gamedesignnotes/about",
+      "category": "release",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-04",
+      "name": "Release: Seasonal Frostval events return",
+      "desc": "Listed in the dated Design Notes New Game Release section.",
+      "url": "https://www.aq.com/gamedesignnotes/about",
+      "category": "release",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-04",
+      "name": "Resource Boost: Celestial Dungeon items",
+      "desc": "Announced weekend boost; quantity and exact activation/end time not verified.",
+      "url": "https://www.aq.com/gamedesignnotes/about",
+      "category": "boost",
+      "source": "official-design-notes",
+      "endDate": "2026-12-06"
+    },
+    {
+      "date": "2026-12-04",
+      "name": "Server Boost: double EXP",
+      "desc": "Announced weekend boost; calendar days only, exact activation and end time not verified.",
+      "url": "https://www.aq.com/gamedesignnotes/about",
+      "category": "boost",
+      "source": "official-design-notes",
+      "endDate": "2026-12-06"
+    },
+    {
+      "date": "2026-12-05",
+      "name": "Saturday gift: Northlands Polar Bear pet drops from any polar bear in the Northlands",
+      "desc": "Dated weekend gift announcement; confirm availability in game.",
+      "url": "https://www.aq.com/gamedesignnotes/about",
+      "category": "drop",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-06",
+      "name": "Sunday gift: PermaFrost Dracolich house guard drops from the boss in /skadespass",
+      "desc": "Dated weekend gift announcement; confirm availability in game.",
+      "url": "https://www.aq.com/gamedesignnotes/about",
+      "category": "drop",
+      "source": "official-design-notes"
     },
     {
       "date": "2026-12-11",
@@ -190,5 +256,6 @@
       "category": "event",
       "source": "curated"
     }
-  ]
+  ],
+  "manualReviewDate": "2026-12-05"
 }
