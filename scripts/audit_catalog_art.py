@@ -2,7 +2,7 @@
 """Index all public catalog rows, then inspect bounded batches of exact item pages.
 No account data, no automatic registry edits, no claim that missing art is absent.
 """
-import argparse, collections, concurrent.futures, datetime, json, pathlib, re, time
+import argparse, collections, concurrent.futures, datetime, json, pathlib, re, time, urllib.parse
 import audit_wishlist_art as art
 ROOT=art.ROOT
 DB=ROOT/'data'/'companion_database.json'
@@ -46,7 +46,7 @@ PRIORITY=['Obsidian Paladin','Paladin Slayer','Cryomancer','Frostval Barbarian (
 def select(rows,offset,limit,category,after_key=None):
  order={art.norm(n):i for i,n in enumerate(PRIORITY)}
  def sort_key(r):
-  return (order.get(art.norm(r['name']),999),0 if r['group']=='Class' else 1,art.norm(r['name']),r['catalogKey'])
+  return (-1 if repair_spec(r) else order.get(art.norm(r['name']),999),0 if r['group']=='Class' else 1,art.norm(r['name']),r['catalogKey'])
  ordered=sorted((r for r in rows if category=='all' or r['group']==category),key=sort_key)
  if after_key is not None:
   positions=[i for i,r in enumerate(ordered) if r['catalogKey']==after_key]
@@ -54,8 +54,56 @@ def select(rows,offset,limit,category,after_key=None):
   ordered=ordered[positions[0]+1:]
  eligible=[r for r in ordered if r['state']=='unscanned']
  return eligible[offset:offset+limit],len(eligible)
+
+# Exact legacy source migrations; validate destination title and item-page
+# metadata before accepting a replacement. No global suffix stripping.
+CLASS_REPAIRS={
+ 'archpaladin-class-ac':('ArchPaladin (Class) (AC)','archpaladin-ac','ArchPaladin (AC)'),
+ 'blademaster-ac':('BladeMaster (AC)','blademaster-class-ac','BladeMaster (Class) (AC)'),
+ 'deathknight-lord-class-ac-1':('DeathKnight Lord (Class) (AC) (1)','deathknight-lord-ac-1','DeathKnight Lord (AC) (1)'),
+ 'deathknight-lord-class-ac-2':('DeathKnight Lord (Class) (AC) (2)','deathknight-lord-ac-2','DeathKnight Lord (AC) (2)'),
+ 'deathknight-lord-class-merge':('DeathKnight Lord (Class) (Merge)','deathknight-lord-merge','DeathKnight Lord (Merge)'),
+}
+for base,name in [
+ ('arachnomancer','Arachnomancer'),('beastmaster','BeastMaster'),
+ ('chaos-slayer-cleric','Chaos Slayer Cleric'),('chaos-slayer-berserker','Chaos Slayer Berserker'),
+ ('chaos-slayer-mystic','Chaos Slayer Mystic'),('chaos-slayer-thief','Chaos Slayer Thief'),
+ ('classic-doomknight','Classic DoomKnight'),('darkblood-stormking','Darkblood StormKing'),
+ ('deathknight-class','DeathKnight (Class)'),('doomknight','DoomKnight'),
+ ('elemental-dracomancer','Elemental Dracomancer'),('eternal-inversionist-class','Eternal Inversionist (Class)'),
+ ('evolved-shaman','Evolved Shaman'),('glacial-berserker-class','Glacial Berserker (Class)'),
+ ('skyguard-grenadier','SkyGuard Grenadier'),('thief-of-hours','Thief of Hours'),
+ ('troll-spellsmith','Troll Spellsmith'),('undeadslayer','UndeadSlayer')]:
+ CLASS_REPAIRS[base+'-non-ac']=(name+' (Non-AC)',base+'-0-ac',name+' (0 AC)')
+AMBIGUOUS_404={
+ 'drakel-warlord-ac':['drakel-warlord-legend','drakel-warlord-non-legend'],
+ 'unlucky-leperchaun-ac':['unlucky-leperchaun-legend','unlucky-leperchaun-non-legend'],
+}
+def repair_spec(row):
+ if row.get('group')!='Class':return None
+ slug=urllib.parse.urlsplit(row.get('source') or '').path.strip('/')
+ spec=CLASS_REPAIRS.get(slug)
+ return spec if spec and art.norm(row['name'])==art.norm(spec[0]) else None
+def check_repair(row,spec):
+ old,dest,title=spec
+ result=art.audit(dict(row,name=title,source=art.WIKI+dest))
+ # The original catalog identity remains the persistent key. A successful
+ # destination check does not modify acquisition/ownership or merge variants.
+ outcome=dict(row,repairTarget=art.WIKI+dest,repairTitle=title,repairAttempted=True,repairResult=result.get('state'))
+ if result.get('state') in ('candidates-require-review','no-candidate'):
+  outcome.update(state=result['state'],resolvedSource=art.WIKI+dest,sourceRepairVerified=True,candidates=result.get('candidates',[]))
+  for key in ('candidateResponse','creditHint'):
+   if key in result:outcome[key]=result[key]
+ else:
+  outcome['state']=result.get('state','source-review-required')
+  outcome['lastError']='Legacy 404 replacement not verified: '+outcome['state']
+  if outcome['state'] in ('title-mismatch','not-confirmed-item-page'):outcome['state']='source-review-required'
+ return outcome
+
 def check(row):
  time.sleep(.50)
+ spec=repair_spec(row)
+ if spec:return check_repair(row,spec)
  return art.audit(row)
 def identity(row):
  return tuple(row.get(k) for k in ('catalogKey','name','type','source'))
@@ -81,7 +129,8 @@ def reconcile(rows,state):
   retained[r['catalogKey']]=old
   if r['state']=='unscanned' and old.get('state') not in ('unscanned',None):
    if old.get('state')=='retry-pending':continue
-   for key in ('state','candidates','candidateResponse','creditHint','title','checkedAt','attempts','lastError'):
+   if '404' in old.get('state','') and repair_spec(r) and not old.get('repairAttempted'):continue
+   for key in ('state','candidates','candidateResponse','creditHint','title','checkedAt','attempts','lastError','repairTarget','repairTitle','repairAttempted','repairResult','resolvedSource','sourceRepairVerified'):
     if key in old:r[key]=old[key]
  return retained
 def run_batch(batch,state):
@@ -131,6 +180,12 @@ def self_test():
  assert select(r,0,1,'Class','b')[0]==[]
  assert group('swords')=='Weapon' and group('pets')=='Pet' and group('grounds')=='Other wearable/decor'
  assert summary(r)['total']==3
+ assert len(CLASS_REPAIRS)==23 and len(AMBIGUOUS_404)==2
+ example={'name':'Arachnomancer (Non-AC)','group':'Class','source':art.WIKI+'arachnomancer-non-ac'}
+ assert repair_spec(example)[1:] == ('arachnomancer-0-ac','Arachnomancer (0 AC)')
+ assert repair_spec(dict(example,name='Arachnomancer (AC)')) is None
+ assert repair_spec(dict(example,group='Armor')) is None
+ assert repair_spec(dict(example,name='Drakel Warlord (AC)',source=art.WIKI+'drakel-warlord-ac')) is None
  old={'b':dict(r[1],state='no-candidate',candidates=[],attempts=1)}
  assert reconcile(r,old)['b']['state']=='no-candidate'
  assert r[1]['state']=='no-candidate'
@@ -152,7 +207,7 @@ def main():
  save_state(args.state,state,pack.get('generatedAt'))
  bykey={r['catalogKey']:r for r in results}
  full=[bykey.get(r['catalogKey'],r) for r in rows]
- report={'catalogGeneratedAt':pack.get('generatedAt'),'batch':{'offset':args.offset,'limit':args.limit,'category':args.category,'eligibleAtStart':eligible,'afterKey':args.after_key,'lastKey':results[-1]['catalogKey'] if results else None},'summary':summary(full),'persistedObservations':len(state),'rows':results,'note':'Unscanned is not missing artwork; registered is not a live image check; candidate requires review. Material/other is not proof that artwork does not exist. Catalog can collapse variants; do not claim game-wide coverage.'}
+ report={'catalogGeneratedAt':pack.get('generatedAt'),'batch':{'offset':args.offset,'limit':args.limit,'category':args.category,'eligibleAtStart':eligible,'afterKey':args.after_key,'lastKey':results[-1]['catalogKey'] if results else None},'summary':summary(full),'persistedObservations':len(state),'verifiedSourceRepairs':sum(bool(r.get('sourceRepairVerified')) for r in state.values()),'sourceRepairPending':[{ 'name':r['name'],'source':r['source'],'candidates':[art.WIKI+x for x in AMBIGUOUS_404.get(urllib.parse.urlsplit(r['source']).path.strip('/'),[])]} for r in state.values() if '404' in r.get('state','') and urllib.parse.urlsplit(r.get('source') or '').path.strip('/') in AMBIGUOUS_404],'rows':results,'note':'Unscanned is not missing artwork; registered is not a live image check; candidate requires review. Material/other is not proof that artwork does not exist. Catalog can collapse variants; do not claim game-wide coverage.'}
  pathlib.Path('catalog-art-index.json').write_text(json.dumps({'summary':report['summary'],'rows':full},ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
  pathlib.Path('catalog-art-batch.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
  print(json.dumps({k:v for k,v in report.items() if k!='rows'},ensure_ascii=False))
