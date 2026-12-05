@@ -43,11 +43,16 @@ def build_index(pack,registry):
  if not rows:raise ValueError('Empty public catalog')
  return rows
 PRIORITY=['Obsidian Paladin','Paladin Slayer','Cryomancer','Frostval Barbarian (0 AC)','Exalted Penultima','Exalted Unity','Exalted Duality','Thaumaturgus Omega','Thaumaturgus Ultima','Blade of Destiny (2)','Scythe of Destiny','Bright Scythe of Destiny','Blinding Scythe of Destiny']
-def select(rows,offset,limit,category):
+def select(rows,offset,limit,category,after_key=None):
  order={art.norm(n):i for i,n in enumerate(PRIORITY)}
  def sort_key(r):
   return (order.get(art.norm(r['name']),999),0 if r['group']=='Class' else 1,art.norm(r['name']),r['catalogKey'])
- eligible=sorted((r for r in rows if r['state']=='unscanned' and (category=='all' or r['group']==category)),key=sort_key)
+ ordered=sorted((r for r in rows if category=='all' or r['group']==category),key=sort_key)
+ if after_key is not None:
+  positions=[i for i,r in enumerate(ordered) if r['catalogKey']==after_key]
+  if len(positions)!=1:raise ValueError('Cursor is not present in this catalog/category; reconcile snapshot first')
+  ordered=ordered[positions[0]+1:]
+ eligible=[r for r in ordered if r['state']=='unscanned']
  return eligible[offset:offset+limit],len(eligible)
 def check(row):
  time.sleep(.20)
@@ -63,20 +68,22 @@ def self_test():
  pack={'format':'aqw-companion-community-v1','items':[['a',{'name':'Test (AC)','type':'classes','slug':art.WIKI+'test-ac'}],['b',{'name':'Test (0 AC)','type':'classes','slug':'/test-0-ac'}],['c',{'name':'Spirit Orb','type':'Misc','slug':'https://evil.example/x'}]]}
  r=build_index(pack,reg);assert [x['state'] for x in r]==['registered','unscanned','no-exact-source']
  assert select(r,0,1,'Class')[0][0]['catalogKey']=='b'
+ assert select(r,0,1,'Class','a')[0]==[] or select(r,0,1,'Class','a')[0][0]['catalogKey']=='b'
+ assert select(r,0,1,'Class','b')[0]==[]
  assert group('swords')=='Weapon' and group('pets')=='Pet' and group('grounds')=='Other wearable/decor'
  assert summary(r)['total']==3
  print('Full-catalog index fixtures passed (exact variants, category identity, bounded selection).')
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--self-test',action='store_true');ap.add_argument('--offset',type=int,default=0);ap.add_argument('--limit',type=int,default=64);ap.add_argument('--category',default='all',choices=['all','Class','Armor','Helm','Cape','Pet','Weapon','Other wearable/decor','Material/other','Unclassified']);args=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--self-test',action='store_true');ap.add_argument('--offset',type=int,default=0);ap.add_argument('--after-key',default=None);ap.add_argument('--limit',type=int,default=64);ap.add_argument('--category',default='all',choices=['all','Class','Armor','Helm','Cape','Pet','Weapon','Other wearable/decor','Material/other','Unclassified']);args=ap.parse_args()
  if args.self_test:self_test();return
  if args.offset<0 or not 1<=args.limit<=80:ap.error('offset must be nonnegative; batch limit 1–80')
  pack=json.loads(DB.read_text(encoding='utf8'));rows=build_index(pack,art.inventory())
- batch,eligible=select(rows,args.offset,args.limit,args.category)
+ batch,eligible=select(rows,args.offset,args.limit,args.category,args.after_key)
  # Only two concurrent page fetches, with a short pause per request. No whole-catalog crawl.
  with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:results=list(pool.map(check,batch))
  bykey={r['catalogKey']:r for r in results}
  full=[bykey.get(r['catalogKey'],r) for r in rows]
- report={'catalogGeneratedAt':pack.get('generatedAt'),'batch':{'offset':args.offset,'limit':args.limit,'category':args.category,'eligibleAtStart':eligible},'summary':summary(full),'rows':results,'note':'Unscanned is not missing artwork; registered is not a live image check; candidate requires review. Material/other is not proof that artwork does not exist. Catalog can collapse variants; do not claim game-wide coverage.'}
+ report={'catalogGeneratedAt':pack.get('generatedAt'),'batch':{'offset':args.offset,'limit':args.limit,'category':args.category,'eligibleAtStart':eligible,'afterKey':args.after_key,'lastKey':batch[-1]['catalogKey'] if batch else None},'summary':summary(full),'rows':results,'note':'Unscanned is not missing artwork; registered is not a live image check; candidate requires review. Material/other is not proof that artwork does not exist. Catalog can collapse variants; do not claim game-wide coverage.'}
  pathlib.Path('catalog-art-index.json').write_text(json.dumps({'summary':report['summary'],'rows':full},ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
  pathlib.Path('catalog-art-batch.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
  print(json.dumps({k:v for k,v in report.items() if k!='rows'},ensure_ascii=False))
