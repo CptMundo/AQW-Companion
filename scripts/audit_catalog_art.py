@@ -80,8 +80,10 @@ AMBIGUOUS_404={
  'unlucky-leperchaun-ac':['unlucky-leperchaun-legend','unlucky-leperchaun-non-legend'],
 }
 def repair_spec(row):
- if row.get('group')!='Class':return None
  slug=urllib.parse.urlsplit(row.get('source') or '').path.strip('/')
+ if row.get('group')=='Weapon' and slug=='1st-betrayal-blade-of-nulgath-sword' and art.norm(row['name'])=='1st betrayal blade of nulgath (sword)':
+  return ('1st Betrayal Blade of Nulgath (Sword)','1st-betrayal-blade-of-nulgath','1st Betrayal Blade of Nulgath')
+ if row.get('group')!='Class':return None
  spec=CLASS_REPAIRS.get(slug)
  return spec if spec and art.norm(row['name'])==art.norm(spec[0]) else None
 def check_repair(row,spec):
@@ -181,6 +183,9 @@ def self_test():
  assert group('swords')=='Weapon' and group('pets')=='Pet' and group('grounds')=='Other wearable/decor'
  assert summary(r)['total']==3
  assert len(CLASS_REPAIRS)==23 and len(AMBIGUOUS_404)==2
+ sword={'name':'1st Betrayal Blade of Nulgath (Sword)','group':'Weapon','source':art.WIKI+'1st-betrayal-blade-of-nulgath-sword'}
+ assert repair_spec(sword)[1]=='1st-betrayal-blade-of-nulgath'
+ assert repair_spec(dict(sword,group='Pet')) is None
  example={'name':'Arachnomancer (Non-AC)','group':'Class','source':art.WIKI+'arachnomancer-non-ac'}
  assert repair_spec(example)[1:] == ('arachnomancer-0-ac','Arachnomancer (0 AC)')
  assert repair_spec(dict(example,name='Arachnomancer (AC)')) is None
