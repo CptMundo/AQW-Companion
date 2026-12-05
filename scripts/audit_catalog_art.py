@@ -210,9 +210,9 @@ def self_test():
  assert retry[1]['state']=='unscanned'
  print('Full-catalog index fixtures passed (exact variants, category identity, bounded selection).')
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--self-test',action='store_true');ap.add_argument('--offset',type=int,default=0);ap.add_argument('--after-key',default=None);ap.add_argument('--state',default=None);ap.add_argument('--seed',default=None);ap.add_argument('--limit',type=int,default=64);ap.add_argument('--category',default='all',choices=['all','Class','Armor','Helm','Cape','Pet','Weapon','Other wearable/decor','Material/other','Unclassified']);args=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--self-test',action='store_true');ap.add_argument('--offset',type=int,default=0);ap.add_argument('--after-key',default=None);ap.add_argument('--state',default=None);ap.add_argument('--seed',default=None);ap.add_argument('--limit',type=int,default=100);ap.add_argument('--category',default='all',choices=['all','Class','Armor','Helm','Cape','Pet','Weapon','Other wearable/decor','Material/other','Unclassified']);args=ap.parse_args()
  if args.self_test:self_test();return
- if args.offset<0 or not 1<=args.limit<=80:ap.error('offset must be nonnegative; batch limit 1–80')
+ if args.offset<0 or not 1<=args.limit<=100:ap.error('offset must be nonnegative; batch limit 1–100')
  pack=json.loads(DB.read_text(encoding='utf8'));rows=build_index(pack,art.inventory())
  state=seed_state(load_state(args.state),args.seed)
  state=reconcile(rows,state)
