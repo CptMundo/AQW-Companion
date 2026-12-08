@@ -361,11 +361,11 @@ console.log("Tracker 3.0 tiles: rewards, distinct joins, completion, undo, pin/u
  const api=vm.runInNewContext(plannerCardCode+"\n({taskCard,plannerObjectiveKeys})",{
   node:makeNode,taskDone:()=>wholeDone,routineConflict:()=>blocked,taskRoutes:{routed:{targets:[["Boss A","A drop ×1","/join a"],["Boss B","B drop ×2","/join b"]]}},
   taskCategories:()=>["General"],makeCopyJoin:join=>makeNode("button",join),taskPeriod:f=>f==="weekly"?week:day,pinnedTasks:pins,savePlanner:()=>saved++,renderSmartQuestPath:()=>pathRefreshes++,
-  document:{querySelectorAll:()=>buttons},unpinTask:()=>{},pinTask:()=>{},toggleTask:()=>{},$:()=>status
+  document:{querySelectorAll:()=>buttons},unpinTask:()=>{},pinTask:()=>{},toggleTask:(t,done)=>{wholeDone=done},$:()=>status
  });
  const checks=(q,pinned=true)=>flatten109(api.taskCard(q,pinned)).filter(n=>n.cls==="planner-objective-check");
  assert.equal(checks(quest,false).length,0);
- assert.equal(checks({...quest,targets:["Single"]}).length,0);
+ assert.equal(checks({...quest,targets:["Single"]}).length,1);
  const first=checks(quest),duplicate=checks(quest);
  buttons=[...first,...duplicate];assert.equal(first.length,3);
  assert.equal(first[0]["aria-pressed"],"false");first[0].onclick();
@@ -377,6 +377,7 @@ console.log("Tracker 3.0 tiles: rewards, distinct joins, completion, undo, pin/u
  first[1].onclick();assert.equal(checks(quest)[1]["aria-pressed"],"false","stale day button cannot mark new period");
  week="w:2026-12-04";assert.equal(checks(routeQuest)[1]["aria-pressed"],"false");
  wholeDone=true;assert.ok(checks(quest).every(b=>b.disabled&&b["aria-pressed"]==="true"));wholeDone=false;
+ assert.equal(checks(quest)[0].text,"✓");for(const button of checks(quest))button.onclick();assert.equal(wholeDone,true);assert.equal(quest.objectiveProgress.autoCompleted,true);const undo=checks(quest)[0];assert.equal(undo.disabled,false);undo.onclick();assert.equal(wholeDone,false);assert.equal(quest.objectiveProgress.autoCompleted,false);
  blocked={name:"Alternate"};assert.ok(checks(quest).every(b=>b.disabled));
  assert.ok(plannerCSS.includes('.planner-objective-check[aria-pressed="true"]'));
 }
