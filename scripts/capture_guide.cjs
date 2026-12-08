@@ -280,7 +280,7 @@ async function main(){
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#dashboard').waitFor({state:'visible'});await go('projects','unlocks');
   const reviewedVhl=page.locator('.unlockcard').filter({has:page.locator('h3').filter({hasText:/^\s*Void Highlord\s*$/})});
    const reviewedDrakath=page.locator('.unlockcard').filter({has:page.locator('h3').filter({hasText:/^\s*Drakath the Eternal\s*$/})});
-   assert.equal(await page.locator('#unlocks .wishlist-controls').isVisible(),false);
+   assert.equal(await page.locator('#unlocks .wishlist-controls').isVisible(),false);assert.equal(await page.locator('#unlocklist').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),4);
    for(const card of [reviewedVhl,reviewedDrakath]){
     assert.ok(await card.locator('.wishlist-compact-material').count()<=3);
     assert.equal(await card.locator('.wishlist-card-details').evaluate(e=>e.open),false);
@@ -319,17 +319,17 @@ async function main(){
   await shared.locator('input[data-goal="void highlord"]').check();await shared.locator('input[data-goal="necrotic sword of the abyss"]').check();
   const crystals=shared.locator('[data-material="void crystal a"]');assert.ok(await crystals.getByText('Void Crystal A ×2',{exact:true}).isVisible());
   assert.ok(await shared.locator('[data-material="roentgenium of nulgath"]').getByText('Roentgenium of Nulgath ×17',{exact:true}).isVisible());
-  const farmRoute=shared.locator('.shared-farm-route');await farmRoute.locator(':scope > summary').click();
+  const farmRoute=shared.locator('.shared-farm-route');assert.equal(await farmRoute.isVisible(),false);await shared.getByRole('button',{name:'Farming Route',exact:true}).click();assert.equal(await shared.locator('#shared-materials-view').isVisible(),false);assert.ok(await farmRoute.isVisible());
   const farmStop=farmRoute.locator('[data-join="/join tercessuinotlim"]');
   assert.equal(await farmStop.locator('[data-kind="goal"]').count(),2);
   assert.ok(await farmStop.getByRole('link',{name:'Source ↗'}).first().isVisible());
-  assert.ok(await farmRoute.getByText('Missing items without a reviewed destination').isVisible());
-  await shared.locator('input[data-goal="void highlord"]').uncheck();assert.equal(await farmStop.locator('[data-kind="goal"]').count(),1);assert.ok(await farmRoute.evaluate(e=>e.open));assert.ok(await crystals.getByText('Void Crystal A ×1',{exact:true}).isVisible());
+  assert.ok(await farmRoute.getByText(/Missing items without a reviewed destination/).isVisible());
+  await shared.locator('input[data-goal="void highlord"]').uncheck();assert.equal(await farmStop.locator('[data-kind="goal"]').count(),1);assert.ok(await farmRoute.isVisible());await shared.getByRole('button',{name:'Materials',exact:true}).click();assert.ok(await crystals.getByText('Void Crystal A ×1',{exact:true}).isVisible());
   await page.setViewportSize({width:390,height:844});assert.ok(await shared.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.setViewportSize({width:1360,height:1100});
   await shared.getByRole('button',{name:'Clear selection',exact:true}).click();assert.equal(await shared.locator('.shared-plan-row').count(),0);
-  await shared.locator('input[data-goal="verus doomknight"]').check();const stageRoute=shared.locator('.shared-farm-route');if(!await stageRoute.evaluate(e=>e.open))await stageRoute.locator(':scope > summary').click();
+  await shared.locator('input[data-goal="verus doomknight"]').check();const stageRoute=shared.locator('.shared-farm-route');await shared.getByRole('button',{name:'Farming Route',exact:true}).click();
   assert.ok(await stageRoute.locator('.shared-farm-stage[data-stage="body"]').isVisible());
-  assert.equal(await stageRoute.locator('.shared-farm-metric').count(),4);
+  assert.ok(await stageRoute.locator('.shared-farm-summary').isVisible());assert.equal(await stageRoute.locator('.shared-farm-metric').count(),0);
   assert.ok(await stageRoute.locator('[data-join="/join titanattack"]').getByText('Titanic Spine',{exact:false}).first().isVisible());
   assert.equal(await stageRoute.locator('[data-join="/join necrodungeon"]').count(),0);
   assert.ok(await stageRoute.locator('[data-join="/join terminatemple"]').getByText('Accept / turn in stage',{exact:false}).isVisible());
@@ -396,7 +396,7 @@ async function main(){
   await go('projects','unlocks');
   const recurringShared=page.locator('#shared-wishlist-plan');if(!await recurringShared.evaluate(e=>e.open))await recurringShared.locator(':scope > summary').click();
   await recurringShared.locator('input[data-goal="sin of the abyss"]').check();
-  const recurringRoute=recurringShared.locator('.shared-farm-route');if(!await recurringRoute.evaluate(e=>e.open))await recurringRoute.locator(':scope > summary').click();
+  const recurringRoute=recurringShared.locator('.shared-farm-route');await recurringShared.getByRole('button',{name:'Farming Route',exact:true}).click();
   const ultraRoute=recurringRoute.locator('[data-join="/join ultranulgath"] .shared-farm-quest[data-quest-id="ultra-nulgath"]');
   assert.equal(await ultraRoute.count(),1);assert.ok(await ultraRoute.getByText('Nulgath Insignia ×5',{exact:false}).isVisible());
   assert.ok(await ultraRoute.getByText('Stack limit:',{exact:false}).isVisible());
