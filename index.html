@@ -1186,10 +1186,11 @@ function sharedWishlistStock(name){
  for(const item of items)if(key(item.Name)===k){const count=Number(item.Count);if(!Number.isSafeInteger(count)||count<0)return null;sum+=count;if(!Number.isSafeInteger(sum))return null}
  return sum;
 }
+let sharedWishlistTab='materials',sharedWishlistReadyOpen=false;
 function renderSharedWishlist(){
  const panel=$('shared-wishlist-plan'),body=$('shared-wishlist-body'),api=window.AQWCMergeDependencies;
  if(!panel||!body||!api)return;
- const routeExpanded=!!body.querySelector('.shared-farm-route[open]');
+ const routeExpanded=sharedWishlistTab==='route';
  const eligible=new Map(),excluded=new Map(),read=reviewedStockIndex();let completed=0;
  for(const p of unlocks){
   if(current&&projectStock(read,p)>0){completed++;continue}
@@ -1199,7 +1200,7 @@ function renderSharedWishlist(){
  for(const k of sharedWishlistSelection)if(!eligible.has(k))sharedWishlistSelection.delete(k);
  $('shared-wishlist-count').textContent='· '+sharedWishlistSelection.size+' / '+eligible.size+' supported goals selected';
  body.replaceChildren();
- body.append(node('p','Choose goals to combine their known materials and subtract your inventory once.','muted tiny'));
+ body.append(node('p','Choose the goals you want to farm together.','muted tiny'));
  const actions=node('div',undefined,'shared-plan-actions');
  for(const [label,all] of [['Select all supported goals',true],['Clear selection',false]]){
   const button=node('button',label,'smallbutton');button.type='button';button.disabled=all?!eligible.size:!sharedWishlistSelection.size;
@@ -1213,31 +1214,54 @@ function renderSharedWishlist(){
   label.append(input,node('span',route.name+(route.stage?' · '+route.stage.name:'')));choices.append(label);
  }
  if(eligible.size)body.append(choices);else body.append(node('p','No incomplete goals with reviewed requirements.','muted tiny'));
+ const coverage=node('details',undefined,'shared-plan-coverage shared-plan-scope');coverage.append(node('summary','Coverage & calculation details'+(excluded.size?' · '+excluded.size+' not included':'')));
  if(excluded.size||completed){
-  const coverage=node('details',undefined,'shared-plan-coverage');coverage.append(node('summary','Coverage details · '+excluded.size+' not included · '+completed+' owned'));
   if(excluded.size)coverage.append(node('p','Not included: '+[...excluded.values()].join(', ')+'. Unsupported quest chains and unreviewed recipes are not combined.','muted tiny'));
   if(completed)coverage.append(node('p','Owned goals are excluded using the current full snapshot.','muted tiny'));
-  body.append(coverage);
  }
- if(!sharedWishlistSelection.size)return;
+ coverage.append(node('p','Selected reviewed direct recipes and current unconfirmed quest stages only. Later stages, intermediate recipes, custom steps, alternative routes, eligibility and extra copies of selected outputs are outside the totals. Inventory stock is deducted once; this is not a complete farming route or a reservation of items.','muted tiny'));
+ if(!sharedWishlistSelection.size){body.append(coverage);return;}
  if(!current)body.append(node('p','Import a full inventory to calculate missing quantities. Requirements are shown; stock is unknown.','muted tiny'));
  const selected=[...eligible].filter(([k])=>sharedWishlistSelection.has(k)).map(([,r])=>r);
  try{
   const result=api.combine(selected,current?read:null);
-  const renderRows=(rows,title)=>{
-   if(!rows.length)return;body.append(node('strong',title));
+  const tabs=node('div',undefined,'shared-plan-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Combined farming view');
+  const materialsPanel=node('div',undefined,'shared-plan-materials');materialsPanel.id='shared-materials-view';
+  const routeHost=node('div',undefined,'shared-plan-route-view');routeHost.id='shared-route-view';
+  for(const [key,label,target] of [['materials','Materials',materialsPanel],['route','Farming Route',routeHost]]){
+   const button=node('button',label,'smallbutton');button.type='button';button.dataset.view=key;button.setAttribute('aria-controls',target.id);button.onclick=()=>{sharedWishlistTab=key;updateTabs()};tabs.append(button)
+  }
+  function updateTabs(){materialsPanel.hidden=sharedWishlistTab!=='materials';routeHost.hidden=sharedWishlistTab!=='route';for(const button of tabs.children)button.setAttribute('aria-pressed',String(button.dataset.view===sharedWishlistTab))}
+  body.append(tabs);
+  const renderRows=(parent,rows,title)=>{
+   if(!rows.length)return;
+   if(title)parent.append(node('strong',title,'shared-plan-section-title'));
+   const grid=node('div',undefined,'shared-plan-grid');
    for(const r of [...rows].sort((a,b)=>(b.missing??b.count)-(a.missing??a.count)||a.item.localeCompare(b.item))){
     const line=node('div',undefined,'dependency-material shared-plan-row');line.dataset.material=api.key(r.item);
-    const meta=node('div',undefined,'dependency-material-meta'),btn=node('button',r.item+' ×'+fmt(r.count),'itemlink');btn.type='button';btn.onclick=()=>openItemDetails(r.item);
-    meta.append(btn,node('small',r.have===null?'Stock unknown':fmt(r.have)+' available · '+fmt(r.missing)+' remaining','muted tiny'),node('small',r.goals.map(g=>g.name+' ×'+fmt(g.count)).join(' · '),'muted tiny'));
+    const meta=node('div',undefined,'dependency-material-meta'),head=node('div',undefined,'shared-plan-row-head'),btn=node('button',r.item+' ×'+fmt(r.count),'itemlink');btn.type='button';btn.onclick=()=>openItemDetails(r.item);
+    const known=r.have!==null&&Number.isFinite(r.have),ready=known&&r.missing===0;
+    head.append(btn,node('span',!known?'Check stock':ready?'✓ Ready':fmt(r.missing)+' left','shared-plan-shortage'+(ready?' ready':'')));meta.append(head);
+    const stockLine=node('div',undefined,'shared-plan-stock-line');const track=node('div',undefined,'wishlist-material-track'),fill=node('div',undefined,'wishlist-material-fill');fill.style.width=(known&&r.count>0?Math.max(0,Math.min(100,r.have/r.count*100)):0)+'%';track.append(fill);track.setAttribute('role','progressbar');track.setAttribute('aria-label',r.item);if(known){track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(r.count));track.setAttribute('aria-valuenow',String(Math.max(0,Math.min(r.count,r.have))))}else track.setAttribute('aria-valuetext','Stock unknown');
+    stockLine.append(track,node('small',known?fmt(r.have)+' / '+fmt(r.count):'— / '+fmt(r.count),'muted tiny'));meta.append(stockLine);
+    if(r.goals.length>1){const allocation=node('details',undefined,'shared-plan-allocation');allocation.append(node('summary',r.goals.length+' goals'),node('small',r.goals.map(g=>g.name+' ×'+fmt(g.count)).join(' · '),'muted tiny'));meta.append(allocation)}
     if(r.outputConflict||r.overlap)meta.append(node('small',r.outputConflict?'Also a selected goal — extra copies or ordering may be required.':'Also consumed by a selected recipe — verify order.','muted tiny shared-plan-conflict'));
-    line.append(meta);body.append(line);
+    line.append(meta);grid.append(line);
    }
+   parent.append(grid)
   };
-  const missingRows=result.rows.filter(r=>r.missing===null||r.missing>0),readyRows=result.rows.filter(r=>r.missing===0);const metrics=node('div',undefined,'wishlist-overview');for(const [value,label] of [[result.goals.length,'Selected goals'],[result.rows.length,'Material types'],[readyRows.length,'Materials ready']]){const m=node('div',undefined,'wishlist-metric');m.append(node('strong',String(value)),node('span',label,'muted tiny'));metrics.append(m)}body.append(metrics);renderRows([...missingRows,...readyRows],result.goals.some(g=>g.stage)?'Combined direct & current-stage ingredients':'Combined direct ingredients');
-  renderRows(result.possession,'Possession requirements · not summed as consumables');
-  appendSharedFarmRoute(body,result,routeExpanded);
-  const scope=node('details',undefined,'shared-plan-coverage');scope.append(node('summary','How totals are calculated'),node('p','Only selected reviewed direct recipes and current unconfirmed stages are included. Later stages, intermediate recipes, custom steps, alternatives, eligibility and extra copies of selected outputs are outside these totals. Inventory stock is deducted once; this is not a complete farming route or a reservation of items.','muted tiny'));body.append(scope);
+  const missingRows=result.rows.filter(r=>r.missing===null||r.missing>0),readyRows=result.rows.filter(r=>r.missing===0);
+  materialsPanel.append(node('small',missingRows.length+' material types to check or farm · '+readyRows.length+' ready','muted tiny'));
+  renderRows(materialsPanel,missingRows,null);
+  renderRows(materialsPanel,result.possession.filter(r=>r.missing!==0),'Required equipment');
+  const readyEquipment=result.possession.filter(r=>r.missing===0);
+  if(readyRows.length||readyEquipment.length){
+   const ready=node('details',undefined,'shared-plan-ready');ready.open=sharedWishlistReadyOpen;ready.append(node('summary','Completed requirements ('+(readyRows.length+readyEquipment.length)+')'));ready.addEventListener('toggle',()=>{if(ready.isConnected)sharedWishlistReadyOpen=ready.open});
+   renderRows(ready,readyRows,readyEquipment.length?'Materials':null);renderRows(ready,readyEquipment,'Required equipment');materialsPanel.append(ready);
+  }
+  appendSharedFarmRoute(routeHost,result,true);
+  body.append(materialsPanel,routeHost,coverage);updateTabs();
+
  }catch(error){body.append(node('p','Combined requirements unavailable: '+error.message,'muted tiny'))}
 }
 function appendSharedFarmRoute(body,result,expanded){
@@ -1254,13 +1278,9 @@ function appendSharedFarmRoute(body,result,expanded){
  const groups=[...stops.values()].sort((a,b)=>a.join.localeCompare(b.join));
  const panel=node('details',undefined,'dependency-panel shared-farm-route');panel.open=expanded;
  panel.append(node('summary','Smart Farming Route · '+groups.length+' destination(s) · '+routines.quests.length+' quest(s)'));
- panel.append(node('p','Selected goals only. Locations are grouped by map, not a fastest route or a travel order. Accept the relevant quest before farming; confirm access, availability, caps and prerequisites in game.','muted tiny'));
+ panel.append(node('p','Grouped by map. Accept relevant quests before farming.','muted tiny'));
  const stages=result.goals.filter(g=>g.stage);
- const overview=node('div',undefined,'shared-farm-overview');
- for(const [value,label] of [[result.goals.length,'Selected goals'],[groups.length,'Map groups'],[routines.quests.length,'Recurring quests'],[route.deferred.length,'Checks needed']]){
-  const metric=node('div',undefined,'shared-farm-metric');metric.append(node('strong',String(value)),node('small',label,'muted tiny'));overview.append(metric);
- }
- panel.append(overview);
+ const overview=node('p',groups.length+' maps · '+routines.quests.length+' recurring quests'+(route.deferred.length?' · '+route.deferred.length+' stock checks':''),'muted tiny shared-farm-summary');panel.append(overview);
  for(const goal of stages){
   const s=goal.stage,box=node('section',undefined,'shared-farm-stage');box.dataset.stage=s.id;
   box.append(node('strong',goal.name+' · '+s.name),node('small',s.checked+' / '+s.total+' quests manually checked'+(s.claim?' · Verify class claim':s.blocked?' · Verify earlier quest':' · Current stage '+s.index),'muted tiny'));
@@ -1269,7 +1289,7 @@ function appendSharedFarmRoute(body,result,expanded){
   if(s.alternative){const alt=node('div',undefined,'shared-farm-alt');alt.append(node('strong','Optional alternative — not included in totals'),makeCopyJoin(s.alternative.join));const link=node('a','Alternative source ↗','tiny');link.href=s.alternative.source;link.target='_blank';link.rel='noopener noreferrer';alt.append(link);box.append(alt)}
   const link=node('a',s.claim?'Class shop ↗':'Quest source ↗','tiny');link.href=s.source;link.target='_blank';link.rel='noopener noreferrer';box.append(link);panel.append(box);
  }
- if(routines.quests.length)panel.append(node('p','Recurring opportunities: '+routines.quests.length+' distinct quests across these maps. A quest listed at several stops is still one completion per tracking period. Rewards are not deducted until imported. Check eligibility and alternatives in game.','muted tiny'));
+ if(routines.quests.length){const note=node('details',undefined,'shared-plan-allocation');note.append(node('summary','Recurring quest notes'),node('p','A quest listed at several stops is still one completion per tracking period. Rewards are not deducted until imported. Check eligibility and alternatives in game.','muted tiny'));panel.append(note)}
  for(const group of groups){
   const box=node('section',undefined,'shared-farm-stop');box.dataset.join=group.join;
   const header=node('div',undefined,'shared-farm-head');header.append(node('strong',group.join.slice(6)),makeCopyJoin(group.join));box.append(header);
@@ -1287,12 +1307,12 @@ function appendSharedFarmRoute(body,result,expanded){
  }
  if(routines.unmapped.length){const unknown=node('div',undefined,'shared-farm-unmapped');unknown.append(node('strong','Related quests without a documented map'));for(const quest of routines.unmapped)appendSharedFarmQuest(unknown,quest);panel.append(unknown)}
  if(route.unmapped.length){
-  const unknown=node('div',undefined,'shared-farm-unmapped');unknown.append(node('strong','Missing items without a reviewed destination'));
+  const unknown=node('details',undefined,'shared-farm-unmapped');unknown.append(node('summary','Missing items without a reviewed destination ('+route.unmapped.length+')'));
   for(const r of route.unmapped){const line=node('div',undefined,'shared-farm-entry');const item=node('button',r.item+' ×'+fmt(r.count),'itemlink');item.type='button';item.onclick=()=>openItemDetails(r.item);line.append(item,node('small',r.goals.join(' / ')+' · '+(r.kind==='possess'?'Possession gate':'Ingredient')+' · Check acquisition separately','muted tiny'));unknown.append(line)}
   panel.append(unknown);
  }
- if(route.deferred.length){const deferred=node('div',undefined,'shared-farm-unmapped');deferred.append(node('strong','Verify before planning'));for(const r of route.deferred)deferred.append(node('small',r.item+' · '+r.reason,'muted tiny'));panel.append(deferred)}
- panel.append(node('p','No extra recipes expanded or new items reserved. The combined totals above deduct stock once. Only exact quantified recurring rewards and the current reviewed questline stage are included. Later stages and optional alternatives are not summed.','muted tiny'));body.append(panel);
+ if(route.deferred.length){const deferred=node('details',undefined,'shared-farm-unmapped');deferred.append(node('summary','Verify before planning ('+route.deferred.length+')'));for(const r of route.deferred)deferred.append(node('small',r.item+' · '+r.reason,'muted tiny'));panel.append(deferred)}
+ body.append(panel);
 }
 function sharedFarmCap(name){
  const api=window.AQWCStackAlerts;if(!api)return null;
@@ -1442,7 +1462,7 @@ function renderUnlocks(){renderSharedWishlist();const read=current?reviewedStock
   const track=node('div',undefined,'wishlist-material-track');const fill=node('div',undefined,'wishlist-material-fill');fill.style.width=percent+'%';track.append(fill);
   meter.append(summary,track);row.append(meter)
 }else if(step.kind==='owned'){row.append(node('div','Checked against your last inventory import','muted tiny wishlist-stock-note'))}else{let selector=document.createElement('select');selector.className='stepselect';for(const [value,text]of [['unknown','Unknown'],['todo','To do'],['done','Completed']])selector.append(new Option(text,value));selector.value=step.status||'unknown';selector.classList.add('state-'+selector.value);selector.onchange=()=>{step.status=selector.value;saveUnlocks();renderUnlocks()};row.append(selector);if(step.kind==='manual'){const questName=(step.label||'').replace(/^Complete (?:quest:\s*)?/i,'').replace(/\s*\(confirm in game\).*$/i,'').trim();const related=matchingStoryChapters(questName);if(related.length===1){const story=node('button','📖 Story: '+related[0].saga,'smallbutton');story.title='Related chapter matched by exact name — completion remains manual';story.onclick=()=>goToStoryChapter(related[0]);row.append(story)}}}steps.append(row);if(status==='done')completedRows.push(row)}if(completedRows.length){const toggle=node('button',undefined,'smallbutton wishlist-completed-toggle');toggle.type='button';const key=String(project.id);const apply=()=>{const show=wishlistExpandedCompleted.has(key);toggle.textContent=(show?'Hide ':'Show ')+completedRows.length+' completed requirement'+(completedRows.length===1?'':'s');toggle.setAttribute('aria-expanded',String(show));for(const row of completedRows)row.hidden=!show};toggle.onclick=()=>{if(wishlistExpandedCompleted.has(key))wishlistExpandedCompleted.delete(key);else wishlistExpandedCompleted.add(key);apply()};apply();steps.append(toggle,...completedRows)}detailPanel.append(steps);if(materialsSummary)detailPanel.append(materialsSummary);let form=node('div',undefined,'entrybox');let inp=document.createElement('input');inp.placeholder='New step description';inp.maxLength=250;let kind=document.createElement('select');for(const [val,label]of [['manual','Quest / manual'],['material','Material stock'],['owned','Own an item']])kind.append(new Option(label,val));let it=document.createElement('input');it.placeholder='Exact item name (for auto-check)';it.maxLength=150;let qty=document.createElement('input');qty.type='number';qty.min='1';qty.value='1';qty.placeholder='Target';let btn=node('button','+ Add step','primary wide');const toggle=()=>{it.style.display=kind.value==='manual'?'none':'';qty.style.display=kind.value==='material'?'':'none'};kind.onchange=toggle;toggle();btn.onclick=()=>{let label=inp.value.trim(),item=it.value.trim(),n=Number(qty.value);if(!label||(kind.value!=='manual'&&!item)||(kind.value==='material'&&(!Number.isSafeInteger(n)||n<1))){message('Enter a step description and, for automatic checks, an exact item name and valid target.');return}project.steps.push(freshStep({label,kind:kind.value,item,target:n||1}));saveUnlocks();renderUnlocks()};form.append(inp,kind,it,qty,btn);const custom=node('details',undefined,'customstep');custom.append(node('summary','+ Add a custom step (optional)'),form);detailPanel.append(custom);const previewSteps=wishlistPreviewSteps(project,integratedSteps,stepRead),preview=node('div',undefined,'wishlist-compact-preview');const nextQuest=wishlistNextQuestline(project),limit=nextQuest?2:3;if(nextQuest)preview.append(nextQuest);for(const step of previewSteps.slice(0,limit))preview.append(wishlistCompactMaterial(step,project,stepRead));if(previewSteps.length>limit)preview.append(node('small','+'+(previewSteps.length-limit)+' more requirements','muted tiny wishlist-more-requirements'));if(!previewSteps.length&&!nextQuest)preview.append(node('small',integratedSteps.size?'Questline · see details':pr.trackedTotal&&pr.complete===pr.trackedTotal?'Checklist complete · obtain the reward':'See acquisition and checklist details','muted tiny'));card.append(preview);const actionFooter=node('div',undefined,'wishlist-inline-footer');actionFooter.append(actionsBar,detailPanel);card.append(actionFooter);(columns.length?columns[projectIndex%columnCount]:list).append(card)}observeWishlistCards(list)}
-const currentUnlockColumnCount=()=>window.matchMedia('(min-width:1380px)').matches?3:window.matchMedia('(min-width:760px)').matches?2:1;let unlockColumnCount=currentUnlockColumnCount();window.addEventListener('resize',()=>{const count=currentUnlockColumnCount();if(count!==unlockColumnCount){unlockColumnCount=count;renderUnlocks()}});
+const currentUnlockColumnCount=()=>window.matchMedia('(min-width:1280px)').matches?4:window.matchMedia('(min-width:1000px)').matches?3:window.matchMedia('(min-width:760px)').matches?2:1;let unlockColumnCount=currentUnlockColumnCount();window.addEventListener('resize',()=>{const count=currentUnlockColumnCount();if(count!==unlockColumnCount){unlockColumnCount=count;renderUnlocks()}});
 $('unlocksearch').addEventListener('input',renderUnlocks);$('unlockfilter').addEventListener('change',renderUnlocks);$('wishlist-type-filter').addEventListener('change',renderUnlocks);$('wishlist-sort').addEventListener('change',renderUnlocks);$('wishlist-clear-filters').onclick=()=>{resetWishlistFilters();renderUnlocks()};$('wishlist-show-all').onclick=()=>{resetWishlistFilters();renderUnlocks()};
 $('seedunlocks').onclick=()=>{let count=0;for(const p of starterProjects)if(!unlocks.some(u=>u.name.toLowerCase()===p.name.toLowerCase())){unlocks.push(newProject(p));count++}saveUnlocks();renderUnlocks();message(count?`Added ${count} suggested goals.`:'All suggested goals already exist.')};
 $('createunlock').onclick=()=>{
