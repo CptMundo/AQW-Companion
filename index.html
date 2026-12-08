@@ -7957,6 +7957,15 @@ function plannerRelatedArt(t){
  const entry=own(plannerQuestArtById,id)||own(plannerQuestArtBySource,source);
  return entry?{url:'https://i.imgur.com/'+entry[0],source:'https://aqwwiki.wikidot.com/'+entry[1]}:null;
 }
+// Exact target portraits sourced from the corresponding AQW Wiki monster pages.
+const plannerMonsterArtIndex=Object.freeze({
+ 'ancient trigoras':['hvfhKtR.png','ancient-trigoras-monster'],
+ 'graveclaw the destroyer':['43PgDsR.png','graveclaw-the-destroyer'],
+ 'hydra head 90':['RWmP9q1.png','hydra-head-90'],
+ 'warlord icewing':['W8U0olO.png','warlord-icewing-monster'],
+ 'chaos kraken':['JTOYFqb.png','chaos-kraken-monster']
+});
+function plannerMonsterArt(target){const key=String(target||'').replace(/\s*\/join\s+[a-z0-9_-]+/gi,'').replace(/\s*\(level\s+(\d+)\)/gi,' $1').replace(/\s*\(monster\)/gi,'').trim().replace(/\s+/g,' ').toLowerCase();const entry=Object.prototype.hasOwnProperty.call(plannerMonsterArtIndex,key)?plannerMonsterArtIndex[key]:null;return entry?{url:'https://i.imgur.com/'+entry[0],source:'https://aqwwiki.wikidot.com/'+entry[1]}:null}
 function plannerArt(t){
  const map=String(t.join||'').trim().toLowerCase().replace(/^\/join\s+/,'');
  // Generic map quests can target unrelated monsters. Match the named boss or
@@ -8272,9 +8281,9 @@ function renderSmartQuestPath(){
  const confirmFarm=(e,pin,period)=>{if(pin.kind==='activity'){toggleTask(pin,true);return}plannerSetObjective(pin,JSON.stringify([String(e.target),String(e.requirement||'')]),true,period);savePlanner();renderPlanner();renderHomeInsights()};
  const ready=t=>{const required=plannerRequiredObjectiveKeys(t),rows=taskRoutes[t.id]?.targets||[],keys=required.length?required:rows.length?rows.map(r=>JSON.stringify([String(r[0]),String(r[1]||'')])):[...new Set(t.targets||[])].map(r=>JSON.stringify([String(r),'']));return keys.length>0&&keys.every(k=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(k))};
  smartRoadmapSelected=Math.max(0,Math.min(smartRoadmapSelected,visits.length-1));
- const targetPortrait=(e,t,join)=>{const portrait=node('span','⚔','smart-roadmap-portrait'),map=join.slice(6),known=plannerBossArt[map],art=known&&t?plannerArt({...t,join}):null;
-  // Only use boss art when the curated resolver actually identifies the boss, not NPC/quest-giver art.
-  if(known&&art?.source==='https://aqwwiki.wikidot.com/'+known[1]){const img=node('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.src=art.url;img.onerror=()=>{img.remove()};portrait.append(img)}return portrait};
+ const targetPortrait=(e,t,join)=>{const portrait=node('span','⚔','smart-roadmap-portrait'),map=join.slice(6),known=plannerBossArt[map],boss=known&&t?plannerArt({...t,join}):null,exact=plannerMonsterArt(e?.target);
+  const art=exact||(known&&boss?.source==='https://aqwwiki.wikidot.com/'+known[1]?boss:null);
+  if(art){const img=node('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.src=art.url;img.onerror=()=>{img.remove()};portrait.append(img)}return portrait};
  const targetText=e=>[String(e.target||'').replace(/\s*\/join\s+[a-z0-9_-]+/gi,'').trim(),String(e.requirement||'')].filter(Boolean);
  const renderStop=(visit,index)=>{
   const kinds=smartRoadmapActions(visit),card=node('article',undefined,'smart-focus-stop smart-roadmap-detail road-kind-'+(kinds.length>1?'mixed':kinds[0]?.kind||'farm')+(index===0?' is-current':'')+' is-expanded'),head=node('div',undefined,'smart-focus-stop-head'),name=node('div',undefined,'smart-global-map'),groups=smartPathVisitGroups(visit);
@@ -8287,8 +8296,8 @@ function renderSmartQuestPath(){
   headerField('Frequency',frequencies.join(' / '));headerField('Quest giver',givers.join(' · '));
   head.append(node('span',String(index+1).padStart(2,'0'),'smart-path-number'),name,stopMeta);card.append(head);
   const shared=new Map();for(const e of visit.farm){if(!shared.has(e.target))shared.set(e.target,new Set());shared.get(e.target).add(e.id)}
-  for(const g of groups){const t=byId.get(g.id);if(!t)continue;const row=node('div',undefined,'smart-focus-quest'),main=node('div',undefined,'smart-focus-quest-main'),portrait=node('div',undefined,'smart-run-portrait'),art=g.farm.length?plannerArt({...t,join:visit.join}):null;
-   if(art&&plannerBossArt[visit.join.slice(6)]){const img=node('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.src=art.url;img.onerror=()=>{img.hidden=true;portrait.textContent='⚔'};portrait.append(img);row.append(portrait)}
+  for(const g of groups){const t=byId.get(g.id);if(!t)continue;const row=node('div',undefined,'smart-focus-quest'),main=node('div',undefined,'smart-focus-quest-main'),portrait=node('div',undefined,'smart-run-portrait'),exact=g.farm.length===1?plannerMonsterArt(g.farm[0].target):null,art=exact||(g.farm.length?plannerArt({...t,join:visit.join}):null);
+   if(art&&(exact||plannerBossArt[visit.join.slice(6)])){const img=node('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.src=art.url;img.onerror=()=>{img.hidden=true;portrait.textContent='⚔'};portrait.append(img);row.append(portrait)}
    if(groups.length>1)main.append(node('strong',g.name,'smart-detail-group-title'));
    const meta=node('div',undefined,'smart-detail-meta smart-detail-compact');
    const metaItem=(label,value)=>{if(!value)return;const box=node('div',undefined,'smart-detail-field');box.append(node('small',label,'muted tiny'),node('span',String(value)));meta.append(box)};
