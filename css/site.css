@@ -1727,3 +1727,35 @@ html[data-aqwc-background] #unlocks .wishlist-step-complete .wishlist-material-i
 #unlocks .wishlist-quest-title{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 #unlocks .wishlist-quest-tools{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 #unlocks .wishlist-quest-tools .smallbutton,#unlocks .wishlist-quest-tools .ultra-copy-join{font-size:11px;min-width:0;max-width:100%}
+
+/* Shared farming compact views and responsive four-column Wishlist. */
+#unlocks #unlocklist.unlockgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:12px!important}
+#unlocks #unlocklist.unlockgrid>.placeholder{grid-column:1/-1}
+#unlocks #unlocklist .unlockhead .wishlist-item-art{height:clamp(170px,15vw,235px)}
+@media(max-width:1279px){#unlocks #unlocklist.unlockgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:999px){#unlocks #unlocklist.unlockgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:759px){#unlocks #unlocklist.unlockgrid{grid-template-columns:minmax(0,1fr)!important}}
+#shared-wishlist-body .shared-plan-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;border-bottom:1px solid var(--line);padding:3px 0 8px}
+#shared-wishlist-body .shared-plan-tabs button[aria-pressed=true]{background:var(--panel2);border-color:var(--accent,#59b7e8);color:var(--text);box-shadow:inset 0 -2px var(--accent,#59b7e8)}
+#shared-wishlist-body .shared-plan-materials,#shared-wishlist-body .shared-plan-route-view{display:grid;gap:7px;min-width:0}
+#shared-wishlist-body [hidden]{display:none!important}
+#shared-wishlist-body .shared-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+#shared-wishlist-body .shared-plan-row{display:block;border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:7px 9px;margin:0;min-width:0}
+#shared-wishlist-body .shared-plan-row .dependency-material-meta{display:grid;gap:5px;min-width:0}
+#shared-wishlist-body .shared-plan-row-head,#shared-wishlist-body .shared-plan-stock-line{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+#shared-wishlist-body .shared-plan-row .itemlink{min-width:0;white-space:normal;text-align:left;overflow-wrap:anywhere;font-size:12px;line-height:1.35;margin:0}
+#shared-wishlist-body .shared-plan-shortage{font-size:11px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+#shared-wishlist-body .shared-plan-shortage.ready{color:var(--aqwc-success-text,#75e9b1)}
+#shared-wishlist-body .shared-plan-stock-line .wishlist-material-track{flex:1;min-width:0;height:4px}
+#shared-wishlist-body .shared-plan-stock-line small{flex:none;font-size:11px}
+#shared-wishlist-body .shared-plan-section-title{font-size:13px;margin-top:3px}
+#shared-wishlist-body .shared-plan-ready,#shared-wishlist-body .shared-plan-scope{border-top:1px solid var(--line);padding:6px 0;font-size:12px}
+#shared-wishlist-body .shared-plan-ready[open] .shared-plan-grid{margin-top:6px}
+#shared-wishlist-body .shared-plan-allocation{font-size:11px;color:var(--muted)}
+#shared-wishlist-body .shared-farm-route{margin:0;border:0;padding:0;display:grid;gap:6px}
+#shared-wishlist-body .shared-farm-route>summary{display:none}
+#shared-wishlist-body .shared-farm-stop,#shared-wishlist-body .shared-farm-unmapped{margin-top:0;padding:8px}
+#shared-wishlist-body .shared-farm-entry{padding:5px 0;gap:2px}
+#shared-wishlist-body .shared-farm-entry .itemlink{font-size:13px}
+#shared-wishlist-body .shared-farm-unmapped>summary{cursor:pointer;font-size:12px}
+@media(max-width:650px){#shared-wishlist-body .shared-plan-grid{grid-template-columns:minmax(0,1fr)}}
