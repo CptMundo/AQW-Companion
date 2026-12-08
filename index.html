@@ -28,7 +28,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=189">
+<link rel="stylesheet" href="css/planner-routines.css?v=190">
 <link rel="stylesheet" href="css/recipe-coverage.css?v=2">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=146">
@@ -8156,56 +8156,88 @@ function smartPathRemoteStops(plan){
  const review=new Set(plan.unknown.map(t=>t.id));
  return plan.accepts.map(stop=>({...stop,entries:stop.entries.filter(e=>review.has(e.id)||!plan.farms.some(f=>f.join===stop.join&&f.entries.some(x=>x.id===e.id))||plan.farms.some(f=>f.join!==stop.join&&f.entries.some(x=>x.id===e.id)))})).filter(s=>s.entries.length);
 }
+const smartPathRunOpen=new Map();
+function smartPathRuns(plan,tasks){
+ const byId=new Map(tasks.map(t=>[t.id,t])),parents=new Map(),accepts=new Map();
+ for(const stop of plan.accepts)for(const e of stop.entries)accepts.set(e.id,stop.join);
+ for(const stop of plan.farms)for(const e of stop.entries)parents.set(e.id,e.id);
+ for(const stop of plan.accepts)for(const e of stop.entries)parents.set(e.id,e.id);
+ const find=id=>{while(parents.get(id)!==id)id=parents.get(id);return id};
+ const union=(a,b)=>{if(parents.has(a)&&parents.has(b)){const x=find(a),y=find(b);if(x!==y)parents.set(y,x)}};
+ // Keep related quests together; merge shared farming maps even across quest families.
+ const family=id=>{const t=byId.get(id),accept=accepts.get(id)||'';
+  if(t?.kind==='activity')return 'activity';
+  if(id==='encroach'||id==='glimpse')return 'void-aura';
+  if(/^Daily Exercise [1-6]:/.test(t?.name||''))return 'legion-exercises';
+  if(accept==='/join timeinn')return 'timeinn';
+  if(t?.group==='Ultra Boss')return 'ultras';
+  if(accept&&accept!=='/join yulgar')return 'npc:'+accept;
+  return 'quest:'+id;
+ };
+ const families=new Map();
+ for(const id of parents.keys()){const key=family(id);if(families.has(key))union(id,families.get(key));else families.set(key,id)}
+ for(const stop of plan.farms){const ids=[...new Set(stop.entries.map(e=>e.id))];for(const id of ids.slice(1))union(ids[0],id)}
+ const runs=new Map();
+ for(const id of parents.keys()){const key=find(id);if(!runs.has(key))runs.set(key,{ids:[],families:new Set(),farms:[],accepts:[],returns:[]});const r=runs.get(key);r.ids.push(id);r.families.add(family(id))}
+ const add=(stops,key)=>{for(const stop of stops){const parts=new Map();for(const e of stop.entries){const root=find(e.id);if(!parts.has(root))parts.set(root,[]);parts.get(root).push(e)}for(const [root,entries] of parts)runs.get(root)[key].push({...stop,entries})}};
+ add(plan.farms,'farms');add(plan.accepts,'accepts');add(smartPathRemoteStops(plan),'returns');
+ const names={'void-aura':'Shadowfall · Void Aura','legion-exercises':'Legion Daily Exercises',timeinn:'Timeinn · Ultra Trio',ultras:'Ultra Bosses',activity:'Daily & Weekly Activities'};
+ return [...runs.values()].map(r=>{const keys=[...r.families],primary=keys.find(k=>names[k])||keys[0],one=r.ids.length===1,first=byId.get(r.ids[0]);const name=keys.length>1?'Combined run · '+(names[primary]||first?.name||'Shared objectives'):names[primary]||(one?first?.name:primary.startsWith('npc:')?primary.slice(10)+' quests':first?.group)||'Quest run';return {...r,key:keys.sort().join('|'),name,priority:r.ids.length};}).sort((a,b)=>b.priority-a.priority||a.name.localeCompare(b.name));
+}
 function renderSmartQuestPath(){
  const root=$('smart-quest-path');if(!root)return;
- const plan=buildSmartQuestPath(pinnedTasks.filter(routineIsRecurring),taskRoutes,taskDone,routineConflict,(t,label,requirement)=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(JSON.stringify([String(label),String(requirement||'')])));
- const remote=smartPathRemoteStops(plan);
- const total=plan.pending+plan.completed,pct=total?Math.round(plan.completed/total*100):0;
+ const tasks=pinnedTasks.filter(routineIsRecurring);
+ const plan=buildSmartQuestPath(tasks,taskRoutes,taskDone,routineConflict,(t,label,requirement)=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(JSON.stringify([String(label),String(requirement||'')])));
+ const runs=smartPathRuns(plan,tasks),total=plan.pending+plan.completed,pct=total?Math.round(plan.completed/total*100):0;
  root.replaceChildren();const panel=node('details',undefined,'smart-path-panel');panel.open=smartQuestPathOpen;panel.ontoggle=()=>{if(panel.isConnected)smartQuestPathOpen=panel.open};
  const summary=node('summary',undefined,'smart-path-summary'),identity=node('div',undefined,'smart-path-identity'),title=node('div',undefined,'smart-path-title');
- identity.append(node('span','↝','smart-path-icon'),title);title.append(node('strong','Smart Quest Path'),node('small',plan.pending+' pending quests · '+plan.farms.length+' farm maps','muted tiny'));
+ identity.append(node('span','↝','smart-path-icon'),title);title.append(node('strong','Smart Quest Path'),node('small',plan.pending+' pending · '+plan.farms.length+' farm maps · '+runs.length+' runs','muted tiny'));
  summary.append(identity,node('span',pct+'% complete','smart-path-count'));panel.append(summary);
  const body=node('div',undefined,'smart-path-body'),progress=node('div',undefined,'smart-path-progress'),bar=node('div',undefined,'smart-path-progress-fill');
  bar.style.width=pct+'%';progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Pinned quest progress');progress.setAttribute('aria-valuenow',String(pct));progress.append(bar);body.append(progress);
  if(!plan.pending)body.append(node('p',plan.completed?'All available pinned quests are complete.':'Pin quests to build your route.','muted tiny'));
- const section=(id,number,title,stops,kind)=>{
-  if(!stops.length)return;
-  const block=node('details',undefined,'smart-path-section');block.open=smartPathSections[id];block.ontoggle=()=>{if(block.isConnected)smartPathSections[id]=block.open};
-  const heading=node('summary',undefined,'smart-path-stage'),label=node('div',undefined,'smart-path-stage-label');
-  label.append(node('strong',title),node('small',stops.length+' locations','muted tiny'));heading.append(node('span',number,'smart-path-number'),label);block.append(heading);
-  const list=node('div',undefined,'smart-path-stops');
-  for(const [i,stop] of stops.entries()){
-   const row=node('div',undefined,'smart-path-stop'),content=node('div',undefined,'smart-path-stop-content'),join=makeCopyJoin(stop.join);
-   const groups=new Map();
-   for(const e of stop.entries){const k=kind==='farm'?e.target:e.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
-   for(const entries of groups.values()){
-    const objective=node('div',undefined,'smart-path-objective');
-    if(kind==='farm'){
-     const name=entries[0].target||'Check objective';objective.append(node('strong',name));
-     for(const e of entries){
-      const line=node('div',undefined,'smart-path-target-line'),t=pinnedTasks.find(t=>t.id===e.id);
-      const generic=/^Check challenge requirements|^Activity$/i.test(e.requirement),detail=node('div',undefined,'smart-path-target-text');
-      if(e.requirement&&!generic)detail.append(node('span',e.requirement,'smart-path-drop'));
-      if(e.name!==name)detail.append(node('small',e.name,'muted tiny'));
-      const local=plan.accepts.some(a=>a.join===stop.join&&a.entries.some(x=>x.id===e.id))&&!remote.some(a=>a.entries.some(x=>x.id===e.id));
-      if(local)detail.append(node('small','Accept & turn in here','smart-path-local'));
-      if(t){const period=taskPeriod(t.freq),tick=node('button','✓','planner-objective-check smart-path-tick');tick.type='button';tick.setAttribute('aria-pressed','false');tick.title='Confirm '+name+' — '+e.name;tick.setAttribute('aria-label',tick.title);tick.onclick=()=>{const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);if(!pin||taskPeriod(pin.freq)!==period||taskDone(pin)||routineConflict(pin))return;if(pin.kind==='activity'){toggleTask(pin,true);return}const key=JSON.stringify([String(e.target),String(e.requirement||'')]);plannerSetObjective(pin,key,true,period);const required=plannerRequiredObjectiveKeys(pin);if(required.length&&required.every(k=>plannerObjectiveKeys(pin,period).includes(k))){pin.objectiveProgress.autoCompleted=true;toggleTask(pin,true)}else{savePlanner();renderPlanner();renderHomeInsights()}};line.append(tick)}
-      if(!detail.childNodes.length)detail.append(node('small','Confirm objective in game','muted tiny'));
-      line.append(detail);objective.append(line);
+ const runList=node('div',undefined,'smart-path-runs');
+ const addStage=(parent,label,stops)=>{if(!stops.length)return;const stage=node('div',undefined,'smart-run-stage'),heading=node('div',label,'smart-run-stage-label'),list=node('div',undefined,'smart-run-npc-list');stage.append(heading);for(const stop of stops){const row=node('div',undefined,'smart-run-npc-row');row.append(node('span',stop.entries.map(e=>e.name).join(' · ')),makeCopyJoin(stop.join));list.append(row)}stage.append(list);parent.append(stage)};
+ const confirmObjective=(e,t)=>{const period=taskPeriod(t.freq),button=node('button','✓','smart-path-tick');button.type='button';button.title='Confirm '+e.target+' — '+e.name;button.setAttribute('aria-label',button.title);button.onclick=()=>{const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);if(!pin||taskPeriod(pin.freq)!==period||taskDone(pin)||routineConflict(pin))return;if(pin.kind==='activity'){toggleTask(pin,true);return}const key=JSON.stringify([String(e.target),String(e.requirement||'')]);plannerSetObjective(pin,key,true,period);const required=plannerRequiredObjectiveKeys(pin);if(required.length&&required.every(k=>plannerObjectiveKeys(pin,period).includes(k))){pin.objectiveProgress.autoCompleted=true;toggleTask(pin,true)}else{savePlanner();renderPlanner();renderHomeInsights()}};return button};
+ for(const [index,run] of runs.entries()){
+  const section=node('details',undefined,'smart-path-run');section.open=smartPathRunOpen.get(run.key)??index===0;section.ontoggle=()=>{if(section.isConnected)smartPathRunOpen.set(run.key,section.open)};
+  const head=node('summary',undefined,'smart-run-head'),label=node('div',undefined,'smart-run-label'),chip=node('span',String(run.ids.length)+' quest'+(run.ids.length===1?'':'s'),'smart-run-chip');
+  const icon=run.families.has('void-aura')?'◈':run.families.has('legion-exercises')?'⚔':run.families.has('timeinn')||run.families.has('ultras')?'✦':run.families.has('activity')?'◷':'↝';
+  label.append(node('strong',run.name),node('small',run.farms.length+' farm map'+(run.farms.length===1?'':'s'),'muted tiny'));head.append(node('span',icon,'smart-run-icon'),label,chip);section.append(head);
+  const content=node('div',undefined,'smart-run-content');
+  addStage(content,'Accept quests',run.returns);
+  if(run.farms.length){
+   const farm=node('div',undefined,'smart-run-stage'),list=node('div',undefined,'smart-run-farm-list');farm.append(node('div','Farm objectives','smart-run-stage-label'));
+   for(const stop of run.farms){
+    const stopRow=node('div',undefined,'smart-run-stop'),targets=node('div',undefined,'smart-run-targets'),groups=new Map();
+    for(const e of stop.entries){if(!groups.has(e.target))groups.set(e.target,[]);groups.get(e.target).push(e)}
+    for(const [target,entries] of groups){
+     const group=node('div',undefined,'smart-run-target'),map=stop.join.slice(6),art=plannerBossArt[map],visual=node('div',undefined,'smart-run-portrait');
+     const fallback=node('span','⚔');visual.append(fallback);
+     if(art&&entries.some(e=>{const t=tasks.find(t=>t.id===e.id);return t&&plannerArt({...t,join:stop.join})?.url==='https://i.imgur.com/'+art[0]+'.png'})){const img=node('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onload=()=>{fallback.hidden=true};img.onerror=()=>{img.hidden=true};img.src='https://i.imgur.com/'+art[0]+'.png';visual.append(img)}
+     const text=node('div',undefined,'smart-run-target-text');text.append(node('strong',target||'Check objective'));
+     for(const e of entries){const t=tasks.find(t=>t.id===e.id),line=node('div',undefined,'smart-run-objective-line'),copy=node('div',undefined,'smart-run-objective-copy');
+      const generic=/^Check challenge requirements|^Activity$/i.test(e.requirement);
+      if(e.requirement&&!generic)copy.append(node('span',e.requirement,'smart-path-drop'));
+      if(e.name!==target)copy.append(node('small',e.name,'muted tiny'));
+      const local=run.accepts.some(a=>a.join===stop.join&&a.entries.some(x=>x.id===e.id))&&!run.returns.some(a=>a.entries.some(x=>x.id===e.id));
+      if(local)copy.append(node('small','Accept & turn in here','smart-path-local'));
+      if(!copy.childNodes.length)copy.append(node('small','Confirm in game','muted tiny'));
+      if(t)line.append(confirmObjective(e,t));line.append(copy);text.append(line)
      }
-     if(new Set(entries.map(e=>e.id)).size>1)objective.append(node('small','Shared target · check credit','smart-path-shared'));
-    }else objective.append(node('span',entries[0].name));
-    content.append(objective);
+     if(new Set(entries.map(e=>e.id)).size>1)text.append(node('small','Shared target · check credit','smart-path-shared'));
+     group.append(visual,text);targets.append(group);
+    }
+    stopRow.append(targets,makeCopyJoin(stop.join));list.append(stopRow);
    }
-   row.append(node('span',String(i+1).padStart(2,'0'),'smart-path-index'),content,join);list.append(row);
+   farm.append(list);content.append(farm)
   }
-  block.append(list);body.append(block);
- };
- section('accept','1','Accept quests',remote,'accept');
- section('farm','2','Farm objectives',plan.farms,'farm');
- section('return','3','Return & check turn-in',remote,'return');
+  addStage(content,'Return & check turn-in',run.returns);
+  section.append(content);runList.append(section);
+ }
+ body.append(runList);
  if(plan.alternatives.length||plan.unknown.length){const check=node('details',undefined,'smart-path-review');check.open=smartPathSections.review;check.ontoggle=()=>{if(check.isConnected)smartPathSections.review=check.open};check.append(node('summary','Check in game · '+(plan.unknown.length+plan.alternatives.length)+' quests'));for(const t of plan.alternatives)check.append(node('p',t.name+' · Choose one exclusive alternative','muted tiny'));for(const t of plan.unknown)check.append(node('p',t.name+' · Missing or ambiguous objective / NPC map','muted tiny'));body.append(check)}
- body.append(node('small','Suggested route · Confirm quest acceptance, requirements and turn-ins in game. Checks are local.','muted tiny'));panel.append(body);root.append(panel);
+ body.append(node('small','Suggested runs · Confirm objectives and turn-ins in game. Checks are local.','muted tiny'));panel.append(body);root.append(panel);
 }
 function renderPlanner(){const suggested=$('planner-suggestions'),my=$('planner-my-tasks');if(!suggested||!my)return;
  // Refresh library metadata without resetting completion history or custom tasks.
