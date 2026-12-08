@@ -8128,6 +8128,7 @@ function taskCategories(t){const tags=new Set([t.group||'General',...(t.categori
 function taskSearchText(t){return [t.name,t.searchName,t.group,t.join,t.acceptJoin,...taskCategories(t),...(t.rewards||[]),...(t.targets||[]),t.npc,t.location,t.sourceName,t.note,...projectRoutines.filter(r=>r.ids.includes(t.id)).flatMap(r=>r.terms),...(taskRoutes[t.id]?.targets||[]).flat()].join(' ').toLowerCase()}
 
 let smartQuestPathOpen=false;
+const smartPathSections={accept:false,farm:true,return:false,review:false};
 function buildSmartQuestPath(tasks,routes,isDone,isConflict,objectiveDone){
  const accepts=new Map(),farms=new Map(),unknown=[],alternatives=[],seen=new Set();
  const key=j=>typeof j==='string'&&/^\/join [a-z0-9_-]+$/i.test(j.trim())?j.trim().toLowerCase():'';
@@ -8150,7 +8151,7 @@ function buildSmartQuestPath(tasks,routes,isDone,isConflict,objectiveDone){
  const sort=map=>[...map.values()].sort((a,b)=>new Set(b.entries.map(e=>e.id)).size-new Set(a.entries.map(e=>e.id)).size||a.join.localeCompare(b.join));
  return {pending,completed,accepts:sort(accepts),farms:sort(farms),unknown,alternatives};
 }
-const smartPathSections={accept:false,farm:true,return:false,review:false};
+
 function smartPathRemoteStops(plan){
  const review=new Set(plan.unknown.map(t=>t.id));
  return plan.accepts.map(stop=>({...stop,entries:stop.entries.filter(e=>review.has(e.id)||!plan.farms.some(f=>f.join===stop.join&&f.entries.some(x=>x.id===e.id))||plan.farms.some(f=>f.join!==stop.join&&f.entries.some(x=>x.id===e.id)))})).filter(s=>s.entries.length);
