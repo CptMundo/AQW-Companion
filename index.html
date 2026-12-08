@@ -28,7 +28,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=197">
+<link rel="stylesheet" href="css/planner-routines.css?v=198">
 <link rel="stylesheet" href="css/recipe-coverage.css?v=2">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=146">
@@ -8322,7 +8322,7 @@ function renderSmartQuestPath(){
    else if(uniqueTargets.length>1){const icon=node('span','⚔','smart-roadmap-portrait');icon.title=uniqueTargets.length+' targets';header.append(icon)}
    else{header.append(node('span',visit.accept.length?'☷':'✓','smart-roadmap-portrait smart-roadmap-action-icon'))}
    names.append(top,node('strong',visit.join.slice(6)),node('small',actions.length>1?'Combined stop':actions[0]?.label||'Objectives','smart-roadmap-type'));header.append(names);
-   const labels=node('div',undefined,'smart-roadmap-action-labels');for(const a of actions)labels.append(node('span',a.label+' '+a.count,'road-action-label road-kind-'+a.kind));select.append(header,labels);select.onclick=()=>showStop(index);buttons.push(select);
+   const labels=node('div',undefined,'smart-roadmap-action-labels');for(const a of actions)labels.append(node('span',a.label+' '+a.count,'road-action-label road-kind-'+a.kind));names.append(labels);select.append(header);select.onclick=()=>showStop(index);buttons.push(select);
    const content=node('div',undefined,'smart-roadmap-card-content');
    for(const g of groups){const t=byId.get(g.id),quest=node('div',undefined,'smart-roadmap-card-quest');quest.append(node('strong',g.name));const controls=node('div',undefined,'smart-roadmap-card-actions');
     if(g.accept)controls.append(action('✓ Accepted',t,confirmAccept,false,'accept'));
