@@ -28,7 +28,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=197">
+<link rel="stylesheet" href="css/planner-routines.css?v=199">
 <link rel="stylesheet" href="css/recipe-coverage.css?v=2">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=146">
@@ -8277,15 +8277,24 @@ function renderSmartQuestPath(){
   const kinds=smartRoadmapActions(visit),card=node('article',undefined,'smart-focus-stop smart-roadmap-detail road-kind-'+(kinds.length>1?'mixed':kinds[0]?.kind||'farm')+(index===0?' is-current':'')+' is-expanded'),head=node('div',undefined,'smart-focus-stop-head'),name=node('div',undefined,'smart-global-map'),groups=smartPathVisitGroups(visit);
   const repeat=visits.slice(0,index).some(v=>v.join===visit.join);
   name.append(node('strong',visit.join.slice(6)),node('small',(index===0?'Current stop · ':'')+(repeat?'Return visit · ':'')+groups.length+' quest'+(groups.length===1?'':'s'),'muted tiny'));
-  head.append(node('span',String(index+1).padStart(2,'0'),'smart-path-number'),name,makeCopyJoin(visit.join));card.append(head);
+  const stopMeta=node('div',undefined,'smart-detail-stop-meta');
+  const frequencies=[...new Set(groups.map(g=>byId.get(g.id)?.freq).filter(Boolean).map(f=>f==='weekly'?'Weekly':'Daily'))];
+  const givers=[...new Set(groups.map(g=>byId.get(g.id)?.npc).filter(Boolean))];
+  const headerField=(label,value)=>{if(!value)return;const field=node('div',undefined,'smart-detail-stop-field');field.append(node('small',label,'muted tiny'),node('strong',value));stopMeta.append(field)};
+  headerField('Frequency',frequencies.join(' / '));headerField('Quest giver',givers.join(' · '));
+  head.append(node('span',String(index+1).padStart(2,'0'),'smart-path-number'),name,stopMeta);card.append(head);
   const shared=new Map();for(const e of visit.farm){if(!shared.has(e.target))shared.set(e.target,new Set());shared.get(e.target).add(e.id)}
   for(const g of groups){const t=byId.get(g.id);if(!t)continue;const row=node('div',undefined,'smart-focus-quest'),main=node('div',undefined,'smart-focus-quest-main'),portrait=node('div',undefined,'smart-run-portrait'),art=g.farm.length?plannerArt({...t,join:visit.join}):null;
    if(art&&plannerBossArt[visit.join.slice(6)]){const img=node('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.src=art.url;img.onerror=()=>{img.hidden=true;portrait.textContent='⚔'};portrait.append(img);row.append(portrait)}
    main.append(node('strong',g.name));
    const meta=node('div',undefined,'smart-detail-meta smart-detail-compact');
    const metaItem=(label,value)=>{if(!value)return;const box=node('div',undefined,'smart-detail-field');box.append(node('small',label,'muted tiny'),node('span',String(value)));meta.append(box)};
-   metaItem('Frequency',t.freq==='weekly'?'Weekly':'Daily');metaItem('Quest giver',t.npc);
-   const acceptMap=t.acceptJoin||(!t.farmJoin?t.join:'');if(acceptMap){const box=node('div',undefined,'smart-detail-field');box.append(node('small','Accept at','muted tiny'));if(/^\/join [a-z0-9_-]+$/i.test(acceptMap))box.append(makeCopyJoin(acceptMap));else box.append(node('span',acceptMap));meta.append(box)}
+   const routeJoins=node('div',undefined,'smart-detail-route-joins');
+   const appendJoin=(label,join)=>{if(!join)return;const box=node('div',undefined,'smart-detail-route-join');box.append(node('small',label,'muted tiny'));if(/^\/join [a-z0-9_-]+$/i.test(join))box.append(makeCopyJoin(join));else box.append(node('span',join));routeJoins.append(box)};
+   const acceptMap=t.acceptJoin||(!t.farmJoin?t.join:'');appendJoin('Accept at',acceptMap);
+   appendJoin(g.farm.length?'Farm at':g.turn?'Turn in at':'Current stop',visit.join);
+   if(routeJoins.childNodes.length)meta.append(routeJoins);
+   if(frequencies.length>1)metaItem('Frequency',t.freq==='weekly'?'Weekly':'Daily');if(givers.length>1)metaItem('Quest giver',t.npc);
    const required=plannerRequiredObjectiveKeys(t),checked=plannerObjectiveKeys(t,taskPeriod(t.freq));if(required.length)metaItem('Progress',required.filter(k=>checked.includes(k)).length+' / '+required.length+' objectives');
    if(typeof t.wiki==='string'&&/^https:\/\/aqwwiki\.wikidot\.com\/[a-z0-9-]+\/?$/i.test(t.wiki)){const link=node('a','AQW Wiki ↗','smart-detail-wiki');link.href=t.wiki;link.target='_blank';link.rel='noopener noreferrer';meta.append(link)}
    if(meta.childNodes.length)main.append(meta);
@@ -8322,7 +8331,7 @@ function renderSmartQuestPath(){
    else if(uniqueTargets.length>1){const icon=node('span','⚔','smart-roadmap-portrait');icon.title=uniqueTargets.length+' targets';header.append(icon)}
    else{header.append(node('span',visit.accept.length?'☷':'✓','smart-roadmap-portrait smart-roadmap-action-icon'))}
    names.append(top,node('strong',visit.join.slice(6)),node('small',actions.length>1?'Combined stop':actions[0]?.label||'Objectives','smart-roadmap-type'));header.append(names);
-   const labels=node('div',undefined,'smart-roadmap-action-labels');for(const a of actions)labels.append(node('span',a.label+' '+a.count,'road-action-label road-kind-'+a.kind));select.append(header,labels);select.onclick=()=>showStop(index);buttons.push(select);
+   const labels=node('div',undefined,'smart-roadmap-action-labels');for(const a of actions)labels.append(node('span',a.label+' '+a.count,'road-action-label road-kind-'+a.kind));names.append(labels);select.append(header);select.onclick=()=>showStop(index);buttons.push(select);
    const content=node('div',undefined,'smart-roadmap-card-content');
    for(const g of groups){const t=byId.get(g.id),quest=node('div',undefined,'smart-roadmap-card-quest');quest.append(node('strong',g.name));const controls=node('div',undefined,'smart-roadmap-card-actions');
     if(g.accept)controls.append(action('✓ Accepted',t,confirmAccept,false,'accept'));
