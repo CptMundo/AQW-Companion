@@ -355,12 +355,12 @@ assert.ok(plannerCSS.includes("#planner.view.active #planner-my-tasks{grid-templ
 console.log("Tracker 3.0 tiles: rewards, distinct joins, completion, undo, pin/unpin, conflicts and responsive grids passed.");
 {
  const quest={id:"multi",name:"Multi objective quest",freq:"daily",group:"General",targets:["First ×1","Second ×3","Third ×1"]};
- let day="d:2026-11-29",week="w:2026-11-27",saved=0,wholeDone=false,blocked=null,buttons=[];
+ let day="d:2026-11-29",week="w:2026-11-27",saved=0,pathRefreshes=0,wholeDone=false,blocked=null,buttons=[];
  const routeQuest={...quest,id:"routed",freq:"weekly"};
  const pins=[quest,routeQuest];
  const api=vm.runInNewContext(plannerCardCode+"\n({taskCard,plannerObjectiveKeys})",{
   node:makeNode,taskDone:()=>wholeDone,routineConflict:()=>blocked,taskRoutes:{routed:{targets:[["Boss A","A drop ×1","/join a"],["Boss B","B drop ×2","/join b"]]}},
-  taskCategories:()=>["General"],makeCopyJoin:join=>makeNode("button",join),taskPeriod:f=>f==="weekly"?week:day,pinnedTasks:pins,savePlanner:()=>saved++,
+  taskCategories:()=>["General"],makeCopyJoin:join=>makeNode("button",join),taskPeriod:f=>f==="weekly"?week:day,pinnedTasks:pins,savePlanner:()=>saved++,renderSmartQuestPath:()=>pathRefreshes++,
   document:{querySelectorAll:()=>buttons},unpinTask:()=>{},pinTask:()=>{},toggleTask:()=>{},$:()=>status
  });
  const checks=(q,pinned=true)=>flatten109(api.taskCard(q,pinned)).filter(n=>n.cls==="planner-objective-check");
@@ -369,7 +369,7 @@ console.log("Tracker 3.0 tiles: rewards, distinct joins, completion, undo, pin/u
  const first=checks(quest),duplicate=checks(quest);
  buttons=[...first,...duplicate];assert.equal(first.length,3);
  assert.equal(first[0]["aria-pressed"],"false");first[0].onclick();
- assert.equal(saved,1);assert.equal(first[0]["aria-pressed"],"true");assert.equal(duplicate[0]["aria-pressed"],"true");assert.equal(first[1]["aria-pressed"],"false");
+ assert.equal(saved,1);assert.equal(pathRefreshes,1);assert.equal(first[0]["aria-pressed"],"true");assert.equal(duplicate[0]["aria-pressed"],"true");assert.equal(first[1]["aria-pressed"],"false");
  assert.equal(wholeDone,false);assert.equal(checks(JSON.parse(JSON.stringify(quest)))[0]["aria-pressed"],"true");
  first[0].onclick();assert.equal(checks(quest)[0]["aria-pressed"],"false");
  first[0].onclick();const weekly=checks(routeQuest);weekly[1].onclick();
