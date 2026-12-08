@@ -368,3 +368,19 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
  #planner .smart-roadmap-node.road-has-next:after{content:'↓';inset:auto;top:100%;left:22px;width:auto;height:var(--road-gap);line-height:var(--road-gap);transform:none}
  #planner .smart-roadmap-node>.ultra-copy-join{max-width:110px}
 }
+
+/* Roadmap action types: readable labels accompany every color. */
+#planner .road-kind-accept,#planner .road-action-accept{--road-type:#c58b32}
+#planner .road-kind-farm,#planner .road-action-farm{--road-type:var(--accent,#59b7e8)}
+#planner .road-kind-turn,#planner .road-action-turn{--road-type:#46a986}
+#planner .road-kind-mixed{--road-type:#a58ad9}
+#planner .smart-roadmap-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12px;color:var(--muted)}
+#planner .road-legend-item{display:inline-flex;align-items:center;gap:6px}
+#planner .road-legend-item:before{content:'';width:8px;height:8px;background:var(--road-type);border-radius:50%;flex:none}
+#planner .smart-roadmap-node{border-top:3px solid var(--road-type,var(--line))}
+#planner .smart-roadmap-node.is-current{border-color:var(--line);border-top-color:var(--road-type,var(--accent))}
+#planner .smart-roadmap-action-labels{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
+#planner .road-action-label{font-size:11px;padding:2px 5px;border:1px solid var(--road-type);border-radius:4px;color:var(--text);line-height:1.4}
+#planner .smart-focus-action.road-action-accept:not(:disabled),#planner .smart-focus-action.road-action-turn:not(:disabled),#planner .smart-focus-action.road-action-farm:not(:disabled){border-color:var(--road-type);color:var(--text)}
+#planner .smart-roadmap-selected{margin:3px 0 6px}
+@media(max-width:640px){#planner .smart-roadmap-action-labels{grid-column:2}#planner .smart-roadmap-node-top{grid-row:1/4}#planner .smart-roadmap-legend{gap:6px 12px}}
