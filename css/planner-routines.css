@@ -429,3 +429,23 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
 #planner .smart-roadmap-detail .smart-focus-quest{align-items:flex-start}
 #planner .smart-roadmap-detail .smart-run-portrait{width:56px;height:56px;flex:0 0 56px}
 @media(max-width:640px){#planner .smart-roadmap-detail .smart-detail-meta{grid-template-columns:1fr 1fr}#planner .smart-roadmap-heading .smart-roadmap-node-top{display:flex}}
+
+/* Compact selected quest and reversible confirmation. */
+#planner .smart-roadmap-check.is-pending:not(:disabled){background:#217b59;border-color:#62d6a1;color:#fff;box-shadow:0 0 0 1px #62d6a1;font-weight:700}
+#planner .smart-roadmap-target .smart-roadmap-check.is-pending:not(:disabled){color:#fff}
+#planner .smart-roadmap-detail{padding:10px 12px;gap:6px}
+#planner .smart-roadmap-detail .smart-focus-stop-head{padding:0;min-height:32px}
+#planner .smart-roadmap-detail .smart-focus-quest{padding-top:8px;gap:8px}
+#planner .smart-roadmap-detail .smart-focus-quest-main{gap:6px}
+#planner .smart-roadmap-detail .smart-detail-compact{display:flex;align-items:center;flex-wrap:wrap;gap:5px 15px;padding:0}
+#planner .smart-detail-compact .smart-detail-field{display:flex;align-items:center;gap:5px;font-size:11px}
+#planner .smart-detail-compact .smart-detail-field .ultra-copy-join{font-size:10px;padding:3px 6px}
+#planner .smart-detail-sections{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 12px;min-width:0}
+#planner .smart-detail-section{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 8px;display:grid;align-content:start;gap:3px;min-width:0}
+#planner .smart-detail-section-title{font-size:11px;color:var(--muted);font-weight:700}
+#planner .smart-detail-objective{display:grid;grid-template-columns:14px minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:baseline;font-size:11px;overflow-wrap:anywhere}
+#planner .smart-detail-objective-mark{color:var(--muted)}
+#planner .smart-detail-objective.is-done .smart-detail-objective-mark{color:var(--aqwc-success-text,#76d7bc)}
+#planner .smart-detail-rewards{display:flex;flex-wrap:wrap;gap:4px}
+#planner .smart-detail-reward{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+@media(max-width:640px){#planner .smart-detail-sections{grid-template-columns:1fr}#planner .smart-detail-objective{grid-template-columns:14px minmax(0,1fr)}#planner .smart-detail-objective small{grid-column:2}}
