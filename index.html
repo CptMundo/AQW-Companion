@@ -8184,14 +8184,14 @@ function smartPathRuns(plan,tasks){
  const names={'void-aura':'Shadowfall · Void Aura','legion-exercises':'Legion Daily Exercises',timeinn:'Timeinn · Ultra Trio',ultras:'Ultra Bosses',activity:'Daily & Weekly Activities'};
  return [...runs.values()].map(r=>{const keys=[...r.families],primary=keys.find(k=>names[k])||keys[0],one=r.ids.length===1,first=byId.get(r.ids[0]);const name=keys.length>1?'Combined run · '+(names[primary]||first?.name||'Shared objectives'):names[primary]||(one?first?.name:primary.startsWith('npc:')?primary.slice(10)+' quests':first?.group)||'Quest run';return {...r,key:keys.sort().join('|'),name,priority:r.ids.length};}).sort((a,b)=>b.priority-a.priority||a.name.localeCompare(b.name));
 }
-function smartPathGlobalStops(plan){
+function smartPathGlobalStops(plan,started=new Set()){
  const jobs=new Map(),maps=new Map(),visits=[];
  const mapFor=join=>{if(!maps.has(join))maps.set(join,{join,accept:[],farm:[],turn:[]});return maps.get(join)};
  const job=id=>{if(!jobs.has(id))jobs.set(id,{accept:null,remaining:new Set(),accepted:false,unknown:false});return jobs.get(id)};
  for(const t of plan.unknown)job(t.id).unknown=true;
  for(const stop of plan.accepts)for(const e of stop.entries){job(e.id).accept=stop.join;mapFor(stop.join).accept.push(e)}
  for(const stop of plan.farms)for(const e of stop.entries){job(e.id).remaining.add(stop.join);mapFor(stop.join).farm.push(e)}
- for(const [id,j] of jobs){j.accepted=!j.accept;if(j.accept&&!j.unknown){const e=maps.get(j.accept).accept.find(e=>e.id===id);mapFor(j.accept).turn.push(e)}}
+ for(const [id,j] of jobs){j.accepted=!j.accept||started.has(id);if(j.accept&&!j.unknown){const e=maps.get(j.accept).accept.find(e=>e.id===id);mapFor(j.accept).turn.push(e)}}
  const turned=new Set();
  while(true){
   const candidates=[];
@@ -8220,7 +8220,7 @@ function renderSmartQuestPath(){
  const root=$('smart-quest-path');if(!root)return;
  const tasks=pinnedTasks.filter(t=>routineIsRecurring(t)&&(plannerMyFrequency==='all'||t.freq===plannerMyFrequency));
  const plan=buildSmartQuestPath(tasks,taskRoutes,taskDone,routineConflict,(t,label,requirement)=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(JSON.stringify([String(label),String(requirement||'')])));
- const visits=smartPathGlobalStops(plan),total=plan.pending+plan.completed,pct=total?Math.round(plan.completed/total*100):0;
+ const visits=smartPathGlobalStops(plan,new Set(tasks.filter(t=>plannerObjectiveKeys(t,taskPeriod(t.freq)).length>0).map(t=>t.id))),total=plan.pending+plan.completed,pct=total?Math.round(plan.completed/total*100):0;
  const distinct=new Set(visits.map(v=>v.join)).size;
  root.replaceChildren();const panel=node('details',undefined,'smart-path-panel');panel.open=smartQuestPathOpen;panel.ontoggle=()=>{if(panel.isConnected)smartQuestPathOpen=panel.open};
  const summary=node('summary',undefined,'smart-path-summary'),identity=node('div',undefined,'smart-path-identity'),title=node('div',undefined,'smart-path-title');
