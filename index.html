@@ -28,7 +28,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=188">
+<link rel="stylesheet" href="css/planner-routines.css?v=189">
 <link rel="stylesheet" href="css/recipe-coverage.css?v=2">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=146">
@@ -8150,18 +8150,61 @@ function buildSmartQuestPath(tasks,routes,isDone,isConflict,objectiveDone){
  const sort=map=>[...map.values()].sort((a,b)=>new Set(b.entries.map(e=>e.id)).size-new Set(a.entries.map(e=>e.id)).size||a.join.localeCompare(b.join));
  return {pending,completed,accepts:sort(accepts),farms:sort(farms),unknown,alternatives};
 }
+const smartPathSections={accept:false,farm:true,return:false,review:false};
+function smartPathRemoteStops(plan){
+ const review=new Set(plan.unknown.map(t=>t.id));
+ return plan.accepts.map(stop=>({...stop,entries:stop.entries.filter(e=>review.has(e.id)||!plan.farms.some(f=>f.join===stop.join&&f.entries.some(x=>x.id===e.id))||plan.farms.some(f=>f.join!==stop.join&&f.entries.some(x=>x.id===e.id)))})).filter(s=>s.entries.length);
+}
 function renderSmartQuestPath(){
  const root=$('smart-quest-path');if(!root)return;
  const plan=buildSmartQuestPath(pinnedTasks.filter(routineIsRecurring),taskRoutes,taskDone,routineConflict,(t,label,requirement)=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(JSON.stringify([String(label),String(requirement||'')])));
+ const remote=smartPathRemoteStops(plan);
+ const total=plan.pending+plan.completed,pct=total?Math.round(plan.completed/total*100):0;
  root.replaceChildren();const panel=node('details',undefined,'smart-path-panel');panel.open=smartQuestPathOpen;panel.ontoggle=()=>{if(panel.isConnected)smartQuestPathOpen=panel.open};
- const summary=node('summary',undefined,'smart-path-summary'),identity=node('div',undefined,'smart-path-identity');identity.append(node('span','↝','smart-path-icon'),node('div',undefined,'smart-path-title'));identity.lastChild.append(node('strong','Smart Quest Path'),node('small','Your pinned quests · grouped by map','muted tiny'));summary.append(identity,node('span',plan.pending+' pending · '+plan.farms.length+' farm maps','smart-path-count'));panel.append(summary);
- const body=node('div',undefined,'smart-path-body'),metrics=node('div',undefined,'smart-path-metrics');
- for(const [value,label] of [[plan.pending,'Pending quests'],[plan.farms.length,'Farm maps'],[plan.completed,'Completed']]){const metric=node('div',undefined,'smart-path-metric');metric.append(node('strong',String(value)),node('small',label,'muted tiny'));metrics.append(metric)}body.append(metrics);
- if(!plan.pending){body.append(node('p',plan.completed?'All available pinned quests are complete.':'Pin quests to build your route.','muted tiny'))}
- const section=(title,stops,kind)=>{if(!stops.length)return;const block=node('div',undefined,'smart-path-section');block.append(node('h4',title));const grid=node('div',undefined,'smart-path-stops');for(const [i,stop] of stops.entries()){const card=node('div',undefined,'smart-path-stop'),head=node('div',undefined,'smart-path-stop-head');head.append(node('span',String(i+1),'smart-path-number'),makeCopyJoin(stop.join));card.append(head);const groups=new Map();for(const e of stop.entries){const k=kind==='farm'?e.target:e.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}for(const entries of groups.values()){const row=node('div',undefined,'smart-path-objective');if(kind==='farm'){row.append(node('strong',entries[0].target||'Check objective'));for(const e of entries)row.append(node('small',e.name+(e.requirement?' · '+e.requirement:''),'muted tiny'));if(new Set(entries.map(e=>e.id)).size>1)row.append(node('small','Shared target · verify simultaneous credit','smart-path-shared'))}else row.append(node('small',entries[0].name));card.append(row)}grid.append(card)}block.append(grid);body.append(block)};
- section('1 · Accept quests',plan.accepts,'accept');section('2 · Farm & complete objectives',plan.farms,'farm');section('3 · Return / check turn-in',plan.accepts,'accept');
- if(plan.alternatives.length||plan.unknown.length){const check=node('details',undefined,'smart-path-review');check.append(node('summary','Check in game · '+(plan.unknown.length+plan.alternatives.length)+' quests'));for(const t of plan.alternatives)check.append(node('p',t.name+' · Choose one exclusive alternative','muted tiny'));for(const t of plan.unknown)check.append(node('p',t.name+' · Missing or ambiguous objective / NPC map','muted tiny'));body.append(check)}
- body.append(node('small','Suggested grouping, not verified fastest route. Check quest unlocks, membership, alternatives and turn-in rules in game.','muted tiny'));panel.append(body);root.append(panel);
+ const summary=node('summary',undefined,'smart-path-summary'),identity=node('div',undefined,'smart-path-identity'),title=node('div',undefined,'smart-path-title');
+ identity.append(node('span','↝','smart-path-icon'),title);title.append(node('strong','Smart Quest Path'),node('small',plan.pending+' pending quests · '+plan.farms.length+' farm maps','muted tiny'));
+ summary.append(identity,node('span',pct+'% complete','smart-path-count'));panel.append(summary);
+ const body=node('div',undefined,'smart-path-body'),progress=node('div',undefined,'smart-path-progress'),bar=node('div',undefined,'smart-path-progress-fill');
+ bar.style.width=pct+'%';progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Pinned quest progress');progress.setAttribute('aria-valuenow',String(pct));progress.append(bar);body.append(progress);
+ if(!plan.pending)body.append(node('p',plan.completed?'All available pinned quests are complete.':'Pin quests to build your route.','muted tiny'));
+ const section=(id,number,title,stops,kind)=>{
+  if(!stops.length)return;
+  const block=node('details',undefined,'smart-path-section');block.open=smartPathSections[id];block.ontoggle=()=>{if(block.isConnected)smartPathSections[id]=block.open};
+  const heading=node('summary',undefined,'smart-path-stage'),label=node('div',undefined,'smart-path-stage-label');
+  label.append(node('strong',title),node('small',stops.length+' locations','muted tiny'));heading.append(node('span',number,'smart-path-number'),label);block.append(heading);
+  const list=node('div',undefined,'smart-path-stops');
+  for(const [i,stop] of stops.entries()){
+   const row=node('div',undefined,'smart-path-stop'),content=node('div',undefined,'smart-path-stop-content'),join=makeCopyJoin(stop.join);
+   const groups=new Map();
+   for(const e of stop.entries){const k=kind==='farm'?e.target:e.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
+   for(const entries of groups.values()){
+    const objective=node('div',undefined,'smart-path-objective');
+    if(kind==='farm'){
+     const name=entries[0].target||'Check objective';objective.append(node('strong',name));
+     for(const e of entries){
+      const line=node('div',undefined,'smart-path-target-line'),t=pinnedTasks.find(t=>t.id===e.id);
+      const generic=/^Check challenge requirements|^Activity$/i.test(e.requirement),detail=node('div',undefined,'smart-path-target-text');
+      if(e.requirement&&!generic)detail.append(node('span',e.requirement,'smart-path-drop'));
+      if(e.name!==name)detail.append(node('small',e.name,'muted tiny'));
+      const local=plan.accepts.some(a=>a.join===stop.join&&a.entries.some(x=>x.id===e.id))&&!remote.some(a=>a.entries.some(x=>x.id===e.id));
+      if(local)detail.append(node('small','Accept & turn in here','smart-path-local'));
+      if(t){const period=taskPeriod(t.freq),tick=node('button','✓','planner-objective-check smart-path-tick');tick.type='button';tick.setAttribute('aria-pressed','false');tick.title='Confirm '+name+' — '+e.name;tick.setAttribute('aria-label',tick.title);tick.onclick=()=>{const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);if(!pin||taskPeriod(pin.freq)!==period||taskDone(pin)||routineConflict(pin))return;if(pin.kind==='activity'){toggleTask(pin,true);return}const key=JSON.stringify([String(e.target),String(e.requirement||'')]);plannerSetObjective(pin,key,true,period);const required=plannerRequiredObjectiveKeys(pin);if(required.length&&required.every(k=>plannerObjectiveKeys(pin,period).includes(k))){pin.objectiveProgress.autoCompleted=true;toggleTask(pin,true)}else{savePlanner();renderPlanner();renderHomeInsights()}};line.append(tick)}
+      if(!detail.childNodes.length)detail.append(node('small','Confirm objective in game','muted tiny'));
+      line.append(detail);objective.append(line);
+     }
+     if(new Set(entries.map(e=>e.id)).size>1)objective.append(node('small','Shared target · check credit','smart-path-shared'));
+    }else objective.append(node('span',entries[0].name));
+    content.append(objective);
+   }
+   row.append(node('span',String(i+1).padStart(2,'0'),'smart-path-index'),content,join);list.append(row);
+  }
+  block.append(list);body.append(block);
+ };
+ section('accept','1','Accept quests',remote,'accept');
+ section('farm','2','Farm objectives',plan.farms,'farm');
+ section('return','3','Return & check turn-in',remote,'return');
+ if(plan.alternatives.length||plan.unknown.length){const check=node('details',undefined,'smart-path-review');check.open=smartPathSections.review;check.ontoggle=()=>{if(check.isConnected)smartPathSections.review=check.open};check.append(node('summary','Check in game · '+(plan.unknown.length+plan.alternatives.length)+' quests'));for(const t of plan.alternatives)check.append(node('p',t.name+' · Choose one exclusive alternative','muted tiny'));for(const t of plan.unknown)check.append(node('p',t.name+' · Missing or ambiguous objective / NPC map','muted tiny'));body.append(check)}
+ body.append(node('small','Suggested route · Confirm quest acceptance, requirements and turn-ins in game. Checks are local.','muted tiny'));panel.append(body);root.append(panel);
 }
 function renderPlanner(){const suggested=$('planner-suggestions'),my=$('planner-my-tasks');if(!suggested||!my)return;
  // Refresh library metadata without resetting completion history or custom tasks.
