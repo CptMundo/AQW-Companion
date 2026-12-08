@@ -1686,3 +1686,22 @@ html[data-aqwc-background] #unlocks .wishlist-step-complete .wishlist-material-i
 #unlocks .wishlist-missing-summary:not([open])>.wishlist-missing-entries,#unlocks .wishlist-missing-summary:not([open])>.wishlist-missing-disclaimer{display:none!important}
 @media(max-width:950px){#unlocks .wishlist-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#unlocks .wishlist-controls #unlocksearch{grid-column:1/-1}}
 @media(max-width:480px){#unlocks .wishlist-dashboard-head{flex-wrap:wrap}#unlocks .wishlist-metric{padding:6px}#unlocks .wishlist-metric strong{font-size:17px}#unlocks #unlocklist .unlockhead .wishlist-item-art{height:170px}}
+
+/* Compact Tracker (option B): restore original header and keep all card tools accessible. */
+#unlocks .wishlist-dashboard .wishlist-controls[hidden],#unlocks .wishlist-filter-return[hidden]{display:none!important}
+#unlocks .wishlist-filter-return{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:6px}
+#unlocks .wishlist-compact-preview{display:grid;gap:5px;margin:9px 0 5px;min-width:0}
+#unlocks .wishlist-compact-material{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 8px;display:grid;gap:4px;min-width:0}
+#unlocks .wishlist-compact-line{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#unlocks .wishlist-compact-line .itemlink,#unlocks .wishlist-compact-line .steptext{min-width:0;font-size:12px;line-height:1.35;overflow-wrap:anywhere;text-align:left}
+#unlocks .wishlist-compact-count{flex:none;font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#unlocks .wishlist-compact-material .wishlist-material-track{height:4px}
+#unlocks .wishlist-more-requirements{padding:0 3px}
+#unlocks .wishlist-card-actions{margin:8px 0 5px}
+#unlocks .wishlist-card-actions>button{width:100%;text-align:center}
+#unlocks .wishlist-card-details{border:1px solid var(--line);border-radius:8px;margin:5px 0 0;min-width:0}
+#unlocks .wishlist-card-details>summary{cursor:pointer;font-size:12px;font-weight:600;padding:7px 9px}
+#unlocks .wishlist-card-details[open]{padding:0 8px 8px}
+#unlocks .wishlist-card-details[open]>summary{padding-left:0;padding-right:0}
+#unlocks .wishlist-card-details:not([open])>:not(summary){display:none!important}
+#unlocks .wishlist-card-details .project-planner{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
