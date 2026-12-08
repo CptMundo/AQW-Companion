@@ -28,7 +28,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=200">
+<link rel="stylesheet" href="css/planner-routines.css?v=201">
 <link rel="stylesheet" href="css/recipe-coverage.css?v=2">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=146">
@@ -8240,6 +8240,8 @@ function smartPathVisitGroups(visit){
 }
 function smartRoadmapActions(visit){return [['accept','Accept',visit.accept],['farm','Objectives',visit.farm],['turn','Turn in',visit.turn]].filter(([, ,entries])=>entries.length).map(([kind,label,entries])=>({kind,label,count:new Set(entries.map(e=>e.id)).size}))}
 function smartRoadmapCardTitle(visit,groups){const targets=[...new Set(visit.farm.map(e=>String(e.target||'').replace(/\s*\/join\s+[a-z0-9_-]+/gi,'').trim()).filter(Boolean))];if(groups.length===1){const g=groups[0];if(targets.length===1&&g.farm.some(e=>String(e.requirement||'')!=='Activity'))return targets[0];return g.name}if(targets.length===1)return targets[0];return visit.join.slice(6)}
+function smartRoadmapSelectedTitle(visit,groups){return groups.length===1?groups[0].name:groups.length>1?groups.length+' quests · '+visit.join.slice(6):visit.join.slice(6)}
+function smartRoadmapDetailJoins(acceptMap,currentMap,group){const currentLabel=group.farm.length?'Farm at':group.turn?'Turn in at':group.accept?'Accept at':'Current stop';const same=acceptMap&&String(acceptMap).trim().toLowerCase()===String(currentMap).trim().toLowerCase();if(same){const label=group.farm.length?(group.turn?'Accept / Farm / Turn in':'Accept / Farm'):group.turn?'Accept / Turn in':'Accept at';return [[label,currentMap]]}return [...(acceptMap?[['Accept at',acceptMap]]:[]),[currentLabel,currentMap]]}
 function renderSmartQuestPath(){
  const root=$('smart-quest-path');if(!root)return;
  const tasks=pinnedTasks.filter(t=>routineIsRecurring(t)&&(plannerMyFrequency==='all'||t.freq===plannerMyFrequency)),byId=new Map(tasks.map(t=>[t.id,t]));
@@ -8277,7 +8279,7 @@ function renderSmartQuestPath(){
  const renderStop=(visit,index)=>{
   const kinds=smartRoadmapActions(visit),card=node('article',undefined,'smart-focus-stop smart-roadmap-detail road-kind-'+(kinds.length>1?'mixed':kinds[0]?.kind||'farm')+(index===0?' is-current':'')+' is-expanded'),head=node('div',undefined,'smart-focus-stop-head'),name=node('div',undefined,'smart-global-map'),groups=smartPathVisitGroups(visit);
   const repeat=visits.slice(0,index).some(v=>v.join===visit.join);
-  name.append(node('strong',visit.join.slice(6)),node('small',(index===0?'Current stop · ':'')+(repeat?'Return visit · ':'')+groups.length+' quest'+(groups.length===1?'':'s'),'muted tiny'));
+  name.append(node('strong',smartRoadmapSelectedTitle(visit,groups),'smart-detail-selected-title'),node('small',(index===0?'Current stop · ':'')+(repeat?'Return visit · ':'')+(kinds.length>1?'Combined stop':kinds[0]?.label||'Objectives')+' · '+visit.join.slice(6),'muted tiny'));
   const stopMeta=node('div',undefined,'smart-detail-stop-meta');
   const frequencies=[...new Set(groups.map(g=>byId.get(g.id)?.freq).filter(Boolean).map(f=>f==='weekly'?'Weekly':'Daily'))];
   const givers=[...new Set(groups.map(g=>byId.get(g.id)?.npc).filter(Boolean))];
@@ -8287,13 +8289,12 @@ function renderSmartQuestPath(){
   const shared=new Map();for(const e of visit.farm){if(!shared.has(e.target))shared.set(e.target,new Set());shared.get(e.target).add(e.id)}
   for(const g of groups){const t=byId.get(g.id);if(!t)continue;const row=node('div',undefined,'smart-focus-quest'),main=node('div',undefined,'smart-focus-quest-main'),portrait=node('div',undefined,'smart-run-portrait'),art=g.farm.length?plannerArt({...t,join:visit.join}):null;
    if(art&&plannerBossArt[visit.join.slice(6)]){const img=node('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.src=art.url;img.onerror=()=>{img.hidden=true;portrait.textContent='⚔'};portrait.append(img);row.append(portrait)}
-   main.append(node('strong',g.name));
+   if(groups.length>1)main.append(node('strong',g.name,'smart-detail-group-title'));
    const meta=node('div',undefined,'smart-detail-meta smart-detail-compact');
    const metaItem=(label,value)=>{if(!value)return;const box=node('div',undefined,'smart-detail-field');box.append(node('small',label,'muted tiny'),node('span',String(value)));meta.append(box)};
    const routeJoins=node('div',undefined,'smart-detail-route-joins');
    const appendJoin=(label,join)=>{if(!join)return;const box=node('div',undefined,'smart-detail-route-join');box.append(node('small',label,'muted tiny'));if(/^\/join [a-z0-9_-]+$/i.test(join))box.append(makeCopyJoin(join));else box.append(node('span',join));routeJoins.append(box)};
-   const acceptMap=t.acceptJoin||(!t.farmJoin?t.join:'');appendJoin('Accept at',acceptMap);
-   appendJoin(g.farm.length?'Farm at':g.turn?'Turn in at':'Current stop',visit.join);
+   const acceptMap=t.acceptJoin||(!t.farmJoin?t.join:'');for(const [label,join] of smartRoadmapDetailJoins(acceptMap,visit.join,g))appendJoin(label,join);
    if(routeJoins.childNodes.length)meta.append(routeJoins);
    if(frequencies.length>1)metaItem('Frequency',t.freq==='weekly'?'Weekly':'Daily');if(givers.length>1)metaItem('Quest giver',t.npc);
    const required=plannerRequiredObjectiveKeys(t),checked=plannerObjectiveKeys(t,taskPeriod(t.freq));if(required.length)metaItem('Progress',required.filter(k=>checked.includes(k)).length+' / '+required.length+' objectives');
@@ -8333,7 +8334,7 @@ function renderSmartQuestPath(){
    else{header.append(node('span',visit.accept.length?'☷':'✓','smart-roadmap-portrait smart-roadmap-action-icon'))}
    const cardTitle=smartRoadmapCardTitle(visit,groups),sameTitle=(value)=>String(value||'').trim().toLowerCase()===cardTitle.trim().toLowerCase();
    names.append(top,node('strong',cardTitle,'smart-roadmap-card-title'));if(!sameTitle(visit.join.slice(6)))names.append(node('small',visit.join.slice(6),'smart-roadmap-map-caption'));names.append(node('small',actions.length>1?'Combined stop':actions[0]?.label||'Objectives','smart-roadmap-type'));header.append(names);
-   const labels=node('div',undefined,'smart-roadmap-action-labels');for(const a of actions)labels.append(node('span',a.label+' '+a.count,'road-action-label road-kind-'+a.kind));names.append(labels);select.append(header);select.onclick=()=>showStop(index);buttons.push(select);
+   select.append(header);select.onclick=()=>showStop(index);buttons.push(select);
    const content=node('div',undefined,'smart-roadmap-card-content');
    for(const g of groups){const t=byId.get(g.id),quest=node('div',undefined,'smart-roadmap-card-quest');if(!sameTitle(g.name)&&!(groups.length===1&&g.farm.length===1&&/^(?:Ultra |Champion )/i.test(g.name)&&String(g.farm[0].target||'').toLowerCase()===cardTitle.toLowerCase()&&g.name.toLowerCase().endsWith(cardTitle.toLowerCase()))) {const questLabel=node('div',undefined,'smart-roadmap-quest-label');questLabel.append(node('small','Quest','smart-roadmap-content-label'),node('strong',g.name));quest.append(questLabel)}const controls=node('div',undefined,'smart-roadmap-card-actions');
     if(g.accept)controls.append(action('✓ Accepted',t,confirmAccept,false,'accept'));
