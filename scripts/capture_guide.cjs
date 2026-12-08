@@ -273,14 +273,20 @@ async function main(){
   await popup.locator('[data-view=settings]').click();await popup.locator('#appearance-background').waitFor({state:'visible'});await shot(popup,'popup-settings');
   // Verify existing Wishlist alias upgrade in an isolated fixture without modifying the guide captures.
   await page.evaluate(()=>{const key='aqw-companion-unlocks',all=JSON.parse(localStorage.getItem(key)||'[]');all.push({id:'vdk-demo',name:'Verus DoomKnight (Class)',type:'Class',steps:[{id:'vdk-old',kind:'owned',item:'Verus DoomKnight (Class)',label:'Own Verus DoomKnight (Class)',target:1,status:'unknown'}]});localStorage.setItem(key,JSON.stringify(all))});
-  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#dashboard').waitFor({state:'visible'});await go('projects','unlocks');const vdk=page.locator('.unlockcard').filter({hasText:'Verus DoomKnight'});const vdkAcquisition=vdk.locator('.wishlist-extra-panel').filter({has:page.locator('.wishlist-questline')});assert.equal(await vdkAcquisition.count(),1);assert.equal(await vdkAcquisition.evaluate(e=>e.open),false);await vdkAcquisition.locator(':scope > summary').click();await vdk.locator('.dependency-stage').first().waitFor();assert.equal(await vdk.locator('.dependency-stage').count(),8);assert.ok(await vdk.locator('.dependency-stage[data-stage=body]').getByText('Titanic Spine ×13').isVisible());assert.ok(!await vdk.getByText('Acquisition not verified').count());
+  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#dashboard').waitFor({state:'visible'});await go('projects','unlocks');const vdk=page.locator('.unlockcard').filter({hasText:'Verus DoomKnight'});const vdkDetails=vdk.locator('.wishlist-card-details');assert.equal(await vdkDetails.evaluate(e=>e.open),false);await vdkDetails.locator(':scope > summary').click();const vdkAcquisition=vdk.locator('.wishlist-extra-panel').filter({has:page.locator('.wishlist-questline')});assert.equal(await vdkAcquisition.count(),1);assert.equal(await vdkAcquisition.evaluate(e=>e.open),false);await vdkAcquisition.locator(':scope > summary').click();await vdk.locator('.dependency-stage').first().waitFor();assert.equal(await vdk.locator('.dependency-stage').count(),8);assert.ok(await vdk.locator('.dependency-stage[data-stage=body]').getByText('Titanic Spine ×13').isVisible());assert.ok(!await vdk.getByText('Acquisition not verified').count());
   await page.setViewportSize({width:390,height:844});assert.ok(await vdk.locator('.dependency-panel').evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.setViewportSize({width:1360,height:1100});
   // Check reviewed merge and gate requirements against synthetic Wishlist entries.
   await page.evaluate(()=>{const key='aqw-companion-unlocks',all=JSON.parse(localStorage.getItem(key)||'[]');for(const name of ['Void Highlord','Drakath the Eternal','Necrotic Sword of the Abyss'])if(!all.some(p=>p.name===name))all.push({id:'dep-'+name,name,type:name==='Void Highlord'?'Class':'Armor',steps:[]});localStorage.setItem(key,JSON.stringify(all))});
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#dashboard').waitFor({state:'visible'});await go('projects','unlocks');
   const reviewedVhl=page.locator('.unlockcard').filter({has:page.locator('h3').filter({hasText:/^\s*Void Highlord\s*$/})});
    const reviewedDrakath=page.locator('.unlockcard').filter({has:page.locator('h3').filter({hasText:/^\s*Drakath the Eternal\s*$/})});
+   assert.equal(await page.locator('#unlocks .wishlist-controls').isVisible(),false);
    for(const card of [reviewedVhl,reviewedDrakath]){
+    assert.ok(await card.locator('.wishlist-compact-material').count()<=3);
+    assert.equal(await card.locator('.wishlist-card-details').evaluate(e=>e.open),false);
+    await card.locator('.wishlist-card-details > summary').click();
+    assert.ok(await card.locator('.unlocksteps').isVisible());
+    await card.locator('.wishlist-card-details > summary').click();
     assert.equal(await card.locator('.reviewed-merge-plan').count(),0,'Reviewed requirements must not clutter Wishlist cards');
     assert.equal(await card.getByText(/^(Reviewed route · checklist differs|Reviewed direct route)$/).count(),0,'Reviewed source panel belongs in item details');
    }
