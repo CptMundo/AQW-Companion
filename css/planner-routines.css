@@ -208,3 +208,37 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
 .planner-quest-actions .planner-pin-action.is-unpinned{flex:1;width:auto;color:#b6f4d1;background:#245a46;border-color:#488b70;font-weight:700;font-size:11px!important}
 .planner-quest-actions .planner-pin-action.is-unpinned::before{display:none}
 .planner-quest-actions .planner-pin-action.is-unpinned:hover{color:#e3ffed;background:#2e7055;border-color:#75e3a4}
+
+
+/* Smart Quest Path — native Companion panels and theme tokens. */
+#planner #smart-quest-path{margin:0 0 14px;min-width:0}
+#planner .smart-path-panel{border:1px solid var(--line);border-top:2px solid var(--accent,#59b7e8);border-radius:12px;background:var(--panel);overflow:hidden}
+#planner .smart-path-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;cursor:pointer;list-style:none}
+#planner .smart-path-summary::-webkit-details-marker{display:none}
+#planner .smart-path-summary:after{content:'⌄';font-size:20px;color:var(--accent,#59b7e8)}
+#planner .smart-path-panel[open]>.smart-path-summary:after{content:'⌃'}
+#planner .smart-path-identity{display:flex;gap:12px;align-items:center;flex:1;min-width:0}
+#planner .smart-path-icon{display:grid;place-items:center;border:1px solid var(--line);background:var(--panel2);color:var(--accent,#59b7e8);border-radius:10px;width:38px;height:38px;flex:none;font-size:25px;font-weight:700}
+#planner .smart-path-title{display:grid;gap:3px;min-width:0}
+#planner .smart-path-title strong{font-size:16px;color:var(--text)}
+#planner .smart-path-count{font-size:12px;font-weight:600;color:var(--accent,#59b7e8);white-space:nowrap}
+#planner .smart-path-body{padding:0 15px 15px;display:grid;gap:14px}
+#planner .smart-path-panel:not([open])>.smart-path-body{display:none}
+#planner .smart-path-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#planner .smart-path-metric{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px;display:grid;gap:3px}
+#planner .smart-path-metric strong{font-size:23px;color:var(--text);font-variant-numeric:tabular-nums}
+#planner .smart-path-section{display:grid;gap:8px}
+#planner .smart-path-section h4{margin:0;font-size:13px;color:var(--text)}
+#planner .smart-path-stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;align-items:start}
+#planner .smart-path-stop{display:grid;gap:8px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
+#planner .smart-path-stop-head{display:flex;align-items:center;gap:8px;min-width:0}
+#planner .smart-path-number{flex:none;display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--line);border-radius:50%;color:var(--accent,#59b7e8);font-size:11px;font-weight:700}
+#planner .smart-path-stop-head button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#planner .smart-path-objective{display:grid;gap:4px;min-width:0;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+#planner .smart-path-objective strong{font-size:12px}
+#planner .smart-path-objective small{font-size:11px;line-height:1.45}
+#planner .smart-path-shared{color:var(--aqwc-success-text,#54d69a);font-weight:600}
+#planner .smart-path-review{border:1px solid var(--line);border-radius:8px;padding:10px}
+#planner .smart-path-review summary{cursor:pointer;font-size:12px}
+#planner .smart-path-review p{margin:7px 0 0}
+@media(max-width:600px){#planner .smart-path-summary{padding:10px;gap:6px;flex-wrap:wrap}#planner .smart-path-count{font-size:11px;white-space:normal}#planner .smart-path-body{padding:0 10px 10px}#planner .smart-path-metric{padding:7px}#planner .smart-path-metric strong{font-size:19px}}
