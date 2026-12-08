@@ -449,3 +449,11 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
 #planner .smart-detail-rewards{display:flex;flex-wrap:wrap;gap:4px}
 #planner .smart-detail-reward{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
 @media(max-width:640px){#planner .smart-detail-sections{grid-template-columns:1fr}#planner .smart-detail-objective{grid-template-columns:14px minmax(0,1fr)}#planner .smart-detail-objective small{grid-column:2}}
+
+/* Keep the roadmap header flush left: portrait | map, status and action labels. */
+#planner .smart-roadmap-node .smart-roadmap-select{display:block;width:100%;min-width:0;text-align:left;justify-content:stretch;justify-items:stretch;align-content:start;align-items:stretch}
+#planner .smart-roadmap-node .smart-roadmap-header{display:grid;grid-template-columns:56px minmax(0,1fr);width:100%;gap:10px;align-items:start;justify-content:stretch;justify-items:stretch;text-align:left}
+#planner .smart-roadmap-node .smart-roadmap-header>.smart-roadmap-portrait{justify-self:start;align-self:start;margin:0}
+#planner .smart-roadmap-node .smart-roadmap-heading{display:grid;gap:4px;justify-items:start;align-content:start;min-width:0;text-align:left}
+#planner .smart-roadmap-node .smart-roadmap-heading .smart-roadmap-node-top{display:flex;grid-row:auto;justify-content:flex-start;flex-wrap:wrap;gap:5px}
+#planner .smart-roadmap-node .smart-roadmap-heading .smart-roadmap-action-labels{grid-column:auto;justify-content:flex-start;margin-top:2px}
