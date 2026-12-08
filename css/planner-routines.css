@@ -480,3 +480,12 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
 
 #planner .smart-detail-selected-title{font-size:18px;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
 #planner .smart-detail-group-title{font-size:14px;line-height:1.35}
+
+/* One confirmation control for accept, objectives and turn-in. */
+#planner .smart-roadmap-action-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;font-size:12px}
+#planner .smart-roadmap-action-text{flex:1;min-width:0;overflow-wrap:anywhere}
+#planner .smart-roadmap-square.smart-focus-action{flex:0 0 28px;width:28px;height:28px;padding:0;display:grid;place-items:center;text-align:center;font-weight:700}
+#planner .smart-roadmap-waiting{display:block;font-size:12px;line-height:1.4;color:var(--aqwc-warning-text,#e8b65b);overflow-wrap:anywhere}
+#planner .smart-roadmap-target:has(>.smart-roadmap-waiting){grid-template-columns:minmax(0,1fr)}
+#planner .smart-roadmap-target>.smart-roadmap-waiting{grid-column:1/-1}
+#planner .smart-focus-actions>.smart-roadmap-action-row{flex:1 1 220px}
