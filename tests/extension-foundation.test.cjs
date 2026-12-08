@@ -1299,3 +1299,20 @@ assert.ok(read("extension/popup.html").includes('id="account-progress"'));assert
 assert.ok(h.includes('feed.designNotesCheckedAt'));console.log('Wishlist identity, representative art and dated weekend boost fixtures.');}
 
 {const h=read('index.html');const registry=JSON.parse(h.match(/const WISHLIST_ART=Object\.freeze\((\[[^\n]+\])\);/)[1]);const source=h.slice(h.indexOf('function wishlistArtworkType('),h.indexOf('function wishlistItemArt('));const type=h.slice(h.indexOf('function itemTypeGroup('),h.indexOf('function itemTypeLabel('));const lookup=vm.runInNewContext(type+'\n'+source+'\nwishlistArtFor',{WISHLIST_ART:registry,normalizedName:x=>String(x).toLowerCase().trim(),canonicalItemName:x=>x});for(const [name,kind] of [['+10 Pts Shark Pet','pets'],['10 Floating Pixels Cape','capes-back-items'],['10th Anniversary Birthday Cake!','floor-items'],['1 Dimensional Armor','armors'],['#1 Seraph Fan','swords'],['UndeadSlayer (AC)','Class']])assert.equal(lookup(name,kind).name,name);assert.equal(lookup('10th Anniversary Birthday Cake!','Misc'),null);assert.equal(lookup('10th Anniversary Birthday Cake!','wall-items'),null);assert.equal(lookup('UndeadSlayer (0 AC)','Class'),null);assert.equal(lookup('+10 Pts Shark Pet','Weapon'),null);console.log('Wishlist exact identity and expanded artwork category tests passed.');}
+
+{const h=read('index.html'),css=read('css/site.css');
+ const source=h.slice(h.indexOf('function wishlistViewRows('),h.indexOf('function resetWishlistFilters('));
+ const view=vm.runInNewContext(source+'\nwishlistViewRows');
+ const rows=[{name:'Alpha',owned:false,progress:80,category:'Class',pinned:false,index:0},{name:'Beta',owned:false,progress:0,category:'Weapon',pinned:true,index:1},{name:'Gamma',owned:true,progress:100,category:'Weapon',pinned:false,index:2}];
+ const names=(q,s,c,o)=>Array.from(view(rows,q,s,c,o),x=>x.name);
+ assert.deepEqual(names('','all','all','progress'),['Beta','Gamma','Alpha']);
+ assert.deepEqual(names('','near','all','default'),['Alpha']);
+ assert.deepEqual(names('','new','Weapon','default'),['Beta']);
+ assert.deepEqual(names('','owned','Weapon','default'),['Gamma']);
+ assert.deepEqual(names('alp','all','Class','default'),['Alpha']);
+ assert.deepEqual(names('','active','Weapon','default'),['Beta']);
+ assert.ok(h.includes('Total Materials to Farm <span id="shared-wishlist-count"'));
+ assert.ok(h.includes('completedRows)row.hidden=!show'));
+ assert.ok(css.includes('.unlocksteps>.unlockstep[hidden]{display:none!important}'));
+ console.log('Wishlist revamp filters, pinned priority and completed-row visibility passed.');
+}
