@@ -7875,7 +7875,7 @@ function resetUltraChecks(freq){
  savePlanner();renderPlanner();renderHomeInsights();message('Reset '+done.length+' local Ultra check(s).');
 }
 
-function toggleTask(t,done){if(!routineIsRecurring(t)||!pinnedTasks.some(p=>p.id===t.id&&p.freq===t.freq))return;const conflict=done&&routineConflict(t);if(conflict){message('Only one of these quests can be completed this week. Undo '+conflict.name+' first.');renderPlanner();return}taskChecks[taskKey(t)]=done;savePlanner();renderPlanner();renderHomeInsights()}
+function toggleTask(t,done){if(!routineIsRecurring(t)||!pinnedTasks.some(p=>p.id===t.id&&p.freq===t.freq))return;const conflict=done&&routineConflict(t);if(conflict){message('Only one of these quests can be completed this week. Undo '+conflict.name+' first.');renderPlanner();return}taskChecks[taskKey(t)]=done;if(!done&&t.objectiveProgress?.autoCompleted){delete t.objectiveProgress}savePlanner();renderPlanner();renderHomeInsights()}
 function pinTask(t){if(!canPinRoutine(pinnedTasks,t)){if(pinnedTasks.length>=plannerPinLimit)message('Tracker limit: unpin a quest before adding another (250 maximum).');return}pinnedTasks.push({...t});savePlanner();renderPlanner();renderHomeInsights();renderCleanupAlerts()}
 function unpinTask(t){pinnedTasks=pinnedTasks.filter(x=>x.id!==t.id);savePlanner();renderPlanner();renderHomeInsights();renderCleanupAlerts()}
 function copyJoin(txt){if(!txt)return;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(txt).then(()=>message(txt+' copied')).catch(()=>message('Copy '+txt));else message('Copy '+txt)}
@@ -8011,21 +8011,33 @@ function plannerSetObjective(t,key,checked,period=taskPeriod(t.freq)){
  if(checked)keys.add(key);else keys.delete(key);
  t.objectiveProgress={period,keys:[...keys]};
 }
+function plannerRequiredObjectiveKeys(t){
+ const targets=taskRoutes[t.id]?.targets;
+ if(t.kind==='activity'||t.exclusiveGroup)return [];
+ const rows=targets?.length?targets:[...new Set(t.targets||[])].map(x=>[x,'']);
+ if(!rows.length||rows.some(r=>/\b(?:or|alternative|optional|check|verify|choose|either|current requirements)\b/i.test(String(r[0])+' '+String(r[1]||''))))return [];
+ return [...new Set(rows.map(r=>JSON.stringify([String(r[0]),String(r[1]||'')])))];
+}
 function plannerObjectiveHeading(t,pinned,multiple,done,conflict,label,requirement){
  const heading=node('strong',label);
- if(!pinned||!multiple||t.kind==='activity')return heading;
+ if(!pinned||t.kind==='activity')return heading;
  const row=node('div',undefined,'planner-objective-heading'),key=JSON.stringify([String(label),String(requirement||'')]);
  const period=taskPeriod(t.freq),button=node('button',undefined,'planner-objective-check');
  button.type='button';button.dataset.taskId=t.id;button.dataset.objectiveKey=key;
- const paint=(el,checked)=>{el.textContent=checked?'✓':'○';el.setAttribute('aria-pressed',String(checked));el.title=(checked?'Undo objective: ':'Mark objective complete: ')+label;el.setAttribute('aria-label',el.title)};
+ const paint=(el,checked)=>{el.textContent='✓';el.setAttribute('aria-pressed',String(checked));el.title=(checked?'Undo objective: ':'Mark objective complete: ')+label;el.setAttribute('aria-label',el.title)};
+ const auto=t.objectiveProgress?.period===period&&t.objectiveProgress?.autoCompleted===true;
  paint(button,done||plannerObjectiveKeys(t,period).includes(key));
- button.disabled=!!(done||conflict);
+ button.disabled=!!(conflict||(done&&!auto));
  button.onclick=()=>{
-  // Recheck period and pin against live state; never update quest-level checks.
   const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);
-  if(!pin||taskPeriod(t.freq)!==period||taskDone(pin)||routineConflict(pin))return;
+  if(!pin||taskPeriod(t.freq)!==period||routineConflict(pin))return;
+  const wasAuto=pin.objectiveProgress?.period===period&&pin.objectiveProgress?.autoCompleted===true;
+  if(taskDone(pin)&&!wasAuto)return;
   const checked=!plannerObjectiveKeys(pin,period).includes(key);
-  plannerSetObjective(pin,key,checked,period);savePlanner();renderSmartQuestPath();
+  plannerSetObjective(pin,key,checked,period);
+  const required=plannerRequiredObjectiveKeys(pin),all=required.length>0&&required.every(k=>plannerObjectiveKeys(pin,period).includes(k));
+  if(all||wasAuto){pin.objectiveProgress.autoCompleted=all;if(!all&&$('plannerstatus').value==='completed')$('plannerstatus').value='all';toggleTask(pin,all);return}
+  savePlanner();renderSmartQuestPath();
   paint(button,checked);
   for(const el of document.querySelectorAll('.planner-objective-check'))if(el.dataset.taskId===t.id&&el.dataset.objectiveKey===key)paint(el,checked);
  };
