@@ -284,3 +284,21 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
 #planner .smart-run-stop>.ultra-copy-join,#planner .smart-run-npc-row>.ultra-copy-join{flex:none;max-width:100%;white-space:nowrap}
 @media(min-width:1050px){#planner .smart-path-runs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#planner .smart-path-run[open]{grid-column:1/-1}#planner .smart-run-farm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}#planner .smart-run-stop{border-bottom:1px solid var(--line)}}
 @media(max-width:600px){#planner .smart-run-content{padding:9px}#planner .smart-run-stop{align-items:flex-start;flex-direction:column;gap:6px}#planner .smart-run-stop>.ultra-copy-join{margin-left:61px}#planner .smart-run-npc-row{flex-wrap:wrap}#planner .smart-run-head{padding:9px}}
+
+/* Global route: one numbered stop per visit, with all actions together. */
+#planner .smart-global-stats{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+#planner .smart-global-route{display:grid;gap:9px;min-width:0}
+#planner .smart-global-stop{border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:grid;gap:8px;min-width:0;background:var(--panel2)}
+#planner .smart-global-head{display:flex;align-items:center;gap:10px}
+#planner .smart-global-map{display:grid;gap:2px;flex:1;min-width:0}
+#planner .smart-global-map strong{font-size:15px;overflow-wrap:anywhere}
+#planner .smart-global-action{display:grid;grid-template-columns:65px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:7px}
+#planner .smart-global-action-label{font-size:11px;text-transform:uppercase;color:var(--accent,#59b7e8);font-weight:700}
+#planner .smart-global-action-text{display:grid;gap:4px;font-size:12px}
+#planner .smart-global-farm{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:8px;min-width:0}
+#planner .smart-global-stop>.smallbutton{justify-self:start}
+@media(min-width:1050px){#planner .smart-global-route{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:600px){#planner .smart-global-stop{padding:8px}#planner .smart-global-head{gap:6px}#planner .smart-global-head>.ultra-copy-join{max-width:48%;overflow-wrap:anywhere}#planner .smart-global-stats{flex-wrap:wrap}}
+
+#planner .smart-global-action-row{display:flex;align-items:center;gap:7px;min-width:0}
+#planner .smart-global-action-row>span{overflow-wrap:anywhere}
