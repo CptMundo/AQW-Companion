@@ -1316,3 +1316,10 @@ assert.ok(h.includes('feed.designNotesCheckedAt'));console.log('Wishlist identit
  assert.ok(css.includes('.unlocksteps>.unlockstep[hidden]{display:none!important}'));
  console.log('Wishlist revamp filters, pinned priority and completed-row visibility passed.');
 }
+
+{const h=read('index.html'),css=read('css/site.css');const start=h.indexOf('function wishlistPreviewSteps('),end=h.indexOf('function wishlistCompactMaterial(',start);
+ const preview=vm.runInNewContext(h.slice(start,end)+'\nwishlistPreviewSteps',{stepStatus:s=>s.status});
+ const a={kind:'material',item:'A',status:'todo'},b={kind:'manual',label:'Quest',status:'unknown'},c={kind:'material',item:'C',status:'done'},d={kind:'manual',label:'Acquisition route not yet in the catalog',status:'unknown'};
+ assert.deepEqual(Array.from(preview({steps:[a,b,c,d]},new Set([b]),null),s=>s.item),['A']);
+ assert.ok(h.includes('previewSteps.slice(0,3)'));assert.ok(h.includes('detailPanel.append(steps)'));assert.ok(h.includes('detailPanel.append(custom)'));assert.ok(h.includes('detailPanel.append(plannerActions)'));assert.ok(h.includes('class="wishlist-controls" hidden'));assert.ok(css.includes('.wishlist-card-details:not([open])>:not(summary){display:none!important}'));
+ console.log('Compact Wishlist preview preserves full requirements and hides advanced controls by default.');}
