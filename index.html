@@ -8254,7 +8254,7 @@ function renderSmartQuestPath(){
     line.append(copy);text.append(line)}
    if(new Set(entries.map(e=>e.id)).size>1)text.append(node('small','Shared target · confirm credit for each quest','smart-path-shared'));group.append(portrait,text);card.append(group)}
   stage('Turn in',visit.turn);
-  for(const e of visit.turn){const t=tasks.find(t=>t.id===e.id);if(!t)continue;const required=plannerRequiredObjectiveKeys(t),routeTargets=taskRoutes[t.id]?.targets||[],keys=required.length?required:routeTargets.map(r=>JSON.stringify([String(r[0]),String(r[1]||'')]));if(keys.length&&keys.every(k=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(k))){const b=node('button','✓ Confirm turn-in · '+t.name,'smallbutton');b.type='button';b.onclick=()=>toggleTask(t,true);card.append(b)}}
+  for(const e of visit.turn){const t=tasks.find(t=>t.id===e.id);if(!t)continue;const required=plannerRequiredObjectiveKeys(t),routeTargets=taskRoutes[t.id]?.targets||[],keys=required.length?required:routeTargets.length?routeTargets.map(r=>JSON.stringify([String(r[0]),String(r[1]||'')])):[...new Set(t.targets||[])].map(r=>JSON.stringify([String(r),'']));if(keys.length&&keys.every(k=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(k))){const b=node('button','✓ Confirm turn-in · '+t.name,'smallbutton');b.type='button';const period=taskPeriod(t.freq);b.onclick=()=>{const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);if(pin&&taskPeriod(pin.freq)===period&&!taskDone(pin)&&!routineConflict(pin))toggleTask(pin,true)};card.append(b)}}
   list.append(card);
  }
  body.append(list);
