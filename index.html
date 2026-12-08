@@ -28,7 +28,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=199">
+<link rel="stylesheet" href="css/planner-routines.css?v=200">
 <link rel="stylesheet" href="css/recipe-coverage.css?v=2">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=146">
@@ -8239,6 +8239,7 @@ function smartPathVisitGroups(visit){
  return [...groups.values()];
 }
 function smartRoadmapActions(visit){return [['accept','Accept',visit.accept],['farm','Objectives',visit.farm],['turn','Turn in',visit.turn]].filter(([, ,entries])=>entries.length).map(([kind,label,entries])=>({kind,label,count:new Set(entries.map(e=>e.id)).size}))}
+function smartRoadmapCardTitle(visit,groups){const targets=[...new Set(visit.farm.map(e=>String(e.target||'').replace(/\s*\/join\s+[a-z0-9_-]+/gi,'').trim()).filter(Boolean))];if(groups.length===1){const g=groups[0];if(targets.length===1&&g.farm.some(e=>String(e.requirement||'')!=='Activity'))return targets[0];return g.name}if(targets.length===1)return targets[0];return visit.join.slice(6)}
 function renderSmartQuestPath(){
  const root=$('smart-quest-path');if(!root)return;
  const tasks=pinnedTasks.filter(t=>routineIsRecurring(t)&&(plannerMyFrequency==='all'||t.freq===plannerMyFrequency)),byId=new Map(tasks.map(t=>[t.id,t]));
@@ -8330,12 +8331,18 @@ function renderSmartQuestPath(){
    if(uniqueTargets.length===1){const e=uniqueTargets[0];header.append(targetPortrait(e,byId.get(e.id),visit.join))}
    else if(uniqueTargets.length>1){const icon=node('span','⚔','smart-roadmap-portrait');icon.title=uniqueTargets.length+' targets';header.append(icon)}
    else{header.append(node('span',visit.accept.length?'☷':'✓','smart-roadmap-portrait smart-roadmap-action-icon'))}
-   names.append(top,node('strong',visit.join.slice(6)),node('small',actions.length>1?'Combined stop':actions[0]?.label||'Objectives','smart-roadmap-type'));header.append(names);
+   const cardTitle=smartRoadmapCardTitle(visit,groups),sameTitle=(value)=>String(value||'').trim().toLowerCase()===cardTitle.trim().toLowerCase();
+   names.append(top,node('strong',cardTitle,'smart-roadmap-card-title'));if(!sameTitle(visit.join.slice(6)))names.append(node('small',visit.join.slice(6),'smart-roadmap-map-caption'));names.append(node('small',actions.length>1?'Combined stop':actions[0]?.label||'Objectives','smart-roadmap-type'));header.append(names);
    const labels=node('div',undefined,'smart-roadmap-action-labels');for(const a of actions)labels.append(node('span',a.label+' '+a.count,'road-action-label road-kind-'+a.kind));names.append(labels);select.append(header);select.onclick=()=>showStop(index);buttons.push(select);
    const content=node('div',undefined,'smart-roadmap-card-content');
-   for(const g of groups){const t=byId.get(g.id),quest=node('div',undefined,'smart-roadmap-card-quest');quest.append(node('strong',g.name));const controls=node('div',undefined,'smart-roadmap-card-actions');
+   for(const g of groups){const t=byId.get(g.id),quest=node('div',undefined,'smart-roadmap-card-quest');if(!sameTitle(g.name)&&!(groups.length===1&&g.farm.length===1&&/^(?:Ultra |Champion )/i.test(g.name)&&String(g.farm[0].target||'').toLowerCase()===cardTitle.toLowerCase()&&g.name.toLowerCase().endsWith(cardTitle.toLowerCase()))) {const questLabel=node('div',undefined,'smart-roadmap-quest-label');questLabel.append(node('small','Quest','smart-roadmap-content-label'),node('strong',g.name));quest.append(questLabel)}const controls=node('div',undefined,'smart-roadmap-card-actions');
     if(g.accept)controls.append(action('✓ Accepted',t,confirmAccept,false,'accept'));
-    for(const e of g.farm){const row=node('div',undefined,'smart-roadmap-target'),txt=node('div',undefined,'smart-roadmap-target-text'),parts=targetText(e);txt.append(node('strong',parts[0]||'Complete activity'));if(parts[1]&&parts[1]!==parts[0])txt.append(node('small',parts[1],'muted tiny'));if(uniqueTargets.length>1)row.append(targetPortrait(e,t,visit.join));else row.classList.add('no-portrait');const check=action('✓',t,(pin,period)=>confirmFarm(e,pin,period),g.accept,'farm',JSON.stringify([e.target,e.requirement||'']));check.setAttribute('aria-label',(check.getAttribute('aria-pressed')==='true'?'Undo ':'Confirm ')+(parts[0]||'objective')+' — '+t.name);row.append(txt,check);controls.append(row)}
+    for(const e of g.farm){const row=node('div',undefined,'smart-roadmap-target'),txt=node('div',undefined,'smart-roadmap-target-text'),parts=targetText(e);const target=parts[0]||'Complete activity',requirement=parts[1]||'',isHeaderTarget=sameTitle(target),generic=/^Check challenge requirements/i.test(requirement);txt.append(node('small',generic?'Objective':requirement&&requirement!=='Activity'&&!/^Defeat boss$/i.test(requirement)?'Required':'Objective','smart-roadmap-content-label'));
+    if(generic){if(!isHeaderTarget)txt.append(node('strong',target,'smart-roadmap-objective-title'));txt.append(node('span',requirement,'smart-roadmap-objective-copy'))}
+    else if(/^Defeat boss$/i.test(requirement)){txt.append(node('strong','Defeat '+target,'smart-roadmap-objective-title'))}
+    else if(requirement==='Activity'){txt.append(node('strong',isHeaderTarget?'Complete activity':target,'smart-roadmap-objective-title'))}
+    else if(requirement&&requirement!==target){if(!isHeaderTarget)txt.append(node('strong',target,'smart-roadmap-objective-title'));txt.append(node('span',requirement,'smart-roadmap-objective-copy'))}
+    else txt.append(node('strong',isHeaderTarget?'Confirm objective':target,'smart-roadmap-objective-title'));if(uniqueTargets.length>1)row.append(targetPortrait(e,t,visit.join));else row.classList.add('no-portrait');const check=action('✓',t,(pin,period)=>confirmFarm(e,pin,period),g.accept,'farm',JSON.stringify([e.target,e.requirement||'']));check.setAttribute('aria-label',(check.getAttribute('aria-pressed')==='true'?'Undo ':'Confirm ')+(parts[0]||'objective')+' — '+t.name);row.append(txt,check);controls.append(row)}
     if(g.turn)controls.append(action('✓ Turn in',t,pin=>toggleTask(pin,true),!ready(t),'turn'));
     quest.append(controls);content.append(quest)}
    const copy=makeCopyJoin(visit.join);tile.append(select,content,copy);list.append(tile);
