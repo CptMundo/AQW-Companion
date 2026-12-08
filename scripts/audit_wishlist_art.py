@@ -110,7 +110,7 @@ def self_test():
  assert not safe('https://i.imgur.com.evil.example/abc.png')
  assert not safe('https://i.imgur.com:443/abc.png')
  rows=inventory();assert len({norm(r['name']) for r in rows})==len(rows)
- assert any(r['name']=='Exalted Penultima' and not r.get('image') for r in rows)
+ assert any(r['name']=='Exalted Penultima' and r.get('image')=='https://i.imgur.com/A3kGo1U.png' and r['source']==WIKI+'exalted-penultima' and r['credit']=='Darkfirekiller' for r in rows)
  print('Artwork audit fixtures passed; scoped targets:',len(rows))
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--self-test',action='store_true');ap.add_argument('--out',default='wishlist-art-audit.json');args=ap.parse_args()
