@@ -28,7 +28,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=191">
+<link rel="stylesheet" href="css/planner-routines.css?v=192">
 <link rel="stylesheet" href="css/recipe-coverage.css?v=2">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=146">
@@ -8223,44 +8223,59 @@ function smartPathGlobalStops(plan,started=new Set()){
  };
  return strategies.map(simulate).sort((a,b)=>a.length-b.length)[0];
 }
+let smartPathFocus=true,smartPathCursor=0,smartPathSignature='',smartPathScope='';
+function smartPathVisitGroups(visit){
+ const groups=new Map();
+ const add=(kind,e)=>{if(!groups.has(e.id))groups.set(e.id,{id:e.id,name:e.name,accept:false,farm:[],turn:false});const g=groups.get(e.id);if(kind==='farm')g.farm.push(e);else g[kind]=true};
+ for(const kind of ['accept','farm','turn'])for(const e of visit[kind])add(kind,e);
+ return [...groups.values()];
+}
 function renderSmartQuestPath(){
  const root=$('smart-quest-path');if(!root)return;
- const tasks=pinnedTasks.filter(t=>routineIsRecurring(t)&&(plannerMyFrequency==='all'||t.freq===plannerMyFrequency));
+ const tasks=pinnedTasks.filter(t=>routineIsRecurring(t)&&(plannerMyFrequency==='all'||t.freq===plannerMyFrequency)),byId=new Map(tasks.map(t=>[t.id,t]));
  const plan=buildSmartQuestPath(tasks,taskRoutes,taskDone,routineConflict,(t,label,requirement)=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(JSON.stringify([String(label),String(requirement||'')])));
- const visits=smartPathGlobalStops(plan,new Set(tasks.filter(t=>(plannerObjectiveKeys(t,taskPeriod(t.freq)).length>0||t.objectiveProgress?.period===taskPeriod(t.freq)&&t.objectiveProgress?.accepted===true)).map(t=>t.id))),total=plan.pending+plan.completed,pct=total?Math.round(plan.completed/total*100):0;
- const distinct=new Set(visits.map(v=>v.join)).size;
+ const visits=smartPathGlobalStops(plan,new Set(tasks.filter(t=>plannerObjectiveKeys(t,taskPeriod(t.freq)).length>0||t.objectiveProgress?.period===taskPeriod(t.freq)&&t.objectiveProgress?.accepted===true).map(t=>t.id))),total=plan.pending+plan.completed,pct=total?Math.round(plan.completed/total*100):0;
+ const distinct=new Set(visits.map(v=>v.join)).size,signature=JSON.stringify(visits.map(v=>[v.join,...['accept','farm','turn'].map(k=>v[k].map(e=>[e.id,e.target,e.requirement]))]));
+ if(smartPathScope!==plannerMyFrequency||smartPathSignature!==signature){smartPathCursor=0;smartPathScope=plannerMyFrequency;smartPathSignature=signature}
+ smartPathCursor=Math.max(0,Math.min(smartPathCursor,visits.length-1));
  root.replaceChildren();const panel=node('details',undefined,'smart-path-panel');panel.open=smartQuestPathOpen;panel.ontoggle=()=>{if(panel.isConnected)smartQuestPathOpen=panel.open};
  const summary=node('summary',undefined,'smart-path-summary'),identity=node('div',undefined,'smart-path-identity'),title=node('div',undefined,'smart-path-title');
  const scope=plannerMyFrequency==='daily'?'Dailies':plannerMyFrequency==='weekly'?'Weeklies':'All quests';
- identity.append(node('span','↝','smart-path-icon'),title);title.append(node('strong','Smart Quest Path'),node('small',scope+' · '+plan.pending+' pending · '+visits.length+' visits','muted tiny'));
- summary.append(identity,node('span',pct+'% complete','smart-path-count'));panel.append(summary);
- const body=node('div',undefined,'smart-path-body'),progress=node('div',undefined,'smart-path-progress'),bar=node('div',undefined,'smart-path-progress-fill');
- bar.style.width=pct+'%';progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Pinned quest progress');progress.setAttribute('aria-valuenow',String(pct));progress.append(bar);body.append(progress);
+ identity.append(node('span','↝','smart-path-icon'),title);title.append(node('strong','Smart Quest Path'),node('small',scope+' · '+plan.pending+' pending · '+visits.length+' visits','muted tiny'));summary.append(identity,node('span',pct+'% complete','smart-path-count'));panel.append(summary);
+ const body=node('div',undefined,'smart-path-body'),progress=node('div',undefined,'smart-path-progress'),bar=node('div',undefined,'smart-path-progress-fill');bar.style.width=pct+'%';progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Pinned quest progress');progress.setAttribute('aria-valuenow',String(pct));progress.append(bar);body.append(progress);
+ const live=(t,period)=>{const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);return pin&&taskPeriod(pin.freq)===period&&!taskDone(pin)&&!routineConflict(pin)?pin:null};
+ const action=(label,t,fn,disabled=false)=>{const b=node('button',label,'smart-focus-action');b.type='button';b.disabled=disabled;b.setAttribute('aria-label',label+' — '+t.name);const period=taskPeriod(t.freq);b.onclick=()=>{const pin=live(t,period);if(pin)fn(pin,period)};return b};
+ const confirmAccept=(pin,period)=>{pin.objectiveProgress={...(pin.objectiveProgress?.period===period?pin.objectiveProgress:{period,keys:[]}),accepted:true};savePlanner();renderPlanner()};
+ const confirmFarm=(e,pin,period)=>{if(pin.kind==='activity'){toggleTask(pin,true);return}plannerSetObjective(pin,JSON.stringify([String(e.target),String(e.requirement||'')]),true,period);savePlanner();renderPlanner();renderHomeInsights()};
+ const ready=t=>{const required=plannerRequiredObjectiveKeys(t),rows=taskRoutes[t.id]?.targets||[],keys=required.length?required:rows.length?rows.map(r=>JSON.stringify([String(r[0]),String(r[1]||'')])):[...new Set(t.targets||[])].map(r=>JSON.stringify([String(r),'']));return keys.length>0&&keys.every(k=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(k))};
+ const renderStop=(visit,index,expanded)=>{
+  const card=node('article',undefined,'smart-focus-stop'+(index===smartPathCursor?' is-current':'')),head=node('div',undefined,'smart-focus-stop-head'),name=node('div',undefined,'smart-global-map'),groups=smartPathVisitGroups(visit);
+  const repeat=visits.slice(0,index).some(v=>v.join===visit.join);
+  name.append(node('strong',visit.join.slice(6)),node('small',(repeat?'Return visit · ':'')+groups.length+' quest'+(groups.length===1?'':'s'),'muted tiny'));
+  head.append(node('span',String(index+1).padStart(2,'0'),'smart-path-number'),name,makeCopyJoin(visit.join));card.append(head);
+  if(!expanded){const preview=node('div',undefined,'smart-focus-preview');preview.append(node('span',groups.map(g=>g.name).join(' · ')),node('small',[visit.accept.length?visit.accept.length+' accept':'',visit.farm.length?visit.farm.length+' objectives':'',visit.turn.length?visit.turn.length+' turn in':''].filter(Boolean).join(' · '),'muted tiny'));card.append(preview);const open=node('button','View stop','smallbutton smart-focus-open');open.type='button';open.onclick=()=>{smartPathCursor=index;renderSmartQuestPath()};card.append(open);return card}
+  const shared=new Map();for(const e of visit.farm){if(!shared.has(e.target))shared.set(e.target,new Set());shared.get(e.target).add(e.id)}
+  for(const g of groups){const t=byId.get(g.id);if(!t)continue;const row=node('div',undefined,'smart-focus-quest'),main=node('div',undefined,'smart-focus-quest-main'),portrait=node('div',undefined,'smart-run-portrait'),art=g.farm.length?plannerArt({...t,join:visit.join}):null;
+   if(art&&plannerBossArt[visit.join.slice(6)]){const img=node('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.src=art.url;img.onerror=()=>{img.hidden=true;portrait.textContent='⚔'};portrait.append(img);row.append(portrait)}
+   main.append(node('strong',g.name));const controls=node('div',undefined,'smart-focus-actions');
+   if(g.accept)controls.append(action('Accept',t,confirmAccept));
+   for(const e of g.farm){const generic=/^Check challenge requirements|^Activity$/i.test(e.requirement),target=e.target!==g.name?e.target:'',requirement=generic?'':e.requirement,detail=[target,requirement].filter(Boolean).join(' · ');const b=action('✓ '+(detail|| (t.kind==='activity'?'Complete activity':'Confirm objective')),t,(pin,period)=>confirmFarm(e,pin,period),g.accept);b.classList.add('smart-focus-farm');controls.append(b);if(shared.get(e.target)?.size>1)controls.append(node('small','Shared target · '+shared.get(e.target).size+' quests','smart-path-shared'))}
+   if(g.turn)controls.append(action('Turn in',t,pin=>toggleTask(pin,true),!ready(t)));
+   main.append(controls);row.append(main);card.append(row);
+  }
+  return card;
+ };
  if(!plan.pending)body.append(node('p',plan.completed?'All available pinned quests are complete.':'No pinned quests in this selection.','muted tiny'));
  if(visits.length){
- const stats=node('div',undefined,'smart-global-stats');stats.append(node('strong','Suggested route'),node('span',distinct+' maps · '+(visits.length-distinct)+' return visits','muted tiny'));body.append(stats);
- const list=node('div',undefined,'smart-global-route'),seenMaps=new Set();
- for(const [index,visit] of visits.entries()){
-  const card=node('div',undefined,'smart-global-stop'),head=node('div',undefined,'smart-global-head'),name=node('div',undefined,'smart-global-map'),repeat=seenMaps.has(visit.join);seenMaps.add(visit.join);
-  name.append(node('strong',visit.join.slice(6)),node('small',repeat?'Return visit':new Set([...visit.accept,...visit.farm,...visit.turn].map(e=>e.id)).size+' quests here','muted tiny'));
-  head.append(node('span',String(index+1).padStart(2,'0'),'smart-path-number'),name,makeCopyJoin(visit.join));card.append(head);
-  const stage=(label,entries)=>{if(!entries.length)return;const section=node('div',undefined,'smart-global-action');section.append(node('span',label,'smart-global-action-label'));const text=node('div',undefined,'smart-global-action-text');for(const e of entries){const row=node('div',undefined,'smart-global-action-row'),t=tasks.find(t=>t.id===e.id);if(label==='Accept'&&t){const period=taskPeriod(t.freq),b=node('button','✓','smart-path-tick');b.type='button';b.title='Confirm acceptance of '+t.name;b.setAttribute('aria-label',b.title);b.onclick=()=>{const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);if(!pin||taskPeriod(pin.freq)!==period||taskDone(pin)||routineConflict(pin))return;pin.objectiveProgress={...(pin.objectiveProgress?.period===period?pin.objectiveProgress:{period,keys:[]}),accepted:true};savePlanner();renderPlanner()};row.append(b)}row.append(node('span',e.name));text.append(row)}section.append(text);card.append(section)};
-  stage('Accept',visit.accept);
-  const targets=new Map();for(const e of visit.farm){if(!targets.has(e.target))targets.set(e.target,[]);targets.get(e.target).push(e)}
-  for(const [target,entries] of targets){const group=node('div',undefined,'smart-global-farm'),portrait=node('div',undefined,'smart-run-portrait'),fallback=node('span','⚔');portrait.append(fallback);const art=plannerBossArt[visit.join.slice(6)];if(art&&entries.some(e=>{const t=tasks.find(t=>t.id===e.id);return t&&plannerArt({...t,join:visit.join})?.url==='https://i.imgur.com/'+art[0]+'.png'})){const img=node('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>{fallback.hidden=true};img.onerror=()=>{img.hidden=true};img.src='https://i.imgur.com/'+art[0]+'.png';portrait.append(img)}
-   const text=node('div',undefined,'smart-run-target-text');text.append(node('strong',target||'Check objective'));
-   for(const e of entries){const t=tasks.find(t=>t.id===e.id),line=node('div',undefined,'smart-run-objective-line'),copy=node('div',undefined,'smart-run-objective-copy');if(e.requirement&&!/^Check challenge requirements|^Activity$/i.test(e.requirement))copy.append(node('span',e.requirement,'smart-path-drop'));copy.append(node('small',e.name,'muted tiny'));
-    if(t){const period=taskPeriod(t.freq),tick=node('button','✓','smart-path-tick');tick.type='button';tick.title='Confirm '+target+' — '+e.name;tick.setAttribute('aria-label',tick.title);tick.onclick=()=>{const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);if(!pin||taskPeriod(pin.freq)!==period||taskDone(pin)||routineConflict(pin))return;if(pin.kind==='activity'){toggleTask(pin,true);return}const key=JSON.stringify([String(e.target),String(e.requirement||'')]);plannerSetObjective(pin,key,true,period);savePlanner();renderPlanner();renderHomeInsights()};line.append(tick)}
-    line.append(copy);text.append(line)}
-   if(new Set(entries.map(e=>e.id)).size>1)text.append(node('small','Shared target · confirm credit for each quest','smart-path-shared'));group.append(portrait,text);card.append(group)}
-  stage('Turn in',visit.turn);
-  for(const e of visit.turn){const t=tasks.find(t=>t.id===e.id);if(!t)continue;const required=plannerRequiredObjectiveKeys(t),routeTargets=taskRoutes[t.id]?.targets||[],keys=required.length?required:routeTargets.length?routeTargets.map(r=>JSON.stringify([String(r[0]),String(r[1]||'')])):[...new Set(t.targets||[])].map(r=>JSON.stringify([String(r),'']));if(keys.length&&keys.every(k=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(k))){const b=node('button','✓ Confirm turn-in · '+t.name,'smallbutton');b.type='button';const period=taskPeriod(t.freq);b.onclick=()=>{const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);if(pin&&taskPeriod(pin.freq)===period&&!taskDone(pin)&&!routineConflict(pin))toggleTask(pin,true)};card.append(b)}}
-  list.append(card);
- }
- body.append(list);
+  const toolbar=node('div',undefined,'smart-focus-toolbar'),stats=node('div',undefined,'smart-focus-stats'),switcher=node('div',undefined,'smart-focus-switch');stats.append(node('strong','Suggested route'),node('small',distinct+' maps · '+(visits.length-distinct)+' return visits','muted tiny'));
+  for(const [label,value] of [['Focus',true],['Full route',false]]){const b=node('button',label,'smallbutton');b.type='button';b.setAttribute('aria-pressed',String(smartPathFocus===value));b.onclick=()=>{smartPathFocus=value;renderSmartQuestPath()};switcher.append(b)}toolbar.append(stats,switcher);body.append(toolbar);
+  const list=node('div',undefined,'smart-focus-route');
+  if(smartPathFocus){const next=node('div','STOP '+(smartPathCursor+1)+' OF '+visits.length,'smart-focus-kicker');list.append(next,renderStop(visits[smartPathCursor],smartPathCursor,true));const nav=node('div',undefined,'smart-focus-nav');for(const [label,delta] of [['← Previous',-1],['Next stop →',1]]){const b=node('button',label,'smallbutton');b.type='button';b.disabled=smartPathCursor+delta<0||smartPathCursor+delta>=visits.length;b.onclick=()=>{smartPathCursor+=delta;renderSmartQuestPath()};nav.append(b)}list.append(nav);if(visits[smartPathCursor+1])list.append(node('small','Up next: '+visits[smartPathCursor+1].join,'muted tiny'))}
+  else for(const [index,visit] of visits.entries())list.append(renderStop(visit,index,index===smartPathCursor));
+  body.append(list);
  }
  if(plan.alternatives.length||plan.unknown.length){const check=node('details',undefined,'smart-path-review');check.open=smartPathSections.review;check.ontoggle=()=>{if(check.isConnected)smartPathSections.review=check.open};check.append(node('summary','Check in game · '+(plan.unknown.length+plan.alternatives.length)+' quests'));for(const t of plan.alternatives)check.append(node('p',t.name+' · Choose one exclusive alternative','muted tiny'));for(const t of plan.unknown)check.append(node('p',t.name+' · Missing or ambiguous objective / NPC map','muted tiny'));body.append(check)}
- body.append(node('small','Suggested route from known maps; not a guaranteed minimum. Confirm acceptance, credit and turn-ins in game.','muted tiny'));panel.append(body);root.append(panel);
+ body.append(node('small','Suggested route · Confirm actions in game. Navigation does not mark quests complete.','muted tiny'));panel.append(body);root.append(panel);
 }
 function renderPlanner(){const suggested=$('planner-suggestions'),my=$('planner-my-tasks');if(!suggested||!my)return;
  // Refresh library metadata without resetting completion history or custom tasks.
