@@ -338,16 +338,16 @@ assert.ok(tree109.some(n=>n.text==="50000 Gold"));assert.ok(tree109.some(n=>n.te
 assert.ok(tree109.some(n=>n.text==="/join accept"));
 assert.ok(tree109.some(n=>n.text==="/join farm"));
 assert.ok(tree109.some(n=>n.tag==="details"));
-const complete109=tree109.find(n=>n.tag==="button"&&n.text==="✓");assert.equal(complete109.title,"Mark complete");assert.equal(complete109["aria-pressed"],"false");complete109.onclick();
+const complete109=tree109.find(n=>n.tag==="button"&&n.text==="✓"&&String(n.cls||"").includes("planner-complete-action"));assert.equal(complete109.title,"Mark complete");assert.equal(complete109["aria-pressed"],"false");complete109.onclick();
 assert.equal(completed,true);
 tree109=flatten109(renderCard(task109,true));
 assert.ok(tree109[0].cls.includes("done"));
 status.value="completed";const undo109=tree109.find(n=>n.tag==="button"&&n.text==="×");assert.equal(undo109.title,"Undo completion");assert.equal(undo109["aria-pressed"],"true");assert.ok(undo109.cls.includes("is-complete"));undo109.onclick();
 assert.equal(completed,false);assert.equal(status.value,"all");assert.equal(toggles,2);
- const stale109=flatten109(renderCard(task109,true)).find(n=>n.tag==='button'&&n.text==='✓');cardPeriod='d:2026-11-30';stale109.onclick();assert.equal(toggles,2);assert.equal(completed,false);assert.equal(staleRefresh,1);assert.match(staleMessage,/Tracking period changed/);
+ const stale109=flatten109(renderCard(task109,true)).find(n=>n.tag==='button'&&n.text==='✓'&&String(n.cls||'').includes('planner-complete-action'));cardPeriod='d:2026-11-30';stale109.onclick();assert.equal(toggles,2);assert.equal(completed,false);assert.equal(staleRefresh,1);assert.match(staleMessage,/Tracking period changed/);
 const removePin114=tree109.find(n=>n.tag==="button"&&String(n.cls||"").includes("planner-pin-action is-pinned"));assert.ok(removePin114);assert.match(removePin114.title,/^Unpin /);removePin114.onclick();assert.equal(unpins,1);
 conflict={name:"Other weekly"};tree109=flatten109(renderCard(task109,true));
-assert.ok(tree109.find(n=>n.tag==="button"&&n.text==="✓").disabled);
+assert.ok(tree109.find(n=>n.tag==="button"&&n.text==="✓"&&String(n.cls||"").includes("planner-complete-action")).disabled);
 conflict=null;const addPin114=flatten109(renderCard(task109,false)).find(n=>n.tag==="button"&&String(n.cls||"").includes("planner-pin-action is-unpinned"));assert.ok(addPin114);assert.match(addPin114.title,/^Add quest: /);assert.equal(addPin114.text,"✓ Add quest");addPin114.onclick();assert.equal(pins,1);
 assert.ok(html.includes("const grid=node('div',undefined,'planner-quest-grid')"));
 assert.ok(plannerCSS.includes("max(235px,calc((100% - 44px)/5))"));
@@ -361,11 +361,11 @@ console.log("Tracker 3.0 tiles: rewards, distinct joins, completion, undo, pin/u
  const api=vm.runInNewContext(plannerCardCode+"\n({taskCard,plannerObjectiveKeys})",{
   node:makeNode,taskDone:()=>wholeDone,routineConflict:()=>blocked,taskRoutes:{routed:{targets:[["Boss A","A drop ×1","/join a"],["Boss B","B drop ×2","/join b"]]}},
   taskCategories:()=>["General"],makeCopyJoin:join=>makeNode("button",join),taskPeriod:f=>f==="weekly"?week:day,pinnedTasks:pins,savePlanner:()=>saved++,renderSmartQuestPath:()=>pathRefreshes++,
-  document:{querySelectorAll:()=>buttons},unpinTask:()=>{},pinTask:()=>{},toggleTask:()=>{},$:()=>status
+  document:{querySelectorAll:()=>buttons},unpinTask:()=>{},pinTask:()=>{},toggleTask:(t,done)=>{wholeDone=done},$:()=>status
  });
  const checks=(q,pinned=true)=>flatten109(api.taskCard(q,pinned)).filter(n=>n.cls==="planner-objective-check");
  assert.equal(checks(quest,false).length,0);
- assert.equal(checks({...quest,targets:["Single"]}).length,0);
+ assert.equal(checks({...quest,targets:["Single"]}).length,1);
  const first=checks(quest),duplicate=checks(quest);
  buttons=[...first,...duplicate];assert.equal(first.length,3);
  assert.equal(first[0]["aria-pressed"],"false");first[0].onclick();
@@ -377,6 +377,7 @@ console.log("Tracker 3.0 tiles: rewards, distinct joins, completion, undo, pin/u
  first[1].onclick();assert.equal(checks(quest)[1]["aria-pressed"],"false","stale day button cannot mark new period");
  week="w:2026-12-04";assert.equal(checks(routeQuest)[1]["aria-pressed"],"false");
  wholeDone=true;assert.ok(checks(quest).every(b=>b.disabled&&b["aria-pressed"]==="true"));wholeDone=false;
+ assert.equal(checks(quest)[0].text,"✓");for(const button of checks(quest))button.onclick();assert.equal(wholeDone,true);assert.equal(quest.objectiveProgress.autoCompleted,true);const undo=checks(quest)[0];assert.equal(undo.disabled,false);undo.onclick();assert.equal(wholeDone,false);assert.equal(quest.objectiveProgress.autoCompleted,false);
  blocked={name:"Alternate"};assert.ok(checks(quest).every(b=>b.disabled));
  assert.ok(plannerCSS.includes('.planner-objective-check[aria-pressed="true"]'));
 }
