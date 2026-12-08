@@ -251,3 +251,36 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
 #planner .smart-path-review p{margin:7px 0 0}
 @media(min-width:1100px){#planner .smart-path-stops{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}#planner .smart-path-stop:last-child{border-bottom:1px solid var(--line)}}
 @media(max-width:600px){#planner .smart-path-summary{padding:10px;gap:6px}#planner .smart-path-count{font-size:11px}#planner .smart-path-body{padding:0 10px 10px}#planner .smart-path-stop{grid-template-columns:20px minmax(0,1fr);gap:6px}#planner .smart-path-stop>.ultra-copy-join{grid-column:2;justify-self:start}#planner .smart-path-stops{margin-left:8px;padding-left:8px}}
+
+/* Mini-runs: clear hierarchy, one portrait per target, one join per map. */
+#planner .smart-path-runs{display:grid;gap:9px;min-width:0}
+#planner .smart-path-run{border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0;overflow:hidden}
+#planner .smart-run-head{display:flex;align-items:center;gap:10px;padding:11px 13px;cursor:pointer;list-style:none;background:var(--panel2)}
+#planner .smart-run-head::-webkit-details-marker{display:none}
+#planner .smart-run-head:after{content:'⌄';font-size:18px;color:var(--accent,#59b7e8)}
+#planner .smart-path-run[open]>.smart-run-head:after{content:'⌃'}
+#planner .smart-run-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;background:var(--panel);color:var(--accent,#59b7e8);font-size:21px}
+#planner .smart-run-label{display:grid;gap:3px;flex:1;min-width:0}
+#planner .smart-run-label strong{font-size:15px;overflow-wrap:anywhere}
+#planner .smart-run-chip{font-size:11px;color:var(--accent,#59b7e8);white-space:nowrap;border:1px solid var(--line);border-radius:12px;padding:3px 9px}
+#planner .smart-path-run:not([open])>.smart-run-content{display:none}
+#planner .smart-run-content{padding:12px 14px;display:grid;gap:14px}
+#planner .smart-run-stage{display:grid;gap:6px;min-width:0}
+#planner .smart-run-stage-label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--accent,#59b7e8)}
+#planner .smart-run-npc-list,#planner .smart-run-farm-list{display:grid;gap:0;min-width:0}
+#planner .smart-run-npc-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;font-size:12px}
+#planner .smart-run-stop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+#planner .smart-run-stop:last-child,#planner .smart-run-npc-row:last-child{border-bottom:0}
+#planner .smart-run-targets{display:grid;gap:10px;flex:1;min-width:0}
+#planner .smart-run-target{display:flex;gap:11px;align-items:center;min-width:0}
+#planner .smart-run-portrait{display:grid;place-items:center;flex:0 0 50px;width:50px;height:50px;background:var(--panel2);border-radius:8px;overflow:hidden;position:relative;color:var(--accent,#59b7e8);font-size:21px}
+#planner .smart-run-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#planner .smart-run-target-text{display:grid;gap:5px;min-width:0;flex:1}
+#planner .smart-run-target-text>strong{font-size:14px;line-height:1.3}
+#planner .smart-run-objective-line{display:flex;align-items:center;gap:7px;min-width:0}
+#planner .smart-run-objective-copy{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+#planner .smart-run-objective-copy .muted{font-size:11px}
+#planner .smart-path-tick{flex:0 0 24px;font-size:15px;font-weight:700}
+#planner .smart-run-stop>.ultra-copy-join,#planner .smart-run-npc-row>.ultra-copy-join{flex:none;max-width:100%;white-space:nowrap}
+@media(min-width:1050px){#planner .smart-path-runs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#planner .smart-path-run[open]{grid-column:1/-1}#planner .smart-run-farm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}#planner .smart-run-stop{border-bottom:1px solid var(--line)}}
+@media(max-width:600px){#planner .smart-run-content{padding:9px}#planner .smart-run-stop{align-items:flex-start;flex-direction:column;gap:6px}#planner .smart-run-stop>.ultra-copy-join{margin-left:61px}#planner .smart-run-npc-row{flex-wrap:wrap}#planner .smart-run-head{padding:9px}}

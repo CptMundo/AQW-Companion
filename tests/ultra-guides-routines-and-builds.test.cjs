@@ -377,7 +377,7 @@ console.log("Tracker 3.0 tiles: rewards, distinct joins, completion, undo, pin/u
  first[1].onclick();assert.equal(checks(quest)[1]["aria-pressed"],"false","stale day button cannot mark new period");
  week="w:2026-12-04";assert.equal(checks(routeQuest)[1]["aria-pressed"],"false");
  wholeDone=true;assert.ok(checks(quest).every(b=>b.disabled&&b["aria-pressed"]==="true"));wholeDone=false;
- assert.equal(checks(quest)[0].text,"✓");for(const button of checks(quest))button.onclick();assert.equal(wholeDone,true);assert.equal(quest.objectiveProgress.autoCompleted,true);const undo=checks(quest)[0];assert.equal(undo.disabled,false);undo.onclick();assert.equal(wholeDone,false);assert.equal(quest.objectiveProgress.autoCompleted,false);
+ assert.equal(checks(quest)[0].textContent,"✓");for(const button of checks(quest))button.onclick();assert.equal(wholeDone,true);assert.equal(quest.objectiveProgress.autoCompleted,true);const undo=checks(quest)[0];assert.equal(undo.disabled,false);undo.onclick();assert.equal(wholeDone,false);assert.equal(quest.objectiveProgress.autoCompleted,false);
  blocked={name:"Alternate"};assert.ok(checks(quest).every(b=>b.disabled));
  assert.ok(plannerCSS.includes('.planner-objective-check[aria-pressed="true"]'));
 }
