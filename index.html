@@ -28,7 +28,7 @@
 
 <link rel="stylesheet" href="css/account-statistics.css?v=98">
 <link rel="stylesheet" href="css/meta-class-builds.css">
-<link rel="stylesheet" href="css/planner-routines.css?v=187">
+<link rel="stylesheet" href="css/planner-routines.css?v=188">
 <link rel="stylesheet" href="css/recipe-coverage.css?v=2">
 <link rel="stylesheet" href="css/stack-alerts.css?v=140">
 <link rel="stylesheet" href="css/ultra-quote-actions.css?v=146">
@@ -89,7 +89,7 @@
 <div class="planner-metric"><div class="planner-metric-line"><span>📅 Weeklies</span><strong id="weeklycount">0 / 0</strong></div><strong class="planner-timer" id="weeklyreset">--</strong><small id="weeklyresetlocal"></small><div class="planner-progress"><div id="weeklybar"></div></div></div>
 </div><p class="muted tiny" id="plannerperiod"></p></div>
 <div class="card planner-board"><div class="planner-my-toolbar"><div class="planner-frequency-controls" role="group" aria-label="Quest frequency"><button type="button" data-planner-frequency="all" aria-pressed="true" class="active">All</button><button type="button" data-planner-frequency="daily" aria-pressed="false">☀️ Dailies</button><button type="button" data-planner-frequency="weekly" aria-pressed="false">📅 Weeklies</button></div><div class="planner-toolbar-filters"><select id="planner-my-categories" aria-label="Quest category"><option value="all">All categories</option></select><select id="plannerstatus" aria-label="Completion status"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option></select><div class="planner-my-search"><input id="planner-my-search" type="search" placeholder="Search your quests…" aria-label="Search your quests"><button id="planner-my-search-clear" type="button" class="smallbutton" aria-label="Clear quest search" hidden>×</button></div></div><div class="planner-board-actions"><button id="plannerbrowse" type="button" class="smallbutton">+ Search more quests</button><button id="planneropenhistory" type="button" class="smallbutton">History</button></div></div>
-<div id="planner-my-tasks" class="task-grid"></div><p class="muted tiny planner-reset-note">Checks reset automatically; history remains available.</p></div></section><section id="planner-pinned" class="view"><div id="wiki-pinned-quests" class="card"><div class="unlocktop"><div><h3 class="sectiontitle">📌 Pinned Quests</h3><p class="muted tiny">Track quests pinned from the AQW Wiki extension. Completion is manual and does not reset daily or weekly.</p></div><span class="pill">Local · Manual</span></div><div id="wiki-pinned-quest-list"></div></div></section><section id="planner-discover" class="view"><div class="card"><h3 class="sectiontitle">Quest Library</h3><div id="wiki-routine-review" class="card hidden"></div><div class="toolbar"><input id="plannersearch" placeholder="Search quests, maps, factions, items…" type="search"><select id="plannerfilter"><option value="all">Daily &amp; weekly</option><option value="daily">Daily only</option><option value="weekly">Weekly only</option></select><select id="plannercategory" aria-label="Task category"><option value="all">All categories</option></select><select id="plannerpinfilter" aria-label="Pinned status"><option value="all">All tasks</option><option value="unpinned">Not pinned</option><option value="pinned">Pinned</option></select></div>
+<div id="smart-quest-path"></div><div id="planner-my-tasks" class="task-grid"></div><p class="muted tiny planner-reset-note">Checks reset automatically; history remains available.</p></div></section><section id="planner-pinned" class="view"><div id="wiki-pinned-quests" class="card"><div class="unlocktop"><div><h3 class="sectiontitle">📌 Pinned Quests</h3><p class="muted tiny">Track quests pinned from the AQW Wiki extension. Completion is manual and does not reset daily or weekly.</p></div><span class="pill">Local · Manual</span></div><div id="wiki-pinned-quest-list"></div></div></section><section id="planner-discover" class="view"><div class="card"><h3 class="sectiontitle">Quest Library</h3><div id="wiki-routine-review" class="card hidden"></div><div class="toolbar"><input id="plannersearch" placeholder="Search quests, maps, factions, items…" type="search"><select id="plannerfilter"><option value="all">Daily &amp; weekly</option><option value="daily">Daily only</option><option value="weekly">Weekly only</option></select><select id="plannercategory" aria-label="Task category"><option value="all">All categories</option></select><select id="plannerpinfilter" aria-label="Pinned status"><option value="all">All tasks</option><option value="unpinned">Not pinned</option><option value="pinned">Pinned</option></select></div>
 <div class="packrow"><button class="smallbutton" data-pack="essentials">+ Starter routines</button><button class="smallbutton" data-pack="legion">+ Legion</button><button class="smallbutton" data-pack="nulgath">+ Nulgath</button><button class="smallbutton" data-pack="shadowfall">+ Shadowfall / Doom</button><button class="smallbutton" data-pack="ultras">+ Ultra weeklies</button></div><p class="muted tiny">Recurring quests indexed from AQWWiki community data, the Daily Quest Board and curated Ultra guides. Some require unlocks, membership or seasonal availability. Data attribution: AQWikiTools / AQWorlds Wiki (CC BY-SA 3.0). <a href="https://aqwwiki.wikidot.com/daily-quest-board-s-quests" target="_blank" rel="noopener noreferrer">Daily Quest Board ↗</a> · <a href="https://aqwwiki.wikidot.com/sort-by-all-quests" target="_blank" rel="noopener noreferrer">All AQW quests ↗</a></p><h4 class="sectiontitle" style="margin-top:14px">Quest Library <small id="plannerresultcount" class="muted"></small></h4><div id="planner-suggestions" class="task-grid"></div><details class="task-route" id="planner-source-details"><summary>Quest library coverage &amp; source pages</summary><p id="planner-coverage" class="muted tiny"></p><div id="planner-source-pages"></div></details>
 <div class="new-task"><input id="customtask" maxlength="120" placeholder="Add your own task, e.g. Check Wheel of Doom"><select id="customfrequency"><option value="daily">Daily</option><option value="weekly">Weekly</option></select><input id="customjoin" placeholder="Optional /join" maxlength="80"><button id="addcustomtask" class="primary">+ Add task</button></div></div>
 </section><section id="planner-history" class="view"><div class="card"><div class="planner-my-toolbar"><h3 class="sectiontitle">Task History</h3><button id="plannerbackfromhistory" class="smallbutton" type="button">← Daily / Weekly</button></div><div id="planner-task-history"></div></div></section><section id="compare" class="view"><div class="card"><h3 class="sectiontitle">Compare two snapshots</h3><p class="muted" style="font-size:13px">Import both snapshots into the same browser. Comparison uses <b>ID</b> and quantity; moving items between inventory and bank does not count as a new item.</p><div class="comparecontrols"><label>Older <select id="oldselect"></select></label><label>Newer <select id="newselect"></select></label><button id="comparebtn" class="primary">Compare</button></div><div id="compareresult" class="muted">Import at least two snapshots to get started.</div></div></section>
@@ -8025,7 +8025,7 @@ function plannerObjectiveHeading(t,pinned,multiple,done,conflict,label,requireme
   const pin=pinnedTasks.find(x=>x.id===t.id&&x.freq===t.freq);
   if(!pin||taskPeriod(t.freq)!==period||taskDone(pin)||routineConflict(pin))return;
   const checked=!plannerObjectiveKeys(pin,period).includes(key);
-  plannerSetObjective(pin,key,checked,period);savePlanner();
+  plannerSetObjective(pin,key,checked,period);savePlanner();renderSmartQuestPath();
   paint(button,checked);
   for(const el of document.querySelectorAll('.planner-objective-check'))if(el.dataset.taskId===t.id&&el.dataset.objectiveKey===key)paint(el,checked);
  };
@@ -8115,6 +8115,42 @@ const coverage=window.AQWCRoutineLibrary?.coverage;if(coverage){$('planner-cover
 function taskCategories(t){const tags=new Set([t.group||'General',...(t.categories||[])]);if(t.group==='Ultra Boss')tags.add('Ultras');if(t.group==='Legion'||t.group==='Nulgath'||t.group==='Shadowfall')tags.add('Factions');if(t.group==='Metals')tags.add('Materials');if(String(t.group).includes('End game'))tags.add('Endgame');for(const r of projectRoutines)if(r.ids.includes(t.id))tags.add('Endgame projects');return [...tags]}
 function taskSearchText(t){return [t.name,t.searchName,t.group,t.join,t.acceptJoin,...taskCategories(t),...(t.rewards||[]),...(t.targets||[]),t.npc,t.location,t.sourceName,t.note,...projectRoutines.filter(r=>r.ids.includes(t.id)).flatMap(r=>r.terms),...(taskRoutes[t.id]?.targets||[]).flat()].join(' ').toLowerCase()}
 
+let smartQuestPathOpen=false;
+function buildSmartQuestPath(tasks,routes,isDone,isConflict,objectiveDone){
+ const accepts=new Map(),farms=new Map(),unknown=[],alternatives=[],seen=new Set();
+ const key=j=>typeof j==='string'&&/^\/join [a-z0-9_-]+$/i.test(j.trim())?j.trim().toLowerCase():'';
+ const add=(map,join,t,target='',requirement='')=>{join=key(join);if(!join)return; if(!map.has(join))map.set(join,{join,entries:[]});const entries=map.get(join).entries;if(!entries.some(e=>e.id===t.id&&e.target===target&&e.requirement===requirement))entries.push({id:t.id,name:t.name,target,requirement,note:t.note||''})};
+ let pending=0,completed=0;
+ for(const t of tasks){if(seen.has(t.id))continue;seen.add(t.id);if(isDone(t)){completed++;continue}if(isConflict(t))continue;pending++;
+ if(t.exclusiveGroup){alternatives.push(t);continue}
+ const info=routes[t.id],accept=key(t.acceptJoin||(!t.farmJoin?t.join:''));
+ if(t.kind==='activity'){if(accept)add(farms,accept,t,t.npc||t.name,'Activity');else unknown.push(t);continue}
+ if(accept)add(accepts,accept,t);
+ const targets=info?.targets?.length?info.targets:[...new Set(t.targets||[])].map(x=>[String(x),'',null]);
+ let unresolved=false;
+ if(!targets.length)unresolved=true;
+ for(const [target,requirement,explicit] of targets){if(objectiveDone(t,target,requirement))continue;
+ const maps=explicit?[key(explicit)].filter(Boolean):[...new Set((String(target).match(/\/join [a-z0-9_-]+\b/gi)||[]).map(key).filter(Boolean))];
+ if(maps.length===1)add(farms,maps[0],t,target,requirement);else unresolved=true;
+ }
+ if(unresolved||!accept)unknown.push(t);
+ }
+ const sort=map=>[...map.values()].sort((a,b)=>new Set(b.entries.map(e=>e.id)).size-new Set(a.entries.map(e=>e.id)).size||a.join.localeCompare(b.join));
+ return {pending,completed,accepts:sort(accepts),farms:sort(farms),unknown,alternatives};
+}
+function renderSmartQuestPath(){
+ const root=$('smart-quest-path');if(!root)return;
+ const plan=buildSmartQuestPath(pinnedTasks.filter(routineIsRecurring),taskRoutes,taskDone,routineConflict,(t,label,requirement)=>plannerObjectiveKeys(t,taskPeriod(t.freq)).includes(JSON.stringify([String(label),String(requirement||'')])));
+ root.replaceChildren();const panel=node('details',undefined,'smart-path-panel');panel.open=smartQuestPathOpen;panel.ontoggle=()=>{if(panel.isConnected)smartQuestPathOpen=panel.open};
+ const summary=node('summary',undefined,'smart-path-summary'),identity=node('div',undefined,'smart-path-identity');identity.append(node('span','↝','smart-path-icon'),node('div',undefined,'smart-path-title'));identity.lastChild.append(node('strong','Smart Quest Path'),node('small','Your pinned quests · grouped by map','muted tiny'));summary.append(identity,node('span',plan.pending+' pending · '+plan.farms.length+' farm maps','smart-path-count'));panel.append(summary);
+ const body=node('div',undefined,'smart-path-body'),metrics=node('div',undefined,'smart-path-metrics');
+ for(const [value,label] of [[plan.pending,'Pending quests'],[plan.farms.length,'Farm maps'],[plan.completed,'Completed']]){const metric=node('div',undefined,'smart-path-metric');metric.append(node('strong',String(value)),node('small',label,'muted tiny'));metrics.append(metric)}body.append(metrics);
+ if(!plan.pending){body.append(node('p',plan.completed?'All available pinned quests are complete.':'Pin quests to build your route.','muted tiny'))}
+ const section=(title,stops,kind)=>{if(!stops.length)return;const block=node('div',undefined,'smart-path-section');block.append(node('h4',title));const grid=node('div',undefined,'smart-path-stops');for(const [i,stop] of stops.entries()){const card=node('div',undefined,'smart-path-stop'),head=node('div',undefined,'smart-path-stop-head');head.append(node('span',String(i+1),'smart-path-number'),makeCopyJoin(stop.join));card.append(head);const groups=new Map();for(const e of stop.entries){const k=kind==='farm'?e.target:e.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}for(const entries of groups.values()){const row=node('div',undefined,'smart-path-objective');if(kind==='farm'){row.append(node('strong',entries[0].target||'Check objective'));for(const e of entries)row.append(node('small',e.name+(e.requirement?' · '+e.requirement:''),'muted tiny'));if(new Set(entries.map(e=>e.id)).size>1)row.append(node('small','Shared target · verify simultaneous credit','smart-path-shared'))}else row.append(node('small',entries[0].name));card.append(row)}grid.append(card)}block.append(grid);body.append(block)};
+ section('1 · Accept quests',plan.accepts,'accept');section('2 · Farm & complete objectives',plan.farms,'farm');section('3 · Return / check turn-in',plan.accepts,'accept');
+ if(plan.alternatives.length||plan.unknown.length){const check=node('details',undefined,'smart-path-review');check.append(node('summary','Check in game · '+(plan.unknown.length+plan.alternatives.length)+' quests'));for(const t of plan.alternatives)check.append(node('p',t.name+' · Choose one exclusive alternative','muted tiny'));for(const t of plan.unknown)check.append(node('p',t.name+' · Missing or ambiguous objective / NPC map','muted tiny'));body.append(check)}
+ body.append(node('small','Suggested grouping, not verified fastest route. Check quest unlocks, membership, alternatives and turn-in rules in game.','muted tiny'));panel.append(body);root.append(panel);
+}
 function renderPlanner(){const suggested=$('planner-suggestions'),my=$('planner-my-tasks');if(!suggested||!my)return;
  // Refresh library metadata without resetting completion history or custom tasks.
  const reconciled=reconcileRoutineState(pinnedTasks,taskChecks);pinnedTasks=reconciled.pins;taskChecks=reconciled.checks;if(reconciled.changed)savePlanner();
@@ -8141,7 +8177,7 @@ function renderPlanner(){const suggested=$('planner-suggestions'),my=$('planner-
  if(!cats.includes(plannerMyCategory))plannerMyCategory='all';
  for(const category of cats){const option=node('option',category==='all'?'All categories':category);option.value=category;categoryBar.append(option)}
  categoryBar.value=plannerMyCategory;categoryBar.onchange=()=>{plannerMyCategory=categoryBar.value;renderPlanner()};
- my.replaceChildren();
+ my.replaceChildren();renderSmartQuestPath();
  for(const freq of ['daily','weekly']){
  if(plannerMyFrequency!=='all'&&plannerMyFrequency!==freq)continue;
  const group=node('section',undefined,'planner-task-group');
