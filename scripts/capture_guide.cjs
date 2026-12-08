@@ -284,8 +284,10 @@ async function main(){
    for(const card of [reviewedVhl,reviewedDrakath]){
     assert.ok(await card.locator('.wishlist-compact-material').count()<=3);
     assert.equal(await card.locator('.wishlist-card-details').evaluate(e=>e.open),false);
+    const obtain=card.getByRole('button',{name:'How to obtain',exact:true}),details=card.locator('.wishlist-card-details > summary');const ob=await obtain.boundingBox(),db=await details.boundingBox();assert.ok(ob&&db&&Math.abs(ob.y-db.y)<=2&&db.x>=ob.x+ob.width-1,'Wishlist actions share a row');
     await card.locator('.wishlist-card-details > summary').click();
     assert.ok(await card.locator('.unlocksteps').isVisible());
+    const expanded=await card.locator('.wishlist-card-details').boundingBox(),footer=await card.locator('.wishlist-inline-footer').boundingBox();assert.ok(expanded&&footer&&Math.abs(expanded.width-footer.width)<=2,'Expanded details span both columns');
     await card.locator('.wishlist-card-details > summary').click();
     assert.equal(await card.locator('.reviewed-merge-plan').count(),0,'Reviewed requirements must not clutter Wishlist cards');
     assert.equal(await card.getByText(/^(Reviewed route · checklist differs|Reviewed direct route)$/).count(),0,'Reviewed source panel belongs in item details');
