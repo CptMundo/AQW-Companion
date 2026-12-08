@@ -1651,3 +1651,38 @@ html[data-aqwc-background] #unlocks .wishlist-step-complete .wishlist-material-i
 #unlocks .wishlist-questline .dependency-material-meta{gap:1px}
 #unlocks .wishlist-questline .dependency-material-meta .itemlink{font-size:12px;line-height:1.35}
 #unlocks .wishlist-questline .methodbuttons{margin-top:4px}
+
+/* Wishlist revamp: scoped overrides, preserve theme and existing recipe logic. */
+#unlocks .wishlist-dashboard{padding:12px 14px!important}
+#unlocks .wishlist-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#unlocks .wishlist-dashboard-head h3{margin:0}
+#unlocks .wishlist-dashboard #seedunlocks,#unlocks .wishlist-controls #unlocksearch,#unlocks .wishlist-controls #unlockfilter{display:inline-block!important}
+#unlocks .wishlist-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#unlocks .wishlist-metric{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border:1px solid var(--line);background:var(--panel);border-radius:9px;min-width:0;text-align:left}
+#unlocks .wishlist-metric strong{font-size:20px;font-variant-numeric:tabular-nums}
+#unlocks button.wishlist-metric[aria-pressed="true"]{border-color:var(--accent,#59b7e8);box-shadow:inset 0 0 0 1px var(--accent,#59b7e8)}
+#unlocks .wishlist-controls{display:grid;grid-template-columns:minmax(160px,2fr) repeat(3,minmax(100px,1fr)) auto;gap:6px;align-items:center;margin-top:10px}
+#unlocks .wishlist-controls>*{width:100%;min-width:0;margin:0;font-size:12px}
+#unlocks #wishlist-results{margin-top:6px}
+#unlocks #shared-wishlist-plan{padding:10px 14px!important}
+#unlocks #shared-wishlist-plan>summary{font-size:14px;overflow-wrap:anywhere}
+#unlocks #shared-wishlist-count{font-weight:400}
+#unlocks #unlocklist .unlockcard{background:var(--panel)!important;border-color:var(--line)!important;border-top:2px solid var(--accent,#59b7e8)!important;padding:12px!important}
+#unlocks #unlocklist .unlockhead .wishlist-item-identity>div:first-child{padding-right:62px}
+#unlocks #unlocklist .unlockhead .wishlist-pin{position:absolute;right:34px;top:0;z-index:2}
+#unlocks .wishlist-pin[aria-pressed="true"]{color:var(--warn,#d7a65a)}
+#unlocks #unlocklist .unlockhead .wishlist-item-art{height:clamp(144px,14vw,190px);min-height:144px;grid-template-rows:minmax(0,1fr);place-items:center;overflow:hidden}
+#unlocks #unlocklist .wishlist-item-art img{width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain!important;box-sizing:border-box;padding:5px}
+#unlocks #unlocklist .wishlist-item-art>small{position:absolute;bottom:3px;right:4px;background:var(--panel);padding:2px 4px;border-radius:4px}
+#unlocks .wishlist-card-actions{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0;align-items:center}
+#unlocks .wishlist-card-actions .project-planner{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+#unlocks .wishlist-extra-panel{margin:6px 0;padding:7px 9px;border:1px solid var(--line);border-radius:8px;min-width:0}
+#unlocks .wishlist-extra-panel>summary{cursor:pointer;font-size:12px;font-weight:600}
+#unlocks .wishlist-extra-panel .wishlist-acquisition{margin:6px 0 0}
+#unlocks .unlocksteps>.unlockstep{padding:7px 8px!important}
+#unlocks .unlocksteps>.unlockstep[hidden]{display:none!important}
+#unlocks .wishlist-completed-toggle{width:100%;text-align:left}
+#unlocks .wishlist-progress-note{margin:3px 0 6px}
+#unlocks .wishlist-missing-summary:not([open])>.wishlist-missing-entries,#unlocks .wishlist-missing-summary:not([open])>.wishlist-missing-disclaimer{display:none!important}
+@media(max-width:950px){#unlocks .wishlist-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#unlocks .wishlist-controls #unlocksearch{grid-column:1/-1}}
+@media(max-width:480px){#unlocks .wishlist-dashboard-head{flex-wrap:wrap}#unlocks .wishlist-metric{padding:6px}#unlocks .wishlist-metric strong{font-size:17px}#unlocks #unlocklist .unlockhead .wishlist-item-art{height:170px}}
