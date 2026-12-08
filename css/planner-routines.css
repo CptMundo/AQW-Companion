@@ -306,11 +306,7 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
 /* Focus mode and connected route overview. */
 #planner .smart-focus-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0 9px}
 #planner .smart-focus-stats{display:grid;gap:4px}
-#planner .smart-focus-switch{display:flex;gap:3px;background:var(--panel2);border:1px solid var(--line);padding:3px;border-radius:8px}
-#planner .smart-focus-switch button{border:0;background:transparent;min-width:74px}
-#planner .smart-focus-switch button[aria-pressed=true]{background:var(--panel);color:var(--accent,#59b7e8);box-shadow:0 0 0 1px var(--line)}
 #planner .smart-focus-route{display:grid;gap:10px;min-width:0}
-#planner .smart-focus-kicker{font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--accent,#59b7e8)}
 #planner .smart-focus-stop{position:relative;display:grid;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);min-width:0}
 #planner .smart-focus-stop.is-current{border-color:var(--accent,#59b7e8);background:var(--panel2)}
 #planner .smart-focus-stop-head{display:flex;align-items:center;gap:10px;min-width:0}
@@ -325,8 +321,14 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="planner
 #planner .smart-focus-action:disabled{opacity:.48;cursor:not-allowed}
 #planner .smart-focus-farm:not(:disabled){color:var(--aqwc-success-text,#76d7bc)}
 #planner .smart-focus-preview{display:grid;gap:4px;padding-left:42px;font-size:12px;overflow-wrap:anywhere}
-#planner .smart-focus-open{justify-self:end}
-#planner .smart-focus-nav{display:flex;justify-content:space-between;gap:10px}
-#planner .smart-focus-nav button:last-child:not(:disabled){border-color:var(--accent,#59b7e8);color:var(--accent,#59b7e8)}
 #planner .smart-focus-stop:not(:last-child):after{content:'';position:absolute;left:29px;top:100%;height:10px;border-left:1px solid var(--line);pointer-events:none}
 @media(max-width:600px){#planner .smart-focus-toolbar{flex-wrap:wrap}#planner .smart-focus-stop{padding:10px}#planner .smart-focus-stop-head{gap:6px;flex-wrap:wrap}#planner .smart-focus-stop-head>.ultra-copy-join{max-width:100%}#planner .smart-focus-actions{align-items:stretch}#planner .smart-focus-quest{gap:8px}}
+
+/* Single itinerary: compact upcoming stops, highlighted current stop. */
+#planner .smart-focus-stop:not(.is-expanded){padding:8px 12px;gap:3px;background:var(--panel)}
+#planner .smart-focus-stop:not(.is-expanded) .smart-global-map strong{font-size:14px}
+#planner .smart-focus-stop.is-current{border-color:var(--accent,#59b7e8)}
+#planner .smart-focus-preview{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#planner .smart-timeline-toggle{width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--accent,#59b7e8);cursor:pointer}
+#planner .smart-timeline-toggle:hover,#planner .smart-timeline-toggle:focus-visible{border-color:var(--accent,#59b7e8)}
+@media(max-width:600px){#planner .smart-focus-stop-head>.ultra-copy-join{max-width:calc(100% - 42px)}#planner .smart-focus-preview{padding-left:0}}
