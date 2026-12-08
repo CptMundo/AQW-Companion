@@ -1720,3 +1720,10 @@ html[data-aqwc-background] #unlocks .wishlist-step-complete .wishlist-material-i
 #unlocks .wishlist-inline-footer>.wishlist-card-details[open]>:not(summary){min-width:0}
 #unlocks .wishlist-inline-footer>.wishlist-card-details>summary:focus-visible{outline:2px solid var(--accent,#59b7e8);outline-offset:2px}
 @media(max-width:340px){#unlocks .wishlist-inline-footer{grid-template-columns:1fr}#unlocks .wishlist-inline-footer>.wishlist-card-details,#unlocks .wishlist-inline-footer>.wishlist-card-details[open]{grid-column:1;grid-row:2}#unlocks .wishlist-inline-footer>.wishlist-card-details[open]>summary{width:100%;margin-left:0}}
+
+/* Distinguish quest checkpoints from quantity-based materials. */
+#unlocks .wishlist-compact-quest{gap:4px;padding:7px 8px;border-left:2px solid var(--accent,#59b7e8)}
+#unlocks .wishlist-quest-kind{font-size:11px;font-weight:650;color:var(--muted);overflow-wrap:anywhere}
+#unlocks .wishlist-quest-title{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#unlocks .wishlist-quest-tools{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#unlocks .wishlist-quest-tools .smallbutton,#unlocks .wishlist-quest-tools .ultra-copy-join{font-size:11px;min-width:0;max-width:100%}
