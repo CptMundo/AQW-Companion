@@ -6913,7 +6913,7 @@ function workbookPortraitCard(data,cls,callback,selected=false,role='',rating=nu
  if(callback){card.type='button';card.onclick=callback;card.setAttribute('aria-pressed',String(selected))}
  const rows=workbookRoleRows(data,cls);card.append(ultraPortrait(ultraClassArt(cls)),node('strong',cls));
  if(role||rows.length)card.append(node('small',role||[...new Set(rows.map(x=>x.role))].join(' / '),'ultra-team-role'));
- if(data.ratings&&!data.roleTeam){const score=node('small',rating!==null?ultraStarLabel(rating):rows.length?rows.map(x=>(rows.length>1?x.role+' ':'')+ultraStarLabel(x.rating)).join(' · '):'Not rated','ultra-workbook-stars');score.title=rows.map(x=>x.role+': '+x.rating+'/5').join(' · ');card.append(score)}
+ if(data.ratings){const score=node('small',rating!==null?ultraStarLabel(rating):rows.length?rows.map(x=>(rows.length>1?x.role+' ':'')+ultraStarLabel(x.rating)).join(' · '):'Not rated','ultra-workbook-stars');score.title=rows.map(x=>x.role+': '+x.rating+'/5').join(' · ');card.append(score)}
  card.append(ultraCardOwnership(card,cls));return card;
 }
 function workbookOptions(data,team){
@@ -7125,34 +7125,41 @@ function renderWorkbookGroup(root,data,key,actions){
 function renderDageRoleGroup(root,data,key,actions){
  const spec=data.roleTeam,saved=workbookFightSelection.get(key),team=spec.best.slice();
  if(saved?.roleTeam&&Array.isArray(saved.roleTeam)&&saved.roleTeam.length===4&&saved.roleTeam.every((n,i)=>spec.slots[i].classes.includes(n))&&new Set(saved.roleTeam).size===4)team.splice(0,4,...saved.roleTeam);
- let selected=Number.isInteger(saved?.slot)&&saved.slot>=0&&saved.slot<4?saved.slot:0;
+ let selected=Number.isInteger(saved?.slot)&&saved.slot>=0&&saved.slot<4?saved.slot:Math.max(0,team.findIndex(ultraOwned)),editing=-1;
  const builder=node('section',undefined,'ultra-focus-card guide-v2-builder'),party=node('section',undefined,'guide-v2-party');party.dataset.boss=key;
- const head=node('div',undefined,'guide-v2-builder-partyhead'),title=node('h3','Team composition · Best Team'),copy=node('div'),reset=node('button','Best Team','smallbutton ultra-return-best');
- reset.type='button';reset.onclick=()=>{team.splice(0,4,...spec.best);draw()};head.append(title,copy,reset);
- const status=node('p',undefined,'muted tiny ultra-team-status'),grid=node('div',undefined,'ultra-class-browser-grid ultra-best-group-grid'),needs=node('div',undefined,'workbook-team-needs');
- party.append(head,status,grid,needs);builder.append(party);
+ const head=node('div',undefined,'guide-v2-builder-partyhead'),title=node('h3','Team composition · Best Team'),copy=node('div'),pick=node('select',undefined,'guide-v2-strategy-select');
+ pick.setAttribute('aria-label','Strategy & Team');pick.append(new Option('Best Team','best'),new Option('Build Your Team','custom'));pick.value=saved?.mode==='custom'||team.some((n,i)=>n!==spec.best[i])?'custom':'best';
+ const status=node('p',undefined,'muted tiny'),strategy=node('section',undefined,'ultra-strategy-panel'),line=node('div',undefined,'ultra-team-strategy-row'),grid=node('div',undefined,'ultra-class-browser-grid ultra-best-group-grid'),chooser=node('section',undefined,'workbook-slot-picker'),needs=node('section',undefined,'workbook-team-needs');
+ strategy.append(node('h4','Strategy & Team'),pick);line.append(status,strategy);head.append(title,copy);chooser.hidden=true;
+ const options=guideDisclosure('Other class options');options.classList.add('ultra-class-browser');options.open=false;
+ party.append(head,line,grid,chooser,needs);builder.append(party,options);
  const fight=node('section',undefined,'ultra-focus-card ultra-critical-section'),gearWrap=node('div',undefined,'ultra-team-and-gear'),loadout=node('section',undefined,'ultra-personal-loadout');gearWrap.append(loadout);
  const sources=guideDisclosure('Sources & notes');sources.classList.add('ultra-full-sources','ultra-source-footer');
  root.append(node('p',data.restriction,'workbook-combat-restriction'),builder,fight,gearWrap,sources);
  if(actions){const combat=node('button','Combat mode','smallbutton ultra-combat-toggle');combat.type='button';combat.setAttribute('aria-pressed','false');combat.onclick=()=>{const on=root.classList.toggle('ultra-combat-mode');combat.setAttribute('aria-pressed',String(on));combat.textContent=on?'Exit combat mode':'Combat mode'};actions.append(combat)}
  function draw(){
-  const best=team.every((n,i)=>n===spec.best[i]),cls=team[selected];workbookFightSelection.set(key,{roleTeam:team.slice(),slot:selected,cls});builder.dataset.selectedClass=cls;party.dataset.variantId=best?'companion-best':'companion-custom';
-  title.textContent='Team composition · '+(best?'Best Team':'Custom Team');reset.hidden=best;status.textContent=best?'Companion recommendation · community lineup; not gameplay verified.':'Custom lineup · alternatives are candidates, not verified substitutions.';
+  const best=pick.value==='best',cls=team[selected];workbookFightSelection.set(key,{roleTeam:team.slice(),slot:selected,cls,mode:pick.value});builder.dataset.selectedClass=cls;party.dataset.variantId=best?'companion-best':'companion-custom';
+  title.textContent='Team composition · '+(best?'Best Team':'Build Your Team');status.textContent=best?'Companion recommendation · community lineup; not gameplay verified.':'Custom lineup · candidate alternatives; compatibility not verified.';
   copy.replaceChildren();const button=makeCopyJoin(team.join(' / '));button.querySelector('.ultra-copy-command').textContent='Copy team';copy.append(button);grid.replaceChildren();
   for(const [i,name] of team.entries()){
-   const slot=spec.slots[i],wrap=node('div',undefined,'workbook-filled-card-wrap'),card=workbookPortraitCard(data,name,()=>{selected=i;draw();grid.querySelector('[data-slot="'+i+'"] button')?.focus()},selected===i,slot.role);wrap.dataset.slot=String(i);
-   card.prepend(node('span',selected===i?'Selected':'','workbook-selection-header'));const meta=node('div',undefined,'workbook-card-evidence');meta.append(node('span',i===0?'Fixed in this strategy':'Flexible role','workbook-team-label'+(i?' is-flexible':'')));card.append(meta);wrap.append(card);
-   if(i){const pick=node('select',undefined,'guide-v2-slot-select');pick.setAttribute('aria-label','Alternative for '+slot.role);for(const n of dageTeamChoices(i,team))pick.append(new Option(n+(n===spec.best[i]?' · Recommended':''),n));pick.value=name;pick.onchange=()=>{if(dageTeamChoices(i,team).includes(pick.value)){team[i]=pick.value;selected=i;draw();grid.querySelector('[data-slot="'+i+'"] select')?.focus()}};wrap.append(pick)}
-   grid.append(wrap)
+   const slot=spec.slots[i],card=workbookPortraitCard(data,name,()=>{selected=i;editing=!best&&i>0&&editing!==i?i:-1;draw();(editing===i?chooser.querySelector('button'):grid.querySelector('[data-slot="'+i+'"]'))?.focus()},selected===i,slot.role);card.dataset.slot=String(i);
+   if(!best&&i){card.classList.add('workbook-filled-slot');card.setAttribute('aria-expanded',String(editing===i));card.append(node('small','Change class','muted tiny'))}
+   card.prepend(node('span',selected===i?'Selected':'','workbook-selection-header'));const meta=node('div',undefined,'workbook-card-evidence');meta.append(node('span',i===0?'Fixed in this strategy':'Flexible role','workbook-team-label'+(i?' is-flexible':'')));card.append(meta);grid.append(card);
   }
-  needs.replaceChildren(node('strong','Team requirements'),node('p','Tank & taunt · Decay coverage · Support · Damage · Compatible sustain','muted tiny'));
+  chooser.hidden=best||editing<1;chooser.replaceChildren();
+  if(!chooser.hidden){
+   const i=editing,bar=node('div',undefined,'workbook-slot-head'),close=node('button','×','smallbutton');close.type='button';close.setAttribute('aria-label','Close class choices');close.onclick=()=>{editing=-1;draw();grid.querySelector('[data-slot="'+i+'"]')?.focus()};bar.append(node('h4','Choose class · '+spec.slots[i].role),close);chooser.append(bar,node('p','Candidate alternatives for this role, not verified substitutions.','muted tiny'));
+   const choices=node('div',undefined,'ultra-class-browser-grid');for(const n of dageTeamChoices(i,team)){const c=workbookPortraitCard(data,n,()=>{if(!dageTeamChoices(i,team).includes(n))return;team[i]=n;selected=i;editing=-1;draw();grid.querySelector('[data-slot="'+i+'"]')?.focus()},team[i]===n,spec.slots[i].role);c.append(node('small',n===spec.best[i]?'Recommended in Best Team':'Candidate alternative','muted tiny'));choices.append(c)}chooser.append(choices);
+  }
+  const wasOpen=!!needs.querySelector('details')?.open;needs.replaceChildren();const details=guideDisclosure('Team requirements');details.classList.add('workbook-team-needs-disclosure');details.open=wasOpen;details.querySelector('summary').append(node('span','Tank & taunt · Decay coverage · Support · Damage · Compatible sustain','workbook-needs-preview'));details.append(node('p','Confirm Decay uptime, backup and sustain before pulling. A role match does not prove team compatibility.','muted tiny'));needs.append(details);
   for(const issue of dageTeamIssues(team))needs.append(node('p',issue,'guide-v2-strategy-warning'));
-  needs.append(node('p','Confirm Decay uptime, backup and sustain before pulling. A role match does not prove team compatibility.','muted tiny'));
+  options.replaceChildren(node('summary','Other class options'),node('p','Role candidates only. Select Build Your Team to change classes; alternatives are not gameplay verified.','muted tiny'));
+  for(const [i,slot] of spec.slots.entries()){if(i===0)continue;const section=node('section',undefined,'ultra-class-source-group'),choices=node('div',undefined,'ultra-class-browser-grid');section.append(node('h4',slot.role),choices);for(const n of slot.classes.filter(n=>n!==team[i])){const c=workbookPortraitCard(data,n,null,false,slot.role);c.append(node('small',team.includes(n)?'Already in team':'Candidate alternative','muted tiny'));choices.append(c)}options.append(section)}
   fight.replaceChildren(node('h3','Your fight instructions · '+cls));const personal=workbookPersonalRoles[key]||{},role=personal.named?.[cls]||workbookRoleEvidence(key,cls);if(role){const p=node('p',undefined,'workbook-prep-role-text');workbookGuideAttribution(p,data,role);fight.append(p)}renderWorkbookMechanics(fight,data,key);if(data.extra?.length)workbookLines(fight,data.extra);
   const originalSlot=data.team.findIndex(t=>sameUltraClass(t.cls,cls));if(originalSlot>=0){workbookGear(loadout,data,key,originalSlot,'best');loadout.prepend(node('p','Existing workbook loadout · not validated for this lineup.','muted tiny'))}else{loadout.replaceChildren(node('h3','Your loadout'),node('p','No existing source loadout for this class. Enhancement review pending.','muted tiny'))}
   sources.replaceChildren(node('summary','Sources & notes'),node('p',spec.source),node('p',spec.notes),workbookSourceLink(data,'Simplified Bosses Guide · mechanics and existing builds ↗'));
  }
- draw();
+ pick.onchange=()=>{editing=-1;if(pick.value==='best')team.splice(0,4,...spec.best);draw()};draw();
 }
 function renderWorkbookUltraDetail(b){
  const root=$('ultradetail');root.classList.add('workbook-fight-view');root.classList.toggle('hidden',!b);root.classList.remove('ultra-combat-mode');root.replaceChildren();if(!b)return;
