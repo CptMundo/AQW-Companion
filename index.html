@@ -6882,7 +6882,7 @@ const dageRoleTeam=Object.freeze({
  slots:[
  {role:'Tank & Taunt',classes:['Chaos Avenger'],ratings:{'Chaos Avenger':5}},
  {role:'Decay & Debuffs',classes:['Legion DoomKnight','Verus DoomKnight','Legion Revenant'],ratings:{'Legion DoomKnight':5,'Verus DoomKnight':5,'Legion Revenant':4}},
- {role:'Defensive Support',classes:['ArchPaladin','Lord of Order'],ratings:{'ArchPaladin':5,'Lord of Order':4}},
+ {role:'Support & Mitigation',classes:['ArchPaladin','Legion Revenant','Verus DoomKnight'],ratings:{'ArchPaladin':5,'Legion Revenant':4,'Verus DoomKnight':4}},
  {role:'Offensive Support / DPS',classes:['Lord of Order','Verus DoomKnight','Legion DoomKnight','Chrono ShadowHunter','ArchFiend'],ratings:{'Lord of Order':5,'Verus DoomKnight':5,'Legion DoomKnight':4,'Chrono ShadowHunter':4,'ArchFiend':4}}
  ],
  source:'Companion editorial recommendations based on encounter-specific community guides and class skill descriptions. Previous Kiyo_xd lineup: CAv / LR / AP / VDK, retained as selectable alternatives.',
@@ -7124,6 +7124,274 @@ function renderWorkbookGroup(root,data,key,actions){
  pick.onchange=()=>{editing=-1;const names=team();const existing=names.findIndex(n=>pickable(n)&&sameUltraClass(n,cls));slot=existing>=0?existing:defaultSlot(names);cls=pickable(names[slot])?names[slot]:'';draw()};draw();
 }
 // Reuse the live workbook design components; leave existing mechanics and source builds unchanged.
+// Dage-specific community builds and class analysis. Editorial recommendations, not tested rotations.
+const dageClassProfiles={
+ "Chaos Avenger": {
+  "wiki": "chaos-avenger",
+  "strengths": [
+   "Flux (3) forces Dage to target you; native tank stats support the taunt role.",
+   "Chaos Siphon (2) drains enemy health and increases incoming damage on Dage."
+  ],
+  "limitations": [
+   "No native Decay for the boss; rely on the Decay player.",
+   "Chaos Bulwark (4) applies a personal HoT that can be dangerous under Noxious Decay."
+  ],
+  "care": [
+   "Coordinate Flux and Scroll of Enrage; confirm the taunt sequence before pulling.",
+   "Keep attacking for lifesteal after the plate damage; do not assume Dauntless makes every HoT safe."
+  ],
+  "gear": [
+   "Dauntless",
+   "Lucky",
+   "Anima",
+   "Vainglory"
+  ],
+  "pots": [
+   "Might Tonic",
+   "Potent Battle Elixir",
+   "Scroll of Enrage"
+  ],
+  "roles": {
+   "0": "Tank and control Dage with Flux and Scroll of Enrage. Preserve sustain and let teammates handle Decay."
+  },
+  "gearNote": "Health Vamp is a documented weapon alternative; avoid skill 4 if the HoT is not suppressed."
+ },
+ "Legion DoomKnight": {
+  "wiki": "legion-doomknight-class-merge-1",
+  "strengths": [
+   "Imminent Doom (5) applies 10-second Decay, valuable during Dage's recovery phase.",
+   "Skill 3 provides native lifesteal; its damage and debuffs help the whole team."
+  ],
+  "limitations": [
+   "Decay uptime depends on cooldowns and timing; do not assume coverage at low haste.",
+   "An offensive build is not a replacement for the tank."
+  ],
+  "care": [
+   "Prioritize skill 5 during the healing window when assigned Decay.",
+   "Use native lifesteal to recover after plate damage."
+  ],
+  "gear": [
+   "Dauntless",
+   "Lucky",
+   "Anima",
+   "Vainglory"
+  ],
+  "pots": [
+   "Fate Tonic",
+   "Potent Battle Elixir",
+   "Potent Honor Potion"
+  ],
+  "roles": {
+   "1": "Prioritize Decay coverage with skill 5; sustain with skill 3.",
+   "3": "Maintain offensive pressure and debuffs; coordinate backup Decay with the primary Decay player."
+  },
+  "gearNote": "Valiance or Ravenous are documented weapon alternatives. No separate role-specific enhancement set was established."
+ },
+ "ArchPaladin": {
+  "wiki": "archpaladin-0-ac",
+  "strengths": [
+   "Commandment (2) stacks enemy stat reductions.",
+   "Righteous Seal (4) and Broken Seal help mitigate incoming damage."
+  ],
+  "limitations": [
+   "Hymn of Light (3) heals the party and can cause a wipe.",
+   "Mitigation does not guarantee protection from scripted plate damage."
+  ],
+  "care": [
+   "Avoid skill 3 during combat. Coordinate Seal timing with the team.",
+   "Follow the plate mechanic; maintain debuffs without sacrificing survival."
+  ],
+  "gear": [
+   "Dauntless",
+   "Lucky",
+   "Anima",
+   "Penitence"
+  ],
+  "pots": [
+   "Fate Tonic",
+   "Potent Battle Elixir",
+   "Scroll of Life Steal"
+  ],
+  "roles": {
+   "2": "Maintain Commandment and Seal mitigation; never use the normal party heal during the fight."
+  },
+  "gearNote": "Health Vamp / Forge / Vainglory is a documented alternative; the selected Penitence build favors survival."
+ },
+ "Lord of Order": {
+  "wiki": "lord-of-order-quest",
+  "strengths": [
+   "Harmony (2) improves party stats; Axiom (4) improves offensive stats and haste.",
+   "Blessing of Order (5) contributes enemy damage reduction."
+  ],
+  "limitations": [
+   "Ordinance (3) is a party heal; avoid it under Noxious Decay.",
+   "Artix reduced its defensive support and haste in August 2026; do not treat it as a full AP replacement."
+  ],
+  "care": [
+   "Maintain non-healing buffs and coordinate haste with the taunter.",
+   "Use Health Vamp or a life-steal scroll for sustain."
+  ],
+  "gear": [
+   "Lucky Health Vamp",
+   "Lucky",
+   "Base Forge",
+   "Penitence"
+  ],
+  "pots": [
+   "Body Tonic",
+   null,
+   "Scroll of Life Steal"
+  ],
+  "roles": {
+   "3": "Maintain offensive party buffs and debuffs without using skill 3."
+  },
+  "gearNote": "Vainglory is another documented cape option; Penitence is the conservative recommendation."
+ },
+ "Legion Revenant": {
+  "wiki": "legion-revenant-class",
+  "strengths": [
+   "Atramentous Shade (2) offers brief Decay and lowers enemy dodge.",
+   "Wicked Purgatory (3) reduces enemy critical chance; Depraved Empowerment (4) provides offensive buffs."
+  ],
+  "limitations": [
+   "Decay is short; it cannot automatically replace LDK's longer coverage.",
+   "Skill 4 has a self HoT; the Dauntless setup requires attention to healing suppression."
+  ],
+  "care": [
+   "Do not use skill 4 while its HoT can harm you. Confirm the current aura and setup.",
+   "If replacing AP, confirm that the group has enough mitigation."
+  ],
+  "gear": [
+   "Dauntless",
+   "Wizard",
+   "Wizard",
+   "Penitence"
+  ],
+  "pots": [
+   "Sage Tonic",
+   "Malevolence Elixir",
+   "Scroll of Life Steal"
+  ],
+  "roles": {
+   "1": "Coordinate short Decay from skill 2 with backup coverage; maintain safe debuffs.",
+   "2": "Provide hybrid buffs and debuffs; confirm mitigation and safe use of skill 4."
+  },
+  "gearNote": "Same documented build for both roles; no verified role-specific gear comparison. Vainglory is a more offensive documented alternative."
+ },
+ "Verus DoomKnight": {
+  "wiki": "verus-doomknight-class",
+  "strengths": [
+   "Soul Fracture (2) lowers enemy resistance; Life Carve (3) drains health.",
+   "Unleash Doom (5) provides brief Decay and powers up offensive skills."
+  ],
+  "limitations": [
+   "Decay lasts only three seconds; synchronize coverage with the team.",
+   "Offensive debuffs are not equivalent to AP's defensive Seal."
+  ],
+  "care": [
+   "Time skill 5 for Dage's recovery when assigned Decay.",
+   "Save lifesteal for recovery as needed; confirm mitigation if taking AP's slot."
+  ],
+  "gear": [
+   "Dauntless",
+   "Lucky",
+   "Anima",
+   "Vainglory"
+  ],
+  "pots": [
+   "Fate Tonic",
+   "Potent Battle Elixir",
+   "Potent Honor Potion"
+  ],
+  "roles": {
+   "1": "Prioritize Decay timing with skill 5 and coordinate backup.",
+   "2": "Apply debuffs and damage while sustaining yourself; confirm mitigation without AP.",
+   "3": "Maintain offensive debuffs and damage; coordinate backup Decay."
+  },
+  "gearNote": "Valiance or Ravenous are documented alternatives; use native lifesteal. No verified role-specific gear comparison."
+ },
+ "Chrono ShadowHunter": {
+  "wiki": "chrono-shadowhunter",
+  "strengths": [
+   "Rift burst and rapid attacks provide high offensive potential.",
+   "FMJ mode contributes offensive debuffs."
+  ],
+  "limitations": [
+   "No native Decay; needs another player to cover Dage's recovery.",
+   "Tracer Rounds (3) includes a self HoT; avoid that mode during Noxious Decay."
+  ],
+  "care": [
+   "Manage ammunition and rifts; use the documented Health Vamp setup.",
+   "Prioritize surviving plates rather than forcing a burst window."
+  ],
+  "gear": [
+   "Lucky Health Vamp",
+   "Lucky",
+   "Base Forge",
+   "Lament"
+  ],
+  "pots": [
+   "Fate Tonic",
+   "Potent Battle Elixir",
+   "Scroll of Life Steal"
+  ],
+  "roles": {
+   "3": "Deal burst DPS with safe ammunition management; rely on teammates for Decay."
+  },
+  "gearNote": "Conditional DPS alternative; no measured comparison with VDK or LDK."
+ },
+ "ArchFiend": {
+  "wiki": "archfiend-0-ac",
+  "strengths": [
+   "Mark of Death increases incoming damage on Dage.",
+   "Fiend Frenzy (4) boosts allied critical damage; Abyssal Contract (5) increases physical damage taken."
+  ],
+  "limitations": [
+   "Skill 4 can apply a self HoT when marks are present.",
+   "No native Decay or equivalent AP mitigation."
+  ],
+  "care": [
+   "Confirm safe healing suppression before using skill 4; do not rely on Dauntless alone.",
+   "Coordinate with the primary Decay player and tank."
+  ],
+  "gear": [
+   "Dauntless",
+   "Lucky",
+   "Anima",
+   "Vainglory"
+  ],
+  "pots": [
+   "Fate Tonic",
+   "Potent Battle Elixir",
+   "Potent Honor Potion"
+  ],
+  "roles": {
+   "3": "Provide offensive buffs and physical damage amplification; avoid unsafe HoT."
+  },
+  "gearNote": "Conditional offensive alternative, not a defensive-support replacement."
+ }
+};
+const dageBuildSource='https://www.reddit.com/r/AQW/comments/1tfed2l/ultra_4man_guide_p1_ultradage/';
+const dageJixSource='https://jix-aqw.github.io/guias/ultra-bosses/ultra-dage.html';
+function dageProfile(cls,slot){const p=dageClassProfiles[cls];return p&&Object.prototype.hasOwnProperty.call(p.roles,slot)?{...p,responsibility:p.roles[slot]}:null}
+function dageSourceLink(label,url){const a=node('a',label+' ↗','tiny');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function renderDageClassInsight(root,cls,slot){
+ const p=dageProfile(cls,slot);if(!p)return;
+ const panel=node('section',undefined,'workbook-class-insights'),header=node('div',undefined,'workbook-insight-head'),info=node('div');panel.dataset.class=cls;info.append(node('h3','Class Insights'),node('p',cls+' · Ultra Dage · '+dageRoleTeam.slots[slot].role,'muted tiny'));header.append(ultraPortrait(ultraClassArt(cls)),info);panel.append(header,node('p','Encounter-specific analysis · class skills and community guides; not gameplay validated.','muted tiny'));
+ const groups=node('div',undefined,'workbook-insight-grid');for(const [kind,label,lines] of [['strengths','Strengths',p.strengths],['limitations','Limitations',p.limitations],['care','Watch out',p.care]]){const section=node('section',undefined,'workbook-insight-group'),list=node('ul');section.dataset.kind=kind;section.append(node('h4',label));for(const line of lines)list.append(node('li',line));if(kind==='care')list.append(node('li',p.responsibility));section.append(list);groups.append(section)}panel.append(groups,dageSourceLink('Class skills · AQW Wiki','https://aqwwiki.wikidot.com/'+p.wiki));root.append(panel)
+}
+function renderDageLoadout(root,cls,slot){
+ root.replaceChildren();const p=dageProfile(cls,slot);if(!p)return;
+ const columns=node('div',undefined,'ultra-gear-columns'),enchants=node('section',undefined,'ultra-enchant-column'),cons=node('section',undefined,'ultra-consumable-column'),grid=node('div',undefined,'ultra-personal-gear-grid');
+ const attribution=node('p',cls+' · '+dageRoleTeam.slots[slot].role+' · ','muted tiny');attribution.append(dageSourceLink('Community builds',dageBuildSource),document.createTextNode(' · '),dageSourceLink('Jix',dageJixSource));
+ enchants.append(node('h3','Your loadout'),attribution,grid);
+ ['Weapon','Class','Helm','Cape'].forEach((label,i)=>{const value=p.gear[i],card=node('div',undefined,'ultra-personal-gear-cell'),head=node('div',undefined,'ultra-gear-label');head.append(itemTypeNode(label),node('span',label));card.append(head,node('strong',value));const tracking=ultraForgeEvidence(label,value);if(tracking)card.append(node('small',tracking,'muted tiny'));grid.append(card)});
+ const forge=node('button','Open Forge Tracker ↗','smallbutton');forge.type='button';forge.onclick=()=>selectTab('forge');enchants.append(node('p',p.gearNote,'muted tiny'),forge);
+ const pots=node('div',undefined,'ultra-personal-gear-grid ultra-personal-consumables');cons.append(node('h3','Consumables'),pots);
+ ['Tonic','Elixir','Potion / scroll'].forEach((label,i)=>{const value=p.pots[i],card=node('div',undefined,'ultra-personal-gear-cell');card.append(ultraConsumableIcon(label,value),node('small',label),node('strong',value||'Optional · not specified'));pots.append(card)});
+ cons.append(node('p',slot===0?'Keep Scroll of Enrage available for the assigned taunt strategy.':'Scroll of Life Steal is a sustain alternative to the potion slot, not an extra simultaneous potion.','muted tiny'),node('p','Companion recommendation assembled from cited encounter guides. Tonics and elixirs are optional; no role-specific enhancement benchmark is available.','muted tiny'));
+ columns.append(enchants,cons);root.append(columns)
+}
 function renderDageRoleGroup(root,data,key,actions){
  const portraitData={...data,ratings:null},spec=data.roleTeam,saved=workbookFightSelection.get(key),team=spec.best.slice();
  if(saved?.roleTeam&&Array.isArray(saved.roleTeam)&&saved.roleTeam.length===4&&saved.roleTeam.every((n,i)=>spec.slots[i].classes.includes(n))&&new Set(saved.roleTeam).size===4)team.splice(0,4,...saved.roleTeam);
@@ -7154,12 +7422,11 @@ function renderDageRoleGroup(root,data,key,actions){
    const choices=node('div',undefined,'ultra-class-browser-grid');for(const n of dageTeamChoices(i,team)){const c=ratingCard(n,()=>{if(!dageTeamChoices(i,team).includes(n))return;team[i]=n;selected=i;editing=-1;draw();grid.querySelector('[data-slot="'+i+'"]')?.focus()},team[i]===n,i);const hint=i===3?({'Verus DoomKnight':'Damage · Debuffs · Decay','Legion DoomKnight':'Sustained Decay · Lifesteal','Chrono ShadowHunter':'Burst DPS · Needs Decay support','Lord of Order':'Party buffs · Offensive support','ArchFiend':'Offensive support · Confirm sustain'})[n]:null;if(hint)c.append(node('small',hint,'muted tiny'));if(n===spec.best[i])c.append(node('small','Recommended','workbook-team-label'));choices.append(c)}chooser.append(choices);
   }
   warnings.replaceChildren();const issues=dageTeamIssues(team);warnings.hidden=!issues.length;for(const issue of issues)warnings.append(node('p',issue,'guide-v2-strategy-warning'));
-  fight.replaceChildren(node('h3','Your fight instructions · '+cls));const personal=workbookPersonalRoles[key]||{},role=personal.named?.[cls]||workbookRoleEvidence(key,cls);
-  const setup=node('div',undefined,'ultra-fight-setup workbook-prep-grid'),prep=node('section',undefined,'ultra-fight-prep workbook-prep-card'),during=node('section',undefined,'ultra-fight-during workbook-prep-card');prep.dataset.kind='before';during.dataset.kind='role';
+  fight.replaceChildren(node('h3','Your fight instructions · '+cls));const setup=node('div',undefined,'ultra-fight-setup workbook-prep-grid'),prep=node('section',undefined,'ultra-fight-prep workbook-prep-card'),during=node('section',undefined,'ultra-fight-during workbook-prep-card');prep.dataset.kind='before';during.dataset.kind='role';
   prep.append(node('h4','Before the fight'),node('p','Do not use healing skills.','workbook-prep-rule'));const checklist=node('ul');for(const instruction of ['Agree on tank and taunt assignments. Confirm Decay uptime and backup.','Confirm compatible sustain and damage support; move to the glowing blue zones.'])checklist.append(node('li',instruction));prep.append(checklist);
-  const duties=['Tank and coordinate taunts.','Provide Decay coverage and party support; coordinate backup.','Provide defensive support without using healing skills.','Provide offensive buffs or DPS and useful debuffs; coordinate sustain.'];
-  during.append(node('h4','Your responsibility'),node('strong',spec.slots[selected].role),node('p',cls==='Chrono ShadowHunter'?'Burst DPS; rely on teammates for Decay and confirm compatible sustain.':cls==='Lord of Order'&&selected===3?'Maintain offensive party buffs and debuffs; avoid healing skills.':duties[selected],'workbook-prep-role-text'));if(role){const p=node('p',undefined,'workbook-prep-role-text');workbookGuideAttribution(p,data,role);during.append(p)}during.append(node('small','Companion role assignment · confirm class-specific execution before pulling.','muted tiny'));setup.append(prep,during);fight.append(setup);renderWorkbookMechanics(fight,data,key);if(data.extra?.length)workbookLines(fight,data.extra);
-  const originalSlot=data.team.findIndex(t=>sameUltraClass(t.cls,cls));if(originalSlot>=0){workbookGear(loadout,data,key,originalSlot,'best');loadout.prepend(node('p','Existing workbook loadout · not validated for this lineup.','muted tiny'))}else{loadout.replaceChildren(node('h3','Your loadout'),node('p','No existing source loadout for this class. Enhancement review pending.','muted tiny'))}
+  const profile=dageProfile(cls,selected);
+  during.append(node('h4','Your responsibility'),node('strong',spec.slots[selected].role),node('p',profile?.responsibility||'Confirm the class assignment before pulling.','workbook-prep-role-text'));during.append(node('small','Companion role assignment · confirm execution before pulling.','muted tiny'));setup.append(during,prep);fight.append(setup);renderDageClassInsight(fight,cls,selected);renderWorkbookMechanics(fight,data,key);if(data.extra?.length)workbookLines(fight,data.extra);
+  renderDageLoadout(loadout,cls,selected);
   sources.replaceChildren(node('summary','Sources & notes'),node('p',spec.source),node('p',spec.notes),workbookSourceLink(data,'Simplified Bosses Guide · mechanics and existing builds ↗'));for(const [label,url] of [['Jix · Ultra Dage compositions','https://jix-aqw.github.io/guias/ultra-bosses/ultra-dage.html'],['Community Ultra Dage guide · May 2026','https://www.reddit.com/r/AQW/comments/1tfed2l/ultra_4man_guide_p1_ultradage/'],['Nandixer · Ultra Dage','https://nandixer.github.io/dage/']]){const link=node('a',label+' ↗','tiny');link.href=url;link.target='_blank';link.rel='noopener noreferrer';sources.append(link)}
  }
  draw();
