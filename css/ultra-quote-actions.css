@@ -891,3 +891,19 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
  #ultradetail.workbook-fight-view .dage-class-strategy .workbook-prep-grid,
  #ultradetail.workbook-fight-view .dage-class-strategy .workbook-insight-grid{gap:10px}
 }
+
+/* Dage: compact readable instructions, with encounter cues separated from actions. */
+#ultradetail.workbook-fight-view .dage-class-strategy .dage-role-cue{margin:0!important;color:#d6a950;font-size:13px;line-height:1.5;font-weight:600}
+#ultradetail.workbook-fight-view .dage-role-steps{display:grid;gap:6px;margin:0;padding:0 0 0 19px;font-size:14px;line-height:1.5;min-width:0}
+#ultradetail.workbook-fight-view .dage-role-steps li::marker{color:var(--cyan)}
+#ultradetail.workbook-fight-view .dage-role-steps strong{font-weight:700}
+#ultradetail.workbook-fight-view .dage-fight-mechanics{gap:12px}
+#ultradetail.workbook-fight-view .dage-mechanics-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+#ultradetail.workbook-fight-view .dage-mechanic-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start;gap:16px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);min-width:0;overflow-wrap:anywhere}
+#ultradetail.workbook-fight-view .dage-mechanic-cue{display:grid;gap:5px;min-width:0}
+#ultradetail.workbook-fight-view .dage-mechanic-cue h4{margin:0!important;color:var(--cyan);font-size:14px}
+#ultradetail.workbook-fight-view .dage-mechanic-row :is(p,h4){margin:0!important;text-align:left}
+#ultradetail.workbook-fight-view .dage-mechanic-action{font-size:14px;line-height:1.55;min-width:0}
+#ultradetail.workbook-fight-view .dage-mechanic-row[data-mechanic="Noxious Decay"] h4,#ultradetail.workbook-fight-view .dage-mechanic-row[data-mechanic="Soul Eater"] h4{color:#d77c86}
+#ultradetail.workbook-fight-view .dage-mechanic-row[data-mechanic="Legion Mages"] h4,#ultradetail.workbook-fight-view .dage-mechanic-row[data-mechanic="Energy Blast"] h4{color:#d6a950}
+@media(max-width:620px){#ultradetail.workbook-fight-view .dage-mechanic-row{grid-template-columns:minmax(0,1fr);gap:7px;padding:10px 12px}}
