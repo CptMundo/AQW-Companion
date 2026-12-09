@@ -913,3 +913,38 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 .workbook-fight-view .ultra-inline-forge-state{font-size:11px;line-height:1.4;color:var(--muted)}
 .workbook-fight-view .ultra-inline-forge-state[data-state="unlocked"]{color:var(--green,#8ce6ac)}
 .workbook-fight-view .ultra-inline-forge-state[data-state="untracked"]{color:var(--red,#d77c86)}
+
+/* Approved Dage design language for the remaining source-backed encounters.
+   Scoped to the new shared group / solo layout; Dage and Nulgath keep their reviewed renderers. */
+.workbook-fight-view .companion-encounter-strategy{display:grid;gap:14px;min-width:0}
+.workbook-fight-view .companion-encounter-strategy .dage-strategy-head{gap:12px;align-items:center;flex-wrap:wrap}
+.workbook-fight-view .companion-encounter-strategy .dage-strategy-head .ultra-portrait{width:57px;height:64px}
+.workbook-fight-view .companion-encounter-strategy .dage-strategy-title{min-width:0;flex:1}
+.workbook-fight-view .companion-encounter-strategy .dage-strategy-title h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.workbook-fight-view .companion-encounter-strategy .dage-strategy-title p{margin:5px 0 0}
+.workbook-fight-view .companion-encounter-strategy .workbook-prep-grid{margin:0;gap:12px}
+.workbook-fight-view .companion-encounter-strategy .dage-role-cue{margin:0!important;color:#d6a950;font-weight:650;font-size:13px;line-height:1.5}
+.workbook-fight-view .companion-encounter-strategy .dage-role-steps{display:grid;gap:6px;margin:0;padding:0 0 0 19px;min-width:0;font-size:14px;line-height:1.5}
+.workbook-fight-view .companion-encounter-strategy .dage-role-steps li::marker{color:var(--cyan)}
+.workbook-fight-view .companion-encounter-strategy .workbook-class-insights{padding:0;margin:0;background:transparent;border:0}
+.workbook-fight-view .companion-encounter-strategy .workbook-class-insights>.workbook-insight-head{display:none}
+.workbook-fight-view .companion-encounter-strategy .workbook-insight-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.workbook-fight-view .companion-encounter-strategy .workbook-insight-group{padding:12px;border-radius:9px;background:var(--panel2)}
+.workbook-fight-view .companion-encounter-mechanics{display:grid;gap:12px;min-width:0}
+.workbook-fight-view .companion-encounter-mechanics>.companion-mechanics-panel{padding:0;margin:0;background:transparent;border:0}
+.workbook-fight-view .companion-mechanics-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.workbook-fight-view .companion-mechanic-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);min-width:0;overflow-wrap:anywhere}
+.workbook-fight-view .companion-mechanic-row .dage-mechanic-cue{min-width:0}
+.workbook-fight-view .companion-mechanic-row .dage-mechanic-cue h4{margin:0!important;color:var(--cyan);font-size:14px}
+.workbook-fight-view .companion-mechanic-row .dage-mechanic-action{margin:0!important;padding:0;font-size:14px;line-height:1.55;text-align:left;min-width:0;white-space:pre-line}
+.workbook-fight-view .companion-mechanic-row .workbook-mechanics-item::before{display:none}
+.workbook-fight-view .companion-solo-loadout{display:grid;gap:10px}
+.workbook-fight-view .companion-solo-requirement{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.workbook-fight-view .companion-solo-requirement h4{margin:0 0 6px;color:var(--cyan)}
+#ultradetail.workbook-fight-view.ultra-combat-mode .companion-encounter-strategy .workbook-prep-grid,#ultradetail.workbook-fight-view.ultra-combat-mode .companion-encounter-strategy .workbook-prep-card{display:grid!important}
+#bossguidedetail.workbook-fight-view.ultra-combat-mode>:is(.guide-v2-builder,.ultra-team-and-gear,.ultra-source-footer,.workbook-skill-footer){display:none!important}
+#ultradetail.workbook-fight-view.ultra-combat-mode .companion-encounter-strategy .workbook-class-insights,#bossguidedetail.workbook-fight-view.ultra-combat-mode .companion-encounter-strategy .workbook-class-insights{display:none!important}
+@media(max-width:620px){
+ .workbook-fight-view .companion-encounter-strategy .workbook-insight-grid,.workbook-fight-view .companion-mechanic-row{grid-template-columns:minmax(0,1fr);gap:8px}
+ .workbook-fight-view .companion-mechanic-row{padding:10px 12px}
+}
