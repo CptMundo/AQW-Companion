@@ -907,3 +907,9 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 #ultradetail.workbook-fight-view .dage-mechanic-row[data-mechanic="Noxious Decay"] h4,#ultradetail.workbook-fight-view .dage-mechanic-row[data-mechanic="Soul Eater"] h4{color:#d77c86}
 #ultradetail.workbook-fight-view .dage-mechanic-row[data-mechanic="Legion Mages"] h4,#ultradetail.workbook-fight-view .dage-mechanic-row[data-mechanic="Energy Blast"] h4{color:#d6a950}
 @media(max-width:620px){#ultradetail.workbook-fight-view .dage-mechanic-row{grid-template-columns:minmax(0,1fr);gap:7px;padding:10px 12px}}
+
+/* Compact Forge Tracker status in role-first enhancement cards. */
+.workbook-fight-view .ultra-inline-forge-value{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;min-width:0}
+.workbook-fight-view .ultra-inline-forge-state{font-size:11px;line-height:1.4;color:var(--muted)}
+.workbook-fight-view .ultra-inline-forge-state[data-state="unlocked"]{color:var(--green,#8ce6ac)}
+.workbook-fight-view .ultra-inline-forge-state[data-state="untracked"]{color:var(--red,#d77c86)}
