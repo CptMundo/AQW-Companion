@@ -880,3 +880,14 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
  #ultradetail.workbook-fight-view .dage-class-strategy .dage-strategy-head{flex-wrap:wrap}
  #ultradetail.workbook-fight-view .dage-strategy-head>.ultra-workbook-stars{margin-left:auto}
 }
+
+/* Dage strategy: consistent breathing room between both rows and individual cards. */
+#ultradetail.workbook-fight-view .dage-class-strategy{row-gap:14px}
+#ultradetail.workbook-fight-view .dage-class-strategy .workbook-prep-grid,
+#ultradetail.workbook-fight-view .dage-class-strategy .workbook-insight-grid{gap:12px}
+#ultradetail.workbook-fight-view .dage-class-strategy .dage-strategy-insights{min-width:0}
+@media(max-width:620px){
+ #ultradetail.workbook-fight-view .dage-class-strategy{row-gap:12px}
+ #ultradetail.workbook-fight-view .dage-class-strategy .workbook-prep-grid,
+ #ultradetail.workbook-fight-view .dage-class-strategy .workbook-insight-grid{gap:10px}
+}
