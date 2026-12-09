@@ -851,3 +851,12 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
 .workbook-fight-view .workbook-skill-footer .workbook-insight-skill{min-width:0}
 
 #ultradetail.ultra-combat-mode .workbook-skill-footer{display:none!important}
+
+/* Dage: one equal-width slot per role, separate selection and replacement actions. */
+#ultradetail.workbook-fight-view .dage-direct-team-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.workbook-fight-view .dage-role-card-wrap{display:flex;flex-direction:column;gap:6px;min-width:0}
+.workbook-fight-view .dage-role-card-wrap>.workbook-class-card{flex:1;width:100%;min-width:0;height:auto}
+.workbook-fight-view .dage-role-change,.workbook-fight-view .dage-role-fixed{box-sizing:border-box;min-height:32px;width:100%;text-align:center}
+.workbook-fight-view .dage-role-fixed{display:flex;align-items:center;justify-content:center}
+.workbook-fight-view .dage-role-change[aria-expanded="true"]{border-color:var(--cyan);color:var(--cyan)}
+@media(max-width:600px){#ultradetail.workbook-fight-view .dage-direct-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
