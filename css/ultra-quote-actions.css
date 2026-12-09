@@ -948,3 +948,15 @@ nav.tabs.subnav[aria-label="Section navigation"]:has(button[data-parent="ultras"
  .workbook-fight-view .companion-encounter-strategy .workbook-insight-grid,.workbook-fight-view .companion-mechanic-row{grid-template-columns:minmax(0,1fr);gap:8px}
  .workbook-fight-view .companion-mechanic-row{padding:10px 12px}
 }
+
+/* Shared direct-slot layout: four equal cards, or seven when the encounter permits seven players. */
+#ultradetail.workbook-fight-view .direct-encounter-team[data-team-size="7"],#bossguidedetail.workbook-fight-view .direct-encounter-team[data-team-size="7"]{grid-template-columns:repeat(7,minmax(0,1fr))}
+#bossguidedetail.workbook-fight-view .direct-encounter-team[data-team-size="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.workbook-fight-view .direct-encounter-team .workbook-class-card{min-width:0;overflow-wrap:anywhere}
+.workbook-fight-view .direct-encounter-builder .guide-v2-party{min-width:0}
+.workbook-fight-view .companion-encounter-strategy .dage-strategy-insights{min-width:0}
+.workbook-fight-view .direct-encounter-chart{min-width:0;overflow-x:auto}
+.workbook-fight-view .direct-encounter-builder .workbook-card-evidence{padding-top:6px}
+#bossguidedetail.workbook-fight-view.ultra-combat-mode .dage-strategy-insights{display:none!important}
+@media(max-width:1100px){#ultradetail.workbook-fight-view .direct-encounter-team[data-team-size="7"],#bossguidedetail.workbook-fight-view .direct-encounter-team[data-team-size="7"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){#ultradetail.workbook-fight-view .direct-encounter-team[data-team-size],#bossguidedetail.workbook-fight-view .direct-encounter-team[data-team-size]{grid-template-columns:repeat(2,minmax(0,1fr))}}
