@@ -1937,7 +1937,7 @@ const ultraBattleCues={
 let selectedUltra='drakath';const selectedUltraClasses=new Map();
 // Exact inventory names remain separate; only explicitly documented identical-skill aliases count for guide compatibility.
 function ultraOwned(name){const aliases={chronoshadowslayer:'chronoshadowhunter',phantomchronomancer:'phantasmchronomancer',nechronomancer:'necroticchronomancer'};const key=n=>aliases[ultraClassKey(n)]||ultraClassKey(n);return items.some(x=>String(x.Type||'').toLowerCase()==='class'&&Number.isSafeInteger(Number(x.Count))&&Number(x.Count)>0&&key(x.Name)===key(name))}
-function ultraTeamReady(b){const d=activeUltraFight(b.id);if(d?.communityStrategy)return d.recommended.every((name,i)=>workbookFlexibleRole(name)?workbookFlexibleOptions(d,i).some(r=>ultraOwned(r.name)):ultraOwned(name));return !!d?.team.length&&d.team.every(v=>ultraOwned(v.cls))}
+function ultraTeamReady(b){const d=activeUltraFight(b.id);if(d?.roleTeam)return d.roleTeam.best.every(ultraOwned);if(d?.communityStrategy)return d.recommended.every((name,i)=>workbookFlexibleRole(name)?workbookFlexibleOptions(d,i).some(r=>ultraOwned(r.name)):ultraOwned(name));return !!d?.team.length&&d.team.every(v=>ultraOwned(v.cls))}
 function renderUltras(){renderUltraCatalog();const term=$('ultrasearch').value.toLowerCase().trim(),filter=$('ultrafilter').value;const all=ultraGuides.filter(b=>(filter!=='ready'||ultraTeamReady(b))&&(!term||[b.name,b.join,JSON.stringify(activeUltraFight(b.id)||{})].join(' ').toLowerCase().includes(term))).sort((a,b)=>(a.type==='Daily'?0:a.type==='Weekly'?1:2)-(b.type==='Daily'?0:b.type==='Weekly'?1:2)||a.name.localeCompare(b.name));
  if(!all.some(x=>x.id===selectedUltra))selectedUltra=all[0]?.id||'';
  const cards=$('ultracards');cards.replaceChildren();let currentGroup='';for(const b of all){const group=b.type==='Daily'?'☀️ Daily Ultras':b.type==='Weekly'?'📆 Weekly Ultras':b.type==='Challenge'?'🐙 Challenge Bosses':'Other Ultras';if(group!==currentGroup){currentGroup=group;cards.append(node('div',group,'ultra-group-label'))}const btn=node('button',undefined,'ultracard'+(b.id===selectedUltra?' active':''));btn.type='button';btn.setAttribute('aria-pressed',String(b.id===selectedUltra));const label=node('span',undefined,'ultra-sidebar-label');label.append(node('small',b.type),node('strong',b.name));btn.append(ultraPortrait(plannerArt({...b,group:'Ultra Boss'}),'Class','ultra-sidebar-portrait'),label);btn.onclick=()=>{selectedUltra=b.id;renderUltras()};cards.append(btn)}
@@ -6876,8 +6876,22 @@ const tyndariusCommunityStrategy=Object.freeze({
  mechanics:["Tyndarius: ArchPaladin solo taunts. Lord of Order loop taunt is optional.","Left Orb: Legion Revenant taunts.","Right Orb: Dragon of Time or other DPS taunts.","Kill the orbs quickly!"],
  notes:'Discord recommends LoO / AP / LR / DPS. The fixed left/right assignment is a Companion convention requested by the owner; published guides permit either assignment. Dragon of Time is our recommended DPS for its multi-target damage and durability, supported by Nandixer and Tuzi07; Chaos Avenger is also documented. No current comparative benchmark proves the fastest DPS. Vonellion subsequently confirmed that the updated guide works, AP can solo taunt Tyndarius, and LoO taunt is optional (Discord follow-up, owner-supplied screenshot). Exact timing and equipment remain unspecified. LoO remains part of the recommended team; only its loop taunt duty is optional. Prepare taunt methods before pulling and resume assigned orb taunts when they respawn. The workbook explains that the orbs periodically debuff the party. The workbook supplies class ratings, not the corrected team.'
 });
+// Companion role-first team review. Alternatives are candidates, not verified interchangeable builds.
+const dageRoleTeam=Object.freeze({
+ best:['Chaos Avenger','Legion Revenant','ArchPaladin','Verus DoomKnight'],
+ slots:[
+ {role:'Tank & Taunt',classes:['Chaos Avenger']},
+ {role:'Decay & Support',classes:['Legion Revenant','Legion DoomKnight','Verus DoomKnight']},
+ {role:'Defensive Support',classes:['ArchPaladin','Lord of Order','ArchFiend']},
+ {role:'DPS & Debuffs',classes:['Verus DoomKnight','Chrono ShadowHunter','Legion DoomKnight','Martial Artist','Hollowborn Vindicator','Great Thief']}
+ ],
+ source:'Kiyo_xd community recommendation (owner-supplied chat screenshot): VDK / AP / LR / CAv. Companion role assignment and candidate alternatives are editorial proposals.',
+ notes:'CAv is fixed for this strategy, not universally mandatory. LR and VDK provide short Decay effects; confirm full healing-window coverage and backup. Alternative lineups have not been gameplay validated; replacing AP may reduce mitigation. All players need compatible sustain. No comparative benchmark establishes the fastest or safest lineup.'
+});
+function dageTeamChoices(index,team){return (dageRoleTeam.slots[index]?.classes||[]).filter(n=>!team.some((v,i)=>i!==index&&v===n))}
+function dageTeamIssues(team){const issues=[];if(team.length!==4||new Set(team).size!==4)issues.push('Choose four different classes.');if(team[0]!=='Chaos Avenger')issues.push('Chaos Avenger is fixed in this strategy.');if(!team.includes('Legion Revenant')&&!team.includes('Legion DoomKnight'))issues.push('Additional Decay coverage required.');if(team[2]!=='ArchPaladin')issues.push('Confirm mitigation and survival without ArchPaladin.');return issues}
 function activeUltraFight(key){
- const data=workbookUltraFights[key];if(!data||key!=='tyndarius')return data;
+ const data=workbookUltraFights[key];if(data&&key==='dage')return {...data,roleTeam:dageRoleTeam};if(!data||key!=='tyndarius')return data;
  return {...data,team:tyndariusCommunityStrategy.best.map(cls=>({cls})),recommended:tyndariusCommunityStrategy.recommended,mechanics:tyndariusCommunityStrategy.mechanics,restriction:'Coordinate taunts before pulling.',extra:[],charts:[],communityStrategy:tyndariusCommunityStrategy};
 }
 const workbookFightSelection=new Map();
@@ -6899,7 +6913,7 @@ function workbookPortraitCard(data,cls,callback,selected=false,role='',rating=nu
  if(callback){card.type='button';card.onclick=callback;card.setAttribute('aria-pressed',String(selected))}
  const rows=workbookRoleRows(data,cls);card.append(ultraPortrait(ultraClassArt(cls)),node('strong',cls));
  if(role||rows.length)card.append(node('small',role||[...new Set(rows.map(x=>x.role))].join(' / '),'ultra-team-role'));
- if(data.ratings){const score=node('small',rating!==null?ultraStarLabel(rating):rows.length?rows.map(x=>(rows.length>1?x.role+' ':'')+ultraStarLabel(x.rating)).join(' · '):'Not rated','ultra-workbook-stars');score.title=rows.map(x=>x.role+': '+x.rating+'/5').join(' · ');card.append(score)}
+ if(data.ratings&&!data.roleTeam){const score=node('small',rating!==null?ultraStarLabel(rating):rows.length?rows.map(x=>(rows.length>1?x.role+' ':'')+ultraStarLabel(x.rating)).join(' · '):'Not rated','ultra-workbook-stars');score.title=rows.map(x=>x.role+': '+x.rating+'/5').join(' · ');card.append(score)}
  card.append(ultraCardOwnership(card,cls));return card;
 }
 function workbookOptions(data,team){
@@ -7107,11 +7121,44 @@ function renderWorkbookGroup(root,data,key,actions){
  };
  pick.onchange=()=>{editing=-1;const names=team();const existing=names.findIndex(n=>pickable(n)&&sameUltraClass(n,cls));slot=existing>=0?existing:defaultSlot(names);cls=pickable(names[slot])?names[slot]:'';draw()};draw();
 }
+// Reuse the live workbook design components; leave existing mechanics and source builds unchanged.
+function renderDageRoleGroup(root,data,key,actions){
+ const spec=data.roleTeam,saved=workbookFightSelection.get(key),team=spec.best.slice();
+ if(saved?.roleTeam&&Array.isArray(saved.roleTeam)&&saved.roleTeam.length===4&&saved.roleTeam.every((n,i)=>spec.slots[i].classes.includes(n))&&new Set(saved.roleTeam).size===4)team.splice(0,4,...saved.roleTeam);
+ let selected=Number.isInteger(saved?.slot)&&saved.slot>=0&&saved.slot<4?saved.slot:0;
+ const builder=node('section',undefined,'ultra-focus-card guide-v2-builder'),party=node('section',undefined,'guide-v2-party');party.dataset.boss=key;
+ const head=node('div',undefined,'guide-v2-builder-partyhead'),title=node('h3','Team composition · Best Team'),copy=node('div'),reset=node('button','Best Team','smallbutton ultra-return-best');
+ reset.type='button';reset.onclick=()=>{team.splice(0,4,...spec.best);draw()};head.append(title,copy,reset);
+ const status=node('p',undefined,'muted tiny ultra-team-status'),grid=node('div',undefined,'ultra-class-browser-grid ultra-best-group-grid'),needs=node('div',undefined,'workbook-team-needs');
+ party.append(head,status,grid,needs);builder.append(party);
+ const fight=node('section',undefined,'ultra-focus-card ultra-critical-section'),gearWrap=node('div',undefined,'ultra-team-and-gear'),loadout=node('section',undefined,'ultra-personal-loadout');gearWrap.append(loadout);
+ const sources=guideDisclosure('Sources & notes');sources.classList.add('ultra-full-sources','ultra-source-footer');
+ root.append(node('p',data.restriction,'workbook-combat-restriction'),builder,fight,gearWrap,sources);
+ if(actions){const combat=node('button','Combat mode','smallbutton ultra-combat-toggle');combat.type='button';combat.setAttribute('aria-pressed','false');combat.onclick=()=>{const on=root.classList.toggle('ultra-combat-mode');combat.setAttribute('aria-pressed',String(on));combat.textContent=on?'Exit combat mode':'Combat mode'};actions.append(combat)}
+ function draw(){
+  const best=team.every((n,i)=>n===spec.best[i]),cls=team[selected];workbookFightSelection.set(key,{roleTeam:team.slice(),slot:selected,cls});builder.dataset.selectedClass=cls;party.dataset.variantId=best?'companion-best':'companion-custom';
+  title.textContent='Team composition · '+(best?'Best Team':'Custom Team');reset.hidden=best;status.textContent=best?'Companion recommendation · community lineup; not gameplay verified.':'Custom lineup · alternatives are candidates, not verified substitutions.';
+  copy.replaceChildren();const button=makeCopyJoin(team.join(' / '));button.querySelector('.ultra-copy-command').textContent='Copy team';copy.append(button);grid.replaceChildren();
+  for(const [i,name] of team.entries()){
+   const slot=spec.slots[i],wrap=node('div',undefined,'workbook-filled-card-wrap'),card=workbookPortraitCard(data,name,()=>{selected=i;draw();grid.querySelector('[data-slot="'+i+'"] button')?.focus()},selected===i,slot.role);wrap.dataset.slot=String(i);
+   card.prepend(node('span',selected===i?'Selected':'','workbook-selection-header'));const meta=node('div',undefined,'workbook-card-evidence');meta.append(node('span',i===0?'Fixed in this strategy':'Flexible role','workbook-team-label'+(i?' is-flexible':'')));card.append(meta);wrap.append(card);
+   if(i){const pick=node('select',undefined,'guide-v2-slot-select');pick.setAttribute('aria-label','Alternative for '+slot.role);for(const n of dageTeamChoices(i,team))pick.append(new Option(n+(n===spec.best[i]?' · Recommended':''),n));pick.value=name;pick.onchange=()=>{if(dageTeamChoices(i,team).includes(pick.value)){team[i]=pick.value;selected=i;draw();grid.querySelector('[data-slot="'+i+'"] select')?.focus()}};wrap.append(pick)}
+   grid.append(wrap)
+  }
+  needs.replaceChildren(node('strong','Team requirements'),node('p','Tank & taunt · Decay coverage · Support · Damage · Compatible sustain','muted tiny'));
+  for(const issue of dageTeamIssues(team))needs.append(node('p',issue,'guide-v2-strategy-warning'));
+  needs.append(node('p','Confirm Decay uptime, backup and sustain before pulling. A role match does not prove team compatibility.','muted tiny'));
+  fight.replaceChildren(node('h3','Your fight instructions · '+cls));const personal=workbookPersonalRoles[key]||{},role=personal.named?.[cls]||workbookRoleEvidence(key,cls);if(role){const p=node('p',undefined,'workbook-prep-role-text');workbookGuideAttribution(p,data,role);fight.append(p)}renderWorkbookMechanics(fight,data,key);if(data.extra?.length)workbookLines(fight,data.extra);
+  const originalSlot=data.team.findIndex(t=>sameUltraClass(t.cls,cls));if(originalSlot>=0){workbookGear(loadout,data,key,originalSlot,'best');loadout.prepend(node('p','Existing workbook loadout · not validated for this lineup.','muted tiny'))}else{loadout.replaceChildren(node('h3','Your loadout'),node('p','No existing source loadout for this class. Enhancement review pending.','muted tiny'))}
+  sources.replaceChildren(node('summary','Sources & notes'),node('p',spec.source),node('p',spec.notes),workbookSourceLink(data,'Simplified Bosses Guide · mechanics and existing builds ↗'));
+ }
+ draw();
+}
 function renderWorkbookUltraDetail(b){
  const root=$('ultradetail');root.classList.add('workbook-fight-view');root.classList.toggle('hidden',!b);root.classList.remove('ultra-combat-mode');root.replaceChildren();if(!b)return;
  const data=activeUltraFight(b.id),bar=node('div',undefined,'goalhead ultra-title-row'),hero=node('div',undefined,'ultra-guide-hero'),actions=node('div',undefined,'ultra-title-actions');
  hero.append(ultraPortrait(plannerArt({...b,group:'Ultra Boss'}),'Class','ultra-boss-portrait'),node('h2',b.name));actions.append(makeCopyJoin(b.join),node('span',b.type,'quick-pill'));bar.append(hero,actions);root.append(bar);
- if(!data){root.append(node('p','Guide pending · not covered in Simplified Bosses Guide.','muted tiny'));return}renderWorkbookGroup(root,data,b.id,actions);
+ if(!data){root.append(node('p','Guide pending · not covered in Simplified Bosses Guide.','muted tiny'));return}if(data.roleTeam){renderDageRoleGroup(root,data,b.id,actions);return}renderWorkbookGroup(root,data,b.id,actions);
 }
 function renderWorkbookBossDetail(entry){
  const root=$('bossguidedetail');root.classList.add('workbook-fight-view');root.replaceChildren();if(!entry){root.append(node('p','No bosses match these filters.','muted tiny'));return}
