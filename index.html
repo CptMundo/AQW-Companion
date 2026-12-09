@@ -6900,7 +6900,7 @@ const dageRoleTeam=Object.freeze({
 });
 function dageRoleRating(index,cls){return dageRoleTeam.slots[index]?.ratings[cls]||0}
 function dageTeamChoices(index,team){return (dageRoleTeam.slots[index]?.classes||[]).filter(n=>dageRoleRating(index,n)>=4&&!team.some((v,i)=>i!==index&&v===n))}
-function dageTeamIssues(team){const issues=[];if(team.length!==4||new Set(team).size!==4)issues.push('Choose four different classes.');if(team[0]!=='Chaos Avenger')issues.push('Chaos Avenger is fixed in this strategy.');if(!team.includes('Legion DoomKnight')&&(!team.includes('Legion Revenant')||!team.includes('Verus DoomKnight')))issues.push('Confirm additional Decay coverage before pulling.');if(team[2]!=='ArchPaladin')issues.push('Confirm mitigation and survival without ArchPaladin.');return issues}
+function dageTeamIssues(team){const issues=[];if(team.length!==4||new Set(team).size!==4)issues.push('Choose four different classes.');if(team[0]!=='Chaos Avenger')issues.push('Chaos Avenger is fixed in this strategy.');if(!team.includes('Legion DoomKnight')&&(!team.includes('Legion Revenant')||!team.includes('Verus DoomKnight')))issues.push('Confirm additional Decay coverage before pulling.');return issues}
 
 function activeUltraFight(key){
  const data=workbookUltraFights[key];if(data&&key==='dage')return {...data,roleTeam:dageRoleTeam};if(data&&key==='nulgath')return {...data,roleTeam:nulgathRoleTeam,restriction:'Two coordinated Contracts taunters · manage the Blade.'};if(!data||key!=='tyndarius')return data;
@@ -6964,7 +6964,7 @@ function workbookGear(root,data,key,slot,mode){
  root.replaceChildren();const gear=mode==='best'?data.team[slot]:null;if(!gear){root.append(node('p','No exact loadout specified for this role template or chart.','muted tiny'));return}
  const columns=node('div',undefined,'ultra-gear-columns'),enchants=node('section',undefined,'ultra-enchant-column'),cons=node('section',undefined,'ultra-consumable-column'),grid=node('div',undefined,'ultra-personal-gear-grid');
  const gearSource=node('p',gear.cls+' · ','muted tiny');gearSource.append(workbookSourceLink(data,'Simplified Bosses Guide'),document.createTextNode(' (F'+(gear.row+2)+')'));enchants.append(node('h3','Your loadout'),gearSource,grid);
- ['Weapon','Class','Helm','Cape'].forEach((label,i)=>{const value=gear.slots[i],card=node('div',undefined,'ultra-personal-gear-cell'),head=node('div',undefined,'ultra-gear-label');head.append(itemTypeNode(label),node('span',label));card.append(head,node('strong',value));const tracking=ultraForgeEvidence(label,value);if(tracking)card.append(node('small',tracking,'muted tiny'));grid.append(card)});
+ ['Weapon','Class','Helm','Cape'].forEach((label,i)=>{const value=gear.slots[i],card=node('div',undefined,'ultra-personal-gear-cell'),head=node('div',undefined,'ultra-gear-label');head.append(itemTypeNode(label),node('span',label));card.append(head,node('strong',value));const tracking=ultraForgeEvidence(label,value);if(tracking)card.append(node('small',tracking,'muted tiny'));if(i===0&&spec===dageRoleTeam&&dageWeaponOptions[cls]?.alternative){card.append(node('small','Alternative weapon','muted tiny'),node('strong',dageWeaponOptions[cls].alternative,'dage-weapon-alternative'))}grid.append(card)});
  if(key==='Astral Empyrean'&&gear.slots[3]==='Vainglory')enchants.append(node('p','Source conflict: mechanics say not to use Vainglory. Do not treat this loadout as confirmed.','guide-v2-strategy-warning'));
  const forge=node('button','Open Forge Tracker ↗','smallbutton');forge.type='button';forge.onclick=()=>selectTab('forge');enchants.append(forge);
  cons.append(node('h3','Consumables'));const pot=node('div',undefined,'ultra-personal-gear-grid ultra-personal-consumables');let use=null;
@@ -7147,7 +7147,7 @@ const dageClassProfiles={
    "Chaos Bulwark (4) applies a personal HoT that can be dangerous under Noxious Decay."
   ],
   "care": [
-   "Keep skill 2 cycling to refresh Dauntless self-Decay; its lifesteal still works. Use skill 4 only when healing suppression is maintained.",
+   "With Dauntless, keep skill 2 cycling to refresh self-Decay; with Health Vamp, skip skill 4 during Noxious Decay. Lifesteal still works.",
    "Decaying Strike and the blue-zone strike ignore taunt. Move to the illuminated zone and resume attacking."
   ],
   "gear": [
@@ -7195,7 +7195,7 @@ const dageClassProfiles={
    "1": "When Dage summons Legion Mages (after the third blue-zone attack), use 5 immediately and refresh before its 10-second Decay expires until Legionnaire ends. Use 3 for lifesteal.",
    "3": "Maintain damage and debuffs. When Legion Mages appears, use 5 to cover any gap in the primary player's Decay; use 3 for lifesteal."
   },
-  "gearNote": "Valiance or Ravenous are documented weapon alternatives. No separate role-specific enhancement set was established."
+  "gearNote": "Health Vamp is a sustain alternative; Valiance or Ravenous may work with native lifesteal. No separate role-specific enhancement set was established."
  },
  "ArchPaladin": {
   "wiki": "archpaladin-0-ac",
@@ -7268,7 +7268,7 @@ const dageClassProfiles={
    "Skill 4 has a self HoT; the Dauntless setup requires attention to healing suppression."
   ],
   "care": [
-   "Dauntless triggers on skill 2 and blocks your own normal healing for 6 seconds. Maintain that aura for skill 4; do not assume it protects allies or persists through downtime.",
+   "Dauntless triggers on skill 2 and blocks your own normal healing for 6 seconds. Maintain that aura for skill 4; with Health Vamp, skip skill 4 during Noxious Decay.",
    "Coordinate backup Decay and mitigation if replacing AP."
   ],
   "gear": [
@@ -7318,7 +7318,7 @@ const dageClassProfiles={
    "2": "Maintain offensive debuffs and sustain. During Legion Mages use 5 for backup Decay; coordinate mitigation of Energy Blast if AP is absent.",
    "3": "Maintain offensive debuffs and damage. Use 5 as coordinated backup when Legion Mages starts; use lifesteal to recover after plates."
   },
-  "gearNote": "Valiance or Ravenous are documented alternatives; use native lifesteal. No verified role-specific gear comparison."
+  "gearNote": "Health Vamp is a sustain alternative; Valiance or Ravenous may work with native lifesteal. No verified role-specific gear comparison."
  },
  "Chrono ShadowHunter": {
   "wiki": "chrono-shadowhunter",
@@ -7361,7 +7361,7 @@ const dageClassProfiles={
    "No native Decay or equivalent AP mitigation."
   ],
   "care": [
-   "Dauntless self-Decay suppresses normal healing while active; keep it refreshed with skill 2 before relying on skill 4.",
+   "Dauntless self-Decay suppresses normal healing while active; refresh with skill 2 before relying on skill 4. With Health Vamp, skip skill 4 when it would apply a HoT during Noxious Decay.",
    "Coordinate with the primary Decay player and tank."
   ],
   "gear": [
@@ -7381,6 +7381,7 @@ const dageClassProfiles={
   "gearNote": "Conditional offensive alternative, not a defensive-support replacement."
  }
 };
+const dageWeaponOptions=Object.freeze({"Chaos Avenger":{"alternative":"Lucky Health Vamp","prep":"Weapon: Dauntless or Lucky Health Vamp. With Health Vamp, skip skill 4 while Noxious Decay is active; with Dauntless, use 4 only while self-Decay is active."},"Legion DoomKnight":{"alternative":"Lucky Health Vamp","prep":"Weapon: Dauntless or Lucky Health Vamp. Both provide safe lifesteal; keep skill 3 for recovery and skill 5 for Decay."},"ArchPaladin":{"alternative":"Lucky Health Vamp","prep":"Weapon: Dauntless or Lucky Health Vamp. Neither protects allies from skill 3; only heal when Noxious Decay is absent on every recipient."},"Lord of Order":{"alternative":null,"prep":"Weapon: Lucky Health Vamp recommended for sustain. Skip skill 3 while any recipient has Noxious Decay."},"Legion Revenant":{"alternative":"Wizard Health Vamp","prep":"Weapon: Dauntless recommended if using skill 4. Wizard Health Vamp is conditional: skip skill 4 during Noxious Decay and confirm the team can manage without that buff."},"Verus DoomKnight":{"alternative":"Lucky Health Vamp","prep":"Weapon: Dauntless or Lucky Health Vamp. Use native lifesteal and coordinate skill 5 Decay."},"Chrono ShadowHunter":{"alternative":null,"prep":"Weapon: Lucky Health Vamp recommended. Avoid the skill 3 healing mode during Noxious Decay."},"ArchFiend":{"alternative":"Lucky Health Vamp","prep":"Weapon: Dauntless recommended if using skill 4. Lucky Health Vamp is conditional: skip skill 4 when it would apply a HoT during Noxious Decay; coordinate the lost buff."}});
 const dageBuildSource='https://www.reddit.com/r/AQW/comments/1tfed2l/ultra_4man_guide_p1_ultradage/';
 const dageJixSource='https://jix-aqw.github.io/guias/ultra-bosses/ultra-dage.html';
 function dageProfile(cls,slot){const p=dageClassProfiles[cls];return p&&Object.prototype.hasOwnProperty.call(p.roles,slot)?{...p,responsibility:p.roles[slot]}:null}
@@ -7568,7 +7569,7 @@ function renderDageRoleGroup(root,data,key,actions){
   }
   warnings.replaceChildren();const issues=dageTeamIssues(team);warnings.hidden=!issues.length;for(const issue of issues)warnings.append(node('p',issue,'guide-v2-strategy-warning'));
   fight.replaceChildren();fight.dataset.class=cls;const header=node('div',undefined,'workbook-insight-head dage-strategy-head'),info=node('div',undefined,'dage-strategy-title'),score=node('small',ultraStarLabel(dageRoleRating(selected,cls)),'ultra-workbook-stars');score.title='AQW Companion · role suitability '+dageRoleRating(selected,cls)+'/5 · editorial assessment';score.setAttribute('aria-label',score.title);info.append(node('h3','Class Strategy · '+cls),node('p',spec.slots[selected].role+' · Ultra Dage','muted tiny'));header.append(ultraPortrait(ultraClassArt(cls)),info,score);fight.append(header);const setup=node('div',undefined,'ultra-fight-setup workbook-prep-grid'),prep=node('section',undefined,'ultra-fight-prep workbook-prep-card'),during=node('section',undefined,'ultra-fight-during workbook-prep-card');prep.dataset.kind='before';during.dataset.kind='role';
-  prep.append(node('h4','Before the fight'),node('p','Avoid normal heals and HoTs during Noxious Decay.','workbook-prep-rule'));const checklist=node('ul');for(const instruction of ['Agree on tank and taunt assignments. Confirm Decay uptime and backup.','Confirm compatible sustain and damage support; move to the glowing blue zones.'])checklist.append(node('li',instruction));prep.append(checklist);
+  prep.append(node('h4','Before the fight'),node('p','Avoid normal heals and HoTs during Noxious Decay.','workbook-prep-rule'));const checklist=node('ul');for(const instruction of [dageWeaponOptions[cls].prep,'Agree on tank and taunt assignments. Confirm Decay uptime and backup.','Confirm compatible sustain and damage support; move to the glowing blue zones.'])checklist.append(node('li',instruction));prep.append(checklist);
   const profile=dageProfile(cls,selected);
   during.append(node('h4','Your responsibility'));renderDageResponsibility(during,cls,selected);setup.append(during,prep);fight.append(setup);renderDageClassInsight(fight,cls,selected);renderDageCombatMechanics(mechanics);if(data.extra?.length)workbookLines(mechanics,data.extra);
   renderDageLoadout(loadout,cls,selected);
