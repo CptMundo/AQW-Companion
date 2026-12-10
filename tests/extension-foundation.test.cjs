@@ -1422,9 +1422,9 @@ const renderer=h.slice(h.indexOf('function renderNulgathRoleGroup('),h.indexOf('
  assert.equal(added.added,2);assert.equal(added.created,1);assert.strictEqual(added.projects[0],farm);
  const p=added.projects[1];assert.ok(c.isCollection(p));assert.equal(c.addGroups(added.projects,event,id,'2026-12-10').added,0);
  assert.deepEqual(c.progress(p,()=>null),{total:2,owned:0,unknown:2});
- const read=stock([{Name:'Winter Armor',Type:'Armor',ID:'123',Bank:0,Count:1},{Name:'Winter Pet',Type:'Pet',ID:'456',Bank:1,Count:1}]);
- assert.deepEqual(c.progress(p,read),{total:2,owned:2,unknown:0});
- assert.equal(c.milestones(added.projects,read)[0].value,2);
+ const stockRead=stock([{Name:'Winter Armor',Type:'Armor',ID:'123',Bank:0,Count:1},{Name:'Winter Pet',Type:'Pet',ID:'456',Bank:1,Count:1}]);
+ assert.deepEqual(c.progress(p,stockRead),{total:2,owned:2,unknown:0});
+ assert.equal(c.milestones(added.projects,stockRead)[0].value,2);
  assert.equal(c.state(p.steps[0],stock([{Name:'Winter Armor',Type:'Armor',ID:'1',Count:1},{Name:'Winter Armor',Type:'Armor',ID:'2',Count:1}])),'unknown');
  assert.deepEqual(c.sanitizeMeta(JSON.parse(JSON.stringify(p.collection))),p.collection);
  assert.ok(p.steps.every(s=>c.sanitizeStep(JSON.parse(JSON.stringify(s)))));
