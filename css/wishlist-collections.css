@@ -123,3 +123,38 @@
 @media(max-width:1250px){.wishlist-seasonal-board .wishlist-collection-map-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.wishlist-seasonal-board .wishlist-collection-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.wishlist-seasonal-board .wishlist-collection-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wishlist-seasonal-event-head{padding:9px}.wishlist-seasonal-event-progress{width:34%}.wishlist-seasonal-event-body{padding:7px}.wishlist-seasonal-board .wishlist-collection-map-actions{grid-template-columns:1fr}}
+
+/* Wishlist atlas: consistent row geometry, then one selected seasonal event. */
+#unlocks .wishlist-goals-heading{margin:18px 0 8px;font-size:16px}
+#unlocks #unlocklist{align-items:stretch!important;grid-auto-rows:auto!important;row-gap:12px!important}
+#unlocks #unlocklist>.unlockcard{height:auto!important;align-self:stretch;min-width:0;display:flex;flex-direction:column;grid-row:auto!important;grid-column:auto!important}
+#unlocks #unlocklist>.unlockcard .unlockhead{flex-shrink:0}
+#unlocks #unlocklist>.unlockcard .wishlist-inline-footer{margin-top:auto}
+#unlocks #unlocklist>.wishlist-collection-card{display:flex!important}
+#unlocks #unlocklist>.wishlist-collection-card>.wishlist-card-details{margin-top:auto}
+#unlocks .wishlist-compact-preview{min-height:0}
+#unlocks .wishlist-more-requirements{width:100%;font-size:11px}
+#unlocks .wishlist-atlas-container{margin-top:18px;min-width:0}
+#unlocks .wishlist-seasonal-board{margin-top:0}
+.wishlist-seasonal-atlas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.wishlist-seasonal-atlas>.wishlist-seasonal-event{display:flex;flex-direction:column;gap:6px;text-align:left;align-items:stretch;min-width:0;padding:9px;white-space:normal;cursor:pointer;color:var(--txt);font-weight:400}
+.wishlist-seasonal-atlas>.wishlist-seasonal-event[aria-pressed=true]{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan);background:var(--panel2)}
+.wishlist-seasonal-atlas>.wishlist-seasonal-event>strong{font-size:13px;min-height:2.6em;overflow-wrap:anywhere}
+.wishlist-seasonal-atlas>.wishlist-seasonal-event>.wishlist-collection-art{aspect-ratio:16/7;width:100%;flex:none}
+.wishlist-seasonal-atlas>.wishlist-seasonal-event>.progressmeta{font-size:11px;flex-wrap:wrap}
+.wishlist-seasonal-atlas>.wishlist-seasonal-event>small:last-child{margin-top:auto}
+.wishlist-seasonal-selected{border:1px solid var(--line);border-radius:10px;min-width:0;padding:12px;background:var(--panel)}
+.wishlist-seasonal-selected .wishlist-seasonal-event-toolbar>div{flex:1;min-width:150px}
+.wishlist-seasonal-selected h3{margin:0 0 4px}
+.wishlist-seasonal-selected .wishlist-seasonal-event-toolbar small{display:block}
+.wishlist-seasonal-board .wishlist-seasonal-selected .wishlist-collection-map-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wishlist-seasonal-selected .wishlist-seasonal-event-body{padding:10px 0 0}
+.wishlist-collection-item-section{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel)}
+.wishlist-collection-item-section>summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--txt)}
+.wishlist-collection-item-section[open]>summary{margin-bottom:8px}
+.wishlist-collection-item-section:not([open])>.wishlist-collection-item-grid{display:none}
+.wishlist-collection-item-section[hidden],.wishlist-collection-item-card[hidden]{display:none!important}
+.wishlist-collection-selectbar input[type=search]{flex:1;min-width:100px;max-width:100%}
+.wishlist-collection-selectbar select{min-width:0;max-width:100%}
+@media(max-width:1000px){.wishlist-seasonal-atlas{grid-template-columns:repeat(4,minmax(0,1fr))}.wishlist-seasonal-board .wishlist-seasonal-selected .wishlist-collection-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.wishlist-seasonal-atlas{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wishlist-seasonal-board .wishlist-seasonal-selected .wishlist-collection-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wishlist-seasonal-selected{padding:8px}.wishlist-seasonal-atlas>.wishlist-seasonal-event{padding:6px}.wishlist-seasonal-atlas>.wishlist-seasonal-event>strong{font-size:12px}}
