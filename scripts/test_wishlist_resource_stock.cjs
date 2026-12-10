@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {stockIndex}=require('../js/merge-dependencies.js');
+const resource={Name:'Example Orb',Type:'Resource',ID:'synthetic-a',Count:25,Bank:0};
+assert.equal(stockIndex([resource])('Example Orb (Misc)'),25);
+assert.equal(stockIndex([{...resource,Name:'Example Orb (Misc)'}])('Example Orb (Misc)'),25);
+assert.equal(stockIndex([resource,{...resource,Bank:1,Count:10}])('Example Orb (Misc)'),35);
+assert.equal(stockIndex([resource,{...resource,ID:'synthetic-b'}])('Example Orb (Misc)'),null);
+assert.equal(stockIndex([resource,{...resource,Count:12}])('Example Orb (Misc)'),null);
+assert.equal(stockIndex([{...resource,Type:'Sword'}])('Example Orb (Misc)'),null);
+assert.equal(stockIndex([{...resource,Count:'bad'}])('Example Orb (Misc)'),null);
+console.log('Misc/Resource identity and ambiguity regression passed');
