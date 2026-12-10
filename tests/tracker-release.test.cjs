@@ -86,7 +86,7 @@ assert.equal(result.checks[old+'|a'],true);assert.equal(result.checks[current+'|
 assert.equal(result.checks['w:2026-11-27|b'],true);
 api.setState([daily],{});api.toggleTask(task('removed'),true);assert.equal(Object.keys(api.getChecks()).length,0);
 assert.ok(site.includes('if(taskPeriod(t.freq)!==renderedPeriod)'));
-assert.ok(site.includes('if(canPinRoutine(pinnedTasks,t)){pinnedTasks.push({...t,sourceProjects:'));
+assert.ok(site.includes('if(!canPinRoutine(pinnedTasks,t))return;pinnedTasks.push({...t,sourceProjects:[project.name]}'));assert.ok(site.includes('routineCanonicalId(x.id)===routineCanonicalId(t.id)'));
 assert.ok(site.includes('if(!canPinRoutine(pins,t)){unmatched++;continue}'));
 assert.ok(site.includes('if(!canPinRoutine(pinnedTasks,task))'));
 console.log('Tracker reset parity: '+boundaryCases+' boundary checks; legacy overflow, pin limits, objective period isolation and queued reset/missing cases passed.');
