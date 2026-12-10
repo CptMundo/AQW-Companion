@@ -1,0 +1,95 @@
+/* Source-indexed Wishlist collections. AQW Wiki catalog data: CC BY-SA 3.0.
+ * Coverage is partial by design; current snapshot ownership is not historical ownership. */
+(function(root){
+'use strict';
+const norm=s=>String(s||'').normalize('NFC').replace(/[’‘]/g,"'").trim().toLowerCase().replace(/\s+/g,' ');
+const wiki=s=>typeof s==='string'&&/^https:\/\/aqwwiki\.wikidot\.com\/[a-z0-9][a-z0-9-]{0,199}$/.test(s)?s:null;
+const join=s=>typeof s==='string'&&/^\/join [a-z0-9-]{2,50}$/i.test(s)?s.toLowerCase():null;
+const clean=(s,n=350)=>typeof s==='string'&&s.trim()&&s.length<=n&&!/[\u0000-\u001f\u007f]/.test(s)?s.trim():null;
+const collectible=/^(?:class|armor|cape|helm|helmet|pet|battle pet|weapon|sword|axe|bow|dagger|gauntlet|gun|handgun|mace|polearm|rifle|staff|wand|whip|house|house item|house floor item|house wall item|floor item|wall item|ground|necklace|housing)$/i;
+const events=[{name:'Frostval',source:'https://aqwwiki.wikidot.com/frostval',mapSource:'https://aqwwiki.wikidot.com/frostval-map',maps:['Frostvale','Ice Cave','Toy Factory','Snow Globe','Golden Ruins','Alpine','Ice Volcano','Snowy Vale','Frost Deep','Battlefield','IceRise Keep','Darkwinter','Ultra Frostfang','IceRise Past (Location)','Frozen Tower','Frozen Ruins','Cryostorm Tundra','Cryostorm War (Location)','Icewind Pass','Karok Vs Kezeroth!','Frostval 2016','ColdWind Valley','Ice Storm','Frostval in Peril','Light Festival','Frozensoul Queen (Location)', "Howard's Hill",'Winter Horror','Gifthulu (Location)']}];
+const mapNorm=s=>norm(s).replace(/\s+\(location\)$/,'');
+function sanitizeMeta(v){
+ if(!v||typeof v!=='object'||!clean(v.key,500)||!['map','drop','shop','quest','item'].includes(v.kind))return null;
+ return {key:clean(v.key,500),kind:v.kind,source:wiki(v.source),join:join(v.join),event:clean(v.event)||'',coverage:'partial'};
+}
+function sanitizeStep(v){
+ const type=clean(v?.collectionType,80),source=wiki(v?.source),group=clean(v?.collectionGroup);
+ if(!type||!collectible.test(type)||!source||!group||v.kind!=='owned'||!clean(v.item))return null;
+ return {collectionType:type,collectionGroup:group,collectionJoin:join(v.collectionJoin)};
+}
+function identity(s){return wiki(s.source)||null}
+function isCollection(p){return p?.type==='Collection'&&!!sanitizeMeta(p.collection)}
+function buildIndex(meta,acquisition,locations){
+ const groups=new Map(),mapNames=new Map(),seenItems=new Set(),ambiguous=new Set();
+ const entries=[...(meta?.values?.()||[])];
+ for(const item of entries){if(!item?.name||!collectible.test(item.type||''))continue;const k=norm(item.name)+'|'+norm(item.type);if(seenItems.has(k))ambiguous.add(k);seenItems.add(k)}
+ for(const arr of locations?.values?.()||[])for(const l of arr||[]){const j=join(l.join),n=clean(l.name);if(j&&n){if(!mapNames.has(j))mapNames.set(j,n);else if(mapNorm(mapNames.get(j))!==mapNorm(n))mapNames.set(j,j.slice(6))}}
+ const add=(kind,title,src,j,row)=>{
+  if(!clean(title))return;const key=kind+'|'+(kind==='map'?j:src||norm(title)+'|'+(j||''));
+  let g=groups.get(key);if(!g){g={key,kind,title,source:src,join:j,rows:new Map()};groups.set(key,g)}
+  if(!g.rows.has(row.source))g.rows.set(row.source,row);
+ };
+ for(const [k,a] of acquisition?.entries?.()||[]){
+  const m=meta.get(k);if(!m||!clean(m.name)||!collectible.test(m.type||'')||!wiki(m.slug)||ambiguous.has(norm(m.name)+'|'+norm(m.type)))continue;
+  const flags=Array.isArray(m.flags)?m.flags.map(norm):[];
+  if(flags.includes('rare')||flags.includes('pseudo rare')||flags.includes('special offer')||flags.includes('beta'))continue;
+  for(const method of a?.methods||[]){
+   const type=norm(method.type),title=clean(method.mob||method.title),src=wiki(method.url),j=join(method.join);
+   const kind=type==='mob drop'?'drop':/merge|shop/.test(type)?'shop':/quest reward/.test(type)?'quest':null;
+   if(!kind||!title)continue;
+   // Mob Drop URLs are often item pages, not monster pages. Group by exact mob title instead.
+   const groupSource=kind==='drop'?null:src;
+   const row={name:m.name,type:m.type,source:m.slug,group:(kind==='drop'?'Drops':kind==='shop'?'Shops':'Quest rewards')+' · '+title,join:j,seasonal:flags.includes('seasonal')};
+   add(kind,title,groupSource,j,row);
+   if(j){
+    // A first-match monster location supplied by the legacy index is not enough
+    // to assign a drop to a specific map when the monster occurs in several maps.
+    const locs=kind==='drop'?(locations?.get(norm(method.mob||title))||[]):[];
+    const distinct=new Set(locs.map(x=>join(x.join)).filter(Boolean));
+    if(method.joinVerified===true&&(kind!=='drop'||distinct.size===1)){
+     add('map',mapNames.get(j)||j.slice(6),null,j,row);
+    }
+   }
+  }
+ }
+ const result=[...groups.values()].map(g=>({...g,rows:[...g.rows.values()].sort((a,b)=>a.name.localeCompare(b.name))})).sort((a,b)=>a.title.localeCompare(b.title));
+ return result;
+}
+function search(index,q,exact=false){
+ q=norm(q);if(!q)return [];
+ return index.filter(g=>[g.title,g.join?.slice(6),g.source?.split('/').pop()].some(v=>v&&(exact?norm(v)===q:norm(v).includes(q)))).slice(0,exact?50:20);
+}
+function eventGroups(index,event){
+ const accepted=new Set(event.maps.map(mapNorm));
+ return index.filter(g=>g.kind==='map'&&accepted.has(mapNorm(g.title))).map(g=>({...g,event:event.name,rows:g.rows.filter(r=>r.seasonal)})).filter(g=>g.rows.length);
+}
+function makeProject(group,rows,id,now){
+ const collection=sanitizeMeta({key:group.key,kind:group.kind,source:group.source,join:group.join,event:group.event});
+ if(!collection||!clean(group.title)||!Array.isArray(rows))throw Error('Invalid collection');
+ const seen=new Set(),steps=[];
+ for(const row of rows){const source=wiki(row.source);if(!source||seen.has(source)||!clean(row.name)||!collectible.test(row.type||'')||!clean(row.group))continue;seen.add(source);steps.push({id:id(),kind:'owned',label:row.name,item:row.name,target:1,status:'unknown',source,collectionType:row.type,collectionGroup:row.group,collectionJoin:join(row.join)})}
+ if(!steps.length)throw Error('No eligible items');
+ return {id:id(),name:(group.event?group.event+' — ':'')+group.title,type:'Collection',createdAt:now,steps,collection};
+}
+function addGroups(projects,groups,id,now){
+ const next=projects.slice(),already=new Set();
+ for(const p of next)if(isCollection(p))for(const s of p.steps||[])if(identity(s))already.add(identity(s));
+ let added=0,created=0;
+ for(const g of groups){const rows=g.rows.filter(r=>!already.has(r.source));if(!rows.length)continue;
+  const p=makeProject(g,rows,id,now),i=next.findIndex(x=>isCollection(x)&&x.collection.key===p.collection.key&&x.collection.event===p.collection.event);
+  if(i>=0)next[i]={...next[i],steps:[...next[i].steps,...p.steps]};else{next.push(p);created++}
+  for(const s of p.steps){already.add(identity(s));added++}
+ }
+ return {projects:next,added,created};
+}
+function state(step,read){if(!sanitizeStep(step))return 'unknown';const n=read(step.item,step.collectionType);return n===null||n===undefined?'unknown':n>0?'owned':'missing'}
+function progress(p,read){const states=(p.steps||[]).map(s=>state(s,read));return {total:states.length,owned:states.filter(s=>s==='owned').length,unknown:states.filter(s=>s==='unknown').length}}
+function milestones(projects,read){
+ const unique=new Set(),completed=new Set();
+ for(const p of projects.filter(isCollection)){const steps=p.steps||[];for(const s of steps)if(state(s,read)==='owned')unique.add(identity(s));const v=progress(p,read);if(v.total&&v.total===v.owned)completed.add(p.collection.key+'|'+p.collection.event)}
+ return [{name:'The Collector',value:unique.size,goal:25,detail:'Unique tracked items currently owned'},{name:'Loot Master',value:unique.size,goal:100,detail:'Unique tracked items currently owned'},{name:'Collection Hunter',value:completed.size,goal:10,detail:'Selected collections currently complete'}];
+}
+const api={norm,wiki,join,events,sanitizeMeta,sanitizeStep,isCollection,buildIndex,search,eventGroups,makeProject,addGroups,state,progress,milestones};
+if(typeof module==='object'&&module.exports)module.exports=api;else root.AQWCWishlistCollections=api;
+})(typeof globalThis==='object'?globalThis:this);
