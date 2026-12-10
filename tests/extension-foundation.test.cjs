@@ -1409,7 +1409,7 @@ const renderer=h.slice(h.indexOf('function renderNulgathRoleGroup('),h.indexOf('
  const drop={type:'Mob Drop',title:'Polar Golem',mob:'Polar Golem',join:'/join snowyvale',joinVerified:true};
  const shop={type:'Merge/Shop',title:'Winter Merge',url:src('winter-merge'),join:'/join snowyvale',joinVerified:true};
  const multi={type:'Mob Drop',title:'Shared Mob',mob:'Shared Mob',join:'/join snowyvale',joinVerified:true};
- const acquisition=new Map([['a',{methods:[drop,shop]}],['b',{methods:[drop]}],['c',{methods:[shop]}],['d',{methods:[drop]}],['e',{methods:[drop]}],['f',{methods:[multi]}]]);
+ const acquisition=new Map([['a',{name:'Winter Armor',methods:[drop,shop]}],['b',{name:'Old Armor',methods:[drop]}],['c',{name:'Winter Pet',methods:[shop]}],['d',{name:'Token',methods:[drop]}],['e',{name:'Permanent Blade',methods:[drop]}],['f',{name:'Shared Mob Armor',methods:[multi]}]]);
  const loc=new Map([['polar golem',[{name:'Snowy Vale',join:'/join snowyvale'}]],['shared mob',[{name:'Snowy Vale',join:'/join snowyvale'},{name:'Other Map',join:'/join othermap'}]]]);
  const index=c.buildIndex(meta,acquisition,loc),event=c.eventGroups(index,c.events[0]);
  assert.equal(event.length,1);assert.deepEqual(event[0].rows.map(r=>r.name),['Winter Armor','Winter Pet']);
