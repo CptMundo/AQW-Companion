@@ -453,9 +453,13 @@ async function main(){
   // Exercise the new collection workflow using real catalog data and synthetic inventory.
   await go('projects','unlocks');
   await page.locator('#newunlockname').fill('');
-  await page.locator('#wishlist-seasonal-shortcuts').getByRole('button',{name:'❄ Frostval',exact:true}).click();
-  const collectionFinder=page.locator('#wishlist-collection-finder');
-  assert.ok(await collectionFinder.getByRole('searchbox',{name:'Search collection sources'}).isVisible());
+  const board=page.locator('#wishlist-seasonal-board');
+  await board.locator('.wishlist-seasonal-event[data-event="Frostval"] .wishlist-collection-map-card').first().waitFor();
+  assert.equal(await board.locator('.wishlist-seasonal-event').count(),7);
+  assert.ok(await board.locator('.wishlist-seasonal-event[data-event="Mogloween"] summary').isVisible());
+  const collectionFinder=board.locator('.wishlist-seasonal-event[data-event="Frostval"]');
+  assert.ok(await collectionFinder.evaluate(e=>e.open));
+  assert.ok(await board.getByText('Hide complete maps',{exact:true}).isVisible());
   assert.equal(await page.locator('#newunlockname').inputValue(),'');
   await collectionFinder.getByRole('button',{name:'Add all known seasonal items',exact:true}).waitFor();
   const frostvale=collectionFinder.locator('div.wishlist-collection-candidate').filter({has:page.getByText('Frostvale',{exact:true})});
@@ -463,7 +467,7 @@ async function main(){
   assert.ok(await collectionFinder.locator('.wishlist-collection-map-grid').isVisible());
   assert.ok(await frostvale.locator('.wishlist-collection-art[data-art-source="https://aqwwiki.wikidot.com/frostvale"]').count());
   assert.ok((await collectionFinder.locator('.wishlist-collection-map-card').count())>10);
-  assert.ok(await collectionFinder.locator('.wishlist-collection-map-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=3));
+  assert.equal(await collectionFinder.locator('.wishlist-collection-map-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),6);
   await frostvale.getByRole('button',{name:'View items',exact:true}).click();
   await frostvale.locator('input[type=checkbox]').first().waitFor();
   assert.ok(await frostvale.locator('.wishlist-collection-item-card').count());
