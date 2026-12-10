@@ -37,6 +37,8 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test_autonomous_catalog_audit.cjs
+      - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 1000
+      - run: node scripts/autonomous_catalog_audit.cjs --mode resume --budget 500000
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 500000
       - run: node -e "const s=require('./review_output/catalog-audit/summary.json');if(!s.complete||s.independentLiveChecks!==0)process.exit(1)"
       - uses: actions/upload-artifact@v4
@@ -93,7 +95,7 @@ jobs:
           set -euo pipefail
           git -C "$STATE" config user.name 'github-actions[bot]'
           git -C "$STATE" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C "$STATE" add -- active.json runs summary.json summary.md 2>/dev/null || git -C "$STATE" add --all
+          git -C "$STATE" add --all
           if git -C "$STATE" diff --cached --quiet; then exit 0; fi
           git -C "$STATE" commit -m 'audit: persist offline catalog checkpoint'
           git -C "$STATE" push origin HEAD:refs/heads/audit-state
