@@ -1476,6 +1476,10 @@ const renderer=h.slice(h.indexOf('function renderNulgathRoleGroup('),h.indexOf('
  assert.ok(!h.includes('choose + Collection.'));
  const artworkStart=h.indexOf('const WISHLIST_ART=Object.freeze('),artworkEnd=h.indexOf('function wishlistArtworkType(',artworkStart);
  const itemArt=vm.runInNewContext(h.slice(artworkStart,artworkEnd)+'\nWISHLIST_ART');
- const reviewed=new Set(itemArt.map(a=>a.source)),candidates=new Set(frost.flatMap(g=>g.rows.map(r=>r.source)));
+ const seasonalStart=h.indexOf('const wishlistCollectionItemArt='),seasonalEnd=h.indexOf('function collectionItemIllustration(',seasonalStart);
+ const seasonal=vm.runInNewContext(h.slice(seasonalStart,seasonalEnd)+'\nwishlistCollectionItemArt');
+ const candidates=new Set(frost.flatMap(g=>g.rows.map(r=>r.source))),reviewed=new Set([...itemArt,...seasonal].map(a=>a.source));
+ assert.equal(seasonal.length,23);assert.equal(new Set(seasonal.map(a=>a.source)).size,seasonal.length);
+ for(const a of seasonal){assert.ok(candidates.has(a.source));assert.match(a.image,/^https:\/\/i\.imgur\.com\/[A-Za-z0-9]+\.png$/);assert.ok(a.credit)}
  console.log('VISUAL_COLLECTION_ART '+JSON.stringify({mapReferences:frost.length,candidateItems:candidates.size,itemSourceMatches:[...candidates].filter(s=>reviewed.has(s)).length,note:'Item source overlap only; exact typed matches required by renderer'}));
 }
