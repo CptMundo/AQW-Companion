@@ -453,16 +453,24 @@ async function main(){
   // Exercise the new collection workflow using real catalog data and synthetic inventory.
   await go('projects','unlocks');
   await page.locator('#newunlockname').fill('');
-  await page.locator('#find-wishlist-collection').click();
+  await page.locator('#wishlist-seasonal-shortcuts').getByRole('button',{name:'❄ Frostval',exact:true}).click();
   const collectionFinder=page.locator('#wishlist-collection-finder');
   assert.ok(await collectionFinder.getByRole('searchbox',{name:'Search collection sources'}).isVisible());
-  await collectionFinder.getByRole('button',{name:'❄ Frostval',exact:true}).click();
   assert.equal(await page.locator('#newunlockname').inputValue(),'');
   await collectionFinder.getByRole('button',{name:'Add all known seasonal items',exact:true}).waitFor();
   const frostvale=collectionFinder.locator('div.wishlist-collection-candidate').filter({has:page.getByText('Frostvale',{exact:true})});
   assert.equal(await frostvale.count(),1);
-  await frostvale.getByText('Choose items',{exact:true}).click();
+  assert.ok(await collectionFinder.locator('.wishlist-collection-map-grid').isVisible());
+  assert.ok(await frostvale.locator('.wishlist-collection-art[data-art-source="https://aqwwiki.wikidot.com/frostvale"]').count());
+  assert.ok((await collectionFinder.locator('.wishlist-collection-map-card').count())>10);
+  assert.ok(await collectionFinder.locator('.wishlist-collection-map-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=3));
+  await frostvale.getByRole('button',{name:'View items',exact:true}).click();
   await frostvale.locator('input[type=checkbox]').first().waitFor();
+  assert.ok(await frostvale.locator('.wishlist-collection-item-card').count());
+  assert.ok(await frostvale.locator('.wishlist-collection-item-section').count());
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await collectionFinder.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Collection browser must not overflow mobile');
+  await page.setViewportSize({width:1360,height:1100});
   await frostvale.getByRole('button',{name:'Clear',exact:true}).click();
   await frostvale.locator('input[type=checkbox]').first().check();
   await frostvale.getByRole('button',{name:'Add 1 selected',exact:true}).click();

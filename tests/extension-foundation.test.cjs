@@ -1461,3 +1461,25 @@ const renderer=h.slice(h.indexOf('function renderNulgathRoleGroup('),h.indexOf('
  assert.equal(diagnostics[1].status,'no location evidence');
  console.log('SEASONAL_COVERAGE_REPORT '+JSON.stringify(report));
 }
+
+
+{
+ const c=require('../js/wishlist-collections.js'),h=read('index.html');
+ const start=h.indexOf('const wishlistCollectionMapArt='),end=h.indexOf('function collectionIllustration(',start);
+ const art=vm.runInNewContext(h.slice(start,end)+'\n({map:wishlistCollectionMapArt,lookup:collectionMapArt})',{window:{AQWCWishlistCollections:c}});
+ const bundle=JSON.parse(read('data/companion_database.json')),frost=c.eventGroups(c.buildIndex(new Map(bundle.items),new Map(bundle.acquisition),new Map(bundle.locations)),c.events[0]);
+ assert.ok(frost.length>10);
+ for(const g of frost){const a=art.lookup(g);assert.ok(a,'Missing reviewed map artwork for '+g.title);assert.match(a.image,/^https:\/\/i\.imgur\.com\/[A-Za-z0-9]+\.png$/);assert.ok(c.wiki(a.source))}
+ assert.equal(art.lookup({kind:'drop',title:'Frostvale'}),null);
+ assert.equal(art.lookup({kind:'map',title:'__proto__'}),null);
+ assert.ok(h.includes('wishlist-seasonal-shortcuts'));
+ assert.ok(!h.includes('choose + Collection.'));
+ const artworkStart=h.indexOf('const WISHLIST_ART=Object.freeze('),artworkEnd=h.indexOf('function wishlistArtworkType(',artworkStart);
+ const itemArt=vm.runInNewContext(h.slice(artworkStart,artworkEnd)+'\nWISHLIST_ART');
+ const seasonalStart=h.indexOf('const wishlistCollectionItemArt='),seasonalEnd=h.indexOf('function collectionItemIllustration(',seasonalStart);
+ const seasonal=vm.runInNewContext(h.slice(seasonalStart,seasonalEnd)+'\nwishlistCollectionItemArt');
+ const candidates=new Set(frost.flatMap(g=>g.rows.map(r=>r.source))),reviewed=new Set([...itemArt,...seasonal].map(a=>a.source));
+ assert.equal(seasonal.length,23);assert.equal(new Set(seasonal.map(a=>a.source)).size,seasonal.length);
+ for(const a of seasonal){assert.ok(candidates.has(a.source));assert.match(a.image,/^https:\/\/i\.imgur\.com\/[A-Za-z0-9]+\.png$/);assert.ok(a.credit)}
+ console.log('VISUAL_COLLECTION_ART '+JSON.stringify({mapReferences:frost.length,candidateItems:candidates.size,itemSourceMatches:[...candidates].filter(s=>reviewed.has(s)).length,note:'Item source overlap only; exact typed matches required by renderer'}));
+}
