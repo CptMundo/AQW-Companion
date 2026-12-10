@@ -1,0 +1,99 @@
+name: Autonomous catalog audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/autonomous_catalog_audit.cjs'
+      - 'scripts/test_autonomous_catalog_audit.cjs'
+      - '.github/workflows/autonomous-catalog-audit.yml'
+      - 'data/**'
+      - 'index.html'
+      - 'js/**'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Start, resume, or cancel the offline audit
+        type: choice
+        options: [start, resume, cancel]
+        default: start
+      budget:
+        description: Maximum check units in this execution
+        type: number
+        default: 500000
+  schedule:
+    - cron: '23 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: autonomous-catalog-audit-${{ github.event_name == 'pull_request' && github.ref || 'persistent' }}
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test_autonomous_catalog_audit.cjs
+      - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 500000
+      - run: node -e "const s=require('./review_output/catalog-audit/summary.json');if(!s.complete||s.independentLiveChecks!==0)process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autonomous-audit-pilot
+          path: review_output/catalog-audit/
+          retention-days: 14
+          if-no-files-found: error
+  persistent:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Load isolated audit state
+        id: state
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/aqwc-audit-state"
+          if git ls-remote --exit-code --heads origin refs/heads/audit-state > /dev/null; then
+            git fetch --no-tags origin refs/heads/audit-state
+            git worktree add --detach "$dir" FETCH_HEAD
+          else
+            code=$?
+            if [ "$code" -ne 2 ]; then exit "$code"; fi
+            if [ "$EVENT" = schedule ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git worktree add --detach "$dir" HEAD
+            git -C "$dir" switch --orphan audit-state
+          fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+      - name: Start or resume offline audit
+        if: steps.state.outputs.skip != 'true'
+        env:
+          STATE: ${{ steps.state.outputs.dir }}
+          MODE: ${{ github.event_name == 'schedule' && 'resume' || inputs.mode }}
+          BUDGET: ${{ inputs.budget || 500000 }}
+        run: |
+          set -euo pipefail
+          node scripts/test_autonomous_catalog_audit.cjs
+          node scripts/autonomous_catalog_audit.cjs --state "$STATE" --mode "$MODE" --budget "$BUDGET"
+          if [ -f "$STATE/summary.md" ]; then cat "$STATE/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Persist state only
+        if: steps.state.outputs.skip != 'true'
+        env:
+          STATE: ${{ steps.state.outputs.dir }}
+        run: |
+          set -euo pipefail
+          git -C "$STATE" config user.name 'github-actions[bot]'
+          git -C "$STATE" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$STATE" add -- active.json runs summary.json summary.md 2>/dev/null || git -C "$STATE" add --all
+          if git -C "$STATE" diff --cached --quiet; then exit 0; fi
+          git -C "$STATE" commit -m 'audit: persist offline catalog checkpoint'
+          git -C "$STATE" push origin HEAD:refs/heads/audit-state
