@@ -6,7 +6,10 @@ const norm=s=>String(s||'').normalize('NFC').replace(/[’‘]/g,"'").trim().toL
 const wiki=s=>typeof s==='string'&&/^https:\/\/aqwwiki\.wikidot\.com\/[a-z0-9][a-z0-9-]{0,199}$/.test(s)?s:null;
 const join=s=>typeof s==='string'&&/^\/join [a-z0-9-]{2,50}$/i.test(s)?s.toLowerCase():null;
 const clean=(s,n=350)=>typeof s==='string'&&s.trim()&&s.length<=n&&!/[\u0000-\u001f\u007f]/.test(s)?s.trim():null;
-const collectible=/^(?:class|armor|cape|helm|helmet|pet|battle pet|weapon|sword|axe|bow|dagger|gauntlet|gun|handgun|mace|polearm|rifle|staff|wand|whip|house|house item|house floor item|house wall item|floor item|wall item|ground|necklace|housing)$/i;
+// Hosted catalog categories are plural Wiki labels, while inventory Types are singular.
+const types=Object.freeze({class:'Class',classes:'Class',armor:'Armor',armors:'Armor',cape:'Cape',capes:'Cape','capes-back-items':'Cape',helm:'Helm',helmet:'Helm',helmets:'Helm','helmets-hoods':'Helm',pet:'Pet',pets:'Pet','battle pet':'Pet','battle-pets':'Pet',weapon:'Weapon',weapons:'Weapon',sword:'Sword',swords:'Sword',axe:'Axe',axes:'Axe',bow:'Bow',bows:'Bow',dagger:'Dagger',daggers:'Dagger',gauntlet:'Gauntlet',gauntlets:'Gauntlet',gun:'Gun',guns:'Gun',handgun:'HandGun',handguns:'HandGun',mace:'Mace',maces:'Mace',polearm:'Polearm',polearms:'Polearm',rifle:'Rifle',rifles:'Rifle',staff:'Staff',staffs:'Staff',wand:'Wand',wands:'Wand',whip:'Whip',whips:'Whip',house:'House',houses:'House','house item':'House Item','house floor item':'House Floor Item','floor item':'House Floor Item','floor-items':'House Floor Item','house wall item':'House Wall Item','wall item':'House Wall Item','wall-items':'House Wall Item',ground:'Ground',grounds:'Ground',necklace:'Necklace',necklaces:'Necklace',housing:'House Item'});
+const canonicalType=t=>Object.hasOwn(types,norm(t))?types[norm(t)]:null;
+const collectible={test:t=>!!canonicalType(t)};
 const events=[{name:'Frostval',source:'https://aqwwiki.wikidot.com/frostval',mapSource:'https://aqwwiki.wikidot.com/frostval-map',maps:['Frostvale','Ice Cave','Toy Factory','Snow Globe','Golden Ruins','Alpine','Ice Volcano','Snowy Vale','Frost Deep','Battlefield','IceRise Keep','Darkwinter','Ultra Frostfang','IceRise Past (Location)','Frozen Tower','Frozen Ruins','Cryostorm Tundra','Cryostorm War (Location)','Icewind Pass','Karok Vs Kezeroth!','Frostval 2016','ColdWind Valley','Ice Storm','Frostval in Peril','Light Festival','Frozensoul Queen (Location)', "Howard's Hill",'Winter Horror','Gifthulu (Location)']}];
 const mapNorm=s=>norm(s).replace(/\s+\(location\)$/,'');
 function sanitizeMeta(v){
@@ -14,7 +17,7 @@ function sanitizeMeta(v){
  return {key:clean(v.key,500),kind:v.kind,source:wiki(v.source),join:join(v.join),event:clean(v.event)||'',coverage:'partial'};
 }
 function sanitizeStep(v){
- const type=clean(v?.collectionType,80),source=wiki(v?.source),group=clean(v?.collectionGroup);
+ const type=canonicalType(v?.collectionType),source=wiki(v?.source),group=clean(v?.collectionGroup);
  if(!type||!collectible.test(type)||!source||!group||v.kind!=='owned'||!clean(v.item))return null;
  return {collectionType:type,collectionGroup:group,collectionJoin:join(v.collectionJoin)};
 }
@@ -23,7 +26,7 @@ function isCollection(p){return p?.type==='Collection'&&!!sanitizeMeta(p.collect
 function buildIndex(meta,acquisition,locations){
  const groups=new Map(),mapNames=new Map(),seenItems=new Set(),ambiguous=new Set();
  const entries=[...(meta?.values?.()||[])];
- for(const item of entries){if(!item?.name||!collectible.test(item.type||''))continue;const k=norm(item.name)+'|'+norm(item.type);if(seenItems.has(k))ambiguous.add(k);seenItems.add(k)}
+ for(const item of entries){if(!item?.name||!collectible.test(item.type||''))continue;const k=norm(item.name)+'|'+norm(canonicalType(item.type));if(seenItems.has(k))ambiguous.add(k);seenItems.add(k)}
  for(const arr of locations?.values?.()||[])for(const l of arr||[]){const j=join(l.join),n=clean(l.name);if(j&&n){if(!mapNames.has(j))mapNames.set(j,n);else if(mapNorm(mapNames.get(j))!==mapNorm(n))mapNames.set(j,j.slice(6))}}
  const add=(kind,title,src,j,row)=>{
   if(!clean(title))return;const key=kind+'|'+(kind==='map'?j:src||norm(title)+'|'+(j||''));
@@ -31,7 +34,7 @@ function buildIndex(meta,acquisition,locations){
   if(!g.rows.has(row.source))g.rows.set(row.source,row);
  };
  for(const [k,a] of acquisition?.entries?.()||[]){
-  const m=meta.get(k);if(!m||!clean(m.name)||!collectible.test(m.type||'')||!wiki(m.slug)||ambiguous.has(norm(m.name)+'|'+norm(m.type)))continue;
+  const m=meta.get(k);if(!m||!clean(m.name)||!collectible.test(m.type||'')||!wiki(m.slug)||ambiguous.has(norm(m.name)+'|'+norm(canonicalType(m.type))))continue;
   const flags=Array.isArray(m.flags)?m.flags.map(norm):[];
   if(flags.includes('rare')||flags.includes('pseudo rare')||flags.includes('special offer')||flags.includes('beta'))continue;
   for(const method of a?.methods||[]){
@@ -40,7 +43,7 @@ function buildIndex(meta,acquisition,locations){
    if(!kind||!title)continue;
    // Mob Drop URLs are often item pages, not monster pages. Group by exact mob title instead.
    const groupSource=kind==='drop'?null:src;
-   const row={name:m.name,type:m.type,source:m.slug,group:(kind==='drop'?'Drops':kind==='shop'?'Shops':'Quest rewards')+' · '+title,join:j,seasonal:flags.includes('seasonal')};
+   const row={name:m.name,type:canonicalType(m.type),source:m.slug,group:(kind==='drop'?'Drops':kind==='shop'?'Shops':'Quest rewards')+' · '+title,join:j,seasonal:flags.includes('seasonal')};
    add(kind,title,groupSource,j,row);
    if(j){
     // A first-match monster location supplied by the legacy index is not enough
@@ -68,11 +71,11 @@ function wikiSelection(meta,request){
  if(!request||!['drop','shop','quest'].includes(request.kind)||!wiki(request.source)||!clean(request.title)||!Array.isArray(request.slugs)||request.slugs.length>500)return null;
  const targets=new Set(request.slugs.filter(x=>typeof x==='string'&&/^[a-z0-9][a-z0-9-]{0,199}$/.test(x)));
  const rows=[],seen=new Set(),byName=new Map();
- for(const item of meta?.values?.()||[]){if(!item?.name||!collectible.test(item.type||''))continue;const k=norm(item.name)+'|'+norm(item.type);byName.set(k,(byName.get(k)||0)+1)}
+ for(const item of meta?.values?.()||[]){if(!item?.name||!collectible.test(item.type||''))continue;const k=norm(item.name)+'|'+norm(canonicalType(item.type));byName.set(k,(byName.get(k)||0)+1)}
  for(const item of meta?.values?.()||[]){
-  const src=wiki(item?.slug),k=norm(item?.name)+'|'+norm(item?.type),flags=Array.isArray(item?.flags)?item.flags.map(norm):[];
+  const src=wiki(item?.slug),k=norm(item?.name)+'|'+norm(canonicalType(item?.type)),flags=Array.isArray(item?.flags)?item.flags.map(norm):[];
   if(!src||!targets.has(src.split('/').pop())||!clean(item.name)||!collectible.test(item.type||'')||byName.get(k)!==1||seen.has(src)||flags.some(f=>['rare','pseudo rare','special offer','beta'].includes(f)))continue;
-  seen.add(src);rows.push({name:item.name,type:item.type,source:src,group:'Wiki listing · '+request.title,join:null,seasonal:flags.includes('seasonal')})
+  seen.add(src);rows.push({name:item.name,type:canonicalType(item.type),source:src,group:'Wiki listing · '+request.title,join:null,seasonal:flags.includes('seasonal')})
  }
  return {key:request.kind+'|'+request.source,kind:request.kind,title:request.title,source:request.source,join:null,rows:rows.sort((a,b)=>a.name.localeCompare(b.name))};
 }
@@ -87,7 +90,7 @@ function makeProject(group,rows,id,now){
  const collection=sanitizeMeta({key:group.key,kind:group.kind,source:group.source,join:group.join,event:group.event});
  if(!collection||!clean(group.title)||!Array.isArray(rows))throw Error('Invalid collection');
  const seen=new Set(),steps=[];
- for(const row of rows){const source=wiki(row.source);if(!source||seen.has(source)||!clean(row.name)||!collectible.test(row.type||'')||!clean(row.group))continue;seen.add(source);steps.push({id:id(),kind:'owned',label:row.name,item:row.name,target:1,status:'unknown',source,collectionType:row.type,collectionGroup:row.group,collectionJoin:join(row.join)})}
+ for(const row of rows){const source=wiki(row.source);if(!source||seen.has(source)||!clean(row.name)||!collectible.test(row.type||'')||!clean(row.group))continue;seen.add(source);steps.push({id:id(),kind:'owned',label:row.name,item:row.name,target:1,status:'unknown',source,collectionType:canonicalType(row.type),collectionGroup:row.group,collectionJoin:join(row.join)})}
  if(!steps.length)throw Error('No eligible items');
  return {id:id(),name:(group.event?group.event+' — ':'')+group.title,type:'Collection',createdAt:now,steps,collection};
 }
