@@ -38,6 +38,17 @@ function verify(report,checkpoint,build,manifest){
   assert.ok(!row.findings.includes('resolver-error'),'Resolver error: '+row.name);
   assert.ok(!row.findings.includes('direct-source-mismatch'),'Reviewed direct source mismatch: '+row.name);
  }
+ // Diagnostic only: retain every assertion below. Expose the exact candidate migration
+ // on a failing gate so reviewers can verify it without publishing the entire queue.
+ if(JSON.stringify(Object.entries(counts).sort())!==JSON.stringify(Object.entries(checkpoint.statusCounts).sort())){
+  const proposed=['Radiant Euphoria Blade','Northlands Dragonsworn','Northlands Dragonsworn Morph','Castle Dragon Statue'];
+  const newRows=report.queue.filter(r=>proposed.includes(r.name)&&reviewed.has(r.status));
+  const previousRows=report.queue.filter(r=>reviewed.has(r.status)&&!proposed.includes(r.name));
+  const project=r=>JSON.stringify([r.name,r.type,r.priority]);
+  const oldSignals=new Set(checkpoint.unresolvedSignals.map(project));
+  const currentSignals=new Set(report.queue.filter(r=>r.status==='unverified'&&r.findings.some(f=>signals.has(f))).map(project));
+  console.log('REVIEW_CHECKPOINT_DIAGNOSTIC '+JSON.stringify({counts,newRows:newRows.map(r=>({name:r.name,type:r.type,status:r.status,steps:r.steps,reviewedSource:r.reviewedSource,sourceComparison:r.sourceComparison,findings:r.findings})),previousIdentityHash:hash(previousRows.map(identity).sort()),expectedPreviousIdentityHash:checkpoint.reviewedIdentitySha256,newIdentityHash:hash(report.queue.filter(r=>reviewed.has(r.status)).map(identity).sort()),removedSignals:[...oldSignals].filter(x=>!currentSignals.has(x)),addedSignals:[...currentSignals].filter(x=>!oldSignals.has(x))}));
+ }
  assert.deepEqual(counts,checkpoint.statusCounts,'Review status counts changed');
  assert.equal(hash(report.queue.filter(r=>reviewed.has(r.status)).map(identity).sort()),checkpoint.reviewedIdentitySha256,'Reviewed identity/status coverage changed');
  const project=r=>JSON.stringify([r.name,r.type,r.priority]);
