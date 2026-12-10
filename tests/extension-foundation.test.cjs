@@ -1442,3 +1442,22 @@ const renderer=h.slice(h.indexOf('function renderNulgathRoleGroup('),h.indexOf('
  console.log('WISHLIST_COLLECTION_AUDIT '+JSON.stringify({catalogItems:bundle.items.length,sourceGroups:actual.length,frostvalMapSeeds:c.events[0].maps.length,matchedMaps:frost.map(g=>({name:g.title,items:g.rows.length})),uniqueSeasonalCandidates:new Set(frost.flatMap(g=>g.rows.map(r=>r.source))).size,coverage:'partial catalog candidates only'}));
  console.log('Wishlist collections: source filtering, rare exclusion, deduplication, ownership, backup metadata and Wiki link validation passed.');
 }
+
+
+{
+ const audit=require('../scripts/audit-seasonal-collections.cjs'),c=require('../js/wishlist-collections.js');
+ const bundle=JSON.parse(read('data/companion_database.json'));
+ const report=audit(c,bundle),event=report.events.find(e=>e.name==='Frostval');
+ assert.equal(event.seedMaps,c.events[0].maps.length);
+ assert.equal(event.maps.length,event.seedMaps);
+ assert.equal(event.matchedMaps,event.maps.filter(m=>m.selectedCandidates>0).length);
+ assert.ok(event.uniqueSelectedCandidates>0);
+ assert.ok(event.maps.every(m=>m.selectedCandidates>=0&&m.sourceCandidates>=0));
+ assert.ok(event.maps.every(m=>m.status==='matched'||m.selectedCandidates===0));
+ const fixture={items:[],acquisition:[],locations:[['x',[{name:'Snowy Vale',join:'/join snowyvale'}]]]};
+ const fake={...c,buildIndex:()=>[{kind:'drop',join:'/join snowyvale',rows:[{seasonal:true,source:'a'}]}],eventGroups:()=>[],events:[{name:'Winter',maps:['Snowy Vale','Unknown']}]};
+ const diagnostics=audit(fake,fixture).events[0].maps;
+ assert.equal(diagnostics[0].status,'review unassigned sources');
+ assert.equal(diagnostics[1].status,'no location evidence');
+ console.log('SEASONAL_COVERAGE_REPORT '+JSON.stringify(report));
+}
