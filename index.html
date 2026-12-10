@@ -820,7 +820,7 @@ function normalizeCommunityData(json,file){if(!json||Array.isArray(json)||typeof
  else throw Error('Unrecognized file name. Use WikiItems.json, Classes.json, quests.json, merge_shops.json or locations.json.');
  communityMeta[file]=count;return count;
 }
-function finishCommunityIndexes(){wishlistCollectionIndexCache=null;for(const [key,obj] of communityAcquisition){const meta=communityItems.get(key);if(meta){obj.type=meta.type||obj.type;obj.wiki=meta.slug||obj.wiki;obj.flags=meta.flags}for(const method of obj.methods||[]){if(method.mob&&!method.join){const loc=communityLocationFor(method.mob).find(x=>x.join);if(loc){method.join=loc.join;method.joinVerified=true;method.details='Mob location: '+loc.name}}}}inspectCommunityMeta();renderRarityPanel();populateRarityFilter();renderItems();renderDiscover();showUnlockSuggestions()}
+function finishCommunityIndexes(){wishlistCollectionIndexCache=null;for(const [key,obj] of communityAcquisition){const meta=communityItems.get(key);if(meta){obj.type=meta.type||obj.type;obj.wiki=meta.slug||obj.wiki;obj.flags=meta.flags}for(const method of obj.methods||[]){if(method.mob&&!method.join){const loc=communityLocationFor(method.mob).find(x=>x.join);if(loc){method.join=loc.join;method.joinVerified=true;method.details='Mob location: '+loc.name}}}}inspectCommunityMeta();renderRarityPanel();populateRarityFilter();renderItems();renderDiscover();showUnlockSuggestions();if(wishlistPendingCollection&&!$('wishlist-collection-finder').classList.contains('hidden')){const {request,query}=wishlistPendingCollection;showWishlistCollectionFinder(request,query)}}
 async function openCommunityDB(){return new Promise((res,rej)=>{const rq=indexedDB.open('AQWCompanion_Community',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('data');rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error)})}
 async function saveCommunity(){const database=await openCommunityDB();await new Promise((res,rej)=>{const t=database.transaction('data','readwrite');t.objectStore('data').put({items:[...communityItems],acquisition:[...communityAcquisition],locations:[...communityLocations],meta:communityMeta},'catalog');t.oncomplete=res;t.onerror=()=>rej(t.error)});database.close()}
 async function loadCommunity(){try{const database=await openCommunityDB();const stored=await new Promise((res,rej)=>{const rq=database.transaction('data','readonly').objectStore('data').get('catalog');rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error)});database.close();if(stored){communityItems=new Map(stored.items||[]);communityAcquisition=new Map(stored.acquisition||[]);communityLocations=new Map(stored.locations||[]);communityMeta=stored.meta||{};finishCommunityIndexes()}else inspectCommunityMeta()}catch(err){console.warn('Community catalog load failed',err);inspectCommunityMeta()}}
@@ -1413,7 +1413,7 @@ function wishlistNextQuestline(project){
 function wishlistPreviewSteps(project,integratedSteps,stepRead){return project.steps.filter(s=>!integratedSteps.has(s)&&!(s.kind==='manual'&&s.label==='Acquisition route not yet in the catalog'&&['unknown',null,undefined].includes(s.status))&&stepStatus(s,stepRead)!=='done')}
 function wishlistCompactMaterial(step,project,stepRead){if(step.kind==='manual')return wishlistQuestPreviewRow(wishlistQuestPreviewInfo(step,project),stepStatus(step,stepRead),()=>{step.status='done';saveUnlocks();renderUnlocks()});const row=node('div',undefined,'wishlist-compact-material'),line=node('div',undefined,'wishlist-compact-line');const name=step.kind==='owned'&&normalizedName(step.item)===normalizedName(project.name)?'Claim reward':step.item||String(step.label||'').replace(/\s*[—-]?\s*\/join\s+[a-z0-9-]+/gi,'');const label=node(step.item?'button':'span',name,step.item?'itemlink':'steptext');if(step.item){label.type='button';label.title='How to obtain '+step.item;label.onclick=()=>openItemDetails(step.item,project.id)}line.append(label);row.append(line);if(step.kind==='material'){const have=stepRead?stepRead(step.item):current?stock(step.item):null,target=Math.max(1,Number(step.target)||1),known=have!==null&&Number.isFinite(have);line.append(node('span',known?fmt(have)+' / '+fmt(target):'— / '+fmt(target),'wishlist-compact-count'));const track=node('div',undefined,'wishlist-material-track'),fill=node('div',undefined,'wishlist-material-fill');fill.style.width=(known?Math.max(0,Math.min(100,have/target*100)):0)+'%';track.append(fill);track.setAttribute('role','progressbar');track.setAttribute('aria-label',name);if(known){track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(target));track.setAttribute('aria-valuenow',String(Math.max(0,Math.min(target,have))))}else track.setAttribute('aria-valuetext','Stock unknown');row.append(track)}else{line.append(node('span',stepStatus(step,stepRead)==='unknown'?'Check':'To do','wishlist-compact-count'))}return row}
 // Lightweight collections live in the same saved Wishlist and card grid.
-let wishlistCollectionIndexCache=null;
+let wishlistCollectionIndexCache=null,wishlistPendingCollection=null;
 function wishlistCollectionIndex(){
  const api=window.AQWCWishlistCollections;
  if(!api)return [];
@@ -1430,6 +1430,7 @@ function collectionSourceLink(source,label='Wiki source ↗'){
  const a=node('a',label,'tiny');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
 }
 function closeWishlistCollectionFinder(){
+ wishlistPendingCollection=null;
  const panel=$('wishlist-collection-finder');panel?.replaceChildren();panel?.classList.add('hidden');
  if(location.hash.startsWith('#aqwc-collection?'))history.replaceState(history.state,'',location.pathname+location.search);
 }
@@ -1455,6 +1456,7 @@ function collectionMapArt(group){
 function collectionIllustration(art,icon,label){
  const frame=node('div',undefined,'wishlist-collection-art'),fallback=node('span',icon,'wishlist-collection-art-fallback');frame.append(fallback);
  if(!art)return frame;
+ frame.dataset.artSource=art.source;
  const img=node('img');img.alt=label;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.classList.add('wishlist-collection-image-pending');
  img.onload=()=>{img.classList.remove('wishlist-collection-image-pending');fallback.hidden=true};img.onerror=()=>{img.remove();fallback.hidden=false};img.src=art.image;frame.append(img);
  frame.title=label+' · AQW Wiki · CC BY-SA 3.0';return frame;
@@ -1476,7 +1478,7 @@ function renderCollectionCandidate(group,read){
  const route=node('div',undefined,'wishlist-collection-map-route');if(group.join)route.append(makeCopyJoin(group.join));const source=collectionSourceLink(art?.source||group.source,'Wiki ↗');if(source)route.append(source);label.append(route);box.append(label);
  const actions=node('div',undefined,'wishlist-collection-map-actions'),view=collectionButton('View items',()=>{},'smallbutton');
  const panel=node('details',undefined,'wishlist-card-details wishlist-collection-picker'),summary=node('summary','Choose items');panel.append(summary);summary.hidden=true;
- view.setAttribute('aria-expanded','false');view.onclick=()=>{panel.open=!panel.open};
+ view.setAttribute('aria-expanded','false');view.onclick=()=>{const opening=!panel.open;if(opening)for(const other of box.parentElement?.querySelectorAll('.wishlist-collection-picker[open]')||[])if(other!==panel)other.open=false;panel.open=opening};
  actions.append(view,collectionButton('Add all',()=>addWishlistCollectionGroups([group]),'primary'));box.append(actions,panel);
  const buttons=node('div',undefined,'wishlist-collection-selectbar'),list=node('div',undefined,'wishlist-collection-item-groups'),selected=new Set(group.rows.map(r=>r.source));let choices=[];
  const add=collectionButton('Add '+selected.size+' selected',()=>addWishlistCollectionGroups([{...group,rows:group.rows.filter(r=>selected.has(r.source))}]),'primary');
@@ -1506,12 +1508,13 @@ function showWishlistCollectionFinder(request=null,query=""){
  }
  nav.append(season);
  const searchRow=node('div',undefined,'wishlist-collection-search'),input=node('input');
- input.type='search';input.placeholder='Find a boss, map or shop…';input.setAttribute('aria-label','Search collection sources');input.value=request?.title||query;
+ input.type='search';input.placeholder='Find a boss, map or shop…';input.setAttribute('aria-label','Search collection sources');input.value=api.events.some(e=>api.norm(e.name)===api.norm(query))?'':request?.title||query;
  const submit=()=>showWishlistCollectionFinder(null,input.value.trim());
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
  searchRow.append(input,collectionButton('Search',submit,'primary'));nav.append(searchRow);panel.append(nav);
  const note=node('details',undefined,'wishlist-collection-coverage');note.append(node('summary','Catalog coverage'),node('p','Known collectible items only. Rare, special-offer and unclassified items are excluded; coverage is partial. Confirm availability in game.','muted tiny'));panel.append(note);
- if(!communityItems.size){panel.append(node('p','The item catalog is not loaded yet. Open this search again after the catalog loads.','muted tiny'));return}
+ if(!communityItems.size){wishlistPendingCollection={request,query};panel.append(node('p','Loading item catalog…','muted tiny'));return}
+ wishlistPendingCollection=null;
  const q=request?.title||query.trim(),index=wishlistCollectionIndex(),read=current?reviewedStockIndex():()=>null,event=api.events.find(e=>api.norm(e.name)===api.norm(q)||request?.source===e.source||request?.source===e.mapSource);
  if(event){
   const groups=api.eventGroups(index,event),count=new Set(groups.flatMap(g=>g.rows.map(r=>r.source))).size,hero=node('div',undefined,'wishlist-collection-event-hero'),info=node('div'),grid=node('div',undefined,'wishlist-collection-map-grid');
@@ -1576,7 +1579,7 @@ function openWikiCollectionLink(){
  selectTab('unlocks');resetWishlistFilters();showWishlistCollectionFinder(request);
 }
 $('find-wishlist-collection').onclick=()=>showWishlistCollectionFinder();
-for(const event of window.AQWCWishlistCollections.events){
+for(const event of window.AQWCWishlistCollections?.events||[]){
  const button=collectionButton('❄ '+event.name,()=>showWishlistCollectionFinder(null,event.name),'primary');
  button.dataset.event=event.name;$('wishlist-seasonal-shortcuts').append(button);
 }
