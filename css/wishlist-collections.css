@@ -31,3 +31,13 @@
 .wishlist-collection-row[data-state=missing]>span:first-child{color:var(--muted)}
 .wishlist-collection-milestones{display:grid;gap:10px;margin-top:12px}
 @media(max-width:620px){#unlocks .newunlock{grid-template-columns:repeat(2,minmax(0,1fr))!important}#unlocks .newunlock input{grid-column:1/-1}.wishlist-collection-row{flex-wrap:wrap}.wishlist-collection-row>a{min-width:45%}}
+
+.wishlist-collection-browse{display:grid;gap:10px}
+.wishlist-collection-events{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wishlist-collection-events>strong{font-size:13px}
+.wishlist-collection-events button{padding:9px 15px;font-weight:650}
+.wishlist-collection-events button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.wishlist-collection-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.wishlist-collection-search input{min-width:0;width:100%;box-sizing:border-box}
+.wishlist-collection-coverage{font-size:12px;color:var(--muted)}
+.wishlist-collection-coverage summary{cursor:pointer}

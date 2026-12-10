@@ -452,9 +452,12 @@ async function main(){
   await next.locator('.home-next-project').first().getByRole('button',{name:'View goal ↗'}).click();assert.ok(await page.locator('#unlocks').isVisible());assert.equal(await page.locator('#unlocksearch').inputValue(),'');assert.ok(await page.locator('.unlockcard:focus').count());assert.ok(await page.locator('.unlockcard').count()>1);
   // Exercise the new collection workflow using real catalog data and synthetic inventory.
   await go('projects','unlocks');
-  await page.locator('#newunlockname').fill('Frostval');
+  await page.locator('#newunlockname').fill('');
   await page.locator('#find-wishlist-collection').click();
   const collectionFinder=page.locator('#wishlist-collection-finder');
+  assert.ok(await collectionFinder.getByRole('searchbox',{name:'Search collection sources'}).isVisible());
+  await collectionFinder.getByRole('button',{name:'❄ Frostval',exact:true}).click();
+  assert.equal(await page.locator('#newunlockname').inputValue(),'');
   await collectionFinder.getByRole('button',{name:'Add all known seasonal items',exact:true}).waitFor();
   const frostvale=collectionFinder.locator('div.wishlist-collection-candidate').filter({has:page.getByText('Frostvale',{exact:true})});
   assert.equal(await frostvale.count(),1);
