@@ -100,7 +100,7 @@ function combine(routes,stock=null){
  // time-to-complete, or simultaneous allocation across goals.
  // An ambiguous name is unknown, not zero or a sum of unrelated objects.
  // Retain count-only legacy rows when no identity/category evidence exists.
- const stockType=v=>{const t=String(v??'').trim().toLowerCase();return /^(weapon|sword|axe|bow|dagger|gauntlet|gun|handgun|mace|polearm|rifle|staff|wand|whip)$/.test(t)?'weapon':t};
+ const stockType=v=>{const t=String(v??'').trim().toLowerCase();if(['misc','misc item','misc items','resource'].includes(t))return 'misc';return /^(weapon|sword|axe|bow|dagger|gauntlet|gun|handgun|mace|polearm|rifle|staff|wand|whip)$/.test(t)?'weapon':t};
  const suffixType=v=>stockType(String(v??'').match(/\((class|sword|misc)\)\s*$/i)?.[1]);
  const countValue=v=>typeof v==='number'||(typeof v==='string'&&/^\d+$/.test(v.trim()))?Number(v):NaN;
  function stockIndex(items,typeFor=()=>null){
