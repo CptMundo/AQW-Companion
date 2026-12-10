@@ -1,7 +1,7 @@
 # AQW Companion — live priorities and backlog
 Update when owner changes priorities; don't assume every historical idea is approved. Technical status must be refreshed from main/PRs, not this roadmap.
 ## P0 active
-- PR402: 18/18 green, still open; actual Wishlist and art verification, explicit merge authorization. Replace manual audit prompts with autonomous offline-first resumable engine (proposal in AUDIT_ENGINE_PLAN.md); permitted-source adapters only, no unofficial bulk Wiki crawling.
+- PR402: 18/18 green, still open; actual Wishlist and art verification, explicit merge authorization. PR403 offline autonomous engine implemented, validate final pilot, merge dependency PR402 and retarget/check PR403 after explicit authorization. Activate workflow once on main, verify audit-state persistence and review consolidated proposals. Next: authorized-source adapter and incremental per-record invalidation; no unofficial bulk Wiki crawling. Ultra/Boss Guides manual.
 ## P1 product quality
 - Wishlist & Collections: event/map/source atlas, correct typed ownership, align goal cards, independently audit acquisition types, recipes and images; seasonal membership, availability, ordinary shops, pending maps, new releases and historical collection progress. Frostval seed catalog is not exhaustive. Extend other events based on evidence, not guesswork.
 - Guides: Dage-approved visual parity delivered for 22 group guides and adapted 18 solo; 12 unsupported entries pending. Individually validate best teams, fixed/flexible roles, exact skills, triggers/taunts/decay, gear, consumables and source conflicts; get consolidated endgame community review. Preserve Dage/Nulgath approved UX; no universal BIS.
