@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/autonomous_catalog_audit.cjs'
+      - 'scripts/repair_engine_phase_c.cjs'
       - 'scripts/test_autonomous_catalog_audit.cjs'
       - '.github/workflows/autonomous-catalog-audit.yml'
       - 'data/**'
@@ -41,10 +42,12 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test_autonomous_catalog_audit.cjs
+      - run: node scripts/repair_engine_phase_c.cjs
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 1000
       - run: node scripts/autonomous_catalog_audit.cjs --mode resume --budget 500000
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 500000
       - run: node -e "const s=require('./review_output/catalog-audit/summary.json');if(!s.complete||s.independentLiveChecks!==0)process.exit(1)"
+      - run: node -e 'const a=require("node:assert/strict"),s=require("./review_output/catalog-audit/summary.json"),r=require("./review_output/catalog-audit/repair-v2/records.json"),d=require("./review_output/catalog-audit/repair-v2/delta.json");require("./scripts/repair_engine_phase_c.cjs").validate(r);a.equal(r.count,s.total);a.equal(r.signature,s.signature);a.equal(d.recordsHash,r.recordsHash);a.equal(d.counts.added,s.total)'
       - uses: actions/upload-artifact@v4
         with:
           name: autonomous-audit-pilot
@@ -86,6 +89,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/test_autonomous_catalog_audit.cjs
+          node scripts/repair_engine_phase_c.cjs
           if [ "$EVENT" != workflow_dispatch ]; then
             # Explicit cancellation survives every automatic trigger.
             if [ -f "$STATE/active.json" ] && node -e 'process.exit(JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).cancelled === true ? 0 : 1)' "$STATE/active.json"; then
