@@ -96,7 +96,7 @@ console.log('Extension foundation: scope, handshake, wiki badge, timeout and nav
  assert.equal(runWiki(null,'Sellback: 0 AC\nDescription: Unknown').inserted,undefined);
  assert.equal(runWiki(null,'Sellback: 0 AC\nDescription: Unknown').request,undefined);
  assert.equal(runWiki(['items','houses'],'Sellback: 0 AC; Description: House',result,'Astral Beach Tent (AC)').inserted,undefined);
- assert.match(manifest.version,/^\d+\.\d+\.\d+$/);assert.equal(manifest.name,'AQW Companion');assert.equal(manifest.action.default_title,'AQW Companion');assert.ok(read('extension/popup.html').includes('<h1>AQW Companion</h1>'));assert.ok(!read('extension/popup.html').includes('AQW Wiki Companion'));assert.ok(!read('extension/quick-start.html').includes('AQW Wiki Companion'));assert.equal(manifest.content_scripts.length,4);assert.equal(manifest.content_scripts[2].run_at,'document_end');assert.equal(manifest.content_scripts[3].run_at,'document_start');assert.deepEqual(manifest.content_scripts[3].js,['wiki-first-paint.js']);assert.deepEqual(manifest.content_scripts[3].matches,['https://aqwwiki.wikidot.com/*']);assert.deepEqual(manifest.content_scripts[2].matches,['https://aqwwiki.wikidot.com/*']);assert.deepEqual(manifest.content_scripts[2].js,['companion-theme.js','wiki-theme.js','bridge.js','wishlist-link.js','wiki-materials.js','wiki-list-ownership.js','wiki-items.js','wiki-quest-shop.js','wiki-directory.js','wiki-boosts.js','wiki-navigation.js']);
+ assert.match(manifest.version,/^\d+\.\d+\.\d+$/);assert.equal(manifest.name,'AQW Companion');assert.equal(manifest.action.default_title,'AQW Companion');assert.ok(read('extension/popup.html').includes('<h1>AQW Companion</h1>'));assert.ok(!read('extension/popup.html').includes('AQW Wiki Companion'));assert.ok(!read('extension/quick-start.html').includes('AQW Wiki Companion'));assert.equal(manifest.content_scripts.length,4);assert.equal(manifest.content_scripts[2].run_at,'document_end');assert.equal(manifest.content_scripts[3].run_at,'document_start');assert.deepEqual(manifest.content_scripts[3].js,['wiki-first-paint.js']);assert.deepEqual(manifest.content_scripts[3].matches,['https://aqwwiki.wikidot.com/*']);assert.deepEqual(manifest.content_scripts[2].matches,['https://aqwwiki.wikidot.com/*']);assert.deepEqual(manifest.content_scripts[2].js,['companion-theme.js','wiki-theme.js','bridge.js','wishlist-link.js','wiki-materials.js','wiki-list-ownership.js','wiki-items.js','wiki-collections.js','wiki-quest-shop.js','wiki-directory.js','wiki-boosts.js','wiki-navigation.js']);
  console.log('Wiki item lookup: quantities, category scope, variant ambiguity, sender checks and DOM injection passed.');
 })().catch(error=>{console.error(error);process.exitCode=1});
 
@@ -1393,3 +1393,52 @@ const renderer=h.slice(h.indexOf('function renderNulgathRoleGroup('),h.indexOf('
 {const h=read('index.html'),u=JSON.parse(h.match(/const workbookUltraFights=(.*?);\n/)[1]),o=JSON.parse(h.match(/const workbookOtherFights=(.*?);\n/)[1]),a=h.indexOf('const workbookMechanicLabels='),b=h.indexOf('function renderWorkbookMechanics(',a),rows=vm.runInNewContext(h.slice(a,b)+'\nworkbookEncounterRows');let group=0,solo=0;for(const [key,data] of Object.entries({...u,...o})){if(['dage','nulgath'].includes(key))continue;if(data.kind==='group'){const actual=rows(data,key);assert.deepEqual(Array.from(actual,x=>x[1]),data.mechanics);assert.ok(actual.every(x=>x[0]&&!x[0].startsWith('Mechanic ')));group++}else{assert.ok(data.options.length&&data.tips.length);solo++}}assert.equal(group,20);assert.equal(solo,18);const g=h.slice(h.indexOf('function renderWorkbookGroup('),h.indexOf('// Reuse the live workbook design components'));assert.ok(g.includes('root.append(focus,builder,fight,gearWrap,mechanics,skillFooter,sources)'));assert.ok(g.includes('renderWorkbookStrategyCards(fight,data,key'));assert.ok(g.includes('renderWorkbookMechanics(mechanics,data,key)'));assert.ok(g.includes('workbookCharts(data,chart,fight)'));const soloRenderer=h.slice(h.indexOf('function renderWorkbookSoloGuide('),h.indexOf('function renderWorkbookBossDetail('));new vm.Script(soloRenderer);assert.ok(soloRenderer.includes('root.append(options,fight,gearWrap,mechanics,source)'));assert.ok(soloRenderer.includes('workbookFightSelection.set(key,choice)'));assert.ok(h.includes('renderWorkbookSoloGuide(root,data,entry,actions)'));assert.ok(read('css/ultra-quote-actions.css').includes('.companion-mechanic-row{display:grid;'));}
 
 {const h=read('index.html'),u=JSON.parse(h.match(/const workbookUltraFights=(.*?);\n/)[1]),o=JSON.parse(h.match(/const workbookOtherFights=(.*?);\n/)[1]),a=h.indexOf('const directEncounterSpecs='),b=h.indexOf('function renderDirectEncounterLoadout(',a),e=JSON.parse(h.match(/const workbookTeamEvidence=(.*?);\n/)[1]),norm=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,''),same=(a,b)=>norm(a)===norm(b);const api=vm.runInNewContext(h.slice(a,b)+'\n({directEncounterSpec,directEncounterChoices,directEncounterProfile,directEncounterLoadout})',{workbookFlexibleRole:n=>/^(DPS|Support|Healer)(?:\s*\/\s*(DPS|Support|Healer))*$/i.test(n||''),workbookRoleEvidence:(k,c)=>e[k]?.roles?.[c]||'',workbookRoleRows:(d,c)=>d.ratings.filter(r=>same(r.name,c)),sameUltraClass:same,workbookEncounterPrep:()=>[],workbookClassInsight:()=>null,workbookEncounterRole:()=>['Follow assigned encounter mechanics.']});let groups=0;for(const [key,d] of Object.entries({...u,...o})){if(d.kind!=='group'||['dage','nulgath'].includes(key))continue;const spec=api.directEncounterSpec(d,key),best=spec.slots.map(s=>s.best);assert.equal(best.length,d.team.length);for(const [i,slot] of spec.slots.entries()){assert.ok(slot.role&&slot.classes.includes(slot.best));for(const c of api.directEncounterChoices(spec,i,best)){const p=api.directEncounterProfile(d,key,c,i,spec),l=api.directEncounterLoadout(d,key,c,i,spec);assert.ok(p.steps.length&&p.strengths.length&&p.limitations.length&&p.care.length);assert.equal(l.gear.length,4);assert.equal(l.pots.length,3)}}groups++}assert.equal(groups,20);assert.deepEqual(Array.from(api.directEncounterSpec(u.speaker,'speaker').slots,s=>s.best),['Lord of Order','Legion Revenant','ArchPaladin','Chrono ShadowHunter']);assert.equal(api.directEncounterSpec(u.speaker,'speaker').chart,1);assert.ok(h.includes('renderDirectEncounterGroup(root,data,b.id,actions)'));assert.ok(h.includes('renderDirectEncounterGroup(root,data,entry.name,actions)'));const renderer=h.slice(h.indexOf('function renderDirectEncounterGroup('),h.indexOf('function renderWorkbookSoloGuide('));new vm.Script(renderer);assert.ok(renderer.includes('renderDageClassInsight(fight,cls,selected,profile)'));assert.ok(renderer.includes('Change class'));assert.ok(!renderer.includes('Strategy & Team'));}
+
+
+{
+ const c=require('../js/wishlist-collections.js'),stock=require('../js/merge-dependencies.js').stockIndex;
+ const src=n=>'https://aqwwiki.wikidot.com/'+n, id=(()=>{let i=0;return()=>String(++i)})();
+ const meta=new Map([
+  ['a',{name:'Winter Armor',type:'Armor',slug:src('winter-armor'),flags:['Seasonal']}],
+  ['b',{name:'Old Armor',type:'Armor',slug:src('old-armor'),flags:['Rare']}],
+  ['c',{name:'Winter Pet',type:'Pet',slug:src('winter-pet'),flags:['Seasonal']}],
+  ['d',{name:'Token',type:'Item',slug:src('token'),flags:['Seasonal']}],
+  ['e',{name:'Permanent Blade',type:'Sword',slug:src('permanent-blade'),flags:[]}],
+  ['f',{name:'Shared Mob Armor',type:'Armor',slug:src('shared-mob-armor'),flags:['Seasonal']}]
+ ]);
+ const drop={type:'Mob Drop',title:'Polar Golem',mob:'Polar Golem',join:'/join snowyvale',joinVerified:true};
+ const shop={type:'Merge/Shop',title:'Winter Merge',url:src('winter-merge'),join:'/join snowyvale',joinVerified:true};
+ const multi={type:'Mob Drop',title:'Shared Mob',mob:'Shared Mob',join:'/join snowyvale',joinVerified:true};
+ const acquisition=new Map([['a',{methods:[drop,shop]}],['b',{methods:[drop]}],['c',{methods:[shop]}],['d',{methods:[drop]}],['e',{methods:[drop]}],['f',{methods:[multi]}]]);
+ const loc=new Map([['polar golem',[{name:'Snowy Vale',join:'/join snowyvale'}]],['shared mob',[{name:'Snowy Vale',join:'/join snowyvale'},{name:'Other Map',join:'/join othermap'}]]]);
+ const index=c.buildIndex(meta,acquisition,loc),event=c.eventGroups(index,c.events[0]);
+ assert.equal(event.length,1);assert.deepEqual(event[0].rows.map(r=>r.name),['Winter Armor','Winter Pet']);
+ assert.equal(c.search(index,'Polar Golem',true)[0].rows.length,2);
+ assert.equal(c.search(index,'Winter Merge',true)[0].rows.length,2);
+ assert.ok(c.search(index,'Shared Mob',true).length);
+ assert.equal(index.find(g=>g.kind==='map').rows.length,3);
+ const farm={id:'farm',name:'Necrotic Sword of Doom',type:'Weapon',steps:[]};
+ const added=c.addGroups([farm],event,id,'2026-12-10T00:00:00Z');
+ assert.equal(added.added,2);assert.equal(added.created,1);assert.strictEqual(added.projects[0],farm);
+ const p=added.projects[1];assert.ok(c.isCollection(p));assert.equal(c.addGroups(added.projects,event,id,'2026-12-10').added,0);
+ assert.deepEqual(c.progress(p,()=>null),{total:2,owned:0,unknown:2});
+ const stockRead=stock([{Name:'Winter Armor',Type:'Armor',ID:'123',Bank:0,Count:1},{Name:'Winter Pet',Type:'Pet',ID:'456',Bank:1,Count:1}]);
+ assert.deepEqual(c.progress(p,stockRead),{total:2,owned:2,unknown:0});
+ assert.equal(c.milestones(added.projects,stockRead)[0].value,2);
+ assert.equal(c.state(p.steps[0],stock([{Name:'Winter Armor',Type:'Armor',ID:'1',Count:1},{Name:'Winter Armor',Type:'Armor',ID:'2',Count:1}])),'unknown');
+ assert.deepEqual(c.sanitizeMeta(JSON.parse(JSON.stringify(p.collection))),p.collection);
+ assert.ok(p.steps.every(s=>c.sanitizeStep(JSON.parse(JSON.stringify(s)))));
+ const link='#aqwc-collection?'+new URLSearchParams({kind:'shop',title:'Winter Merge',source:src('winter-merge')})+'&item=winter-armor&item=old-armor&item=token';
+ const request=c.parseLink(link);assert.ok(request);assert.equal(c.wikiSelection(meta,request).rows.length,1);
+ assert.equal(c.parseLink(link.replace('https%3A%2F%2Faqwwiki.wikidot.com','https%3A%2F%2Fevil.example')),null);
+ assert.equal(c.parseLink(link+'&item=..'),null);
+ const html=read('index.html');
+ assert.ok(html.includes('renderWishlistCollectionCard(project,read)'));assert.ok(html.includes('renderWishlistCollectionMilestones(root)'));assert.ok(html.includes('sanitizeStep(st)'));assert.ok(html.includes('wishlistCollectionIndexCache=null'));
+ assert.ok(manifest.content_scripts[2].js.includes('wiki-collections.js'));
+ new vm.Script(read('extension/wiki-collections.js'));
+ const bundle=JSON.parse(read('data/companion_database.json')),actual=c.buildIndex(new Map(bundle.items),new Map(bundle.acquisition),new Map(bundle.locations)),frost=c.eventGroups(actual,c.events[0]);
+ assert.ok(actual.length>0,'Actual hosted catalog must contain source groups');
+ assert.ok(frost.length>0,'Frostval pilot must find real seasonal map candidates in hosted catalog');
+ console.log('WISHLIST_COLLECTION_AUDIT '+JSON.stringify({catalogItems:bundle.items.length,sourceGroups:actual.length,frostvalMapSeeds:c.events[0].maps.length,matchedMaps:frost.map(g=>({name:g.title,items:g.rows.length})),uniqueSeasonalCandidates:new Set(frost.flatMap(g=>g.rows.map(r=>r.source))).size,coverage:'partial catalog candidates only'}));
+ console.log('Wishlist collections: source filtering, rare exclusion, deduplication, ownership, backup metadata and Wiki link validation passed.');
+}
