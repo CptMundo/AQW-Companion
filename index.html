@@ -1447,7 +1447,7 @@ function addWishlistCollectionGroups(groups){
  }catch(err){message('Could not add collection: '+String(err?.message||err),'error')}
 }
 // Reviewed map screenshots: AQW Wiki map pages, CC BY-SA 3.0.
-const wishlistCollectionMapArt=Object.freeze({"alpine":["alpine","kiCp4zj"],"battlefield":["battlefield","TVPJG3Y"],"coldwind valley":["coldwind-valley","iPWmYeH"],"cryostorm tundra":["cryostorm-tundra","dwzzkg0"],"cryostorm war":["cryostorm-war-location","7fH3KZc"],"darkwinter":["darkwinter","dNQ38HG"],"frost deep":["frost-deep","DVWIkqS"],"frostvale":["frostvale","zDlBmmk"],"frozensoul queen":["frozensoul-queen-location","TkBnQLP"],"gifthulu":["gifthulu-location","elQHxD0"],"howard's hill":["howard-s-hill","MUfOk3W"],"ice cave":["ice-cave","1FBOyo5"],"ice storm":["ice-storm","kmXUJ55"],"ice volcano":["ice-volcano","OP55Ppw"],"icerise past":["icerise-past-location","t9rNPm2"],"icewind pass":["icewind-pass","HHk4p21"],"karok vs kezeroth!":["karok-vs-kezeroth","qiht3Ap"],"light festival":["light-festival","OWL3O6Z"],"snow globe":["snow-globe","8kEk3Oi"],"snowy vale":["snowy-vale","bzu495y"],"toy factory":["toy-factory","mP2YGnf"],"winter horror":["winter-horror","59AvJKH"]});
+const wishlistCollectionMapArt=Object.freeze({"alpine":["alpine","kiCp4zj"],"battlefield":["battlefield","TVPJG3Y"],"coldwind valley":["coldwind-valley","iPWmYeH"],"cryostorm tundra":["cryostorm-tundra","dwzzkg0"],"cryostorm war":["cryostorm-war-location","7fH3KZc"],"darkwinter":["darkwinter","dNQ38HG"],"frost deep":["frost-deep","DVWIkqS"],"frostvale":["frostvale","zDlBmmk"],"frozensoul queen":["frozensoul-queen-location","TkBnQLP"],"gifthulu":["gifthulu-location","elQHxD0"],"howard's hill":["howard-s-hill","MUfOk3W"],"ice cave":["ice-cave","1FBOyo5"],"ice storm":["ice-storm","kmXUJ55"],"ice volcano":["ice-volcano","OP55Ppw"],"icerise past":["icerise-past-location","t9rNPm2"],"icewind pass":["icewind-pass","HHk4p21"],"karok vs kezeroth!":["karok-vs-kezeroth","qiht3Ap"],"light festival":["light-festival","OWL3O6Z"],"snow globe":["snow-globe","8kEk3Oi"],"snowy vale":["snowy-vale","bzu495y"],"toy factory":["toy-factory","mP2YGnf"],"winter horror":["winter-horror","59AvJKH"],"shamrock fair":["shamrock-fair","Srri64V"],"mystcroft":["mystcroft","hV7zQOc"],"undervoid":["undervoid","R5Gd0tG"],"fezzini":["fezzini","RMoX0jd"],"fiend past":["fiend-past","8TUoXhk"]});
 function collectionMapArt(group){
  const key=window.AQWCWishlistCollections.norm(group.title).replace(/\s+\(location\)$/,'');
  const entry=group.kind==='map'&&Object.hasOwn(wishlistCollectionMapArt,key)?wishlistCollectionMapArt[key]:null;
@@ -1517,7 +1517,7 @@ function showWishlistCollectionFinder(request=null,query=""){
  const note=node('details',undefined,'wishlist-collection-coverage');note.append(node('summary','Catalog coverage'),node('p','Known collectible items only. Rare, special-offer and unclassified items are excluded; coverage is partial. Confirm availability in game.','muted tiny'));panel.append(note);
  if(!communityItems.size){wishlistPendingCollection={request,query};panel.append(node('p','Loading item catalog…','muted tiny'));return}
  wishlistPendingCollection=null;
- const q=request?.title||query.trim(),index=wishlistCollectionIndex(),read=current?reviewedStockIndex():()=>null,event=api.events.find(e=>api.norm(e.name)===api.norm(q)||request?.source===e.source||request?.source===e.mapSource);
+ const q=request?.title||query.trim(),index=wishlistCollectionIndex(),read=current?reviewedStockIndex():()=>null,event=api.events.find(e=>api.norm(e.name)===api.norm(q)||(request?.source&&(request.source===e.source||request.source===e.mapSource)));
  if(event){
   const groups=api.eventGroups(index,event),count=new Set(groups.flatMap(g=>g.rows.map(r=>r.source))).size,hero=node('div',undefined,'wishlist-collection-event-hero'),info=node('div'),grid=node('div',undefined,'wishlist-collection-map-grid');
   info.append(node('h3',event.name),node('small',count+' known seasonal items · '+groups.length+' maps','muted'));
@@ -1547,7 +1547,7 @@ function showWishlistCollectionFinder(request=null,query=""){
 
 let seasonalBoardCache=null,seasonalBoardMissing=false;
 const seasonalBoardOpen=new Set(['Frostval']);
-const seasonalEventIcons={'Frostval':'❄','Nulgath\'s Birthday':'👹','Dage\'s Birthday':'💀','Heroes Heart Day':'♥','Lucky Day':'☘','Talk Like a Pirate Day':'🏴‍☠️','Mogloween':'🎃'};
+const seasonalEventIcons={'Frostval':'❄','Nulgath\'s Birthday':'👹','Dage\'s Birthday':'💀','Heroes Heart Day':'♥','Lucky Day':'☘','Talk Like a Pirate Day':'🏴‍☠️','Mogloween':'🎃','New Year':'🎆','Grenwog':'🐇','Harvest Day':'🍂'};
 function renderSeasonalCollectionBoard(force=false){
  const host=$('wishlist-seasonal-board'),api=window.AQWCWishlistCollections;
  if(!host||!api||!$('unlocks').classList.contains('active'))return;
@@ -1564,6 +1564,9 @@ function renderSeasonalCollectionBoard(force=false){
  const read=current?reviewedStockIndex():()=>null;
  for(const event of api.events){
   const groups=api.eventGroups(index,event);
+  const mapKey=name=>api.norm(name).replace(/\s+\(location\)$/,'');
+  const matched=new Set(groups.map(g=>mapKey(g.title)));
+  const pending=event.maps.filter(name=>!matched.has(mapKey(name)));
   const unique=new Map(groups.flatMap(g=>g.rows.map(row=>[row.source,row])));
   const states=[...unique.values()].map(row=>read(row.name,row.type));
   const owned=states.filter(n=>n>0).length,unknown=states.filter(n=>n==null).length,total=states.length;
@@ -1583,7 +1586,17 @@ function renderSeasonalCollectionBoard(force=false){
    const visible=groups.filter(g=>!seasonalBoardMissing||!g.rows.every(row=>read(row.name,row.type)>0));
    if(visible.length){const grid=node('div',undefined,'wishlist-collection-map-grid');for(const g of visible)grid.append(renderCollectionCandidate(g,read));body.append(grid)}
    else body.append(node('p',groups.length?'All indexed maps are complete.':'No eligible map items indexed yet.','muted tiny'));
-   if(groups.length<event.maps.length)body.append(node('small',(event.maps.length-groups.length)+' map seeds without matched collectible items · catalog coverage is partial.','muted tiny'));
+   if(pending.length){
+    const gaps=node('details',undefined,'wishlist-seasonal-pending'),summary=node('summary',pending.length+' more map entries · catalog pending');
+    const grid=node('div',undefined,'wishlist-collection-map-grid');
+    for(const name of pending){
+     const card=node('div',undefined,'wishlist-collection-map-card wishlist-seasonal-pending-card'),art=collectionMapArt({kind:'map',title:name});
+     card.append(collectionIllustration(art,'🗺',name+' map illustration'),node('strong',name),node('small','Items not indexed yet','muted tiny'));
+     if(art){const link=collectionSourceLink(art.source,'Wiki ↗');if(link)card.append(link)}
+     grid.append(card)
+    }
+    gaps.append(summary,grid);body.append(gaps)
+   }
   };
   section.open=seasonalBoardOpen.has(event.name);if(section.open)draw();
   section.addEventListener('toggle',()=>{if(!section.isConnected)return;if(section.open){seasonalBoardOpen.add(event.name);draw()}else seasonalBoardOpen.delete(event.name)});
