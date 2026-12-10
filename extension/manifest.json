@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AQW Companion",
-  "version": "0.13.19",
-  "version_name": "0.13.19 Beta",
+  "version": "0.13.20",
+  "version_name": "0.13.20 Beta",
   "description": "Customize AQWorlds Wiki and connect your local inventory, Wishlist and daily/weekly quest tracker.",
   "action": {
     "default_title": "AQW Companion",
@@ -53,6 +53,7 @@
         "wiki-materials.js",
         "wiki-list-ownership.js",
         "wiki-items.js",
+        "wiki-collections.js",
         "wiki-quest-shop.js",
         "wiki-directory.js",
         "wiki-boosts.js",
