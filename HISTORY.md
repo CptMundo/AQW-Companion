@@ -1,0 +1,12 @@
+# AQW Companion — history entry point (read only on demand)
+This is a small chronological decision ledger, not the entire legacy archive. GitHub PRs and Git history provide technical evidence; old states may be superseded. Original 10,725-line PR402 MiscIdentity Batch001 MASTER preserved separately as a byte-identical private/local HISTORY_LEGACY.md, with searchable heading index in backup. Do not publish unreviewed historical chat material in public repo. Ask for archive only if exact historic evidence cannot be recovered from PR or targeted file search.
+## 2026-12-10
+- Continuity v2 authorized: project-context branch, compact replaceable MASTER, permanent rules, roadmap, historical ledger; full original file preserved, no product changes. PR402 exact head 131ec20848209cfd6596827dcc2354fb4bc5530d still open; 12/18 CI, six failures. See MASTER.
+- #402: Radiant Goddess of War and Misc normalization/audit batch001; open. https://github.com/CptMundo/AQW-Companion/pull/402
+- #400/#401: Wishlist Collection Atlas and regression assertion correction; merged. #395 unified Wishlist collections, extension 0.13.20 Beta; merged, recorded 18/18.
+## 2026-12-09
+- #394 direct-role parity, 18/18 at recorded head; #393 design rollout, #392 inline Forge, #391 startup hotfix, #390 Nulgath and Dage alternatives, #389 mechanics rows, #386 unified strategy. Dage screenshot approved. Guide design is not gameplay validation.
+## 2026-12-08 and earlier
+- #371–377 Smart Quest Path / roadmap polish; #357–358 compact Wishlist; #354–356 artwork batches; #349–351 release/artwork/guide review; #331–348 reliability, item hub, badge sync, SEO; #239–254 roadmap stages. Earlier details in GitHub PRs and full legacy archive.
+## Append rule
+Add dated compact decision/change with PR/head, test evidence, limitations, next action only when useful. For high-volume audits use per-topic/per-batch files, keep this index compact and archive old ledger segments; do not concatenate full history into MASTER. All earlier revisions recoverable from Git history. Never write account-private data here.
