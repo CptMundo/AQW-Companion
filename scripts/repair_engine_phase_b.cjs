@@ -38,7 +38,8 @@ function validate(before,after,undo,checkpoint,build,manifest){
  for(const old of before.queue){
   const change=changes.get(key(old));const expected=change?{...old,type:change.after}:old;
   const actual=newRows.get(key(expected));assert.ok(actual,'Missing resolver identity: '+key(expected));
-  assert.deepEqual(actual,expected,'Unexpected resolver behavior change: '+key(expected));
+  // The resolver creates a separate VM realm per audit. Compare serialized data, not foreign prototypes.
+  assert.deepEqual(clone(actual),clone(expected),'Unexpected resolver behavior change: '+key(expected));
   newRows.delete(key(expected));if(change)matched.add(key(old));
  }
  assert.equal(newRows.size,0,'Unexpected resolver rows');
