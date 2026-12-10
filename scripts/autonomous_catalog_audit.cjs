@@ -235,7 +235,7 @@ function main(){
  if(mode==='resume'&&prev.signature!==signature){atomic(active,{...prev,active:false,reason:'inputs-changed-start-new-audit'});console.log('Inputs changed; start a new audit. Prior results retained.');return;}
  const previousManifest=path.join(state,'runs',signature,'manifest.json');
  if(fs.existsSync(previousManifest)){
-  const prior=read(previousManifest);if(prior.cursor===prior.total){manifestFor(state,signature,prior.total);const done=path.join(state,'summary.json');if(fs.existsSync(done)&&read(done).signature===signature&&read(done).complete&&fs.existsSync(path.join(state,'repair-v2','records.json'))&&fs.existsSync(path.join(state,'repair-v2','delta.json'))){atomic(active,{signature,active:false,complete:true});console.log('Unchanged audit already complete');return;}}
+  const prior=read(previousManifest);if(prior.cursor===prior.total){manifestFor(state,signature,prior.total);const done=path.join(state,'summary.json');if(fs.existsSync(done)&&read(done).signature===signature&&read(done).complete&&fs.existsSync(path.join(state,'repair-v2','records.json'))&&fs.existsSync(path.join(state,'repair-v2','delta.json'))){const records=read(path.join(state,'repair-v2','records.json')),delta=read(path.join(state,'repair-v2','delta.json'));require('./repair_engine_phase_c.cjs').validate(records);if(records.signature===signature&&delta.signature===signature&&delta.recordsHash===records.recordsHash){atomic(active,{signature,active:false,complete:true});console.log('Unchanged audit already complete');return;}}}
  }
  const db=read(path.join(root,inputs[0])),manifest=read(path.join(root,inputs[1])),build=read(path.join(root,inputs[2])),checkpoint=read(path.join(root,inputs[3]));
  const report=resolver.audit(db);
