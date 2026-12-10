@@ -20,7 +20,8 @@ const canonicalSource=extract("function canonicalWishlistType(name,type){","func
 const normalizeSource=html.match(/function normalizedName\(value\)\{[^\n]+\}/)[0];
 const normalizedName=vm.runInNewContext("("+normalizeSource+")");
 const typeSource=extract("function itemTypeGroup(","function itemTypeIcon(");
-const communityKeySource=html.match(/function communityKey\([^\n]+\}/)[0];
+const communityKeySource=html.split("\n").find(line=>line.startsWith("const communityKey="));
+assert.ok(communityKeySource,"Could not extract communityKey");
 const sandbox={window:{AQWCRecipeIntegrity:recipes},normalizedName,communityItems:new Map()};
 const canonical=vm.runInNewContext(typeSource+"\n"+communityKeySource+"\n("+canonicalSource.trim()+")",sandbox);
 assert.equal(canonical(sword.name,"Misc"),"Weapon","Old Misc classification must be corrected");
