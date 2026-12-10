@@ -19,8 +19,10 @@ function extract(start,end){
 const canonicalSource=extract("function canonicalWishlistType(name,type){","function newProject(p)");
 const normalizeSource=html.match(/function normalizedName\(value\)\{[^\n]+\}/)[0];
 const normalizedName=vm.runInNewContext("("+normalizeSource+")");
-const sandbox={window:{AQWCRecipeIntegrity:recipes},normalizedName};
-const canonical=vm.runInNewContext("("+canonicalSource.trim()+")",sandbox);
+const typeSource=extract("function itemTypeGroup(","function itemTypeIcon(");
+const communityKeySource=html.match(/function communityKey\([^\n]+\}/)[0];
+const sandbox={window:{AQWCRecipeIntegrity:recipes},normalizedName,communityItems:new Map()};
+const canonical=vm.runInNewContext(typeSource+"\n"+communityKeySource+"\n("+canonicalSource.trim()+")",sandbox);
 assert.equal(canonical(sword.name,"Misc"),"Weapon","Old Misc classification must be corrected");
 assert.equal(canonical(sword.name,"Other"),"Weapon");
 assert.equal(canonical("Sin of the Abyss","Other"),"Weapon");
@@ -43,6 +45,7 @@ let saved=0;
 const migrationSource=extract("function upgradeLegacyRecipes(){","function stepStatus(s,read=null)");
 const migrationContext={
  window:{AQWCRecipeIntegrity:recipes},
+ canonicalWishlistType:canonical,
  unlocks,
  saveUnlocks:()=>{saved++},
  normalizedName:s=>String(s||"").toLowerCase().trim(),
