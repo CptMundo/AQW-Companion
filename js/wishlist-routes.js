@@ -32050,7 +32050,97 @@ const equipmentBatch27=[
   "checked": "2026-11-30"
  }
 ];
-const reviewedRows=[{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23,...equipmentBatch24,...equipmentBatch25,...equipmentBatch26,...equipmentBatch27];
+const miscAuditBatch1=[
+  {
+    "name": "Radiant Euphoria Blade",
+    "type": "Sword",
+    "source": "https://aqwwiki.wikidot.com/radiant-euphoria-blade",
+    "kind": "merge",
+    "title": "Castle Party Gifts",
+    "ingredients": [
+      [
+        "Gold Voucher 100k",
+        20
+      ],
+      [
+        "Giftbox Ribbon",
+        10
+      ],
+      [
+        "Gleaming Ore",
+        10
+      ],
+      [
+        "Golden Euphoria Blade",
+        1
+      ]
+    ],
+    "gates": [
+      "Confirm seasonal Castle Party Gifts shop access"
+    ],
+    "note": "Direct merge verified on item page; deeper ingredient routes and current availability not verified."
+  },
+  {
+    "name": "Northlands Dragonsworn",
+    "type": "Armor",
+    "source": "https://aqwwiki.wikidot.com/northlands-dragonsworn",
+    "kind": "merge",
+    "title": "Legacy Generosity Shop",
+    "ingredients": [
+      [
+        "Generosity Coin",
+        2
+      ]
+    ],
+    "gates": [
+      "Confirm seasonal Legacy Generosity Shop access"
+    ],
+    "note": "Direct merge only; historical gifting claims are separate alternatives, not extra requirements."
+  },
+  {
+    "name": "Northlands Dragonsworn Morph",
+    "type": "Helm",
+    "source": "https://aqwwiki.wikidot.com/northlands-dragonsworn-morph",
+    "kind": "merge",
+    "title": "Legacy Generosity Shop",
+    "ingredients": [
+      [
+        "Generosity Coin",
+        1
+      ]
+    ],
+    "gates": [
+      "Confirm seasonal Legacy Generosity Shop access"
+    ],
+    "note": "Direct merge only; historical gifting claims are separate alternatives, not extra requirements."
+  },
+  {
+    "name": "Castle Dragon Statue",
+    "type": "House Floor Item",
+    "source": "https://aqwwiki.wikidot.com/castle-dragon-statue",
+    "kind": "merge",
+    "title": "Castle Party Gifts",
+    "ingredients": [
+      [
+        "Gold Voucher 100k",
+        1
+      ],
+      [
+        "Gleaming Ore",
+        50
+      ],
+      [
+        "Castle Courtyard Pool",
+        1
+      ]
+    ],
+    "gates": [
+      "Confirm seasonal Castle Party Gifts shop access"
+    ],
+    "note": "Direct merge verified; stacks up to six. Current availability not verified."
+  }
+];
+const reviewedRows=[...miscAuditBatch1,{...SOS,kind:'merge',title:'Lothian Treasury — Queen Iona Challenge Fight',gates:['Reach level 80 (base equip level; confirm in game)','Reach Skye reputation Rank 10'],note:'Direct merge checked; immediate armor branches reviewed separately. Full dependency chain not yet certified.'},...phase3Rows,...phase3bRows,...massiveBatch1,...massiveBatch2,...massiveBatch3,...massiveBatch4,...equipmentBatch1,...remainingClassVariants,...equipmentBatch2,...equipmentBatch3,...equipmentBatch4,...equipmentBatch5,...equipmentBatch6,...equipmentBatch7,...equipmentBatch8,...equipmentBatch9,...equipmentBatch10,...equipmentBatch11,...equipmentBatch12,...equipmentBatch13,...equipmentBatch14,...equipmentBatch15,...equipmentBatch16,...equipmentBatch17,...equipmentBatch18,...equipmentBatch19,...equipmentBatch20,...equipmentBatch21,...equipmentBatch22,...equipmentBatch23,...equipmentBatch24,...equipmentBatch25,...equipmentBatch26,...equipmentBatch27];
 const index=new Map();for(const row of reviewedRows)for(const name of [row.name,...(row.aliases||[])])index.set(norm(name),row);
 function reviewedData(name){const row=index.get(norm(name));return row?JSON.parse(JSON.stringify(row)):null}
 function reviewed(name){const r=reviewedData(name);if(!r)return null;

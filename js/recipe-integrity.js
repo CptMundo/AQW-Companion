@@ -182,6 +182,7 @@
   ...[["Master of Moglins (Class) (1)",1,"master-of-moglins-class-1"],["Master of Moglins (Class) (2)",0,"master-of-moglins-class-2"],["Dark Master of Moglins",0,"dark-master-of-moglins"]].map(([name,ac,slug])=>({name,type:"Class",kind:"legacy",label:"Legacy entitlement required",price:ac+" AC",shop:"Master of Moglins Class — Book of Lore",requirements:["Eligible 2018 Moglins Kickstarter package"],note:"The original entitlement is no longer sold. Only eligible accounts can claim this item; its listed AC price alone is not sufficient.",wiki:WIKI+slug,source:WIKI+"master-of-moglins-class"})),
   {name:"Shaman",type:"Class",kind:"purchase",label:"Reputation shop",price:"0 AC",shop:"Arcangrove Rep Shop",join:"/join arcangrove",requirements:["Arcangrove reputation Rank 10"],wiki:WIKI+"shaman"},
   {name:"Evolved Shaman (AC)",type:"Class",kind:"purchase",label:"AC purchase",price:"2,000 AC",shop:"Class Shop — Battleon / Game Menu",join:"/join battleon",requirements:[],wiki:WIKI+"evolved-shaman-ac"},
+  {name:"Radiant Goddess of War",type:"Armor",kind:"quest",label:"Quest reward",shop:"Vohu — The Goddess of War",quest:"The Goddess of War",npc:"Vohu",join:"/join ultraspeaker",requirements:["Fire Champion's Armor","Empowered Drakath Armor","Void Beetle Warlord","Malgor the ShadowLord","Classic Hollowborn Paladin Armor","Awescended"],note:"Level 100 required. Six prerequisite armors must be in your inventory (not just banked). Goddess Of War and 5 Malgor Insignia are turn-in ingredients. The badge quest is separate.",wiki:WIKI+"radiant-goddess-of-war",source:WIKI+"vohu-s-quests",ingredients:[["Goddess Of War",1],["Malgor Insignia",5]]},
   {name:"Drakath the Eternal",type:"Armor",kind:"quest",label:"Quest reward",shop:"Hero — Eternal Drakath Set",quest:"Eternal Drakath Set",npc:"Hero",join:"/join eternalchaos",requirements:["Drakath's Sword (Free Player)","Drakath Armor (Permanent)"],wiki:WIKI+"drakath-the-eternal",source:WIKI+"hero-s-quests",ingredients:[["Spirit Orb (Misc)",2000],["Crystallized Chaos",800],["Star Fragment",33],["Death's Oversight",5],["Reality Shard",200]]}
  ];
  const guidanceIndex=new Map(guideRows.map(row=>[normalize(row.name),row]));
@@ -189,7 +190,7 @@
  function guidanceRecipe(name){
   const g=getGuidance(name);if(!g)return null;
   const own=item=>({label:"Own "+item,kind:"owned",item,target:1});
-  if(g.kind==="quest")return {name:g.name,type:g.type,steps:[...g.requirements.map(item=>({...own(item),requirementKind:"possess"})),...toSteps(g),{label:"Complete Eternal Drakath Set (confirm in game)",kind:"manual"}]};
+  if(g.kind==="quest")return {name:g.name,type:g.type,steps:[...g.requirements.map(item=>({...own(item),requirementKind:"possess"})),...toSteps(g),{label:"Complete "+g.quest+" (confirm in game)",kind:"manual",source:g.source}]};
   return {name:g.name,type:g.type,steps:[...g.requirements.map(label=>({label,kind:"manual"})),own(g.name)]};
  }
  function guidanceAcquisition(name){
@@ -227,6 +228,10 @@
   if(g.kind!=="quest")return false;
   let changed=false;
   for(const item of g.requirements)if(!project.steps.some(s=>s.kind==="owned"&&normalize(s.item)===normalize(item))){project.steps.unshift(makeStep({label:"Own "+item,kind:"owned",item,target:1}));changed=true}
+  if(normalize(g.name)==="radiant goddess of war"){
+   for(const step of toSteps(g))if(!project.steps.some(s=>s.item&&normalize(s.item)===normalize(step.item))){project.steps.push(makeStep(step));changed=true}
+   if(!project.steps.some(s=>s.kind==="manual"&&normalize(s.label).includes("complete the goddess of war"))){project.steps.push(makeStep({label:"Complete "+g.quest+" (confirm in game)",kind:"manual",source:g.source}));changed=true}
+  }
   return changed;
  }
 

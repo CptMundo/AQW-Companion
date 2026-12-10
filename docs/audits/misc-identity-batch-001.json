@@ -1,0 +1,3023 @@
+{
+  "audit": "Misc acquisition audit batch 001",
+  "date": "2026-12-10",
+  "catalogGenerated": "2026-11-15T01:58:50.662Z",
+  "scope": "100 exact-name candidates among Other acquisition records with no metadata. Four item pages independently rechecked; the remaining candidates cross-checked against existing reviewed routes and artwork registry, not freshly crawled. Artwork references are not proof of renderability; recipes are not full dependency audits. No availability or ownership claims.",
+  "counts": {
+    "total": 100,
+    "types": {
+      "House Floor Item": 1,
+      "Armor": 9,
+      "Helm": 2,
+      "Sword": 1,
+      "Pet": 9,
+      "Weapon": 28,
+      "House": 1,
+      "Misc": 49
+    },
+    "fresh": 4,
+    "existing": 96,
+    "withIngredients": 30,
+    "withArt": 3,
+    "withoutArt": 97,
+    "unknownPopulation": 5398
+  },
+  "rows": [
+    {
+      "key": "castle dragon statue",
+      "name": "Castle Dragon Statue",
+      "catalogType": "Other",
+      "reviewedType": "House Floor Item",
+      "categoryEvidence": "Wiki item page rechecked 2026-12-10",
+      "itemPage": "https://aqwwiki.wikidot.com/castle-dragon-statue",
+      "reviewedSource": "https://aqwwiki.wikidot.com/castle-dragon-statue",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Gold Voucher 100k",
+          1
+        ],
+        [
+          "Gleaming Ore",
+          50
+        ],
+        [
+          "Castle Courtyard Pool",
+          1
+        ]
+      ],
+      "artwork": [
+        {
+          "type": "Other wearable/decor",
+          "source": "https://aqwwiki.wikidot.com/castle-dragon-statue",
+          "image": "https://i.imgur.com/Rx824TF.png"
+        }
+      ],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "17th Birthday Castle Party",
+          "url": "https://aqwwiki.wikidot.com/17th-birthday-castle-party"
+        }
+      ]
+    },
+    {
+      "key": "northlands dragonsworn",
+      "name": "Northlands Dragonsworn",
+      "catalogType": "Other",
+      "reviewedType": "Armor",
+      "categoryEvidence": "Wiki item page rechecked 2026-12-10",
+      "itemPage": "https://aqwwiki.wikidot.com/northlands-dragonsworn",
+      "reviewedSource": "https://aqwwiki.wikidot.com/northlands-dragonsworn",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Generosity Coin",
+          2
+        ]
+      ],
+      "artwork": [
+        {
+          "type": "Armor",
+          "source": "https://aqwwiki.wikidot.com/northlands-dragonsworn",
+          "image": "https://i.imgur.com/WS8yZma.png"
+        }
+      ],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "2025 Generosity Shop",
+          "url": "https://aqwwiki.wikidot.com/2025-generosity-shop"
+        }
+      ]
+    },
+    {
+      "key": "northlands dragonsworn morph",
+      "name": "Northlands Dragonsworn Morph",
+      "catalogType": "Other",
+      "reviewedType": "Helm",
+      "categoryEvidence": "Wiki item page rechecked 2026-12-10",
+      "itemPage": "https://aqwwiki.wikidot.com/northlands-dragonsworn-morph",
+      "reviewedSource": "https://aqwwiki.wikidot.com/northlands-dragonsworn-morph",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Generosity Coin",
+          1
+        ]
+      ],
+      "artwork": [
+        {
+          "type": "Helm",
+          "source": "https://aqwwiki.wikidot.com/northlands-dragonsworn-morph",
+          "image": "https://i.imgur.com/EB8vxtZ.png"
+        }
+      ],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "2025 Generosity Shop",
+          "url": "https://aqwwiki.wikidot.com/2025-generosity-shop"
+        }
+      ]
+    },
+    {
+      "key": "radiant euphoria blade",
+      "name": "Radiant Euphoria Blade",
+      "catalogType": "Other",
+      "reviewedType": "Sword",
+      "categoryEvidence": "Wiki item page rechecked 2026-12-10",
+      "itemPage": "https://aqwwiki.wikidot.com/radiant-euphoria-blade",
+      "reviewedSource": "https://aqwwiki.wikidot.com/radiant-euphoria-blade",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Gold Voucher 100k",
+          20
+        ],
+        [
+          "Giftbox Ribbon",
+          10
+        ],
+        [
+          "Gleaming Ore",
+          10
+        ],
+        [
+          "Golden Euphoria Blade",
+          1
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "17th Birthday Castle Party",
+          "url": "https://aqwwiki.wikidot.com/17th-birthday-castle-party"
+        }
+      ]
+    },
+    {
+      "key": "1st betrayal blade of nulgath pet",
+      "name": "1st Betrayal Blade of Nulgath Pet",
+      "catalogType": "Other",
+      "reviewedType": "Pet",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/bamboozle-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "2nd betrayal blade of nulgath pet",
+      "name": "2nd Betrayal Blade of Nulgath Pet",
+      "catalogType": "Other",
+      "reviewedType": "Pet",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/bamboozle-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "3rd betrayal blade of nulgath pet",
+      "name": "3rd Betrayal Blade of Nulgath Pet",
+      "catalogType": "Other",
+      "reviewedType": "Pet",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/bamboozle-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "4th betrayal blade of nulgath pet",
+      "name": "4th Betrayal Blade of Nulgath Pet",
+      "catalogType": "Other",
+      "reviewedType": "Pet",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/bamboozle-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Assistant",
+          "url": "https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "5th betrayal blade of nulgath pet",
+      "name": "5th Betrayal Blade of Nulgath Pet",
+      "catalogType": "Other",
+      "reviewedType": "Pet",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath (Klunk)",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-larvae-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath (Rare)",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "6th betrayal blade of nulgath pet",
+      "name": "6th Betrayal Blade of Nulgath Pet",
+      "catalogType": "Other",
+      "reviewedType": "Pet",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath (Klunk)",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-larvae-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath (Rare)",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "7th betrayal blade of nulgath pet",
+      "name": "7th Betrayal Blade of Nulgath Pet",
+      "catalogType": "Other",
+      "reviewedType": "Pet",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath (Klunk)",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-larvae-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath (Rare)",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "8th betrayal blade of nulgath",
+      "name": "8th Betrayal Blade of Nulgath",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Kiss the Void",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Kiss the Void",
+          "url": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "8th betrayal blade of nulgath pet",
+      "name": "8th Betrayal Blade of Nulgath Pet",
+      "catalogType": "Other",
+      "reviewedType": "Pet",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath (Klunk)",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-larvae-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath (Rare)",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "alpha rogue knife",
+      "name": "Alpha Rogue Knife",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/twilly-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "EbilCorp Keychip",
+          "url": "https://aqwwiki.wikidot.com/twilly-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Elite EbilCorp Keychip",
+          "url": "https://aqwwiki.wikidot.com/twilly-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "blazing summer zilla floaties",
+      "name": "Blazing Summer Zilla Floaties",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/blazing-summer-zilla-floaties",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          7
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "blazing zilla purses",
+      "name": "Blazing Zilla Purses",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/blazing-zilla-purses",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          7
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "carotene hull breakers",
+      "name": "Carotene Hull Breakers",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/carotene-hull-breakers",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          18
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "cold maw bow",
+      "name": "Cold Maw Bow",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+      "method": "quest",
+      "ingredients": [
+        [
+          "The Contract of Nulgath",
+          1
+        ],
+        [
+          "Undead Legend Rune",
+          1
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "The Leery Contract",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Leery Contract",
+          "url": "https://aqwwiki.wikidot.com/sword-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Leery Contract",
+          "url": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "cryostorm warrior locks",
+      "name": "Cryostorm Warrior Locks",
+      "catalogType": "Other",
+      "reviewedType": "Helm",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/abel-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Trade for Glacial Crystals (Farming Quest)",
+          "url": "https://aqwwiki.wikidot.com/abel-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Trade for More Glacial Crystals (Farming Quest)",
+          "url": "https://aqwwiki.wikidot.com/abel-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "dual doom fail-flails",
+      "name": "Dual Doom Fail-Flails",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/dual-doom-fail-flails",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          6
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Destiny Merge",
+          "url": "https://aqwwiki.wikidot.com/destiny-merge"
+        },
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "dual void cowboy pistols",
+      "name": "Dual Void Cowboy Pistols",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+      "method": "quest",
+      "ingredients": [
+        [
+          "Tainted Gem",
+          50
+        ],
+        [
+          "Dark Crystal Shard",
+          50
+        ],
+        [
+          "Diamond of Nulgath",
+          13
+        ],
+        [
+          "Voucher of Nulgath (non-mem)",
+          1
+        ],
+        [
+          "Totem of Nulgath",
+          3
+        ],
+        [
+          "Gem of Nulgath",
+          20
+        ],
+        [
+          "Undead Bruiser Rune",
+          1
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Juggernaut Items of Nulgath",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "empowered charged oblivion blade",
+      "name": "Empowered Charged Oblivion Blade",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+      "method": "quest",
+      "ingredients": [
+        [
+          "Dark Crystal Shard",
+          150
+        ],
+        [
+          "Diamond of Nulgath",
+          500
+        ],
+        [
+          "Totem of Nulgath",
+          30
+        ],
+        [
+          "Voucher of Nulgath (non-mem)",
+          1
+        ],
+        [
+          "Bane of Nulgath",
+          1
+        ],
+        [
+          "Nulgath Insignia",
+          25
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Empowered Charged Oblivion Blade",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Empowered Charged Oblivion Blade (Rare)",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "eye of the underworld",
+      "name": "Eye of the Underworld",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Underworld Weaponscrafter",
+          "url": "https://aqwwiki.wikidot.com/undead-weaponscrafter-s-quest"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Legion Weaponscrafter",
+          "url": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest"
+        }
+      ]
+    },
+    {
+      "key": "eye of the underworld scythe",
+      "name": "Eye of the Underworld Scythe",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Underworld Weaponscrafter",
+          "url": "https://aqwwiki.wikidot.com/undead-weaponscrafter-s-quest"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Legion Weaponscrafter",
+          "url": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest"
+        }
+      ]
+    },
+    {
+      "key": "fiendish stormbringer reaver",
+      "name": "Fiendish Stormbringer Reaver",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Fiendish Storm Orb Quest Pet",
+          "url": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Fiendish Storm Orb Quest Pet (Member)",
+          "url": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "fiendish stormbringer reavers",
+      "name": "Fiendish Stormbringer Reavers",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Fiendish Storm Orb Quest Pet",
+          "url": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Fiendish Storm Orb Quest Pet (Member)",
+          "url": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "honorable koi ningyo tachi",
+      "name": "Honorable Koi Ningyo Tachi",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/honorable-koi-ningyo-tachi",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          15
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "honorable koi ningyo tachis",
+      "name": "Honorable Koi Ningyo Tachis",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/honorable-koi-ningyo-tachis",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          15
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "intergalactic revolver + kitten gun",
+      "name": "Intergalactic Revolver + Kitten Gun",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/intergalactic-revolver-kitten-gun",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          15
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "iridescent party flames",
+      "name": "Iridescent Party Flames (0 AC)",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/iridescent-party-flames-0-ac",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          20
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "lycan spirit katana",
+      "name": "Lycan Spirit Katana",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Bring Me HUGE Bounties of the Black Veil!",
+          "url": "https://aqwwiki.wikidot.com/rustclaw-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Bring Me HUGE Bounties of the Black Veil!",
+          "url": "https://aqwwiki.wikidot.com/flintfang-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "nulgath nation house",
+      "name": "Nulgath Nation House",
+      "catalogType": "Other",
+      "reviewedType": "House",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+      "method": "quest",
+      "ingredients": [
+        [
+          "Small Hammer",
+          1
+        ],
+        [
+          "Tainted Gem",
+          1
+        ],
+        [
+          "Dark Crystal Shard",
+          1
+        ],
+        [
+          "Essence of Nulgath",
+          1
+        ],
+        [
+          "Gem of Nulgath",
+          1
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Terraforming",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Void Destroyer Diamond Quest",
+          "url": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "polar royalty rapier",
+      "name": "Polar Royalty Rapier",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/polar-royalty-rapier",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          18
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "queen iona's royal attire",
+      "name": "Queen Iona's Royal Attire",
+      "catalogType": "Other",
+      "reviewedType": "Armor",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/queen-iona-s-royal-attire",
+      "reviewedSource": "https://aqwwiki.wikidot.com/queen-iona-s-royal-attire",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Gold Voucher 25k",
+          4
+        ],
+        [
+          "Skye's Lightning",
+          60
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "ColdThunder Shop",
+          "url": "https://aqwwiki.wikidot.com/coldthunder-shop"
+        }
+      ]
+    },
+    {
+      "key": "skye cailleach",
+      "name": "Skye Cailleach (Armor)",
+      "catalogType": "Other",
+      "reviewedType": "Armor",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/skye-cailleach-armor",
+      "reviewedSource": "https://aqwwiki.wikidot.com/skye-cailleach-armor",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Gold Voucher 25k",
+          4
+        ],
+        [
+          "Salvaged Skye Armament",
+          25
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "LiaTaraHill Loot",
+          "url": "https://aqwwiki.wikidot.com/liatarahill-loot"
+        }
+      ]
+    },
+    {
+      "key": "skye executor",
+      "name": "Skye Executor (Armor)",
+      "catalogType": "Other",
+      "reviewedType": "Armor",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/skye-executor-armor",
+      "reviewedSource": "https://aqwwiki.wikidot.com/skye-executor-armor",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Gold Voucher 25k",
+          4
+        ],
+        [
+          "Salvaged Skye Armament",
+          25
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Loughshine Loot",
+          "url": "https://aqwwiki.wikidot.com/loughshine-loot"
+        }
+      ]
+    },
+    {
+      "key": "skye warden of the east",
+      "name": "Skye Warden of the East",
+      "catalogType": "Other",
+      "reviewedType": "Armor",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/skye-warden-of-the-east",
+      "reviewedSource": "https://aqwwiki.wikidot.com/skye-warden-of-the-east",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Gold Voucher 25k",
+          4
+        ],
+        [
+          "Liquid Gold Solution",
+          150
+        ],
+        [
+          "Skye Warrior (Armor)",
+          1
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Felix's Gilded Gear",
+          "url": "https://aqwwiki.wikidot.com/felix-s-gilded-gear"
+        }
+      ]
+    },
+    {
+      "key": "skye warden of the south",
+      "name": "Skye Warden of the South",
+      "catalogType": "Other",
+      "reviewedType": "Armor",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/skye-warden-of-the-south",
+      "reviewedSource": "https://aqwwiki.wikidot.com/skye-warden-of-the-south",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Gold Voucher 25k",
+          4
+        ],
+        [
+          "Golden Catalyst",
+          60
+        ],
+        [
+          "Skye Cailleach (Armor)",
+          1
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "LiaTaraHill Loot",
+          "url": "https://aqwwiki.wikidot.com/liatarahill-loot"
+        }
+      ]
+    },
+    {
+      "key": "skye warden of the west",
+      "name": "Skye Warden of the West",
+      "catalogType": "Other",
+      "reviewedType": "Armor",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/skye-warden-of-the-west",
+      "reviewedSource": "https://aqwwiki.wikidot.com/skye-warden-of-the-west",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Gold Voucher 25k",
+          4
+        ],
+        [
+          "Solid Gold Alloy",
+          36
+        ],
+        [
+          "Skye Executor (Armor)",
+          1
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Loughshine Loot",
+          "url": "https://aqwwiki.wikidot.com/loughshine-loot"
+        }
+      ]
+    },
+    {
+      "key": "skye warrior",
+      "name": "Skye Warrior (Armor)",
+      "catalogType": "Other",
+      "reviewedType": "Armor",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/skye-warrior-armor",
+      "reviewedSource": "https://aqwwiki.wikidot.com/skye-warrior-armor",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Gold Voucher 25k",
+          4
+        ],
+        [
+          "Salvaged Skye Armament",
+          25
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Felix's Gilded Gear",
+          "url": "https://aqwwiki.wikidot.com/felix-s-gilded-gear"
+        }
+      ]
+    },
+    {
+      "key": "snowy lotus gauntlets",
+      "name": "Snowy Lotus Gauntlets",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/snowy-lotus-gauntlets",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          20
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "snuggle berserker axe",
+      "name": "Snuggle Berserker Axe",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/snuggle-berserker-axe",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          15
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "sword of nulgath",
+      "name": "Sword of Nulgath",
+      "catalogType": "Other",
+      "reviewedType": "Pet",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+      "method": "quest",
+      "ingredients": [
+        [
+          "Dark Crystal",
+          1
+        ],
+        [
+          "Voucher of Nulgath",
+          1
+        ],
+        [
+          "Voucher of Nulgath (non-mem)",
+          1
+        ],
+        [
+          "Dark Makai Rune",
+          1
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Purchase Sword of Nulgath",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Assisting Crag and Bamboozle",
+          "url": "https://aqwwiki.wikidot.com/tendurrr-the-assistant-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "underworld mecha ghoul's cannon",
+      "name": "Underworld Mecha Ghoul's Cannon",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": "https://aqwwiki.wikidot.com/underworld-mecha-ghoul-s-cannon",
+      "reviewedSource": "https://aqwwiki.wikidot.com/doom-merge-2",
+      "method": "merge",
+      "ingredients": [
+        [
+          "Treasure Potion",
+          15
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Merge/Shop",
+          "title": "Doom Merge (2)",
+          "url": "https://aqwwiki.wikidot.com/doom-merge-2"
+        }
+      ]
+    },
+    {
+      "key": "void of nulgath (rare)",
+      "name": "Void of Nulgath (Rare)",
+      "catalogType": "Other",
+      "reviewedType": "Armor",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/nulgath-s-temporary-quests",
+      "method": "legacy",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Hex: The Indecisive Minion",
+          "url": "https://aqwwiki.wikidot.com/arcane-orb-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Void Knight Deal (Temporary Quest)",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-temporary-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Hex: The indecisive mission",
+          "url": "https://aqwwiki.wikidot.com/shadow-orb-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Blood: The indecisive mission",
+          "url": "https://aqwwiki.wikidot.com/shadow-orb-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Fiend: The indecisive mission",
+          "url": "https://aqwwiki.wikidot.com/shadow-orb-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Void Knight Deal",
+          "url": "https://aqwwiki.wikidot.com/sword-of-nulgath-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "water weaver scythe",
+      "name": "Water Weaver Scythe",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/aria-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Midnight and Noon",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Odette and Odile",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "water weaver staff",
+      "name": "Water Weaver Staff",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/aria-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Sunlight and Moonbeams",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Odette and Odile",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "water weaver sword",
+      "name": "Water Weaver Sword",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/aria-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Black Silk and White Fleece",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Odette and Odile",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "water weaver swords",
+      "name": "Water Weaver Swords",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/aria-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Black Silk and White Fleece",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Odette and Odile",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "wrought ironblood armblade",
+      "name": "Wrought Ironblood Armblade",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-larvae-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "wrought ironblood armblades",
+      "name": "Wrought Ironblood Armblades",
+      "catalogType": "Other",
+      "reviewedType": "Weapon",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-larvae-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Nulgath's Roulette of Misfortune",
+          "url": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "a memory",
+      "name": "A Memory",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/zhoom-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Shadow Duat Medal",
+          "url": "https://aqwwiki.wikidot.com/zhoom-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Mega Shadow Duat Medal",
+          "url": "https://aqwwiki.wikidot.com/zhoom-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "a whisper",
+      "name": "A Whisper",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Shadow Hunt Medal",
+          "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Mega Shadow Hunt Medal",
+          "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "abyssal fang",
+      "name": "Abyssal Fang",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/q-jadzia-q-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Boredom Eating",
+          "url": "https://aqwwiki.wikidot.com/q-jadzia-q-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Boredom Eating (Legend)",
+          "url": "https://aqwwiki.wikidot.com/q-jadzia-q-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "aiwass diamond",
+      "name": "Aiwass Diamond",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Al vel Legis",
+          "url": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Al vel Legis (Legend)",
+          "url": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "anqa's feather",
+      "name": "Anqa's Feather",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/zhoom-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Anqa al-Mughrib",
+          "url": "https://aqwwiki.wikidot.com/zhoom-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Immortal Firebird",
+          "url": "https://aqwwiki.wikidot.com/zhoom-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "baoyu's flaming envelope",
+      "name": "Baoyu's Flaming Envelope",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Palm Soot",
+          "url": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Hong of the West",
+          "url": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "baoyu's red envelope",
+      "name": "Baoyu's Red Envelope",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Art of Resilience",
+          "url": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Lucky Red",
+          "url": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "bioluminessence",
+      "name": "Bioluminessence",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/tara-s-quests",
+      "method": "quest",
+      "ingredients": [
+        [
+          "Algal Bloom",
+          10
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Dry Spell",
+          "url": "https://aqwwiki.wikidot.com/tara-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Blooming Sea",
+          "url": "https://aqwwiki.wikidot.com/tara-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "black flame of maleno",
+      "name": "Black Flame of Maleno",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/aleister-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Argyria",
+          "url": "https://aqwwiki.wikidot.com/aleister-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Argyria (Legend)",
+          "url": "https://aqwwiki.wikidot.com/aleister-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "blood from the void",
+      "name": "Blood From the Void",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/jadzia-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Obey Yourself, or be Commanded",
+          "url": "https://aqwwiki.wikidot.com/jadzia-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Obey Yourself, or be Commanded (Legend)",
+          "url": "https://aqwwiki.wikidot.com/jadzia-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "blood testament trophy",
+      "name": "Blood Testament Trophy",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/skoll-hook-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Vampire Pirate Medal",
+          "url": "https://aqwwiki.wikidot.com/regina-vile-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Mega Vampire Pirate Medal",
+          "url": "https://aqwwiki.wikidot.com/regina-vile-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Lycan Pirate Medal",
+          "url": "https://aqwwiki.wikidot.com/skoll-hook-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Mega Lycan Pirate Medal",
+          "url": "https://aqwwiki.wikidot.com/skoll-hook-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "bocklin ornament",
+      "name": "Bocklin Ornament",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/victoria-alteon-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Anjou Fleur",
+          "url": "https://aqwwiki.wikidot.com/victoria-alteon-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Anjou Fleur (Legend)",
+          "url": "https://aqwwiki.wikidot.com/victoria-alteon-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "bony ticket",
+      "name": "Bony Ticket",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Bone Voyage",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Super Spooky Stuff",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "bounty hunter dubloon",
+      "name": "Bounty Hunter Dubloon",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/lolosia-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Cryptbreaker Bounty",
+          "url": "https://aqwwiki.wikidot.com/lolosia-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Jon S'Nooooooo Bounty",
+          "url": "https://aqwwiki.wikidot.com/lolosia-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Ultra Drakonnan Bounty",
+          "url": "https://aqwwiki.wikidot.com/lolosia-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Module 005 Bounty",
+          "url": "https://aqwwiki.wikidot.com/lolosia-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Very Trobblesome",
+          "url": "https://aqwwiki.wikidot.com/lolosia-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Secret Treasure",
+          "url": "https://aqwwiki.wikidot.com/lolosia-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "bride&groom souvenir",
+      "name": "Bride&Groom Souvenir",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/cinazool-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "On the Run to the Next Gig",
+          "url": "https://aqwwiki.wikidot.com/cinazool-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Silence From the Songbird?!",
+          "url": "https://aqwwiki.wikidot.com/cinazool-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Break into Backstage",
+          "url": "https://aqwwiki.wikidot.com/cinazool-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "condensed grace",
+      "name": "Condensed Grace",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/mysterious-figure-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Trial of the Vessel (Weekly Quest)",
+          "url": "https://aqwwiki.wikidot.com/mysterious-figure-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Echoes of a Forgotten Fate (Weekly Quest)",
+          "url": "https://aqwwiki.wikidot.com/mysterious-figure-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "costume piece",
+      "name": "Costume Piece",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/samba-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Bald Spots",
+          "url": "https://aqwwiki.wikidot.com/samba-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Work Out Glow",
+          "url": "https://aqwwiki.wikidot.com/samba-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Burned Forevermore",
+          "url": "https://aqwwiki.wikidot.com/samba-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Calm Sea and Prosperous Voyage",
+          "url": "https://aqwwiki.wikidot.com/samba-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Chaos Cleanse",
+          "url": "https://aqwwiki.wikidot.com/samba-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "crimson silk",
+      "name": "Crimson Silk",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "In Kuzunoha's Image",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "NeOni Blue",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Embodiment of Scarlet",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Onihitokuchi",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Tsukihime",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Kanmu Heishi",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "cyber crystal",
+      "name": "Cyber Crystal",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/twiggu-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Liberty's Ghost",
+          "url": "https://aqwwiki.wikidot.com/twiggu-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Too Dangerous to be Left Alive!",
+          "url": "https://aqwwiki.wikidot.com/hammer-wateru-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "deepdark pearl",
+      "name": "Deepdark Pearl",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/astero-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Visceral Memory",
+          "url": "https://aqwwiki.wikidot.com/astero-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Boneless",
+          "url": "https://aqwwiki.wikidot.com/astero-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Security Plushies",
+          "url": "https://aqwwiki.wikidot.com/lady-laidronette-cavendish-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "delta fragment",
+      "name": "Delta Fragment",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/kylokos-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Delta Ori",
+          "url": "https://aqwwiki.wikidot.com/kylokos-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Western Moon Mansions",
+          "url": "https://aqwwiki.wikidot.com/kylokos-quests"
+        }
+      ]
+    },
+    {
+      "key": "depths scale",
+      "name": "Depths Scale",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/juvania-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Return from Seafoam",
+          "url": "https://aqwwiki.wikidot.com/juvania-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Return from Seafoam (Legend)",
+          "url": "https://aqwwiki.wikidot.com/juvania-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "divina voluntas",
+      "name": "Divina Voluntas",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/aranx-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Unshackled Azalith",
+          "url": "https://aqwwiki.wikidot.com/aranx-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Unshackled Azalith (Daily)",
+          "url": "https://aqwwiki.wikidot.com/aranx-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "doom doubloon",
+      "name": "Doom Doubloon",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/dusk-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Spare Hydra Heads",
+          "url": "https://aqwwiki.wikidot.com/dusk-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Chasing Crimson October",
+          "url": "https://aqwwiki.wikidot.com/dusk-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "dragon defeated",
+      "name": "Dragon Defeated",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/death-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Blow Up Lore?!?!?",
+          "url": "https://aqwwiki.wikidot.com/catapult-s-quest"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Surrender, Dragons!",
+          "url": "https://aqwwiki.wikidot.com/sir-render-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Surrender, Dragons! (Legend)",
+          "url": "https://aqwwiki.wikidot.com/sir-render-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Soul Hunter",
+          "url": "https://aqwwiki.wikidot.com/death-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Soul Hunter (Legend)",
+          "url": "https://aqwwiki.wikidot.com/death-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Dragon Scales",
+          "url": "https://aqwwiki.wikidot.com/khuddar-khamundi-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "dwarven alloy",
+      "name": "Dwarven Alloy",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/gole-den-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Pocketed Moonlight",
+          "url": "https://aqwwiki.wikidot.com/gole-den-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Tunnel Vision",
+          "url": "https://aqwwiki.wikidot.com/gole-den-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "dwarven metal",
+      "name": "Dwarven Metal",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/bro-nez-ty-tanium-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Rolling Veins",
+          "url": "https://aqwwiki.wikidot.com/bro-nez-ty-tanium-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "No Business",
+          "url": "https://aqwwiki.wikidot.com/bro-nez-ty-tanium-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "elodie's trinket",
+      "name": "Elodie's Trinket",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/lady-elodie-clere-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Reishi, Lingzhi, and Shroom",
+          "url": "https://aqwwiki.wikidot.com/lady-elodie-clere-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Infinity Sand Pool",
+          "url": "https://aqwwiki.wikidot.com/lady-elodie-clere-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "eternal scale",
+      "name": "Eternal Scale",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/inevitabilis-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Death, Taxes, and Tentacles",
+          "url": "https://aqwwiki.wikidot.com/inevitabilis-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Guiding Transience",
+          "url": "https://aqwwiki.wikidot.com/inevitabilis-quests"
+        }
+      ]
+    },
+    {
+      "key": "etokoun residue",
+      "name": "Etokoun Residue",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/yue-huang-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Shifting Faces",
+          "url": "https://aqwwiki.wikidot.com/yue-huang-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Eto... Bleh",
+          "url": "https://aqwwiki.wikidot.com/yue-huang-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Elixir of the Moon",
+          "url": "https://aqwwiki.wikidot.com/yue-huang-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "facet of hyonix",
+      "name": "Facet of Hyonix",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/aria-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Lie and Truth",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Odette and Odile",
+          "url": "https://aqwwiki.wikidot.com/aria-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "fancy ticket",
+      "name": "Fancy Ticket",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Feathered Foray",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Forest Friends Forever",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "floofy ticket",
+      "name": "Floofy Ticket",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Fine Vulpine",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Cutest Furbabies",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "frogzard defeated",
+      "name": "Frogzard Defeated",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/death-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Blow Up Lore?!?!?",
+          "url": "https://aqwwiki.wikidot.com/catapult-s-quest"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Surrender, Frogzards!",
+          "url": "https://aqwwiki.wikidot.com/sir-render-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Surrender, Frogzards! (Legend)",
+          "url": "https://aqwwiki.wikidot.com/sir-render-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Soul Hunter",
+          "url": "https://aqwwiki.wikidot.com/death-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Soul Hunter (Legend)",
+          "url": "https://aqwwiki.wikidot.com/death-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Frogzard Legs",
+          "url": "https://aqwwiki.wikidot.com/khuddar-khamundi-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "furry ticket",
+      "name": "Furry Ticket",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Claws and Effect",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Cutest Furbabies",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "fwog egg",
+      "name": "Fwog Egg",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/twiggu-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Tempest Proofing",
+          "url": "https://aqwwiki.wikidot.com/twiggu-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Liberty's Ghost",
+          "url": "https://aqwwiki.wikidot.com/twiggu-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "gold victory laurel",
+      "name": "Gold Victory Laurel",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/keelia-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Warrior of the Coliseum",
+          "url": "https://aqwwiki.wikidot.com/keelia-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Warrior of the Coliseum (Legend)",
+          "url": "https://aqwwiki.wikidot.com/keelia-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "gorillaphant defeated",
+      "name": "Gorillaphant Defeated",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/death-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Blow Up Lore?!?!?",
+          "url": "https://aqwwiki.wikidot.com/catapult-s-quest"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Surrender, Gorillaphants!",
+          "url": "https://aqwwiki.wikidot.com/sir-render-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Surrender, Gorillaphants (Legend)",
+          "url": "https://aqwwiki.wikidot.com/sir-render-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Soul Hunter",
+          "url": "https://aqwwiki.wikidot.com/death-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Soul Hunter (Legend)",
+          "url": "https://aqwwiki.wikidot.com/death-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Gorillaphant Tusks",
+          "url": "https://aqwwiki.wikidot.com/khuddar-khamundi-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "grace orb",
+      "name": "Grace Orb",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/lae-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Grace Extraction",
+          "url": "https://aqwwiki.wikidot.com/lae-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Grace Extraction (Legend)",
+          "url": "https://aqwwiki.wikidot.com/lae-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "grimskull's favor",
+      "name": "Grimskull's Favor",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/grimskull-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Grimskull War Medal",
+          "url": "https://aqwwiki.wikidot.com/grimskull-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Mega Grimskull War Medal",
+          "url": "https://aqwwiki.wikidot.com/grimskull-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "heart of steel",
+      "name": "Heart of Steel",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Return to Sender",
+          "url": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Return to Sender (Legend)",
+          "url": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "hollow essence",
+      "name": "Hollow Essence",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/shadowslayer-d-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Remnant of Will",
+          "url": "https://aqwwiki.wikidot.com/shadowslayer-d-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "hoppy ticket",
+      "name": "Hoppy Ticket",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Carot Quest",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Forest Friends Forever",
+          "url": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "icy bone",
+      "name": "Icy Bone",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Twilight of Winter",
+          "url": "https://aqwwiki.wikidot.com/lady-celestia-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Twilight of Winter (Legend)",
+          "url": "https://aqwwiki.wikidot.com/lady-celestia-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "jade silk",
+      "name": "Jade Silk",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Embodiment of Scarlet",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Onihitokuchi",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Tsukihime",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Kanmu Heishi",
+          "url": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "klaatu's necronomicon",
+      "name": "Klaatu's Necronomicon",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/noxus-quests",
+      "method": "quest",
+      "ingredients": [
+        [
+          "Bone Dust",
+          6666
+        ],
+        [
+          "Shadow Lich",
+          1
+        ],
+        [
+          "Lich Of The Stone (Armor)",
+          1
+        ],
+        [
+          "Sapphire Orb",
+          113
+        ]
+      ],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Klaatu's Necronomicon",
+          "url": "https://aqwwiki.wikidot.com/noxus-quests"
+        }
+      ]
+    },
+    {
+      "key": "legion token pile",
+      "name": "Legion Token Pile",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/bright-paragon-pet-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Legion Quest: Overworld Free for All",
+          "url": "https://aqwwiki.wikidot.com/bright-paragon-pet-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Legion Quest: Light vs Dark",
+          "url": "https://aqwwiki.wikidot.com/bright-paragon-pet-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "lothian's lightning",
+      "name": "Lothian's Lightning",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/lothian-s-lightning",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "Iona the Isolated",
+          "url": "https://aqwwiki.wikidot.com/kieran-lathurna-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Generational Tyranny",
+          "url": "https://aqwwiki.wikidot.com/kieran-lathurna-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Eye of the Storm",
+          "url": "https://aqwwiki.wikidot.com/kieran-lathurna-s-quests"
+        }
+      ]
+    },
+    {
+      "key": "love locked token",
+      "name": "Love Locked Token",
+      "catalogType": "Other",
+      "reviewedType": "Misc",
+      "categoryEvidence": "Existing reviewed route; not freshly rechecked",
+      "itemPage": null,
+      "reviewedSource": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests",
+      "method": "quest-choice",
+      "ingredients": [],
+      "artwork": [],
+      "catalogMethods": [
+        {
+          "type": "Quest Reward",
+          "title": "A Fishy Frenzy",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Love You To DEATH",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Potion Commotion",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Melancholy of Alina",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The Escapist",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "A Wary Library",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "The More You Glow",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Socktacular Slayhem",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Socktimus Prime",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Primordial Fear",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Bunnihilation",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Bunnihilation, Vol. II",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        },
+        {
+          "type": "Quest Reward",
+          "title": "Unrequited Love",
+          "url": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+        }
+      ]
+    }
+  ]
+}
