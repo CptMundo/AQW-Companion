@@ -1762,7 +1762,7 @@ html[data-aqwc-background] #unlocks .wishlist-step-complete .wishlist-material-i
 
 
 /* Wishlist goals: consistent compact requirements and bottom-aligned actions. */
-#unlocks #unlocklist>.unlockcard:not(.wishlist-completed-card):has(>.wishlist-inline-footer){display:flex;flex-direction:column}
+#unlocks #unlocklist>.unlockcard:not(.wishlist-completed-card):has(>.wishlist-inline-footer){display:flex!important;flex-direction:column;align-self:stretch!important}
 #unlocks #unlocklist>.unlockcard>.wishlist-inline-footer{margin-top:auto;padding-top:7px}
 #unlocks .wishlist-inline-footer>.wishlist-card-actions[hidden]{display:none!important}
 #unlocks .wishlist-inline-footer>.wishlist-card-details[open]{display:flex;flex-direction:column;gap:7px}
