@@ -1759,3 +1759,23 @@ html[data-aqwc-background] #unlocks .wishlist-step-complete .wishlist-material-i
 #shared-wishlist-body .shared-farm-entry .itemlink{font-size:13px}
 #shared-wishlist-body .shared-farm-unmapped>summary{cursor:pointer;font-size:12px}
 @media(max-width:650px){#shared-wishlist-body .shared-plan-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Wishlist goals: consistent compact requirements and bottom-aligned actions. */
+#unlocks #unlocklist>.unlockcard:not(.wishlist-completed-card):has(>.wishlist-inline-footer){display:flex;flex-direction:column}
+#unlocks #unlocklist>.unlockcard>.wishlist-inline-footer{margin-top:auto;padding-top:7px}
+#unlocks .wishlist-inline-footer>.wishlist-card-actions[hidden]{display:none!important}
+#unlocks .wishlist-inline-footer>.wishlist-card-details[open]{display:flex;flex-direction:column;gap:7px}
+#unlocks .wishlist-inline-footer>.wishlist-card-details[open]>summary{order:99;width:100%;margin:0}
+#unlocks .wishlist-expanded-requirements{display:grid;gap:5px;margin:0;padding:0}
+#unlocks .wishlist-compact-material.wishlist-step-complete{border-color:var(--aqwc-success-border,#398765);background:var(--aqwc-success-bg,rgba(54,160,105,.12))}
+#unlocks .wishlist-compact-material.wishlist-step-complete .wishlist-compact-count{color:var(--aqwc-success-text,#54d69a)}
+#unlocks .wishlist-compact-material.wishlist-step-complete .wishlist-material-fill{background:var(--aqwc-success-text,#54d69a)}
+#unlocks .wishlist-goal-acquisition{display:grid;gap:6px;min-width:0}
+.wishlist-related-dialog{width:min(460px,calc(100% - 32px));max-height:80vh;overflow:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);box-sizing:border-box}
+.wishlist-related-dialog::backdrop{background:rgba(0,0,0,.65)}
+.wishlist-related-head,.wishlist-related-dialog .wishlist-compact-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wishlist-related-head h3{margin:0}
+.wishlist-related-list{display:grid;gap:7px}
+.wishlist-related-dialog .wishlist-compact-material{display:grid;gap:6px;border:1px solid var(--line);border-radius:7px;padding:9px}
+.wishlist-related-dialog .smallbutton{justify-self:start}
