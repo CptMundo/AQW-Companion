@@ -1,7 +1,7 @@
 # AQW Companion — live priorities and backlog
 Update when owner changes priorities; don't assume every historical idea is approved. Technical status must be refreshed from main/PRs, not this roadmap.
 ## P0 active
-- PR402 six CI failures at exact head, resolver report, identity-safe migration, actual Wishlist and art verification. Continue audit batch002 onward (up to 100, no duplicates; new verification separate from old).
+- PR402: confirm final exact-head CI after fixture repairs and verified resolver checkpoint update; identity-safe migration, actual Wishlist and art verification. Continue audit batch002 onward (up to 100, no duplicates; new verification separate from old).
 ## P1 product quality
 - Wishlist & Collections: event/map/source atlas, correct typed ownership, align goal cards, independently audit acquisition types, recipes and images; seasonal membership, availability, ordinary shops, pending maps, new releases and historical collection progress. Frostval seed catalog is not exhaustive. Extend other events based on evidence, not guesswork.
 - Guides: Dage-approved visual parity delivered for 22 group guides and adapted 18 solo; 12 unsupported entries pending. Individually validate best teams, fixed/flexible roles, exact skills, triggers/taunts/decay, gear, consumables and source conflicts; get consolidated endgame community review. Preserve Dage/Nulgath approved UX; no universal BIS.
