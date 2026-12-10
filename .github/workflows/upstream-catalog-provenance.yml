@@ -1,0 +1,40 @@
+name: Upstream catalog provenance
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_upstream_provenance.cjs'
+      - '.github/workflows/upstream-catalog-provenance.yml'
+      - 'data/source_manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: upstream-catalog-provenance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit_upstream_provenance.cjs --test
+      - uses: actions/checkout@v4
+        with:
+          repository: R41CY/AQWikiTools
+          ref: 363fa76460d96300e58a1ff66974fb8bfc050620
+          path: upstream-snapshot
+          persist-credentials: false
+          fetch-depth: 1
+          lfs: false
+      - run: node scripts/audit_upstream_provenance.cjs upstream-snapshot 363fa76460d96300e58a1ff66974fb8bfc050620 review_output/upstream-provenance/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-provenance
+          path: review_output/upstream-provenance/report.json
+          retention-days: 14
+          if-no-files-found: error
