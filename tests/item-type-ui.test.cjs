@@ -20,11 +20,11 @@ assert.ok(analytics.includes("6991fe97-a5a7-49ab-9619-384710fba182"));
 const menu=html.match(/<select id="discoveryfilter">([\s\S]*?)<\/select>/);
 assert.ok(menu,"Explore category selector exists");
 for(const [value,label] of [["all","All types"],["Class","Classes"],["Weapon","Weapons"],
-["Armor","Armors"],["Helm","Helms"],["Cape","Capes"],["Other","Misc"]]){
+["Armor","Armors"],["Helm","Helms"],["Cape","Capes"],["Misc","Misc"],["Unknown","Unknown"],["Pet","Pets"],["Housing","Housing"],["Accessory","Accessories"]]){
  assert.ok(menu[1].includes('<option value="'+value+'">'+label+'</option>'),"Missing explore option: "+label);
 }
 assert.ok(!menu[1].includes('>Other</option>'),"Visible menu label should use Misc");
-assert.ok(html.includes("if(q||filter==='Helm'||filter==='Cape'||filter==='Other')"),
+assert.ok(html.includes("if(q||filter!=='all')"),
  "Helm/Cape/Misc can browse items without a typed search");
 assert.ok(html.includes("itemTypeGroup(x.type)===filter"),
  "Explore filter must use normalized types");
@@ -60,8 +60,8 @@ for(const [raw,expected,icon] of [
  ["Class","Class","⚔️"],["Sword","Weapon","🗡️"],
  ["Weapon","Weapon","🗡️"],["Armor","Armor","🛡️"],
  ["Helm","Helm","🪖"],["Helmet","Helm","🪖"],["Cape","Cape","🦸"],
- ["Other","Other","📦"],["Misc","Other","📦"],["Pet","Other","🐾"],
- ["House Item","Other","🏠"]
+ ["Other","Unknown","📦"],["Misc","Misc","📦"],["Pet","Pet","🐾"],
+ ["House Item","Housing","🏠"]
 ]){
  assert.equal(context.itemTypeGroup(raw),expected,"Type category mismatch for "+raw);
  assert.equal(context.itemTypeIcon(raw),icon,"Type icon mismatch for "+raw);
@@ -100,7 +100,7 @@ for(const [raw,asset,category] of [
 const misc=context.itemTypeNode("Other");
 assert.equal(misc.tagName,"SPAN");
 assert.equal(misc.textContent,"📦");
-assert.equal(context.itemTypeLabel("Other"),"Misc");
+assert.equal(context.itemTypeLabel("Other"),"Unknown");
 assert.equal(context.itemTypeLabel("Misc"),"Misc");
 assert.equal(context.itemTypeLabel("Cape"),"Cape");
 
