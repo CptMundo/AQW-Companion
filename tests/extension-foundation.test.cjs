@@ -1483,3 +1483,17 @@ const renderer=h.slice(h.indexOf('function renderNulgathRoleGroup('),h.indexOf('
  for(const a of seasonal){assert.ok(candidates.has(a.source));assert.match(a.image,/^https:\/\/i\.imgur\.com\/[A-Za-z0-9]+\.png$/);assert.ok(a.credit)}
  console.log('VISUAL_COLLECTION_ART '+JSON.stringify({mapReferences:frost.length,candidateItems:candidates.size,itemSourceMatches:[...candidates].filter(s=>reviewed.has(s)).length,note:'Item source overlap only; exact typed matches required by renderer'}));
 }
+
+{
+ const api=require('../js/recipe-integrity.js'),name='Radiant Goddess of War',recipe=api.guidanceRecipe(name);
+ assert.equal(recipe.type,'Armor');assert.equal(recipe.steps.length,9);
+ assert.deepEqual(recipe.steps.filter(s=>s.requirementKind==='possess').map(s=>s.item),["Fire Champion's Armor","Empowered Drakath Armor","Void Beetle Warlord","Malgor the ShadowLord","Classic Hollowborn Paladin Armor","Awescended"]);
+ assert.equal(recipe.steps.find(s=>s.item==='Malgor Insignia').target,5);
+ assert.equal(recipe.steps.at(-1).source,'https://aqwwiki.wikidot.com/vohu-s-quests');
+ const project={name,steps:[{id:'a',kind:'owned',item:'Goddess Of War'},{id:'b',kind:'material',item:'Malgor Insignia',target:5},{id:'c',kind:'manual',label:'Complete The Goddess of War (confirm in game)',status:'done'}]};
+ let id=0;const makeStep=s=>({...s,id:'new'+(++id)});
+ assert.ok(api.upgradeGuidance(project,makeStep));assert.equal(project.steps.length,9);assert.equal(project.steps.find(s=>s.id==='c').status,'done');assert.equal(api.upgradeGuidance(project,makeStep),false);
+ const art=JSON.parse(read('index.html').match(/const WISHLIST_ART=Object\.freeze\((\[[^\n]+\])\);/)[1]).find(a=>a.name===name);
+ assert.equal(art.type,'Armor');assert.equal(art.source,'https://aqwwiki.wikidot.com/radiant-goddess-of-war');assert.equal(art.image,'https://i.imgur.com/nEQngZq.png');
+ console.log('Radiant Goddess of War identity, exact artwork and non-destructive prerequisite upgrade.');
+}
