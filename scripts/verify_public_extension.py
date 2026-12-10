@@ -16,7 +16,7 @@ image_2026-11-24_232002011.png manifest.json mini-popup.js mini-tracker.js
 popup.html popup.js progress-capture.js prometheus-helm.svg quick-start.html
 quick-start.md sync.js theme-sync.js unified-sync.js wiki-boosts.js wiki-directory.js
 wiki-first-paint.js wiki-items.js wiki-list-ownership.js wiki-materials.js
-wiki-navigation.js wiki-quest-shop.js wiki-theme.js wishlist-link.js wishlist-queue.js
+wiki-navigation.js wiki-collections.js wiki-quest-shop.js wiki-theme.js wishlist-link.js wishlist-queue.js
 worker.js icons/icon16.png icons/icon32.png icons/icon48.png icons/icon128.png icons/store128.png
 guide-images/appearance.png guide-images/sync.png guide-images/tracker.png
 """.split()) | frozenset(
