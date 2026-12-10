@@ -12,14 +12,20 @@ const end = html.indexOf("function renderDiscover()", start);
 assert.ok(start >= 0 && end > start, "Wishlist render function must exist");
 const wishlist = html.slice(start, end);
 
-assert.ok(wishlist.includes("steps.append(row)"), "Every step must still be rendered");
+const previewStart=html.indexOf('function wishlistPreviewSteps('),compactStart=html.indexOf('function wishlistCompactMaterial(',previewStart),compactEnd=html.indexOf('// Lightweight collections',compactStart);
+assert.ok(previewStart>=0&&compactStart>previewStart&&compactEnd>compactStart);
+const preview=vm.runInNewContext(html.slice(previewStart,compactStart)+'\nwishlistPreviewSteps');
+const steps=[{kind:'material',item:'A',status:'done'},{kind:'owned',item:'B',status:'unknown'},{kind:'manual',label:'Custom',status:'done'},{kind:'manual',label:'Integrated',status:'unknown'},{kind:'manual',label:'Acquisition route not yet in the catalog',status:'unknown'}];
+assert.deepEqual(Array.from(preview({steps},new Set([steps[3]]),null)),steps.slice(0,3),"Completed, owned and custom requirements remain; integrated stages render separately");
+assert.ok(wishlist.includes("for(const step of sortedSteps)steps.append(wishlistCompactMaterial(step,project,stepRead,true,delta))"), "All non-integrated required steps rendered in details");
+const compact=html.slice(compactStart,compactEnd);
 assert.ok(wishlist.includes("project.steps"), "Existing step list and status tracking remain");
-assert.ok(wishlist.includes("step.kind==='material'"), "Material tracking must remain");
-assert.ok(wishlist.includes("step.kind==='owned'"), "Owned-item steps must remain");
-assert.ok(!wishlist.includes("remove-step-quiet"), "No small X/remove control inside a checklist step");
-assert.ok(!wishlist.includes("Remove this checklist step"), "No step removal tooltip");
-assert.ok(!wishlist.includes("Remove step: "), "No step removal aria label");
-assert.ok(!wishlist.includes("project.steps=project.steps.filter(s=>s.id!==step.id)"), "No direct deletion handler for a required step");
+assert.ok(compact.includes("step.kind==='material'"), "Material tracking must remain");
+assert.ok(compact.includes("step.kind==='owned'"), "Owned-item steps must remain");
+assert.ok(!(wishlist+compact).includes("remove-step-quiet"), "No small X/remove control inside a checklist step");
+assert.ok(!(wishlist+compact).includes("Remove this checklist step"), "No step removal tooltip");
+assert.ok(!(wishlist+compact).includes("Remove step: "), "No step removal aria label");
+assert.ok(!(wishlist+compact).includes("project.steps=project.steps.filter(s=>s.id!==step.id)"), "No direct deletion handler for a required step");
 assert.ok(wishlist.includes("const rm=node('button','×','smallbutton wishlist-dismiss')"),
   "Top-level Wishlist goal removal must stay as an X");
 assert.ok(wishlist.includes("unlocks=unlocks.filter(u=>u.id!==project.id)"),
@@ -48,6 +54,6 @@ console.log("Wishlist step controls verified: no per-step X, steps and top-level
  const delta=read(next,[future,next,prev],stock);
  assert.equal(delta('Gem',130).diff,30);assert.equal(delta('Spent',0).diff,-50);assert.equal(delta('New',7).diff,7);assert.equal(delta('Moved',25),null);assert.equal(delta('Replaced',10),null);assert.equal(delta('Unknown',11),null);assert.equal(delta('Gem',131),null);assert.equal(read(prev,[prev,next],stock)('Gem',100),null);
  assert.equal(read(next,[prev,{...prev,uid:'duplicate'},next],stock)('Gem',130),null);
- assert.ok(wishlist.includes('integratedSteps.has(step)'));assert.ok(html.includes("shown.add(step)"));assert.ok(html.includes("step.status=selector.value;saveUnlocks();renderUnlocks()"));assert.ok(html.includes('return shown;'));
+ assert.ok(html.slice(previewStart,compactStart).includes('integratedSteps.has(s)'));assert.ok(html.includes("shown.add(step)"));assert.ok(html.includes("step.status=selector.value;saveUnlocks();renderUnlocks()"));assert.ok(html.includes('return shown;'));
  const dense=fs.readFileSync(path.join(root,'css/site.css'),'utf8');assert.ok(dense.includes('gap:5px!important;margin:7px 0'));console.log('Wishlist snapshot delta, moved stock, new/removed stock, unknown/identity conflicts and integrated quest controls checked.');
 }
