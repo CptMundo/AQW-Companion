@@ -1,0 +1,33 @@
+/* Compact collection cards use the existing Wishlist palette and grid. */
+#unlocks .newunlock{grid-template-columns:minmax(0,1fr) auto auto!important}
+#unlocks .newunlock input{min-width:0}
+#unlocks .newunlock select[hidden]{display:none!important}
+.wishlist-collection-finder{margin-top:12px;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.wishlist-collection-finder.hidden{display:none!important}
+.wishlist-collection-candidate{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px;display:grid;gap:8px}
+.wishlist-collection-candidate-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wishlist-collection-candidate-head>div{min-width:0;flex:1}
+.wishlist-collection-candidate-head small{display:block}
+.wishlist-collection-candidate>summary{font-weight:650;color:var(--txt);cursor:pointer}
+.wishlist-collection-candidate>button{justify-self:start}
+.wishlist-collection-candidate details[open]{min-width:0}
+.wishlist-collection-checks,.wishlist-collection-list{display:grid;gap:6px;max-height:25rem;overflow:auto;overscroll-behavior:contain}
+.wishlist-collection-choice{display:flex;align-items:center;gap:9px;color:var(--txt);font-size:13px;padding:4px 0;min-width:0}
+.wishlist-collection-choice input[type=checkbox]{width:16px;height:16px;flex:0 0 16px;accent-color:var(--cyan)}
+.wishlist-collection-choice span{flex:1;overflow-wrap:anywhere}
+.wishlist-collection-choice small{font-size:11px}
+#unlocklist .wishlist-collection-card{min-width:0;display:grid!important;gap:10px}
+.wishlist-collection-identity{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.wishlist-collection-identity>div{flex:1;min-width:0}
+.wishlist-collection-identity h3{overflow-wrap:anywhere}
+.wishlist-collection-emblem{display:grid;place-items:center;flex:0 0 44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--cyan);font-size:28px}
+.wishlist-collection-card .unlockhead{min-width:0;align-items:start;gap:5px}
+.wishlist-collection-source{display:grid;gap:5px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.wishlist-collection-source>strong{font-size:12px;overflow-wrap:anywhere;color:var(--muted)}
+.wishlist-collection-row{display:flex;align-items:center;gap:7px;font-size:13px;min-width:0}
+.wishlist-collection-row>a,.wishlist-collection-row>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.wishlist-collection-row[data-state=owned]>span:first-child{color:var(--green)}
+.wishlist-collection-row[data-state=unknown]>span:first-child{color:var(--gold)}
+.wishlist-collection-row[data-state=missing]>span:first-child{color:var(--muted)}
+.wishlist-collection-milestones{display:grid;gap:10px;margin-top:12px}
+@media(max-width:620px){#unlocks .newunlock{grid-template-columns:repeat(2,minmax(0,1fr))!important}#unlocks .newunlock input{grid-column:1/-1}.wishlist-collection-row{flex-wrap:wrap}.wishlist-collection-row>a{min-width:45%}}
