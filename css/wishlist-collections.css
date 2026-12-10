@@ -94,3 +94,32 @@
 @media(max-width:1000px){.wishlist-collection-map-grid,.wishlist-collection-item-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.wishlist-collection-map-grid,.wishlist-collection-item-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.wishlist-collection-map-card:has(.wishlist-collection-picker[open]){grid-template-columns:minmax(0,1fr)}.wishlist-collection-entry>div:first-child{flex-basis:100%}.wishlist-collection-map-route .ultra-copy-command{font-size:10px}.wishlist-collection-selectbar .primary{margin-left:0}.wishlist-collection-map-card{padding:7px}.wishlist-collection-row .wishlist-collection-art{flex:0 0 36px;width:36px;height:36px}}
+
+/* Permanent event groups, matching the Quest Tracker's compact desktop grid. */
+.wishlist-seasonal-board{display:grid;gap:12px;margin-top:14px;min-width:0}
+.wishlist-seasonal-board-head,.wishlist-seasonal-event-head,.wishlist-seasonal-event-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wishlist-seasonal-board-head h3{margin:0 0 3px;font-size:16px}
+.wishlist-seasonal-filter{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.wishlist-seasonal-filter input{width:16px;height:16px;accent-color:var(--cyan)}
+.wishlist-seasonal-event{border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0;overflow:hidden}
+.wishlist-seasonal-event-head{cursor:pointer;padding:12px;list-style:none;flex-wrap:nowrap}
+.wishlist-seasonal-event-head::-webkit-details-marker{display:none}
+.wishlist-seasonal-event-head::after{content:'⌄';color:var(--cyan);font-size:16px}
+.wishlist-seasonal-event[open]>.wishlist-seasonal-event-head::after{content:'⌃'}
+.wishlist-seasonal-event[open]>.wishlist-seasonal-event-head{border-bottom:1px solid var(--line)}
+.wishlist-seasonal-event-title{display:grid;gap:4px;flex:1;min-width:0}
+.wishlist-seasonal-event-title strong{font-size:15px}
+.wishlist-seasonal-event-progress{width:min(32%,240px);min-width:0;display:grid;gap:3px}
+.wishlist-seasonal-event-progress .progressmeta{font-size:11px;gap:5px;flex-wrap:wrap}
+.wishlist-seasonal-event-body{display:grid;gap:10px;padding:10px}
+.wishlist-seasonal-board .wishlist-collection-map-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:stretch}
+.wishlist-seasonal-board .wishlist-collection-map-card{padding:8px;gap:7px;grid-template-rows:auto 1fr auto;align-content:stretch;background:var(--panel2)}
+.wishlist-seasonal-board .wishlist-collection-map-info>strong{font-size:13px}
+.wishlist-seasonal-board .wishlist-collection-map-info .progressmeta{font-size:10px;flex-wrap:wrap;gap:2px}
+.wishlist-seasonal-board .wishlist-collection-map-actions{gap:4px;align-self:end}
+.wishlist-seasonal-board .wishlist-collection-map-actions button{padding:6px 4px;font-size:11px}
+.wishlist-seasonal-board .wishlist-collection-map-card:has(.wishlist-collection-picker[open]){grid-template-rows:auto auto auto}
+.wishlist-seasonal-board .wishlist-collection-map-route .ultra-copy-command{font-size:11px}
+@media(max-width:1250px){.wishlist-seasonal-board .wishlist-collection-map-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.wishlist-seasonal-board .wishlist-collection-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.wishlist-seasonal-board .wishlist-collection-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wishlist-seasonal-event-head{padding:9px}.wishlist-seasonal-event-progress{width:34%}.wishlist-seasonal-event-body{padding:7px}.wishlist-seasonal-board .wishlist-collection-map-actions{grid-template-columns:1fr}}
