@@ -37,7 +37,7 @@ function buildIndex(meta,acquisition,locations){
   if(!g.rows.has(row.source))g.rows.set(row.source,row);
  };
  for(const [k,a] of acquisition?.entries?.()||[]){
-  const m=meta.get(k);if(!m||!clean(m.name)||!collectible.test(m.type||'')||!wiki(m.slug)||ambiguous.has(norm(m.name)+'|'+norm(canonicalType(m.type))))continue;
+  const m=meta.get(k);if(!m||norm(m.name)!==norm(a?.name)||!clean(m.name)||!collectible.test(m.type||'')||!wiki(m.slug)||ambiguous.has(norm(m.name)+'|'+norm(canonicalType(m.type))))continue;
   const flags=Array.isArray(m.flags)?m.flags.map(norm):[];
   if(flags.includes('rare')||flags.includes('pseudo rare')||flags.includes('special offer')||flags.includes('beta'))continue;
   for(const method of a?.methods||[]){
@@ -115,6 +115,6 @@ function milestones(projects,read){
  for(const p of projects.filter(isCollection)){const steps=p.steps||[];for(const s of steps)if(state(s,read)==='owned')unique.add(identity(s));const v=progress(p,read);if(v.total&&v.total===v.owned)completed.add(p.collection.key+'|'+p.collection.event)}
  return [{name:'The Collector',value:unique.size,goal:25,detail:'Unique tracked items currently owned'},{name:'Loot Master',value:unique.size,goal:100,detail:'Unique tracked items currently owned'},{name:'Collection Hunter',value:completed.size,goal:10,detail:'Selected collections currently complete'}];
 }
-const api={norm,wiki,join,events,sanitizeMeta,sanitizeStep,isCollection,buildIndex,search,eventGroups,wikiSelection,parseLink,makeProject,addGroups,state,progress,milestones};
+const api={norm,wiki,join,canonicalType,events,sanitizeMeta,sanitizeStep,isCollection,buildIndex,search,eventGroups,wikiSelection,parseLink,makeProject,addGroups,state,progress,milestones};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.AQWCWishlistCollections=api;
 })(typeof globalThis==='object'?globalThis:this);
