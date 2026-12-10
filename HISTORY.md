@@ -1,6 +1,7 @@
 # AQW Companion — history entry point (read only on demand)
 This is a small chronological decision ledger, not the entire legacy archive. GitHub PRs and Git history provide technical evidence; old states may be superseded. Original 10,725-line PR402 MiscIdentity Batch001 MASTER preserved separately as a byte-identical private/local HISTORY_LEGACY.md, with searchable heading index in backup. Do not publish unreviewed historical chat material in public repo. Ask for archive only if exact historic evidence cannot be recovered from PR or targeted file search.
 ## 2026-12-10
+- PR402 continuation: inspected all six failures; corrected two VM fixture issues; CI audit proved exactly four added direct matches, previous identity hash unchanged after exclusion, unresolved signals unchanged; updated checkpoint, original strict gate retained. Head 16e99a145f6489e7b4e52deb46a7fa6804134aff, final CI not yet visible, no merge or batch002. See MASTER.
 - Continuity v2 authorized: project-context branch, compact replaceable MASTER, permanent rules, roadmap, historical ledger; full original file preserved, no product changes. PR402 exact head 131ec20848209cfd6596827dcc2354fb4bc5530d still open; 12/18 CI, six failures. See MASTER.
 - #402: Radiant Goddess of War and Misc normalization/audit batch001; open. https://github.com/CptMundo/AQW-Companion/pull/402
 - #400/#401: Wishlist Collection Atlas and regression assertion correction; merged. #395 unified Wishlist collections, extension 0.13.20 Beta; merged, recorded 18/18.
