@@ -64,6 +64,25 @@ function eventGroups(index,event){
  const accepted=new Set(event.maps.map(mapNorm));
  return index.filter(g=>g.kind==='map'&&accepted.has(mapNorm(g.title))).map(g=>({...g,event:event.name,rows:g.rows.filter(r=>r.seasonal)})).filter(g=>g.rows.length);
 }
+function wikiSelection(meta,request){
+ if(!request||!['drop','shop','quest'].includes(request.kind)||!wiki(request.source)||!clean(request.title)||!Array.isArray(request.slugs)||request.slugs.length>500)return null;
+ const targets=new Set(request.slugs.filter(x=>typeof x==='string'&&/^[a-z0-9][a-z0-9-]{0,199}$/.test(x)));
+ const rows=[],seen=new Set(),byName=new Map();
+ for(const item of meta?.values?.()||[]){if(!item?.name||!collectible.test(item.type||''))continue;const k=norm(item.name)+'|'+norm(item.type);byName.set(k,(byName.get(k)||0)+1)}
+ for(const item of meta?.values?.()||[]){
+  const src=wiki(item?.slug),k=norm(item?.name)+'|'+norm(item?.type),flags=Array.isArray(item?.flags)?item.flags.map(norm):[];
+  if(!src||!targets.has(src.split('/').pop())||!clean(item.name)||!collectible.test(item.type||'')||byName.get(k)!==1||seen.has(src)||flags.some(f=>['rare','pseudo rare','special offer','beta'].includes(f)))continue;
+  seen.add(src);rows.push({name:item.name,type:item.type,source:src,group:'Wiki listing · '+request.title,join:null,seasonal:flags.includes('seasonal')})
+ }
+ return {key:request.kind+'|'+request.source,kind:request.kind,title:request.title,source:request.source,join:null,rows:rows.sort((a,b)=>a.name.localeCompare(b.name))};
+}
+function parseLink(hash){
+ if(typeof hash!=='string'||!hash.startsWith('#aqwc-collection?')||hash.length>65000)return null;
+ const p=new URLSearchParams(hash.slice('#aqwc-collection?'.length)),kind=p.get('kind'),title=clean(p.get('title')),source=wiki(p.get('source'));
+ if(!['event','map','drop','shop','quest'].includes(kind)||!title||!source)return null;
+ const slugs=p.getAll('item');if(slugs.length>500||slugs.some(x=>! /^[a-z0-9][a-z0-9-]{0,199}$/.test(x)))return null;
+ return {kind,title,source,slugs};
+}
 function makeProject(group,rows,id,now){
  const collection=sanitizeMeta({key:group.key,kind:group.kind,source:group.source,join:group.join,event:group.event});
  if(!collection||!clean(group.title)||!Array.isArray(rows))throw Error('Invalid collection');
@@ -90,6 +109,6 @@ function milestones(projects,read){
  for(const p of projects.filter(isCollection)){const steps=p.steps||[];for(const s of steps)if(state(s,read)==='owned')unique.add(identity(s));const v=progress(p,read);if(v.total&&v.total===v.owned)completed.add(p.collection.key+'|'+p.collection.event)}
  return [{name:'The Collector',value:unique.size,goal:25,detail:'Unique tracked items currently owned'},{name:'Loot Master',value:unique.size,goal:100,detail:'Unique tracked items currently owned'},{name:'Collection Hunter',value:completed.size,goal:10,detail:'Selected collections currently complete'}];
 }
-const api={norm,wiki,join,events,sanitizeMeta,sanitizeStep,isCollection,buildIndex,search,eventGroups,makeProject,addGroups,state,progress,milestones};
+const api={norm,wiki,join,events,sanitizeMeta,sanitizeStep,isCollection,buildIndex,search,eventGroups,wikiSelection,parseLink,makeProject,addGroups,state,progress,milestones};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.AQWCWishlistCollections=api;
 })(typeof globalThis==='object'?globalThis:this);
