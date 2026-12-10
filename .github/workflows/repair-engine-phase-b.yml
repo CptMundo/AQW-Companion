@@ -7,6 +7,10 @@ on:
       - '.github/workflows/repair-engine-phase-b.yml'
       - 'data/companion_database.json'
       - 'js/wishlist-routes.js'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repair-engine-phase-b.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +21,8 @@ jobs:
   candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      changes: ${{ steps.report.outputs.changes }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,14 +34,20 @@ jobs:
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/repair-b-audit --budget 1000000
       - run: node scripts/repair_engine_v2.cjs review_output/repair-b-audit review_output/repair-b-ledger.json
       - run: node scripts/repair_engine_phase_b.cjs review_output/repair-b-audit review_output/repair-b-ledger.json review_output/repair-b-candidate
+      - name: Check candidate report
+        id: report
+        run: |
+          node -e 'const r=require("./review_output/repair-b-candidate/candidate-report.json"); const a=require("node:assert/strict"); a.equal(r.baseSha,process.env.GITHUB_SHA); a.equal(r.rollbackVerified,true); a.equal(r.productionApplied,0); a.ok(Number.isInteger(r.candidateChanges)&&r.candidateChanges>=0&&r.candidateChanges<=100); a.equal(r.undo.length,r.candidateChanges); if(!r.candidateChanges) a.equal(r.beforeCatalogHash,r.afterCatalogHash); require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT,"changes="+r.candidateChanges+"\n")'
       - name: Test candidate in disposable worktree
         shell: bash
+        env:
+          CHANGES: ${{ steps.report.outputs.changes }}
         run: |
           set -euo pipefail
           dir="$(mktemp -d)"
           trap 'git worktree remove --force "$dir" || true' EXIT
           git worktree add --detach "$dir" HEAD
-          cp review_output/repair-b-candidate/data/*.json "$dir/data/"
+          if [ "$CHANGES" != 0 ]; then cp review_output/repair-b-candidate/data/*.json "$dir/data/"; fi
           cd "$dir"
           node scripts/audit_wishlist_resolver.cjs
           node scripts/verify_recipe_release.cjs
@@ -43,7 +55,7 @@ jobs:
           for test in tests/*.test.cjs; do node "$test"; done
           git diff --name-only | sort > /tmp/repair-changed-files.txt
           printf '%s\n' data/build_report.json data/companion_database.json data/recipe_release_checkpoint.json | sort > /tmp/repair-allowed-files.txt
-          diff /tmp/repair-allowed-files.txt /tmp/repair-changed-files.txt
+          if [ "$CHANGES" = 0 ]; then test ! -s /tmp/repair-changed-files.txt; else diff /tmp/repair-allowed-files.txt /tmp/repair-changed-files.txt; fi
       - run: git diff --exit-code && git diff --cached --exit-code
       - uses: actions/upload-artifact@v4
         with:
@@ -51,3 +63,51 @@ jobs:
           path: review_output/repair-b-candidate/
           if-no-files-found: error
           retention-days: 30
+
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.candidate.outputs.changes != '0' && needs.candidate.outputs.changes != ''
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: repair-phase-b-candidate
+          path: review_output/publish
+      - name: Publish validated data branch without force or main writes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$(git rev-parse HEAD)"
+          test "$base" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          node -e 'const a=require("node:assert/strict"),r=require("./review_output/publish/candidate-report.json"); a.equal(r.baseSha,process.env.GITHUB_SHA); a.equal(r.rollbackVerified,true); a.equal(r.productionApplied,0); a.ok(Number.isInteger(r.candidateChanges)&&r.candidateChanges>0&&r.candidateChanges<=100); a.equal(r.undo.length,r.candidateChanges); a.match(r.afterCatalogHash,/^[a-f0-9]{64}$/)'
+          hash="$(node -p 'require("./review_output/publish/candidate-report.json").afterCatalogHash')"
+          branch="repair-candidate/${base}-${hash}"
+          files=(data/build_report.json data/companion_database.json data/recipe_release_checkpoint.json)
+          for file in "${files[@]}"; do cp "review_output/publish/$file" "$file"; done
+          git diff --name-only | sort > /tmp/publish-actual
+          printf '%s\n' "${files[@]}" | sort > /tmp/publish-expected
+          diff /tmp/publish-expected /tmp/publish-actual
+          node scripts/verify_recipe_release.cjs
+          git add -- "${files[@]}"
+          tree="$(git write-tree)"
+          if git ls-remote --exit-code origin "refs/heads/$branch" > /tmp/publish-existing; then
+            git fetch --depth=2 origin "refs/heads/$branch"
+            test "$(git rev-parse FETCH_HEAD^{tree})" = "$tree"
+            test "$(git rev-parse FETCH_HEAD^)" = "$base"
+            echo "Existing identical candidate: $branch"
+          else
+            code=$?
+            test "$code" = 2
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Apply validated repair candidate'
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          printf 'Validated candidate branch: `%s`\nBase: `%s`\nNo automatic PR merge.\n' "$branch" "$base" >> "$GITHUB_STEP_SUMMARY"
