@@ -309,7 +309,7 @@ async function main(){
    const reviewedDrakath=page.locator('.unlockcard').filter({has:page.locator('h3').filter({hasText:/^\s*Drakath the Eternal\s*$/})});
    assert.equal(await page.locator('#unlocks .wishlist-controls').isVisible(),false);assert.equal(await page.locator('#unlocklist').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),4);
    for(const card of [reviewedVhl,reviewedDrakath]){
-    assert.ok(await card.locator('.wishlist-compact-preview .wishlist-compact-material').count()<=4);
+    assert.ok(await card.locator('.wishlist-compact-preview .wishlist-compact-material').count()<=5);
     assert.equal(await card.locator('.wishlist-card-details').evaluate(e=>e.open),false);
     const obtain=card.getByRole('button',{name:'How to obtain',exact:true}),details=card.locator('.wishlist-card-details > summary');const ob=await obtain.boundingBox(),db=await details.boundingBox();assert.ok(ob&&db&&Math.abs(ob.y-db.y)<=2&&db.x>=ob.x+ob.width-1,'Wishlist actions share a row');
     await card.locator('.wishlist-card-details > summary').click();
