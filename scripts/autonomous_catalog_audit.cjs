@@ -124,6 +124,64 @@ function buildTasks(db,art,report,routeApi=routes,collectionApi=collections){
  }
  return {tasks,sources:[...sources].sort()};
 }
+
+function publicSource(s){
+ try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}
+}
+function auxiliaryTasks(db,aux){
+ const tasks=[],sources=new Set(),names=groupBy(db.items.map(([,v])=>v),v=>norm(v?.name)),slugs=new Set(db.items.map(([,v])=>wiki(v?.slug)?.split('/').pop()).filter(Boolean));
+ const push=(domain,id,name,source,findings,extra={})=>{const url=publicSource(source);if(url)sources.add(url);tasks.push({domain,id:String(id),name:String(name??''),type:null,source:url,findings,...extra});};
+ const duplicateIds=list=>groupBy(list,v=>String(v?.id||''));
+ const badgeIds=duplicateIds(aux.badges);
+ for(const [i,b] of aux.badges.entries()){
+  const f=[];if(!b.id||badgeIds.get(b.id)?.length!==1)f.push('missing-or-duplicate-badge-id');
+  if(!b.name||!b.category)f.push('missing-badge-name-or-category');
+  if(!publicSource(b.source))f.push('missing-badge-source');
+  if(!publicSource(b.image)||b.placeholder)f.push('missing-or-placeholder-badge-art');
+  if(b.detailStatus!=='requirements-found'||!rows(b.requirements).length)f.push('badge-requirements-unconfirmed');
+  for(const l of rows(b.requirementLinks))if(!publicSource(l.url))f.push('invalid-requirement-link');
+  push('badges',i,b.name,b.source,[...new Set(f)],{badgeId:b.id,evidence:'snapshot-only'});
+ }
+ for(const [i,v] of aux.story.chapters.entries()){
+  const f=[];for(const b of [...rows(v.rules),...rows(v.hints)]){if(!badgeIds.has(b.badge))f.push('unmatched-story-badge');if(!publicSource(b.source))f.push('missing-story-rule-source');}
+  if(!v.id||!v.name||!v.status)f.push('missing-story-chapter-metadata');
+  push('story-badge-links',i,v.name,null,[...new Set(f)],{chapterId:v.id,evidence:'no-inferred-completion'});
+ }
+ const routineRows=[...aux.routine.entries,...aux.routine.indexedEntries],routineIds=duplicateIds(routineRows);
+ for(const [i,q] of routineRows.entries()){
+  const f=[];if(!q.id||routineIds.get(q.id)?.length!==1)f.push('missing-or-duplicate-routine-id');
+  if(!['daily','weekly'].includes(q.freq))f.push('recurrence-unconfirmed');
+  if(!publicSource(q.wiki))f.push('missing-quest-source');
+  if(q.join&&!join(q.join))f.push('invalid-quest-join');if(!q.join)f.push('missing-quest-join');
+  push('routine-quests',i,q.name,q.wiki,f,{questId:q.id,frequency:q.freq,evidence:'indexed-quest-not-live-verified'});
+ }
+ for(const [i,name] of aux.builds.classes.entries()){
+  const entry=aux.builds.get(name),f=[],classMeta=(names.get(norm(name))||[]).filter(x=>canonical(x.type)==='Class');
+  if(classMeta.length!==1)f.push('class-build-identity-unconfirmed');
+  if(!entry||!publicSource(entry.source)||!publicSource(entry.guide))f.push('missing-class-build-source');
+  if(!entry?.builds||!Object.keys(entry.builds).length)f.push('missing-class-build-modes');
+  // No combat ratings, optimal builds, skills, or encounter recommendations evaluated.
+  push('class-build-links',i,name,entry?.guide,f,{evidence:'structure-only'});
+ }
+ for(const [i,q] of aux.dependencies.stages.entries()){
+  const f=[];const ids=new Set(aux.dependencies.stages.map(x=>x.id));
+  for(const dep of rows(q.requires))if(!ids.has(dep)||dep===q.id)f.push('invalid-stage-dependency');
+  for(const row of rows(q.rows)){if(!norm(row.item)||!Number.isSafeInteger(row.count)||row.count<=0)f.push('invalid-stage-ingredient');if(row.join&&!join(row.join))f.push('invalid-stage-join');}
+  push('curated-quest-dependencies',i,q.name,aux.dependencies.wiki,[...new Set(f)],{stageId:q.id});
+ }
+ for(const [i,e] of aux.calendar.events.entries()){
+  const f=[];if(!e.name||!Number.isFinite(Date.parse(e.date)))f.push('invalid-calendar-event');
+  if(e.endDate&&(!Number.isFinite(Date.parse(e.endDate))||Date.parse(e.endDate)<Date.parse(e.date)))f.push('invalid-calendar-end');
+  if(!publicSource(e.url))f.push('missing-calendar-source');
+  push('calendar-events',i,e.name,e.url,f,{evidence:'dated-announcement-not-current-availability'});
+ }
+ for(const [slug,img] of Object.entries(aux.boostArt.images)){
+  const f=[];if(!slugs.has(slug))f.push('boost-art-catalog-slug-unconfirmed');if(!publicSource(img))f.push('invalid-boost-art-url');
+  push('boost-artwork',slug,slug,/^[a-z0-9-]+$/.test(slug)?'https://aqwwiki.wikidot.com/'+slug:null,f,{image:img,evidence:'registered-not-render-tested'});
+ }
+ return {tasks,sources:[...sources].sort()};
+}
+
 function atomic(file,data){
  fs.mkdirSync(path.dirname(file),{recursive:true});const tmp=file+'.tmp';fs.writeFileSync(tmp,JSON.stringify(data,null,2)+'\n');fs.renameSync(tmp,file);
 }
@@ -169,17 +227,20 @@ function main(){
  const active=path.join(state,'active.json'),prev=fs.existsSync(active)?read(active):null;
  if(mode==='cancel'){atomic(active,{...prev,active:false,cancelled:true});console.log('Audit cancelled; checkpoint retained');return;}
  if(mode==='resume'&&!prev?.active){console.log('No active audit');return;}
- const inputs=['data/companion_database.json','data/source_manifest.json','data/build_report.json','data/recipe_release_checkpoint.json','index.html','js/wishlist-collections.js','js/wishlist-routes.js','js/recipe-integrity.js','js/quest-dependencies.js','scripts/audit_recipe_catalog.cjs','scripts/audit_wishlist_resolver.cjs','scripts/verify_recipe_release.cjs','scripts/autonomous_catalog_audit.cjs'];
+ const inputs=['data/companion_database.json','data/source_manifest.json','data/build_report.json','data/recipe_release_checkpoint.json','index.html','js/wishlist-collections.js','js/wishlist-routes.js','js/recipe-integrity.js','js/quest-dependencies.js','scripts/audit_recipe_catalog.cjs','scripts/audit_wishlist_resolver.cjs','scripts/verify_recipe_release.cjs','scripts/autonomous_catalog_audit.cjs','js/routine-library.js','js/badge-catalog.js','js/meta-class-builds.js','data/story-badge-audit.json','data/aqw-calendar.json','data/boost-artwork.json'];
  const signature=hash(JSON.stringify(inputs.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))])));
  if(mode==='resume'&&prev.signature!==signature){atomic(active,{...prev,active:false,reason:'inputs-changed-start-new-audit'});console.log('Inputs changed; start a new audit. Prior results retained.');return;}
  const db=read(path.join(root,inputs[0])),manifest=read(path.join(root,inputs[1])),build=read(path.join(root,inputs[2])),checkpoint=read(path.join(root,inputs[3]));
  const report=resolver.audit(db);
  require('./verify_recipe_release.cjs').verify(report,checkpoint,build,manifest);
- const {tasks,sources}=buildTasks(db,artwork(fs.readFileSync(path.join(root,'index.html'),'utf8')),report);
+ const base=buildTasks(db,artwork(fs.readFileSync(path.join(root,'index.html'),'utf8')),report);
+ const extra=auxiliaryTasks(db,{badges:require('../js/badge-catalog.js'),routine:require('../js/routine-library.js'),builds:require('../js/meta-class-builds.js'),dependencies:require('../js/quest-dependencies.js'),story:read(path.join(root,'data/story-badge-audit.json')),calendar:read(path.join(root,'data/aqw-calendar.json')),boostArt:read(path.join(root,'data/boost-artwork.json'))});
+ const tasks=[...base.tasks,...extra.tasks],sources=[...new Set([...base.sources,...extra.sources])].sort();
+ atomic(path.join(state,'runs',signature,'sources.json'),{scope:'unique existing source links, not fetched; external evidence blocked until permitted adapter',sources});
  atomic(active,{signature,active:true});
  const m=advance(state,signature,tasks,budget),s=summary(state,m,{catalogHash:report.catalogHash,sourceBaseline:manifest.baseline,sources});
  atomic(active,{signature,active:!s.complete,complete:s.complete});
  console.log('CATALOG_AUDIT '+JSON.stringify({scanned:s.scanned,total:s.total,remaining:s.remaining,categoryCandidates:s.categoryCandidates,domains:s.domains,independentLiveChecks:0}));
 }
 if(require.main===module)main();
-module.exports={buildTasks,advance,summary,artwork,canonical,compatible};
+module.exports={buildTasks,auxiliaryTasks,advance,summary,artwork,canonical,compatible};
