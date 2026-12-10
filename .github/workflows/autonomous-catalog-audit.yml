@@ -99,7 +99,6 @@ jobs:
           node scripts/autonomous_catalog_audit.cjs --state "$STATE" --mode "$MODE" --budget "$BUDGET"
           if [ -f "$STATE/summary.md" ]; then cat "$STATE/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Persist state only
-        if: steps.state.outputs.skip != 'true'
         env:
           STATE: ${{ steps.state.outputs.dir }}
         run: |
