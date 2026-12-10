@@ -450,6 +450,32 @@ async function main(){
   assert.ok(await next.getByText('Your saved goals, sorted by checklist progress.',{exact:false}).isVisible());
   await page.setViewportSize({width:390,height:844});assert.ok(await next.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.setViewportSize({width:1360,height:1100});
   await next.locator('.home-next-project').first().getByRole('button',{name:'View goal ↗'}).click();assert.ok(await page.locator('#unlocks').isVisible());assert.equal(await page.locator('#unlocksearch').inputValue(),'');assert.ok(await page.locator('.unlockcard:focus').count());assert.ok(await page.locator('.unlockcard').count()>1);
+  // Exercise the new collection workflow using real catalog data and synthetic inventory.
+  await go('projects','unlocks');
+  await page.locator('#newunlockname').fill('Frostval');
+  await page.locator('#find-wishlist-collection').click();
+  const collectionFinder=page.locator('#wishlist-collection-finder');
+  await collectionFinder.getByRole('button',{name:'Add all known seasonal items',exact:true}).waitFor();
+  const frostvale=collectionFinder.locator('div.wishlist-collection-candidate').filter({has:page.getByText('Frostvale',{exact:true})});
+  assert.equal(await frostvale.count(),1);
+  await frostvale.getByText('Choose items',{exact:true}).click();
+  await frostvale.locator('input[type=checkbox]').first().waitFor();
+  await frostvale.getByRole('button',{name:'Clear',exact:true}).click();
+  await frostvale.locator('input[type=checkbox]').first().check();
+  await frostvale.getByRole('button',{name:'Add 1 selected',exact:true}).click();
+  const frostCard=page.locator('.wishlist-collection-card').filter({hasText:'Frostval — Frostvale'});
+  await frostCard.waitFor();
+  assert.ok(await frostCard.getByText('0 / 1 selected items owned',{exact:true}).isVisible());
+  await frostCard.getByText('View collection',{exact:true}).click();
+  assert.equal(await frostCard.locator('.wishlist-collection-row').count(),1);
+  const expectedCollection=await page.evaluate(()=>JSON.parse(localStorage.getItem('aqw-companion-unlocks')).find(p=>p.type==='Collection'));
+  assert.equal(expectedCollection.steps.length,1);
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await frostCard.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Collection card must not overflow mobile viewport');
+  await page.setViewportSize({width:1360,height:1100});
+  await go('inventory','milestones');
+  assert.ok(await page.locator('.wishlist-collection-milestones').isVisible());
+  console.log('COLLECTION_UI: seasonal picker, subset selection, card, mobile width and milestones passed');
   // Actual download -> fresh isolated profile -> restore, with synthetic progress only.
   const expectedProgress=await page.evaluate(stamp=>{
    const badge=window.AQWCBadgeCatalog.find(b=>!b.placeholder&&b.image).id;
@@ -481,6 +507,12 @@ async function main(){
   for(const key of Object.values(await fresh.evaluate(()=>window.AQWCPortableProgress.keys)))assert.equal(afterCancel[key],localBefore[key],key+' changed on cancel');
   assert.equal(await fresh.locator('#historylist .historyitem').count(),2);
   assert.equal(await fresh.evaluate(()=>localStorage.getItem('aqw-companion-unlocks')),localBefore['aqw-companion-unlocks']);
+  const restoredCollection=await fresh.evaluate(()=>JSON.parse(localStorage.getItem('aqw-companion-unlocks')).find(p=>p.type==='Collection'));
+  assert.equal(restoredCollection.collection.key,expectedCollection.collection.key);
+  assert.deepEqual(restoredCollection.collection,expectedCollection.collection);
+  assert.equal(restoredCollection.steps.length,1);
+  for(const key of ['item','source','collectionType','collectionGroup','collectionJoin'])assert.equal(restoredCollection.steps[0][key],expectedCollection.steps[0][key]);
+  console.log('COLLECTION_BACKUP: source and typed item metadata restored');
   console.log('PORTABLE_BACKUP_ROUNDTRIP: download, cancel (empty and populated), confirmed restore, reload and seven progress sections passed');
   await restored.close();await context.close();
   // The production Wiki assistant is loaded against an explicit fictional Wiki fixture.
@@ -488,7 +520,15 @@ async function main(){
   await wiki.goto('https://aqwwiki.wikidot.com/example-sword');await wiki.setContent('<div id="page-title">Example Sword</div><div id="breadcrumbs"><a href="/items">Items</a> <a href="/swords">Swords</a></div><div id="page-content"><p><strong>Location:</strong> <a href="/museum">Museum</a><br><strong>Price:</strong> 300 AC<br><strong>Sellback:</strong> 75 AC<br><strong>Rarity:</strong> Awesome Rarity<br><strong>Description:</strong> Fictional demonstration item.</p><ul><li>Also see:<ul><li><a href="/related-sword">Related Sword</a></li></ul></li></ul></div>');
   await wiki.evaluate(version=>{const attach=Element.prototype.attachShadow;Element.prototype.attachShadow=function(o){return attach.call(this,{...o,mode:'open'})};const data={ok:true,comparison:{synced:true,boost:{all:15},best:{all:{name:'Example Sword',slug:'example-sword',value:15}}},goals:{rows:[]},hub:{recipeCount:1,recipes:[{name:'Example Upgrade',source:'https://aqwwiki.wikidot.com/example-shop',owned:'not-found',ready:1,total:2,required:1,materials:[{name:'Void Aura',missing:20}]}],related:[{name:'Related Sword',slug:'related-sword',kind:'related',state:'not-found'}],loadouts:{all:{percent:15,gear:[{name:'Example Sword',slug:'example-sword',category:'weapons'}]}},spending:[],goalsSynced:true}};globalThis.chrome={runtime:{getManifest:()=>({version}),sendMessage(m,cb){const r=m.type==='wiki-item-assistant'?data:m.type==='wiki-item-lookup'?{ok:true,state:'owned',inventory:1,bank:0,total:1,syncedAt:Date.parse('2026-01-01T12:00:00Z')}:m.type==='hub-note-read'?{ok:true,note:{text:'',priority:'normal'}}:m.type==='goal-status-read'?{ok:true,state:'absent',at:1}:{ok:false};if(cb){cb(r);return}return Promise.resolve(r)}}}},version);
   for(const name of ['companion-theme.js','bridge.js','wishlist-link.js','wiki-materials.js','wiki-items.js'])await wiki.addScriptTag({path:path.join(ext,name)});
-  const hub=wiki.locator('#aqwc-item-status');await hub.getByText('Used in recipes (1)').waitFor({timeout:15000});await shot(wiki,'wiki',hub,true);await wc.close();
+  const hub=wiki.locator('#aqwc-item-status');await hub.getByText('Used in recipes (1)').waitFor({timeout:15000});await shot(wiki,'wiki',hub,true);
+  await wiki.goto('https://aqwwiki.wikidot.com/example-merge');
+  await wiki.setContent('<div id="page-title">Example Merge</div><div id="breadcrumbs"><a href="/shops">Shops</a></div><div id="page-content"><table><tr><th>Name</th><th>Price</th></tr><tr><td><a href="/winter-armor">Winter Armor</a></td><td><a href="/token">Token</a> ×10</td></tr></table></div>');
+  await wiki.addScriptTag({path:path.join(ext,'wiki-collections.js')});
+  const collectionLink=await wiki.locator('#aqwc-collection-link').getAttribute('href');
+  const params=new URLSearchParams(new URL(collectionLink).hash.slice('#aqwc-collection?'.length));
+  assert.equal(params.get('kind'),'shop');assert.deepEqual(params.getAll('item'),['winter-armor']);
+  console.log('COLLECTION_EXTENSION: explicit shop outputs exported without price ingredients');
+  await wc.close();
   metrics.filesBytes=Object.fromEntries(['index.html','css/site.css','data/companion_database.json'].map(p=>[p,fs.statSync(path.join(root,p)).size]));
   console.log('CONSOLIDATION_BASELINE '+JSON.stringify(metrics));
   console.log('Generated all guide screenshots');
