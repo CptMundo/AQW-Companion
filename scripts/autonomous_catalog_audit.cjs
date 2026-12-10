@@ -48,11 +48,11 @@ function buildTasks(db,art,report,routeApi=routes,collectionApi=collections){
   add('items',i,name,type,src,f);
   if(c==='Class')add('classes',i,name,type,src,f.slice(),{scope:'class identity/acquisition only; no combat or build certification'});
   if(c&&/^(House|Ground)/.test(c))add('housing',i,name,type,src,f.slice());
-  if(c&&c!=='Misc'){
+  {
    const candidates=artNames.get(norm(name))||[];
    const matches=candidates.filter(x=>src&&wiki(x.source)===src&&compatible(type,x.type)&&typeof x.image==='string'&&/^https:\/\//i.test(x.image)&&!x.representative);
    const af=matches.length===1?[]:[matches.length?'multiple-exact-art-references':candidates.length?'art-identity-or-source-unconfirmed':'no-exact-art-reference'];
-   add('artwork-coverage',i,name,type,src,af,{evidence:matches.length===1?'exact-registered-reference-not-render-tested':'unconfirmed'});
+   add(c==='Misc'?'misc-artwork':!c?'unknown-artwork':'artwork-coverage',i,name,type,src,af,{evidence:matches.length===1?'exact-registered-reference-not-render-tested':'unconfirmed',note:'Missing reference is not proof artwork exists or is absent'});
   }
  }
  for(const [i,[key,v]] of db.acquisition.entries()){
@@ -72,12 +72,12 @@ function buildTasks(db,art,report,routeApi=routes,collectionApi=collections){
   if(!rows(v?.methods).length)f.push('no-listed-acquisition-method');
   add('acquisition',i,name,type,src,f,{proposal});
   const c=canonical(type)||canonical(proposal?.to);
-  if(c==='Class'&&!m)add('class-acquisition',i,name,type,src,f.slice(),{proposal});
-  if(c&&/^(House|Ground)/.test(c)&&!m)add('housing-acquisition',i,name,type,src,f.slice(),{proposal});
-  if(c&&c!=='Misc'&&!m){
+  if(c==='Class'&&!m)add('class-acquisition',i,name,type,src,f.slice(),{relatedAcquisitionId:String(i)});
+  if(c&&/^(House|Ground)/.test(c)&&!m)add('housing-acquisition',i,name,type,src,f.slice(),{relatedAcquisitionId:String(i)});
+  if(!m){
    const candidateSource=src||wiki(exactRoute?.source);
    const match=(artNames.get(norm(name))||[]).filter(x=>candidateSource&&wiki(x.source)===candidateSource&&compatible(c,x.type)&&typeof x.image==='string'&&/^https:\/\//i.test(x.image)&&!x.representative);
-   add('acquisition-artwork',i,name,type,candidateSource,match.length===1?[]:['no-unique-exact-art-reference'],{evidence:match.length===1?'exact-registered-reference-not-render-tested':'unconfirmed'});
+   add(c==='Misc'?'misc-acquisition-artwork':!c?'unknown-acquisition-artwork':'acquisition-artwork',i,name,type,candidateSource,match.length===1?[]:['no-unique-exact-art-reference'],{evidence:match.length===1?'exact-registered-reference-not-render-tested':'unconfirmed'});
   }
   const rf=[];recipeSignals(name,v?.ingredients,rf,'base');
   const questRoutes=rows(v?.questRoutes),mergeRoutes=rows(v?.cleanupMergeRoutes);
@@ -214,7 +214,10 @@ function advance(state,signature,tasks,budget=200000,chunk=2000){
  return m;
 }
 function summary(state,m,info){
- const s={schema:1,signature:m.signature,codeSha:process.env.GITHUB_SHA||null,catalogHash:info.catalogHash,sourceBaseline:info.sourceBaseline,scanned:m.cursor,total:m.total,remaining:m.total-m.cursor,complete:m.cursor===m.total,domains:m.domains,findings:m.findings,categoryCandidates:m.proposals,uniqueSourceLinks:info.sources.length,independentLiveChecks:0,scope:'offline snapshot / registered evidence only; all live source, artwork rendering, availability, combat and unsupported data remain unverified'};
+ const proposals=m.shards.flatMap(shard=>read(path.join(state,'runs',m.signature,shard.file)).filter(t=>t.proposal));
+ if(proposals.length!==m.proposals)throw Error('Proposal count mismatch');
+ atomic(path.join(state,'runs',m.signature,'category-proposals.json'),{scope:'Candidates only; no automatic changes',proposals});
+ const s={schema:1,signature:m.signature,codeSha:process.env.GITHUB_SHA||null,catalogCounts:info.catalogCounts||null,catalogHash:info.catalogHash,sourceBaseline:info.sourceBaseline,scanned:m.cursor,total:m.total,remaining:m.total-m.cursor,complete:m.cursor===m.total,domains:m.domains,findings:m.findings,categoryCandidates:m.proposals,uniqueSourceLinks:info.sources.length,independentLiveChecks:0,scope:'offline snapshot / registered evidence only; all live source, artwork rendering, availability, combat and unsupported data remain unverified'};
  atomic(path.join(state,'summary.json'),s);
  const lines=['# Catalog audit — offline status','',s.scope,'',m.cursor+' / '+m.total+' check units (overlapping domains, not unique items).','Category proposals: '+m.proposals,'','| Domain | Scanned | With findings | Proposals |','|---|---:|---:|---:|',...Object.entries(m.domains).map(([k,v])=>'| '+k+' | '+v.scanned+' | '+v.withFindings+' | '+v.proposals+' |'),'','Full evidence gaps and proposals: runs/'+m.signature+'/findings-*.json. No automatic fixes or guide changes.'];
  fs.writeFileSync(path.join(state,'summary.md'),lines.join('\n')+'\n');
@@ -230,6 +233,10 @@ function main(){
  const inputs=['data/companion_database.json','data/source_manifest.json','data/build_report.json','data/recipe_release_checkpoint.json','index.html','js/wishlist-collections.js','js/wishlist-routes.js','js/recipe-integrity.js','js/quest-dependencies.js','scripts/audit_recipe_catalog.cjs','scripts/audit_wishlist_resolver.cjs','scripts/verify_recipe_release.cjs','scripts/autonomous_catalog_audit.cjs','js/routine-library.js','js/badge-catalog.js','js/meta-class-builds.js','data/story-badge-audit.json','data/aqw-calendar.json','data/boost-artwork.json'];
  const signature=hash(JSON.stringify(inputs.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))])));
  if(mode==='resume'&&prev.signature!==signature){atomic(active,{...prev,active:false,reason:'inputs-changed-start-new-audit'});console.log('Inputs changed; start a new audit. Prior results retained.');return;}
+ const previousManifest=path.join(state,'runs',signature,'manifest.json');
+ if(fs.existsSync(previousManifest)){
+  const prior=read(previousManifest);if(prior.cursor===prior.total){manifestFor(state,signature,prior.total);const done=path.join(state,'summary.json');if(fs.existsSync(done)&&read(done).signature===signature&&read(done).complete){atomic(active,{signature,active:false,complete:true});console.log('Unchanged audit already complete');return;}}
+ }
  const db=read(path.join(root,inputs[0])),manifest=read(path.join(root,inputs[1])),build=read(path.join(root,inputs[2])),checkpoint=read(path.join(root,inputs[3]));
  const report=resolver.audit(db);
  require('./verify_recipe_release.cjs').verify(report,checkpoint,build,manifest);
@@ -238,7 +245,7 @@ function main(){
  const tasks=[...base.tasks,...extra.tasks],sources=[...new Set([...base.sources,...extra.sources])].sort();
  atomic(path.join(state,'runs',signature,'sources.json'),{scope:'unique existing source links, not fetched; external evidence blocked until permitted adapter',sources});
  atomic(active,{signature,active:true});
- const m=advance(state,signature,tasks,budget),s=summary(state,m,{catalogHash:report.catalogHash,sourceBaseline:manifest.baseline,sources});
+ const m=advance(state,signature,tasks,budget),s=summary(state,m,{catalogHash:report.catalogHash,sourceBaseline:manifest.baseline,sources,catalogCounts:{items:db.items.length,acquisition:db.acquisition.length,locationKeys:db.locations.length,resolverRows:report.queue.length}});
  atomic(active,{signature,active:!s.complete,complete:s.complete});
  console.log('CATALOG_AUDIT '+JSON.stringify({scanned:s.scanned,total:s.total,remaining:s.remaining,categoryCandidates:s.categoryCandidates,domains:s.domains,independentLiveChecks:0}));
 }
