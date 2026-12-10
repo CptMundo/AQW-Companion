@@ -461,7 +461,7 @@ async function main(){
   const frostvale=collectionFinder.locator('div.wishlist-collection-candidate').filter({has:page.getByText('Frostvale',{exact:true})});
   assert.equal(await frostvale.count(),1);
   assert.ok(await collectionFinder.locator('.wishlist-collection-map-grid').isVisible());
-  assert.ok(await frostvale.locator('.wishlist-collection-art img').count());
+  assert.ok(await frostvale.locator('.wishlist-collection-art[data-art-source="https://aqwwiki.wikidot.com/frostvale"]').count());
   assert.ok((await collectionFinder.locator('.wishlist-collection-map-card').count())>10);
   assert.ok(await collectionFinder.locator('.wishlist-collection-map-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=3));
   await frostvale.getByRole('button',{name:'View items',exact:true}).click();
