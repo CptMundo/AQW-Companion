@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "signature": "4e44ab7b7fea714a122c4ffaf1c8b1ecbf6cb7fe09bb447456454c4ac0cc4106",
+  "codeSha": "646e58344cfa14d8df2c0cc584861a9455721364",
+  "catalogCounts": {
+    "items": 43217,
+    "acquisition": 24843,
+    "locationKeys": 5581,
+    "resolverRows": 48624
+  },
+  "catalogHash": "dd52f39485af68788fc5195da9307fba56507e20d834fa72a127b00e6a37851e",
+  "sourceBaseline": "User-uploaded upstream files, 2026-11-15 (not verified against live upstream commit)",
+  "scanned": 237998,
+  "total": 237998,
+  "remaining": 0,
+  "complete": true,
+  "domains": {
+    "items": {
+      "scanned": 43217,
+      "withFindings": 147,
+      "proposals": 0,
+      "sourceLinked": 43217
+    },
+    "artwork-coverage": {
+      "scanned": 40313,
+      "withFindings": 39144,
+      "proposals": 0,
+      "sourceLinked": 40313
+    },
+    "unknown-artwork": {
+      "scanned": 7,
+      "withFindings": 7,
+      "proposals": 0,
+      "sourceLinked": 7
+    },
+    "classes": {
+      "scanned": 276,
+      "withFindings": 17,
+      "proposals": 0,
+      "sourceLinked": 276
+    },
+    "misc-artwork": {
+      "scanned": 2897,
+      "withFindings": 2897,
+      "proposals": 0,
+      "sourceLinked": 2897
+    },
+    "housing": {
+      "scanned": 2107,
+      "withFindings": 6,
+      "proposals": 0,
+      "sourceLinked": 2107
+    },
+    "acquisition": {
+      "scanned": 24843,
+      "withFindings": 5878,
+      "proposals": 137,
+      "sourceLinked": 23529
+    },
+    "recipes": {
+      "scanned": 24843,
+      "withFindings": 8696,
+      "proposals": 0,
+      "sourceLinked": 23529
+    },
+    "drops": {
+      "scanned": 8850,
+      "withFindings": 1901,
+      "proposals": 0,
+      "sourceLinked": 8850
+    },
+    "shops": {
+      "scanned": 11757,
+      "withFindings": 430,
+      "proposals": 0,
+      "sourceLinked": 11757
+    },
+    "quest-routes": {
+      "scanned": 6591,
+      "withFindings": 5276,
+      "proposals": 0,
+      "sourceLinked": 6591
+    },
+    "quest-methods": {
+      "scanned": 6506,
+      "withFindings": 1269,
+      "proposals": 0,
+      "sourceLinked": 6506
+    },
+    "acquisition-artwork": {
+      "scanned": 170,
+      "withFindings": 168,
+      "proposals": 0,
+      "sourceLinked": 170
+    },
+    "class-acquisition": {
+      "scanned": 17,
+      "withFindings": 17,
+      "proposals": 0,
+      "sourceLinked": 17
+    },
+    "misc-acquisition-artwork": {
+      "scanned": 107,
+      "withFindings": 107,
+      "proposals": 0,
+      "sourceLinked": 107
+    },
+    "unknown-acquisition-artwork": {
+      "scanned": 5261,
+      "withFindings": 5261,
+      "proposals": 0,
+      "sourceLinked": 4059
+    },
+    "housing-acquisition": {
+      "scanned": 8,
+      "withFindings": 8,
+      "proposals": 0,
+      "sourceLinked": 7
+    },
+    "locations": {
+      "scanned": 6219,
+      "withFindings": 9,
+      "proposals": 0,
+      "sourceLinked": 0
+    },
+    "artwork-registry": {
+      "scanned": 1295,
+      "withFindings": 106,
+      "proposals": 0,
+      "sourceLinked": 1295
+    },
+    "resolver": {
+      "scanned": 48624,
+      "withFindings": 37393,
+      "proposals": 0,
+      "sourceLinked": 23865
+    },
+    "collection-groups": {
+      "scanned": 2765,
+      "withFindings": 1398,
+      "proposals": 0,
+      "sourceLinked": 645
+    },
+    "seasonal-maps": {
+      "scanned": 121,
+      "withFindings": 38,
+      "proposals": 0,
+      "sourceLinked": 121
+    },
+    "badges": {
+      "scanned": 792,
+      "withFindings": 8,
+      "proposals": 0,
+      "sourceLinked": 792
+    },
+    "story-badge-links": {
+      "scanned": 63,
+      "withFindings": 0,
+      "proposals": 0,
+      "sourceLinked": 0
+    },
+    "routine-quests": {
+      "scanned": 193,
+      "withFindings": 7,
+      "proposals": 0,
+      "sourceLinked": 193
+    },
+    "class-build-links": {
+      "scanned": 12,
+      "withFindings": 7,
+      "proposals": 0,
+      "sourceLinked": 12
+    },
+    "curated-quest-dependencies": {
+      "scanned": 8,
+      "withFindings": 0,
+      "proposals": 0,
+      "sourceLinked": 8
+    },
+    "calendar-events": {
+      "scanned": 30,
+      "withFindings": 0,
+      "proposals": 0,
+      "sourceLinked": 30
+    },
+    "boost-artwork": {
+      "scanned": 106,
+      "withFindings": 54,
+      "proposals": 0,
+      "sourceLinked": 106
+    }
+  },
+  "findings": {
+    "artwork-coverage:no-exact-art-reference": 39034,
+    "items:unknown-category": 7,
+    "unknown-artwork:no-exact-art-reference": 7,
+    "items:acquisition-key-name-conflict": 140,
+    "classes:acquisition-key-name-conflict": 17,
+    "misc-artwork:no-exact-art-reference": 2897,
+    "artwork-coverage:art-identity-or-source-unconfirmed": 110,
+    "housing:acquisition-key-name-conflict": 6,
+    "shops:no-join-evidence": 430,
+    "acquisition:no-listed-acquisition-method": 357,
+    "drops:no-join-evidence": 1901,
+    "recipes:base:ingredient-not-in-exact-metadata": 4186,
+    "quest-routes:route:ingredient-not-in-exact-metadata": 5258,
+    "acquisition:no-exact-key-metadata": 5538,
+    "acquisition-artwork:no-unique-exact-art-reference": 168,
+    "class-acquisition:no-exact-key-metadata": 17,
+    "recipes:base:duplicate-ingredient": 14,
+    "misc-acquisition-artwork:no-unique-exact-art-reference": 107,
+    "class-acquisition:no-listed-acquisition-method": 1,
+    "recipes:base:self-dependency": 13,
+    "recipes:quantity-evidence-absent-not-necessarily-error": 4497,
+    "recipes:base:conflicting-quantity": 3,
+    "quest-methods:no-join-evidence": 1269,
+    "quest-routes:route:self-dependency": 20,
+    "acquisition:unknown-category": 5398,
+    "unknown-acquisition-artwork:no-unique-exact-art-reference": 5261,
+    "housing-acquisition:unknown-category": 2,
+    "housing-acquisition:no-exact-key-metadata": 8,
+    "quest-routes:route:conflicting-quantity": 1,
+    "quest-routes:route:duplicate-ingredient": 4,
+    "locations:invalid-or-missing-join": 9,
+    "artwork-registry:art-metadata-identity-unconfirmed": 106,
+    "resolver:known-ingredients-not-in-checklist": 527,
+    "resolver:multiple-candidate-routes": 472,
+    "resolver:no-resolved-checklist": 36754,
+    "resolver:checklist-differs-from-all-catalog-candidates": 31,
+    "resolver:ownership-only": 9,
+    "resolver:no-acquisition-record": 23599,
+    "resolver:no-source-link": 23599,
+    "collection-groups:missing-group-source": 1398,
+    "seasonal-maps:no-matched-seasonal-candidates": 38,
+    "badges:badge-requirements-unconfirmed": 8,
+    "badges:missing-or-placeholder-badge-art": 2,
+    "routine-quests:missing-quest-join": 7,
+    "class-build-links:class-build-identity-unconfirmed": 7,
+    "boost-artwork:boost-art-catalog-slug-unconfirmed": 54
+  },
+  "categoryCandidates": 137,
+  "uniqueSourceLinks": 49589,
+  "independentLiveChecks": 0,
+  "scope": "offline snapshot / registered evidence only; all live source, artwork rendering, availability, combat and unsupported data remain unverified"
+}
