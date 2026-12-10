@@ -8,6 +8,10 @@ on:
       - 'data/**'
       - 'index.html'
       - 'js/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/autonomous-catalog-audit.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -60,8 +64,6 @@ jobs:
           node-version: '22'
       - name: Load isolated audit state
         id: state
-        env:
-          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/aqwc-audit-state"
@@ -71,20 +73,29 @@ jobs:
           else
             code=$?
             if [ "$code" -ne 2 ]; then exit "$code"; fi
-            if [ "$EVENT" = schedule ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
             git worktree add --detach "$dir" HEAD
             git -C "$dir" switch --orphan audit-state
           fi
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
       - name: Start or resume offline audit
-        if: steps.state.outputs.skip != 'true'
         env:
           STATE: ${{ steps.state.outputs.dir }}
-          MODE: ${{ github.event_name == 'schedule' && 'resume' || inputs.mode }}
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode || 'start' }}
           BUDGET: ${{ inputs.budget || 500000 }}
         run: |
           set -euo pipefail
           node scripts/test_autonomous_catalog_audit.cjs
+          if [ "$EVENT" != workflow_dispatch ]; then
+            # Explicit cancellation survives every automatic trigger.
+            if [ -f "$STATE/active.json" ] && node -e 'process.exit(JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).cancelled === true ? 0 : 1)' "$STATE/active.json"; then
+              echo "Audit explicitly cancelled; use manual start to reactivate."
+              exit 0
+            fi
+            # start resumes a partial identical signature, skips a complete one,
+            # and starts a new signature when source data or code changes.
+            MODE=start
+          fi
           node scripts/autonomous_catalog_audit.cjs --state "$STATE" --mode "$MODE" --budget "$BUDGET"
           if [ -f "$STATE/summary.md" ]; then cat "$STATE/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Persist state only
