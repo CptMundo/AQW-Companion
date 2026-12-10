@@ -1,0 +1,36 @@
+name: Repair Engine v2 dry run
+on:
+  pull_request:
+    paths:
+      - 'scripts/repair_engine_v2.cjs'
+      - '.github/workflows/repair-engine-v2.yml'
+      - 'scripts/autonomous_catalog_audit.cjs'
+      - 'data/companion_database.json'
+      - 'js/wishlist-routes.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: repair-engine-v2-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/repair_engine_v2.cjs --test
+      - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/repair-audit --budget 1000000
+      - run: node scripts/repair_engine_v2.cjs review_output/repair-audit review_output/repair-v2/ledger.json
+      - run: git diff --exit-code && git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-engine-v2-ledger
+          path: review_output/repair-v2/ledger.json
+          if-no-files-found: error
+          retention-days: 30
