@@ -1,0 +1,31 @@
+name: Adaptive audit engine
+on:
+  pull_request:
+    paths:
+      - 'scripts/adaptive_audit_engine.cjs'
+      - '.github/workflows/adaptive-audit.yml'
+      - 'docs/ADAPTIVE_AUDIT.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/adaptive_audit_engine.cjs --test
+      - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/adaptive-audit --budget 1000000
+      - run: node scripts/repair_engine_e1.cjs review_output/adaptive-audit review_output/adaptive-evidence
+      - run: node scripts/adaptive_audit_engine.cjs review_output/adaptive-evidence/requests.json review_output/adaptive-plan
+      - run: git diff --exit-code && git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-audit-plan
+          path: review_output/adaptive-plan/
+          if-no-files-found: error
