@@ -6,6 +6,7 @@ function snapshot(s,runId,at){
  assert.match(s.baseSha,hex);assert.match(s.catalogHash,hash);assert.ok(/^\d+$/.test(runId));assert.ok(Number.isFinite(Date.parse(at)));
  const a=s.adaptive;assert.ok(a&&a.baseSha===s.baseSha&&a.catalogHash===s.catalogHash&&a.liveAccessEnabled===false);
  const metrics={checks:s.audit.scanned,totalChecks:s.audit.total,requests:s.evidence.total,routed:a.routedRequests,unrouted:a.unroutedRequests,missingArt:s.artwork.counts['missing-exact-reference']||0,identityReview:s.artwork.counts['identity-review']||0,seasonalUnassigned:s.seasonal.knownSeasonalMetadata-s.seasonal.assignedToSeedMaps,externalCalls:a.externalCalls,productionApplied:a.productionApplied};
+ if(s.classCoverage){const c=s.classCoverage;assert.equal(c.routed+c.unrouted,c.requests);assert.equal(c.externalCalls,0);assert.equal(c.productionApplied,0);Object.assign(metrics,{classEntries:c.entries,classGroups:c.groups,classArt:c.artReferences,classSkills:c.skillProfiles,classRoles:c.roleLabels,classIncomplete:c.unresolved,classRequests:c.requests,classRouted:c.routed,classUnrouted:c.unrouted});}
  assert.ok(Object.values(metrics).every(integer));assert.equal(metrics.routed+metrics.unrouted,metrics.requests);assert.equal(metrics.externalCalls,0);assert.equal(metrics.productionApplied,0);
  return {runId,at:new Date(at).toISOString(),baseSha:s.baseSha,catalogHash:s.catalogHash,metrics};
 }
