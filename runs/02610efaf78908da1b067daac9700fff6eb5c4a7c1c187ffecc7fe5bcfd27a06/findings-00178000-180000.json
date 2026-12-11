@@ -1,0 +1,110 @@
+[
+  {
+    "domain": "locations",
+    "id": "1675:0",
+    "name": "Doom Vault B",
+    "type": null,
+    "source": null,
+    "findings": [
+      "invalid-or-missing-join"
+    ],
+    "catalogKey": "grimmer ectomancer",
+    "join": null
+  },
+  {
+    "domain": "locations",
+    "id": "1676:0",
+    "name": "Doom Vault B",
+    "type": null,
+    "source": null,
+    "findings": [
+      "invalid-or-missing-join"
+    ],
+    "catalogKey": "grimmer fighter",
+    "join": null
+  },
+  {
+    "domain": "locations",
+    "id": "1677:0",
+    "name": "Doom Vault B",
+    "type": null,
+    "source": null,
+    "findings": [
+      "invalid-or-missing-join"
+    ],
+    "catalogKey": "grimmer fire mage",
+    "join": null
+  },
+  {
+    "domain": "locations",
+    "id": "1678:0",
+    "name": "Doom Vault B",
+    "type": null,
+    "source": null,
+    "findings": [
+      "invalid-or-missing-join"
+    ],
+    "catalogKey": "grimmer lich",
+    "join": null
+  },
+  {
+    "domain": "locations",
+    "id": "1679:0",
+    "name": "Doom Vault B",
+    "type": null,
+    "source": null,
+    "findings": [
+      "invalid-or-missing-join"
+    ],
+    "catalogKey": "grimmer shelleton",
+    "join": null
+  },
+  {
+    "domain": "locations",
+    "id": "1680:0",
+    "name": "Doom Vault B",
+    "type": null,
+    "source": null,
+    "findings": [
+      "invalid-or-missing-join"
+    ],
+    "catalogKey": "grimmer soldier",
+    "join": null
+  },
+  {
+    "domain": "locations",
+    "id": "1681:0",
+    "name": "Doom Vault B",
+    "type": null,
+    "source": null,
+    "findings": [
+      "invalid-or-missing-join"
+    ],
+    "catalogKey": "weeping spyball",
+    "join": null
+  },
+  {
+    "domain": "locations",
+    "id": "1682:0",
+    "name": "Doom Vault B",
+    "type": null,
+    "source": null,
+    "findings": [
+      "invalid-or-missing-join"
+    ],
+    "catalogKey": "ultra undead raxgore",
+    "join": null
+  },
+  {
+    "domain": "locations",
+    "id": "1683:0",
+    "name": "Doom Vault B",
+    "type": null,
+    "source": null,
+    "findings": [
+      "invalid-or-missing-join"
+    ],
+    "catalogKey": "undead raxgore (level 50)",
+    "join": null
+  }
+]

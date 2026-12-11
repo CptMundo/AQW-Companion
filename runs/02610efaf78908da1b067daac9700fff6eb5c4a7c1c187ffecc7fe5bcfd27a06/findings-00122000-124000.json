@@ -1,0 +1,1947 @@
+[
+  {
+    "domain": "drops",
+    "id": "11034:0",
+    "name": "EbilCorp Pistols",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/ebilcorp-pistols",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11037:0",
+    "name": "Ectoplasmic Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/ectoplasmic-daggers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11040",
+    "name": "Elemental Chakram (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/elemental-chakram-mace",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "11040",
+    "name": "Elemental Chakram (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/elemental-chakram-mace",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "11042:0",
+    "name": "Elite Dragon Short Swords",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/elite-dragon-short-swords",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Gladius",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11046",
+    "name": "Enchanted Axes of Dread",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/enchanted-axes-of-dread",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "quest-routes",
+    "id": "11049:0",
+    "name": "FallFire Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/goblin-wolf-rider-pet-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Goblin Wolf-rider Quest"
+  },
+  {
+    "domain": "shops",
+    "id": "11049:0",
+    "name": "FallFire Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/fall-dryad-merge-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Fall Dryad Merge Shop",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "11049:1",
+    "name": "FallFire Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/goblin-wolf-rider-pet-s-quest",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Goblin Wolf-rider Quest",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11050:0",
+    "name": "Fangs of the Deep Dweller",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/fangs-of-the-deep-dweller",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11058:0",
+    "name": "Fireworks Explosion",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/fireworks-explosion",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11060",
+    "name": "Fishy Sword &amp; Shield",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/fishy-sword-shield",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "11063:0",
+    "name": "Gator Gnife",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/gator-gnife",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Gator Pirate",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11068:0",
+    "name": "Giga's Mania",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/giga-s-mania",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11071:0",
+    "name": "Glacial Edge",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/glacial-edge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11090:0",
+    "name": "Hitman's Pistols",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/hitman-s-pistols",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11102:0",
+    "name": "Ignis Chakra",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/ignis-chakra",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zellare",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11113:0",
+    "name": "Lava Spear and Shield",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/lava-spear-and-shield",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11118",
+    "name": "Legion Dark Arcana Dagger",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/legion-dark-arcana-dagger",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11136",
+    "name": "Making a Point (Dagger)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/making-a-point-sword",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "11136",
+    "name": "Making a Point (Dagger)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/making-a-point-sword",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "acquisition",
+    "id": "11154",
+    "name": "Necro Chakram (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/necro-chakram-mace",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "11154",
+    "name": "Necro Chakram (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/necro-chakram-mace",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "recipes",
+    "id": "11159",
+    "name": "Nightmare Carnax's Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-daggers",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11163:0",
+    "name": "Paragon of Loyalty Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11164:0",
+    "name": "Paragon of Loyalty Accoutrements",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11167",
+    "name": "Particle Armaments",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/particle-armaments",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11170:0",
+    "name": "Phoenix Blades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11192:0",
+    "name": "Sai of Steel",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/sai-of-steel",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11194:0",
+    "name": "Sandsea Sickles",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/sandsea-sickles",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11197",
+    "name": "Saurus Armaments",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/saurus-armaments",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11202:0",
+    "name": "Scarred Sword and Shield",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11204:0",
+    "name": "Scorpions Combat Knives",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/scorpions-combat-knives",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11205:0",
+    "name": "Scorpion Claw",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/scorpion-claw",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11206:0",
+    "name": "Scorpion Blades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/committed-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Committed Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11207:0",
+    "name": "Searing Slicers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/searing-slicers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11208:0",
+    "name": "Seraphic Pistols",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/seraphic-pistols",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "11209:1",
+    "name": "Talons of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/primal-orb-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Fiend Claws",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11210:0",
+    "name": "Teapot and Cup",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/teapot-and-cup",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "junk-golem,Junk Golem",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11214:0",
+    "name": "Terra Chakra",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/terra-chakra",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moganth",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11216",
+    "name": "The Hostile Takeover (Dagger)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/the-hostile-takeover-sword",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "11216",
+    "name": "The Hostile Takeover (Dagger)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/the-hostile-takeover-sword",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "11232:0",
+    "name": "TimeReaper Axes",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/timereaper-axes",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11235",
+    "name": "Timestream Ravager's Pistols",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/timestream-ravager-s-pistols",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11236",
+    "name": "Titan Drakath's Blades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/titan-drakath-s-blades",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "11242",
+    "name": "Undead Infantry BoneSaw",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/undead-infantry-bonesaw",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "11252:0",
+    "name": "Underworld Gladiator's Blades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/underworld-gladiator-s-blades",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Legion Gladiator (Level 35)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11262:0",
+    "name": "Water Dagger (1)",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/water-dagger-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11263:0",
+    "name": "Waves of Affliction",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/waves-of-affliction",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Living Water (Level 30)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11264:0",
+    "name": "Waves of Cobalt",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/waves-of-cobalt",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11268:0",
+    "name": "Wereslitter Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/wereslitter-daggers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11269:0",
+    "name": "Wind Dagger (1)",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/wind-dagger-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11273:0",
+    "name": "Winter Assassin Shuriken",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/ylsa-s-gift-sac",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ylsa's Gift Sac",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11274:0",
+    "name": "Winter Assassin Katana + Ninjato",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/ylsa-s-gift-sac",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ylsa's Gift Sac",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11275:0",
+    "name": "Winter Assassin Kunai",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/ylsa-s-gift-sac",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ylsa's Gift Sac",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11279:0",
+    "name": "Wisterrora's Claw",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/wisterrora-s-claw",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Wisterrora (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11288:0",
+    "name": "Dual Dragon Saw",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11290:0",
+    "name": "Dual DragonBlades of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11299",
+    "name": "Dual Eternity Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-eternity-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11299:0",
+    "name": "Dual Eternity Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11301",
+    "name": "Dual Exalted Apotheosis",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-exalted-apotheosis",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11316:0",
+    "name": "Dual Frostbite",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11319:0",
+    "name": "Dual Hanzamune Dragon Koi Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11322",
+    "name": "Dual HeroBlade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-heroblade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11322:0",
+    "name": "Dual HeroBlade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11328:0",
+    "name": "Dual Honor Guard's Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11332:0",
+    "name": "Dual Hydra Blades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11333:0",
+    "name": "Dual Ice Giant Hammers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-ice-giant-hammers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sluagh Mellori",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11334:0",
+    "name": "Dual Ice Giant Clubs",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-ice-giant-clubs",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sluagh Mellori",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11338:0",
+    "name": "Dual J6 Wedding Shotgun",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11340:0",
+    "name": "Dual Iron Spears",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11341:0",
+    "name": "Dual Iron Dreadsaw",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11343:0",
+    "name": "Dual Kneecappers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11345",
+    "name": "Dual Krom's Brutalities",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-krom-s-brutalities",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11345:0",
+    "name": "Dual Krom's Brutalities",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11346",
+    "name": "Dual Lán sè Shu Katanas",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-lan-se-shu-katanas",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "11349:0",
+    "name": "Dual Legendary Magma Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11350",
+    "name": "Dual Legion DoomBlade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-legion-doomblade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11350:0",
+    "name": "Dual Legion DoomBlade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11352:0",
+    "name": "Dual Legion Flesh Ripper",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11353:0",
+    "name": "Dual Legion Operative's Guns",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11356:0",
+    "name": "Dual Leviasea Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11358:0",
+    "name": "Dual Legion Vampire Scythe",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11367",
+    "name": "Dual Geom",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-geom",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11368",
+    "name": "Dual Geom Reversed",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-geom-reversed",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11369",
+    "name": "Dual Geom2 Reversed",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-geom2-reversed",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11370",
+    "name": "Dual Geom2",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-geom2",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11372:0",
+    "name": "Dual Godly Mace of the Ancients",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11373:0",
+    "name": "Dual Golden Flintlock Pistol",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11375",
+    "name": "Dual Golden Phoenix Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-golden-phoenix-sword",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11375:0",
+    "name": "Dual Golden Phoenix Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11380:0",
+    "name": "Dual Grimlord of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11381",
+    "name": "Dual GrimHero Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-grimhero-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11381:0",
+    "name": "Dual GrimHero Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11382:0",
+    "name": "Dual Grumpy Warhammer",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11383:0",
+    "name": "Dual Guardian of Virtue",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11385:0",
+    "name": "Dual Lycan Spirit Katanas",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-lycan-spirit-katanas",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11386:0",
+    "name": "Dual Mace of the Grand Inquisitor",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11393",
+    "name": "Dual Maximillian's Whip",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-maximillian-s-whip",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "11393:0",
+    "name": "Dual Maximillian's Whip",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11394:0",
+    "name": "Dual Mighty Sword of the Dragons",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11396:0",
+    "name": "Dual Morning Stars",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11398:0",
+    "name": "Dual Necrotic Swords of Doom",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11399:0",
+    "name": "Dual Oblivion Blade of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11400:0",
+    "name": "Dual Oblivion of Nulgath Maces",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11401:0",
+    "name": "Dual Orb Weaver Axe",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11402:0",
+    "name": "Dual Overfiend Blade of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11403:0",
+    "name": "Dual Overlord's DoomBlade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11404:0",
+    "name": "Dual Painsaw of Eidolon",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11405:0",
+    "name": "Dual Pencil of Endless Scribbles",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11406:0",
+    "name": "Dual Party Slasher Birthday Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11408:0",
+    "name": "Dual Phoenix Blade of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11410:0",
+    "name": "Dual Platinum Axe of Destiny",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11417:0",
+    "name": "Dual Ragnarok",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11418:0",
+    "name": "Dual Rapier of Skulls",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11420:0",
+    "name": "Dual ReignBringers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "11429:0",
+    "name": "Dual Silver Wing Dagger",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Two HeroPoints"
+  },
+  {
+    "domain": "shops",
+    "id": "11436:0",
+    "name": "Dual Soul Harvester Spear",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11437:0",
+    "name": "Dual Soul Rippers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11439:0",
+    "name": "Dual Soulreaper of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11440:0",
+    "name": "Dual Stalker's Blades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/darknight-stalker-shop-tier-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Darknight Stalker (Shop) (Tier 1)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11440:1",
+    "name": "Dual Stalker's Blades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/darknight-stalker-shop-tier-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Darknight Stalker (Shop) (Tier 2)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11441:0",
+    "name": "Dual Star Slasher",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11442:0",
+    "name": "Dual Star Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11443:0",
+    "name": "Dual Star Sword Breaker",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11446:0",
+    "name": "Dual Rocks",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11451:0",
+    "name": "Dual Sandwich Cookies",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-sandwich-cookies",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vending Machine",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11453:0",
+    "name": "Dual Sanguine",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11457:0",
+    "name": "Dual SeedSpitter's Vine Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-seedspitter-s-vine-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Seed Spitter (1) (Level 25) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11458:0",
+    "name": "Dual SeedSpitter's Whip",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-seedspitter-s-whip",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Seed Spitter (1) (Level 25) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11459:0",
+    "name": "Dual Sepulchure's Undead Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11462:0",
+    "name": "Dual Shadow Terror Axes",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11463:0",
+    "name": "Dual Shadow Spear of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11467:0",
+    "name": "Dual ShadowReapers Of Doom",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11478:0",
+    "name": "Dual TheWicked",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11484:0",
+    "name": "Dual Ugly Stick",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11488:0",
+    "name": "Dual Unarmed",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11489:0",
+    "name": "Dual Undead Plague Spear",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11492:0",
+    "name": "Dual Vampwing",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11494",
+    "name": "Carnax Devotee's Claws",
+    "type": "gauntlets",
+    "source": "https://aqwwiki.wikidot.com/carnax-devotee-s-claws",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11503:0",
+    "name": "Frozen Aurora Gauntlet",
+    "type": "gauntlets",
+    "source": "https://aqwwiki.wikidot.com/frozen-aurora-gauntlet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "2022 Ball",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11516",
+    "name": "Nightmare Carnax's Claws",
+    "type": "gauntlets",
+    "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-claws",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11549:0",
+    "name": "Enchanted Balloon Gun",
+    "type": "handguns",
+    "source": "https://aqwwiki.wikidot.com/enchanted-balloon-gun",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "BalloonZard (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11551",
+    "name": "Enchanted Volleyballer's WaterGun",
+    "type": "handguns",
+    "source": "https://aqwwiki.wikidot.com/enchanted-volleyballer-s-watergun",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11579:0",
+    "name": "Bone Rifle",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/bone-rifle",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11580",
+    "name": "Boom Went The Dynamite",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/boom-went-the-dynamite",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11586:0",
+    "name": "Copper Bullet",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/copper-bullet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11589:0",
+    "name": "Chrononaut Sidearm",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/chrononaut-sidearm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11590:0",
+    "name": "Crimson Sunderbuss",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/crimson-sunderbuss",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11612",
+    "name": "Golden Explorer Pistol",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/golden-explorer-pistol",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11616",
+    "name": "HandCannon of the High Seas",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/handcannon-of-the-high-seas",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11618:0",
+    "name": "HG80",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/hg80",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11622:0",
+    "name": "Hunter's Moon Pistol",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/hunter-s-moon-pistol",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11623:0",
+    "name": "Hunter's Moon Shotgun",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/hunter-s-moon-shotgun",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11624:0",
+    "name": "Hunter's Moon Rifle",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/hunter-s-moon-rifle",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11632:0",
+    "name": "Into The Darkness",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/into-the-darkness",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11634:0",
+    "name": "Legion Operative's Gun",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11636",
+    "name": "Legion Paragon Blaster (Merge)",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/legion-paragon-blaster-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "11645:0",
+    "name": "Megaphone MegaGun",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/megaphone-megagun",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11649",
+    "name": "Paladorian Beam Rifle",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/paladorian-beam-rifle",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11658",
+    "name": "Prevenge",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/prevenge",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "11663",
+    "name": "Proto Blaster",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/proto-blaster-1",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "11664:0",
+    "name": "PsyWing Machine Gun",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/psywing-machine-gun",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11673",
+    "name": "Seraphic Pistol",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/seraphic-pistol",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11682",
+    "name": "Silver Sun Pistol",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/silver-sun-pistol",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11686:0",
+    "name": "Slayer's Wooden Pistol",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/slayer-s-wooden-pistol",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11687:0",
+    "name": "Slayer's Wooden Rifle",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/slayer-s-wooden-rifle",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11691",
+    "name": "Tempest Soldier Blaster",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/tempest-soldier-blaster",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  }
+]

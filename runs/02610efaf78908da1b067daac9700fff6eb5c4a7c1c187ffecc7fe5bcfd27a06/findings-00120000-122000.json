@@ -1,0 +1,1536 @@
+[
+  {
+    "domain": "drops",
+    "id": "10371:0",
+    "name": "Phloyd",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/phloyd",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10385",
+    "name": "Plucked Chicken",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/plucked-chicken",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10387:0",
+    "name": "Polar Bear Cub",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/polar-bear-cub",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Polar Bear",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10388:0",
+    "name": "Poisonous Darkblood Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/poisonous-darkblood-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Poisonous Darkblood",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10400",
+    "name": "Pumpkin Moglin",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/pumpkin-moglin",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "10408",
+    "name": "Pyojun Moglin",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/pyojun-moglin",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10422:0",
+    "name": "Red Moglinster Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/red-moglinster-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10433",
+    "name": "Rustling Platinum Pet (Pet)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/rustling-platinum-pet-misc",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "misc-acquisition-artwork",
+    "id": "10433",
+    "name": "Rustling Platinum Pet (Pet)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/rustling-platinum-pet-misc",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "recipes",
+    "id": "10441",
+    "name": "Sweetch Moglin",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/sweetch-moglin",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "10449",
+    "name": "Tempest Soldier Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/tempest-soldier-pet",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10454:0",
+    "name": "Tendurrr The Assistant",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/tendurrr-the-assistant",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10461:0",
+    "name": "Throwy the Icegloob",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/throwy-the-icegloob",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Glacial Troll",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10464",
+    "name": "ThunderStorm Dragonoid (0 AC)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/thunderstorm-dragonoid-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "10464",
+    "name": "ThunderStorm Dragonoid (0 AC)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/thunderstorm-dragonoid-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "10470:0",
+    "name": "Tigger Battle Cat",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/tigger-battle-cat",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Doomkitten (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10473:0",
+    "name": "Time Wraith Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/time-wraith-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Time Wraith (Level 60)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10502:0",
+    "name": "Tiny Ursice Savage",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/tiny-ursice-savage",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ursice Savage",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10504:0",
+    "name": "TinyTerrarsite",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/tinyterrarsite",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Terrarsite (Level 28)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10509",
+    "name": "Treasure Egg",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/treasure-egg",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10509:0",
+    "name": "Treasure Egg",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/treasure-egg",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10510",
+    "name": "Ttogttoghan Moglin",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/ttogttoghan-moglin",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10522:0",
+    "name": "Twilly the Chef",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/twilly-the-chef",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10538",
+    "name": "Underworld Pirate Caster's Pet (Merge)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/underworld-pirate-caster-s-pet-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "10539:0",
+    "name": "Underworld Shrade Minion",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/underworld-shrade-minion",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10540",
+    "name": "Unidentified 19 (Koi Fish in a Sphere)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/koi-fish-in-a-sphere",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "10554:0",
+    "name": "Victoria Rosa Twilly",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/victoria-rosa-twilly",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10557:0",
+    "name": "Void Battlemage Orb Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/void-battlemage-orb-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Flame Dragon General",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10563:0",
+    "name": "Vortex Goblin Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/vortex-goblin-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Gate Goblin",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10576",
+    "name": "WIN Moglin",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/win-moglin",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10585:0",
+    "name": "Xin Xang Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/xin-xang-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10586",
+    "name": "YCube Moglin",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/ycube-moglin",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10594:0",
+    "name": "Zealous Snail Cavalier Battlepet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/zealous-snail-cavalier-battlepet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Doomwood Treeant (Level 10) (Version 5)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10596:0",
+    "name": "Zealous Snail Cavalier Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/zealous-snail-cavalier-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Doomwood Treeant (Level 10) (Version 5)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10597",
+    "name": "Zombee Buddy",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/zombee-buddy",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "quest-routes",
+    "id": "10608:0",
+    "name": "Zorbawk Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Flaming Feathers Quest"
+  },
+  {
+    "domain": "recipes",
+    "id": "10608",
+    "name": "Zorbawk Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/zorbawk-pet",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "10609:0",
+    "name": "Dual Balrog Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10611:0",
+    "name": "Dual Bark Basher",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/living-dungeon-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Living Dungeon Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10613:0",
+    "name": "Dual Balor's Cruelty",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10616:0",
+    "name": "Dual Big 100K",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10618:0",
+    "name": "Dual Blades of Awe",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10619:0",
+    "name": "Dual Blade of The Fallen",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10623:0",
+    "name": "Dual Blessed Coffee Cup",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10625:0",
+    "name": "Dual Blinding Light of Destiny",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10626:0",
+    "name": "Dual Blood Axe Of Destruction",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10627",
+    "name": "Dual Blister's Chainsaw 08",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-blister-s-chainsaw-08",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "10627:0",
+    "name": "Dual Blister's Chainsaw 08",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10628:0",
+    "name": "Dual Bloodrivers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10629:0",
+    "name": "Sweet Harvest Combo Snack",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/sweet-harvest-combo-snack",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10636:0",
+    "name": "Baby Fire Dragon",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/baby-fire-dragon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ssikari",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10642:0",
+    "name": "Baby Moganth",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/baby-moganth",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moganth",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10645:0",
+    "name": "Baby Trigoras Dragon",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/baby-trigoras-dragon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Trigoras (Monster) (Level 40)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10648:0",
+    "name": "Bandit Pup",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/bandit-pup",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Wolf (Level 15)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10662:0",
+    "name": "Bear Cub",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/bear-cub",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Grizzly Bear",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10663:0",
+    "name": "Belo Passaro BattlePet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/belo-passaro-battlepet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10668:0",
+    "name": "Black Spider",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/black-spider",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10680",
+    "name": "Blue Giftbox Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/blue-giftbox-pet",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10694",
+    "name": "Bride and Groom Birds",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/bride-and-groom-birds",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "10696:0",
+    "name": "Broken Toy Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/broken-toy-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Broken Toy (Level 15) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10698:0",
+    "name": "Broken Twig Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/broken-twig-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "BalloonZard (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10700:0",
+    "name": "Cabbagechilla",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/cabbagechilla",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Seed Spitter (1) (Level 25) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10713:0",
+    "name": "Chaorrupted Hamster",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chaorrupted-hamster",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10729:0",
+    "name": "Chaos Sprites (Pet)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chaos-sprites-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10731:0",
+    "name": "Chaotic Chicken (Pet)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chaotic-chicken-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaotic Chicken (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10736:0",
+    "name": "Chauncey Battle Cat",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chauncey-battle-cat",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10737:0",
+    "name": "Chibi Birthday Lae",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chibi-birthday-lae",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Lord (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10738:0",
+    "name": "Chibi Eldritch Yume",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chibi-eldritch-yume",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kathool (Level 50) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10739:0",
+    "name": "Chibi Eldritch Yume Battlepet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chibi-eldritch-yume-battlepet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kathool (Level 50) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10740:0",
+    "name": "Chibi Lae",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chibi-lae",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Lord (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10746:0",
+    "name": "Chibi Teka Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chibi-teka-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10748",
+    "name": "Chickenbearer Twilly",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/chickenbearer-twilly",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10762:0",
+    "name": "Crab Trobble",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/crab-trobble",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "10768:0",
+    "name": "Creepy Undead Monkey Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Creepy Undead Monkey Quest"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "10769:0",
+    "name": "Creepy Monkey Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/voltaire-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Creepy Monkey Quest"
+  },
+  {
+    "domain": "drops",
+    "id": "10770:0",
+    "name": "Creepy Doll Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/creepy-doll-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Undead Dolly",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10772",
+    "name": "Crimson Dark Lord's Battle Droid",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/crimson-dark-lord-s-battle-droid",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "10773",
+    "name": "Crimson Dark Lord's Droid",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/crimson-dark-lord-s-droid",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10774:0",
+    "name": "Dage the Mochi Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/dage-the-mochi-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Makai (Level 20) (1)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10780",
+    "name": "Dark Lord's Battle Droid (Permanent)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/dark-lord-s-battle-droid-permanent",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "10781",
+    "name": "Dark Lord's Droid",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/dark-lord-s-droid",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10784:0",
+    "name": "Dark Wolf Pup (2)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/dark-wolf-pup-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10792",
+    "name": "Death's Head Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/death-s-head-pet",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "10796:0",
+    "name": "DerDer the Stool Pigeon",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/derder-the-stool-pigeon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10801:0",
+    "name": "Dire Wolf (Pet)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/dire-wolf-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dire Wolf (Monster) (1) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10803:0",
+    "name": "Doom Kitten",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/doom-kitten",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10812",
+    "name": "Dr. Worm Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/dr-worm-pet",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "10815",
+    "name": "Dragon Bunny",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/dragon-bunny",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "10825",
+    "name": "Dread Captain's Cutlass Pet (Merge)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/dread-captain-s-cutlass-pet-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "10825",
+    "name": "Dread Captain's Cutlass Pet (Merge)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/dread-captain-s-cutlass-pet-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "10833:0",
+    "name": "Sandsea Lotus Spider",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/sandsea-lotus-spider",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Lotus Spider (Level 30) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10836:0",
+    "name": "Scorpion Hatchling",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/scorpion-hatchling",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dr. De'Sawed",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "10854:0",
+    "name": "Silver Flame Robotic Unicorn",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/kierk-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Robot Unicorn Assemble!"
+  },
+  {
+    "domain": "drops",
+    "id": "10855:0",
+    "name": "Silver Robo Shark",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/silver-robo-shark",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Robo Shark",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10857",
+    "name": "Sin of Revontheus (Pet)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sin-of-revontheus-sword",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "10857",
+    "name": "Sin of Revontheus (Pet)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sin-of-revontheus-sword",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "10860:0",
+    "name": "Skullnado Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/skullnado-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "fishbones-monster,Fishbones (Monster) (Level 15) (2)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10863",
+    "name": "Slime Bank Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/slime-bank-pet",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "10867:0",
+    "name": "Smuurvil Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/smuurvil-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10868:0",
+    "name": "Sneak (Pet)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/sneak-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10869:0",
+    "name": "Smol Boi Twilly",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/smol-boi-twilly",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "BalloonZard (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10871",
+    "name": "Sneevil Mercenary Bank Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/sneevil-mercenary-bank-pet",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10886",
+    "name": "Song Bird",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/song-bird",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "10906:0",
+    "name": "Stalagbite Pet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/stalagbite-pet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Stalagbite (Monster)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10908:0",
+    "name": "Dual Chaorrupter Unlocked",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10910",
+    "name": "Dual Chaos Blades (1)",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-chaos-blades-1",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "10911:0",
+    "name": "Dual Chaos Energy Polearms",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-chaos-energy-polearms",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10920:0",
+    "name": "Dual Cruel Axe of Midnight",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10921:0",
+    "name": "Dual Crusader Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10922:0",
+    "name": "Dual Crystal Claymore",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10923:0",
+    "name": "Dual Crystal Phoenix Blade of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "10928:0",
+    "name": "Dual Crystalsea Blades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-crystalsea-blades",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10929",
+    "name": "Dual Dark Arcana Chakra (Merge)",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-dark-arcana-chakra-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "10930:0",
+    "name": "Dual Dark Crystal Claymore",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10932:0",
+    "name": "Dual Ddog Sea Serpent Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10935:0",
+    "name": "Dual Default Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10936:0",
+    "name": "Dual Destiny Dragon Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10939",
+    "name": "Dual Divine Ox Jians",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-divine-ox-jians",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "10941:0",
+    "name": "Dual Bonebreaker Cutlass",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-bonebreaker-cutlass",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10942:0",
+    "name": "Dual Bone Sword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10944:0",
+    "name": "Dual Boom Went The Dynamite",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10949:0",
+    "name": "Dual Burn it Down Staves",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10950:0",
+    "name": "Dual Burning Blades Of Abezeth",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "10955:0",
+    "name": "Dual Ceremonial Legion Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "10971",
+    "name": "Battle Cello And Bow",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/battle-cello-and-bow",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "10989:0",
+    "name": "Carmel Sandwich Cookies",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/carmel-sandwich-cookies",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vending Machine",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "10990",
+    "name": "Carnax Disciple's Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/carnax-disciple-s-daggers",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11015:0",
+    "name": "Dagger to the Heart",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dagger-to-the-heart",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11019:0",
+    "name": "Daggers of Djet",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/daggers-of-djet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Tomb Robber (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11028:0",
+    "name": "Dalgona Cookies",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11032:0",
+    "name": "Earth Dagger",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/earth-dagger",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  }
+]

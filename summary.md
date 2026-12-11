@@ -2,13 +2,13 @@
 
 offline snapshot / registered evidence only; all live source, artwork rendering, availability, combat and unsupported data remain unverified
 
-237998 / 237998 check units (overlapping domains, not unique items).
+237999 / 237999 check units (overlapping domains, not unique items).
 Category proposals: 124
 
 | Domain | Scanned | With findings | Proposals |
 |---|---:|---:|---:|
 | items | 43217 | 147 | 0 |
-| artwork-coverage | 40313 | 39144 | 0 |
+| artwork-coverage | 40313 | 39143 | 0 |
 | unknown-artwork | 7 | 7 | 0 |
 | classes | 276 | 17 | 0 |
 | misc-artwork | 2897 | 2897 | 0 |
@@ -25,7 +25,7 @@ Category proposals: 124
 | unknown-acquisition-artwork | 5261 | 5261 | 0 |
 | housing-acquisition | 8 | 8 | 0 |
 | locations | 6219 | 9 | 0 |
-| artwork-registry | 1295 | 106 | 0 |
+| artwork-registry | 1296 | 106 | 0 |
 | resolver | 48624 | 37393 | 0 |
 | collection-groups | 2765 | 1398 | 0 |
 | seasonal-maps | 121 | 38 | 0 |
@@ -37,4 +37,4 @@ Category proposals: 124
 | calendar-events | 30 | 0 | 0 |
 | boost-artwork | 106 | 54 | 0 |
 
-Full evidence gaps and proposals: runs/73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8/findings-*.json. No automatic fixes or guide changes.
+Full evidence gaps and proposals: runs/02610efaf78908da1b067daac9700fff6eb5c4a7c1c187ffecc7fe5bcfd27a06/findings-*.json. No automatic fixes or guide changes.

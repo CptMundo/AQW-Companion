@@ -1,0 +1,1564 @@
+[
+  {
+    "domain": "recipes",
+    "id": "11698",
+    "name": "Duo Geoms",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/duo-geoms",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11701:0",
+    "name": "Dual Voidtebrae",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-voidtebrae",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11702:0",
+    "name": "Dual Warblades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-warblades",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11703:0",
+    "name": "Dual WarpForce Black Beamsword",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "11705:0",
+    "name": "Dual WarpForce War Shovel 20K",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Yulgar's Dual Wield Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11710",
+    "name": "Dual Worshipper Keys of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dual-worshipper-keys-of-nulgath",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11727:0",
+    "name": "Broken Battleon Defender",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/broken-battleon-defender",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11736:0",
+    "name": "Burning Dragon Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/burning-dragon-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dracowerepyre",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11754:0",
+    "name": "Cursed Dread Face Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/cursed-dread-face-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11759:0",
+    "name": "Cysero's Berry Mug",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-berry-mug",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11767:0",
+    "name": "Enchanted Necrayaya's Guitar",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/enchanted-necrayaya-s-guitar",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11771:0",
+    "name": "Epic Flail",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/epic-flail",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11775:0",
+    "name": "Experiment #10",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/experiment-10",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11776:0",
+    "name": "Experiment #8",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/experiment-8",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11777:0",
+    "name": "Experiment #9",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/experiment-9",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11781",
+    "name": "FP5 Controller",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/fp5-controller",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11789:0",
+    "name": "Frosty PomPom",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/frosty-pompom",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ice Master Yeti (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11792:0",
+    "name": "Grumpy Golem Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/grumpy-golem-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Stone Golem",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11794:0",
+    "name": "Furred Ice Giant Club",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/furred-ice-giant-club",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sluagh Mellori",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11795",
+    "name": "Grumpy Warhammer",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/grumpy-warhammer",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11795:0",
+    "name": "Grumpy Warhammer",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/grumpy-warhammer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11815:0",
+    "name": "Ketsueki No Ryuu",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/ketsueki-no-ryuu",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11827:0",
+    "name": "Milanesa And Mashed Potatoes",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/milanesa-and-mashed-potatoes",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vending Machine",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11831",
+    "name": "Mortal Fiend Claw",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-claw",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11832",
+    "name": "Mortal Fiend Armblade",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-armblade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11833",
+    "name": "Mortal Fiend Reaver",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-reaver",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11834",
+    "name": "Morning Star",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/morning-star",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11834:0",
+    "name": "Morning Star",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/morning-star",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Boss Zardman",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11835:0",
+    "name": "Mushroom (Mace)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/mushroom-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11842:0",
+    "name": "Necrayaya's Guitar",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/necrayaya-s-guitar",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11843:0",
+    "name": "Necrayaya's GuitarCase",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/necrayaya-s-guitarcase",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11847:0",
+    "name": "Number 0 - Inert Beacon",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/number-0-inert-beacon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11849",
+    "name": "Nugget on a Stick",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/nugget-on-a-stick",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11857:0",
+    "name": "Open Zephyrus Tome",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/open-zephyrus-tome",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11859:0",
+    "name": "Open Earth Tome",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/open-earth-tome",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11861:0",
+    "name": "Orb of Soft Breezes",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/orb-of-soft-breezes",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11873",
+    "name": "Purple Glowchucks",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/purple-glowchucks",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "11885:0",
+    "name": "Sweet Tart",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/sweet-tart",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vending Machine",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11886:0",
+    "name": "Sweet Tart with Coconut",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/sweet-tart-with-coconut",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vending Machine",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11887",
+    "name": "Sweetch Controller",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/sweetch-controller",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11888:0",
+    "name": "Torso Scroll",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/torso-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11903",
+    "name": "Ugga Ug Club",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/ugga-ug-club",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "11905",
+    "name": "Undead Infantry Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/undead-infantry-mace",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "11910:0",
+    "name": "Underworld Scourge's BoneHammer",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/underworld-scourge-s-bonehammer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Undead Legend (Monster) (Level 45)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11918",
+    "name": "Vinyl Record",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/vinyl-record",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "11923:0",
+    "name": "Warlic's Orb",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/warlic-s-orb",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "11930",
+    "name": "WIN Joystick",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/win-joystick",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "11938",
+    "name": "YCube Controller",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/ycube-controller",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "11939:0",
+    "name": "Yellow Glowchucks",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/yellow-glowchucks",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11946:0",
+    "name": "Yulgar's Berry Mug",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-berry-mug",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11947:0",
+    "name": "Zardman's StoneHammer",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/zardman-s-stonehammer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zardman Grunt",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11949:0",
+    "name": "Zephyrus Manifesto",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/zephyrus-manifesto",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "11953",
+    "name": "BladeMaster Shuriken (AC)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/blademaster-shuriken-ac",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "11958:0",
+    "name": "Bludgeoning Board of Doom",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/bludgeoning-board-of-doom",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11961:0",
+    "name": "Blue Glowchucks (2)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/blue-glowchucks-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11966:0",
+    "name": "Book of Lore (Mace)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/book-of-lore-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11971:0",
+    "name": "Chaotic Dragon Club",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chaotic-dragon-club",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dracowerepyre",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11973:0",
+    "name": "Chaotic Hourglass",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chaotic-hourglass",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaorrupted Orb",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11975:0",
+    "name": "Chaotic Warrior Mace (2)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chaotic-warrior-mace-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11977:0",
+    "name": "Charming Couture Gift",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/charming-couture-gift",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11986:0",
+    "name": "Chibi Plushie Teka",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chibi-plushie-teka",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11992:0",
+    "name": "Chicken Claw",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chicken-claw",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "11993:0",
+    "name": "Chickenwing ArmBlade",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chickenwing-armblade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12003:0",
+    "name": "Deluge Prophecies",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/deluge-prophecies",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12004:0",
+    "name": "Deluge Prophecies Tome",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/deluge-prophecies-tome",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12015:0",
+    "name": "Dragon Head Scroll",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/dragon-head-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12020:0",
+    "name": "Drake Scroll",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/drake-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12022:0",
+    "name": "Drakel Guard's Prod",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/drakel-guard-s-prod",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12029:0",
+    "name": "Great Dragons Scroll",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/great-dragons-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12038:0",
+    "name": "Grilled Provolone Sandwich",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/grilled-provolone-sandwich",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vending Machine",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12039:0",
+    "name": "Shocking Lotion",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/shocking-lotion",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "maladrite,Maladrite",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12050:0",
+    "name": "Skeleton hand",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/skeleton-hand",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12051:0",
+    "name": "Skull Puffs",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/skull-puffs",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Famine",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12055",
+    "name": "Slice of Cake (Mace)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/slice-of-cake-misc",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "misc-acquisition-artwork",
+    "id": "12055",
+    "name": "Slice of Cake (Mace)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/slice-of-cake-misc",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "12055:0",
+    "name": "Slice of Cake (Mace)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/cake-in-between-time-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "The Cake is NOT a lie!"
+  },
+  {
+    "domain": "drops",
+    "id": "12060:0",
+    "name": "Snowvers' Cat Pillow",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/snowvers-cat-pillow",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "12064:0",
+    "name": "Aciel Birthday Plushie Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/aciel-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Gifts of the Cryomancer"
+  },
+  {
+    "domain": "recipes",
+    "id": "12064",
+    "name": "Aciel Birthday Plushie Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/aciel-birthday-plushie-mace",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "quest-routes",
+    "id": "12066:0",
+    "name": "Aciel Plushie Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/aciel-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Gifts of the Cryomancer"
+  },
+  {
+    "domain": "recipes",
+    "id": "12066",
+    "name": "Aciel Plushie Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/aciel-plushie-mace",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12071:0",
+    "name": "Bag of Gold Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/bag-of-gold-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "junk-golem,Junk Golem",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12074:0",
+    "name": "Balboa Club",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/balboa-club",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12075:0",
+    "name": "Balor's Brutality",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/balor-s-brutality",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12077",
+    "name": "Battle Cello",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/battle-cello",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "12079:0",
+    "name": "Battleon Defender Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/battleon-defender-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12082:0",
+    "name": "Beast Dragon Scroll",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/beast-dragon-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12096:0",
+    "name": "Canadian Coffee Mug",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/canadian-coffee-mug",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12103:0",
+    "name": "Carmel Sandwich Cookie",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/carmel-sandwich-cookie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vending Machine",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12119:0",
+    "name": "Dalgona Cookie",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12120",
+    "name": "Dark Arcana Chakram (Merge)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/dark-arcana-chakram-ac",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "12120",
+    "name": "Dark Arcana Chakram (Merge)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/dark-arcana-chakram-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "12143:0",
+    "name": "Electric Frisbee",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/electric-frisbee",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "maladrite,Maladrite",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12145:0",
+    "name": "Elegant Masquerade Fan",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/elegant-masquerade-fan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12146:0",
+    "name": "Elegant Masquerade Tea",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/elegant-masquerade-tea",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12147:0",
+    "name": "Elemental Dragons Scroll",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/elemental-dragons-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12149:0",
+    "name": "Enchanted Balloon Dog",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/enchanted-balloon-dog",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "BalloonZard (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12151:0",
+    "name": "Facebasher Mace +13",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/facebasher-mace-13",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12152:0",
+    "name": "Failed Epic Flail",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/failed-epic-flail",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12155:0",
+    "name": "Fan of Loyalty",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/fan-of-loyalty",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12157:0",
+    "name": "Fancy Finery Gift",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/fancy-finery-gift",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12175:0",
+    "name": "Flame Tome",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/flame-tome",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12182:0",
+    "name": "Giant Lolly Pop",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/giant-lolly-pop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12185:0",
+    "name": "Gilded Battleon Defender",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/gilded-battleon-defender",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12196:0",
+    "name": "Glowing Caster's Reversed Skewer",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/glowing-caster-s-reversed-skewer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ghostly Eel",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12197:0",
+    "name": "Glowing Caster's Skewer",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/glowing-caster-s-skewer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ghostly Eel",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12199:0",
+    "name": "Gold Lycan Skull Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/gold-lycan-skull-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dracowerepyre",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12201:0",
+    "name": "Hammer of the Core",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/hammer-of-the-core",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12202:0",
+    "name": "Harlequin's Persuasion Bat",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/harlequin-s-persuasion-bat",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "dark-treeant,Dark Treeant",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12203:0",
+    "name": "Hard Candy",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/hard-candy",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12205:0",
+    "name": "Havin' a Ball",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/havin-a-ball",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12218:0",
+    "name": "Lae Plushie Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/lae-plushie-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Lord (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12223:0",
+    "name": "Legion Cola",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/legion-cola",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Famine",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12245:0",
+    "name": "Mace of Flame",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/mace-of-flame",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12246:0",
+    "name": "Mace of Moor",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/ancient-mudluk-forge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ancient Mudluk Forge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12248:0",
+    "name": "Mace of the Blessed Inquisitor",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12249",
+    "name": "Mace of the Grand Inquisitor",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/mace-of-the-grand-inquisitor",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12251:0",
+    "name": "Magnifying Glass",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/magnifying-glass",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Treasure Pile (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12254:0",
+    "name": "Manticore Head Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/manticore-head-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12263:0",
+    "name": "Pandereta",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/pandereta",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12267:0",
+    "name": "PineTroll Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/pinetroll-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Pine Troll",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12270:0",
+    "name": "Pink Glowchucks (2)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/pink-glowchucks-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12289",
+    "name": "Red Glowchucks",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/red-glowchucks",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12295",
+    "name": "Rest In War",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/rest-in-war",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata",
+      "base:duplicate-ingredient"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12297:0",
+    "name": "Rocky Club",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/rocky-club",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12320",
+    "name": "Tambourine",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/tambourine",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "12321:0",
+    "name": "Teacup Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/teacup-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "junk-golem,Junk Golem",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12322:0",
+    "name": "Teapot Mace",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/teapot-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "junk-golem,Junk Golem",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12326:0",
+    "name": "The Blackout",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/the-blackout",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12334:0",
+    "name": "The Shock Wrench",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/the-shock-wrench",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12346:0",
+    "name": "Titan's Blood",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/titan-s-blood",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12347",
+    "name": "Titan's Gilded Crusher",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/titan-s-gilded-crusher",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12348:0",
+    "name": "Titan's Brawler",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/titan-s-brawler",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12354:0",
+    "name": "Conflagration Sphere",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/conflagration-sphere",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  }
+]
