@@ -1,0 +1,48 @@
+name: Repair Engine v2 Phase D1
+on:
+  pull_request:
+    paths:
+      - 'scripts/repair_engine_phase_d.cjs'
+      - '.github/workflows/repair-engine-phase-d.yml'
+      - 'data/companion_database.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/repair_engine_phase_d.cjs --test
+      - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/repair-d-audit --budget 1000000
+      - run: node scripts/repair_engine_phase_d.cjs review_output/repair-d-audit review_output/repair-d-pilot
+      - name: Test any isolated candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -d review_output/repair-d-pilot/data ]; then
+            echo 'No candidate passed the gate; report only'
+            exit 0
+          fi
+          dir="$(mktemp -d)"
+          trap 'git worktree remove --force "$dir" || true' EXIT
+          git worktree add --detach "$dir" HEAD
+          cp review_output/repair-d-pilot/data/*.json "$dir/data/"
+          cd "$dir"
+          node scripts/audit_wishlist_resolver.cjs
+          node scripts/verify_recipe_release.cjs
+          node scripts/test_wishlist_resource_stock.cjs
+          for test in tests/*.test.cjs; do node "$test"; done
+      - run: git diff --exit-code && git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-phase-d1-pilot
+          path: review_output/repair-d-pilot/
+          if-no-files-found: error
+          retention-days: 30
