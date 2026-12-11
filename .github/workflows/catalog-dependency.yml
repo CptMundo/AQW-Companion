@@ -1,0 +1,28 @@
+name: Catalog Dependency Engine
+on:
+  pull_request:
+    paths: ['scripts/catalog_dependency_engine.cjs','.github/workflows/catalog-dependency.yml','data/companion_database.json']
+  push:
+    branches: [main]
+    paths: ['scripts/catalog_dependency_engine.cjs','.github/workflows/catalog-dependency.yml','data/companion_database.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/catalog_dependency_engine.cjs --test
+      - run: node scripts/catalog_dependency_engine.cjs
+      - run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-dependencies
+          path: review_output/dependencies/
+          if-no-files-found: error
