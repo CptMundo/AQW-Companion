@@ -1,0 +1,2 @@
+## Communication clarification — 2026-12-11
+Owner clarified that smarter Wishlist tracking is still under construction, Ultra Boss guide improvements remain unfinished and are the highest priority, and offline audit automation is recent and still being refined. External project communications must present these as ongoing work, not finished features. Draft only; no message sent, code or PR changes. Existing technical CI checkpoint unchanged.
