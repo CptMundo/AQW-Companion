@@ -9378,10 +9378,11 @@ function renderCollections(){
  const open=node('button','Open seasonal badges ↗','smallbutton');open.type='button';open.onclick=()=>openBadges('all',true);events.append(open);
 }
 function renderBoostFinder(){window.AQWCBoostFinder?.render?.(()=>({items,loaded:!!current,tracked:unlocks.map(x=>x.name)}),(name,type)=>addProjectByName(name,type,true))}
-function activateTab(tab,{classId=null,historyMode='push'}={}){const b=document.querySelector('[data-tab="'+tab+'"]');if(!b&&tab!=='overview')return;
+function activateTab(tab,{classId=null,historyMode='push',resetIndexMode=false}={}){const b=document.querySelector('[data-tab="'+tab+'"]');if(!b&&tab!=='overview')return;
  const classIndex=window.AQWCClassIndex;
  classIndex?.recordRoute(history,tab,classId,historyMode);
  classIndex?.setSelection(tab==='class-index'?classId:null);
+ if(tab==='class-index'&&resetIndexMode){const mode=document.querySelector('[data-ci-mode]');if(mode)mode.value='index';}
  const group=tab==='overview'?'home':b.dataset.parent;lastTabByGroup[group]=tab;
  document.querySelectorAll('[data-group]').forEach(e=>{const active=e.dataset.group===group;e.classList.toggle('active',active);if(active)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});
  document.querySelectorAll('[data-tab]').forEach(e=>{e.classList.toggle('group-visible',e.dataset.parent===group&&!e.hidden);e.classList.toggle('active',e===b);if(e===b)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});
@@ -9396,8 +9397,8 @@ function activateTab(tab,{classId=null,historyMode='push'}={}){const b=document.
  if(tab==='overview'&&typeof renderNextProjects==='function')renderNextProjects();
  if(tab==='unlocks'&&typeof renderSharedWishlist==='function'){renderSharedWishlist();renderSeasonalCollectionBoard()}
 }
-document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.group==='planner'?'planner':b.dataset.group==='builds'?'class-index':lastTabByGroup[b.dataset.group]||groupDefaults[b.dataset.group])));
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
+document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.group==='planner'?'planner':b.dataset.group==='builds'?'class-index':lastTabByGroup[b.dataset.group]||groupDefaults[b.dataset.group],{resetIndexMode:b.dataset.group==='builds'})));
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab,{resetIndexMode:b.dataset.tab==='class-index'})));
 const initialNavigation=window.AQWCClassIndex?.readRoute(history.state);
 activateTab('overview',{historyMode:initialNavigation?'none':'replace'});
 window.addEventListener('popstate',event=>{const route=window.AQWCClassIndex?.readRoute(event.state);if(route)activateTab(route.tab,{classId:route.classId,historyMode:'none'});});
