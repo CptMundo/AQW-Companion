@@ -45,7 +45,7 @@ function render(root,ctx){
  }
  function draw(){
   const selected=rows.find(r=>r.id===selection);summary.textContent=rows.length+' catalog class variants · '+rows.filter(r=>r.art).length+' exact artwork references · '+rows.filter(r=>skills(r,ctx.skillRows).length).length+' skill profiles';
-  if(selected&&mode.value==='index'){profile(selected);return;}detail.hidden=true;grid.hidden=false;grid.replaceChildren();
+  if(selected){mode.value='index';profile(selected);return;}detail.hidden=true;grid.hidden=false;grid.replaceChildren();
   const matches=filter(rows,search.value,role.value,own.value);
   if(mode.value==='tier'){const panel=el('section',undefined,'ci-section');panel.append(el('h3','Tier List · evidence pending'),el('p','Choose a role above. No universal or fabricated ratings. S/A/B/C/D tiers will require dated comparable benchmarks or reviewed expert criteria.','muted'),el('strong',matches.length+' unranked classes'));grid.append(panel);return;}
   for(const r of matches.slice(0,limit)){const card=button('',()=>show(r),'ci-card');card.append(picture(r),el('strong',r.name),tags(r),el('small',r.ownership,r.ownership==='Owned'?'ci-owned':'muted'));grid.append(card);}
