@@ -81,6 +81,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/download-artifact@v4
         with:
           name: repair-phase-b-candidate
@@ -101,6 +104,7 @@ jobs:
           git diff --name-only | sort > /tmp/publish-actual
           printf '%s\n' "${files[@]}" | sort > /tmp/publish-expected
           diff /tmp/publish-expected /tmp/publish-actual
+          node scripts/audit_wishlist_resolver.cjs
           node scripts/verify_recipe_release.cjs
           git add -- "${files[@]}"
           tree="$(git write-tree)"
