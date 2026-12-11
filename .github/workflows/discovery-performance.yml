@@ -1,0 +1,26 @@
+name: Discovery performance v2
+on:
+  pull_request:
+    paths: ['index.html','scripts/test_discovery_limit.cjs','.github/workflows/discovery-performance.yml']
+  push:
+    branches: [main]
+    paths: ['index.html','scripts/test_discovery_limit.cjs','.github/workflows/discovery-performance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test_discovery_limit.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: discovery-performance
+          path: review_output/discovery-benchmark.json
+          if-no-files-found: error
