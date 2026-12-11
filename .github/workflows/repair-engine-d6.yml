@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/repair_engine_d*.cjs'
       - 'scripts/repair_engine_phase_d.cjs'
+      - 'scripts/autonomous_publisher.cjs'
       - '.github/workflows/repair-engine-d6.yml'
       - 'data/**'
       - 'js/wishlist-collections.js'
@@ -14,6 +15,7 @@ on:
     paths:
       - 'scripts/repair_engine_d*.cjs'
       - 'scripts/repair_engine_phase_d.cjs'
+      - 'scripts/autonomous_publisher.cjs'
       - '.github/workflows/repair-engine-d6.yml'
       - 'data/**'
       - 'js/wishlist-collections.js'
@@ -42,6 +44,7 @@ jobs:
           node-version: '22'
       - name: Rule and candidate fixtures
         run: |
+          node scripts/autonomous_publisher.cjs --test
           node scripts/repair_engine_phase_d.cjs --test
           for phase in 2 3 4 5 6; do node "scripts/repair_engine_d$phase.cjs" --test; done
       - run: node scripts/repair_engine_d6.cjs review_output/repair-d6
@@ -49,6 +52,7 @@ jobs:
         id: report
         run: |
           node -e 'const a=require("node:assert/strict"),r=require("./review_output/repair-d6/report.json");a.equal(r.baseSha,process.env.GITHUB_SHA);a.equal(r.rollbackVerified,true);a.equal(r.productionApplied,0);a.ok(Number.isInteger(r.candidateChanges)&&r.candidateChanges>=0&&r.candidateChanges<=100);if(!r.candidateChanges)a.equal(r.beforeCatalogHash,r.afterCatalogHash);require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT,"changes="+r.candidateChanges+"\n")'
+      - run: node scripts/autonomous_publisher.cjs review_output/repair-d6/report.json "$GITHUB_SHA"
       - name: Regression test isolated candidate
         env:
           CHANGES: ${{ steps.report.outputs.changes }}
@@ -78,6 +82,9 @@ jobs:
           retention-days: 30
           if-no-files-found: error
   publish:
+    outputs:
+      branch: ${{ steps.branch.outputs.branch }}
+      head: ${{ steps.branch.outputs.head }}
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && needs.candidate.outputs.changes != '0' && needs.candidate.outputs.changes != ''
     needs: candidate
     runs-on: ubuntu-latest
@@ -97,6 +104,7 @@ jobs:
           name: repair-d6-candidate
           path: review_output/d6-publish
       - name: Publish validated candidate branch
+        id: branch
         run: |
           set -euo pipefail
           base="$(git rev-parse HEAD)"
@@ -126,4 +134,64 @@ jobs:
             test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
             git push origin "HEAD:refs/heads/$branch"
           fi
+          published="$(git ls-remote --exit-code origin "refs/heads/$branch" | cut -f1)"
+          [[ "$published" =~ ^[a-f0-9]{40}$ ]]
+          printf 'branch=%s\nhead=%s\n' "$branch" "$published" >> "$GITHUB_OUTPUT"
           printf 'Validated Phase D branch: %s\nNo automatic merge.\n' "$branch" >> "$GITHUB_STEP_SUMMARY"
+
+  propose-review:
+    # Explicit repository opt-in. This does not enable auto-merge or bypass PR checks.
+    if: github.ref == 'refs/heads/main' && vars.AQWC_AUTONOMOUS_PR == 'true' && needs.publish.outputs.branch != ''
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: repair-d6-candidate
+          path: review_output/publisher
+      - name: Open one review PR for an exact validated candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_BRANCH: ${{ needs.publish.outputs.branch }}
+          CANDIDATE_HEAD: ${{ needs.publish.outputs.head }}
+        run: |
+          set -euo pipefail
+          plan="$(node scripts/autonomous_publisher.cjs review_output/publisher/report.json "$GITHUB_SHA")"
+          expected="$(jq -er '.branch' <<< "$plan")"
+          test "$expected" = "$CANDIDATE_BRANCH"
+          actual="$(git ls-remote --exit-code origin "refs/heads/$expected" | cut -f1)"
+          main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          node -e 'require("./scripts/autonomous_publisher.cjs").verifyHead(...process.argv.slice(1))' "$CANDIDATE_HEAD" "$actual" "$main" "$GITHUB_SHA"
+          git fetch --no-tags --depth=2 origin "refs/heads/$expected"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE_HEAD"
+          test "$(git rev-parse FETCH_HEAD^)" = "$GITHUB_SHA"
+          git diff --name-only "$GITHUB_SHA" FETCH_HEAD | sort > /tmp/publisher-changed
+          jq -r '.files[]' <<< "$plan" | sort > /tmp/publisher-allowed
+          diff /tmp/publisher-allowed /tmp/publisher-changed
+          # Recheck exact committed bytes against the validated artifact; never execute candidate code.
+          while IFS= read -r file; do
+            actual_hash="$(git show "FETCH_HEAD:$file" | sha256sum | cut -d' ' -f1)"
+            expected_hash="$(jq -er --arg f "$file" '.dataHashes[$f]' review_output/publisher/report.json)"
+            test "$actual_hash" = "$expected_hash"
+          done < /tmp/publisher-allowed
+          existing="$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --base main --head "$expected" --json number,url,state)"
+          if [ "$(jq 'length' <<< "$existing")" != 0 ]; then
+            printf 'Existing PR or prior closed decision; no duplicate created.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin "refs/heads/$expected" | cut -f1)" = "$CANDIDATE_HEAD"
+          changes="$(jq -er '.changes' <<< "$plan")"
+          review="$(jq -er '.review' <<< "$plan")"
+          url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$expected" --title "Autonomous Publisher: $changes validated local repairs" --body "D6 candidate run $GITHUB_RUN_ID. Base: $GITHUB_SHA. Head: $CANDIDATE_HEAD. Review policy: $review. Exact artifact hashes and isolated regression checks passed. Independent game-data verification is not implied. PR checks and owner approval are still required; no automatic merge.")"
+          printf 'Review PR: %s\nCheck whether GitHub has started required PR workflows; token-created PRs may require approval. No automatic merge.\n' "$url" >> "$GITHUB_STEP_SUMMARY"
