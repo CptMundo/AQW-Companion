@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "baseSha": "d3c4d56629773887d733f72585189fc0092d7508",
+  "auditSignature": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+  "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
+  "requests": {
+    "recipe": 54,
+    "category": 124,
+    "join": 2370,
+    "artwork": 464
+  },
+  "totalRequests": 3012,
+  "sourceGroups": 2983,
+  "memory": {
+    "stored": 0,
+    "active": 0,
+    "inactive": 0,
+    "requestsWithObservations": 0,
+    "possibleConflicts": 0,
+    "independentlyVerified": 0
+  },
+  "candidate": {
+    "status": "no-eligible-proposals",
+    "reviewed": 0,
+    "eligible": 0,
+    "isolatedChanges": 0,
+    "productionApplied": 0
+  },
+  "externalAccessEnabled": false,
+  "inputsHash": "b323c9fa20138d2cd8f219221bce6b1d3080ddcf862768d615f5ebd3160f86a1"
+}
