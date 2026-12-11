@@ -23,5 +23,7 @@ Owner explicitly authorized merge of PR443 only. Initial exact head f11de508a3b5
 
 Follow-up: second exact head 6e3b01ab9278a936b140786c787d9c9ace96d94b reached 13/25 success, 4 failed, 8 pending. Four failures shared a stale startup source-extraction delimiter in tests/ultra-guides-routines-and-builds.test.cjs, causing VM SyntaxError; changed delimiter to exact new startup call and assert extraction boundaries, preserved all planner navigation assertions. Latest head d9be422dd942ff6c988f0ddd3d68c5c02eec30e0 mergeable; initial 11 queued/pending workflows, no completed results. No merge until exact-head complete green. Owner authorization recorded; no need to request again. Main remains unchanged. Previous account, class and site navigation smoke checks passed on second head, not substitute for latest CI.
 
+Latest exact-head recheck d9be422dd942ff6c988f0ddd3d68c5c02eec30e0: 16/25 successful, 0 failures, 9 pending; mergeable but not merged. Owner approval recorded; next turn check remaining exact-head workflows and merge only if all green.
+
 ## Handoff
 Update compact MASTER and dated log every project reply, attach verified downloadable checkpoint, no background chat work.
