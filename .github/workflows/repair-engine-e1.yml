@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/repair_engine_e1.cjs'
+      - 'scripts/repair_engine_e2.cjs'
+      - 'data/repair_evidence_sources.json'
       - 'scripts/repair_engine_d*.cjs'
       - 'scripts/repair_engine_v2.cjs'
       - 'scripts/autonomous_catalog_audit.cjs'
@@ -26,6 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/repair_engine_e2.cjs
       - run: node scripts/repair_engine_e1.cjs --test
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/repair-e1-audit --budget 1000000
       - run: node scripts/repair_engine_e1.cjs review_output/repair-e1-audit review_output/repair-e1
