@@ -1,0 +1,28 @@
+name: Seasonal Engine v2
+on:
+  pull_request:
+    paths: ['scripts/seasonal_engine_v2.cjs','.github/workflows/seasonal-v2.yml','data/companion_database.json','js/wishlist-collections.js']
+  push:
+    branches: [main]
+    paths: ['scripts/seasonal_engine_v2.cjs','.github/workflows/seasonal-v2.yml','data/companion_database.json','js/wishlist-collections.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/seasonal_engine_v2.cjs --test
+      - run: node scripts/seasonal_engine_v2.cjs
+      - run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seasonal-v2-review
+          path: review_output/seasonal-v2/
+          if-no-files-found: error
