@@ -2,7 +2,7 @@
 'use strict';
 // Read-only, bounded history of actual committed public game data. Never execute historical code.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
-const paths=['data/companion_database.json','index.html','js/class-index.js'],MAX_COMMITS=20,MAX_ROWS=1000;
+const paths=['data/companion_database.json','index.html','js/class-index.js','js/routine-library.js'],MAX_COMMITS=20,MAX_ROWS=1000;
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:150*1024*1024});
 const fields={recipe:'ingredients',category:'type',quest:'questRoutes',acquisition:'methods'};
 const jsonLiteral=(text,re)=>{const m=text.match(re);return m?JSON.parse(m[1]):null;};
@@ -22,6 +22,10 @@ function collect(path,text){
   artwork(jsonLiteral(text,/const WISHLIST_ART=Object\.freeze\((\[.*?\])\);/));
   skills(jsonLiteral(text,/const workbookSkillDetails=(.*?);\n/));
   for(const q of jsonLiteral(text,/const extraReviewedTasks=(\[.*?\]);/)||[])add('quest',q.id,q.name,q.wiki,{frequency:q.freq,join:q.join,rewards:q.rewards},'Recurring quest');
+ }else if(path==='js/routine-library.js'){
+  const quests=jsonLiteral(text,/const entries=(\[[\s\S]*?\]);/);
+  if(!Array.isArray(quests))throw Error('Unsupported routine catalog');
+  for(const q of quests)add('quest',q.id,q.name,q.wiki,{frequency:q.freq,join:q.join,rewards:q.rewards,note:q.note},'Recurring quest');
  }else if(path==='js/class-index.js'){
   skills(jsonLiteral(text,/const reviewedSkills=(.*?);\n/));
   const ssg=jsonLiteral(text,/\bssg=(\[\[.*?\]\]);/);if(ssg)skills({'ShadowScythe General':ssg});
@@ -59,6 +63,7 @@ function test(){
  const a=collect(paths[0],db(1)),b=collect(paths[0],db(2)),c=compare(a,b);assert.equal(c.length,1);assert.equal(c[0].kind,'recipe');assert.deepEqual(c[0].before,[['Ore',1]]);assert.deepEqual(c[0].after,[['Ore',2]]);assert.equal(compare(a,a).length,0);
  const x=collect('index.html','const workbookSkillDetails={"A":[["1","Hit","icon",0,2,"Physical","Effect"]]};\nconst extraReviewedTasks=[{"id":"q","name":"Quest","freq":"daily"}];');assert.equal(x.rows.size,2);assert.equal(compare({rows:new Map(),ambiguous:new Set()},x).length,2);
  const duplicate=collect(paths[0],JSON.stringify({acquisition:[...JSON.parse(db(1)).acquisition,...JSON.parse(db(1)).acquisition]}));assert.equal(compare(a,duplicate).length,0);
+ const routine=collect('js/routine-library.js','const entries=[{"id":"q","name":"Named Quest","freq":"daily","join":"/join fixture"}];');assert.equal(routine.rows.size,1);assert.ok([...routine.rows.values()].some(r=>r.name==='Named Quest'));
  assert.ok(compact('x'.repeat(2000)).truncated);console.log('Engine change journal fixtures passed');
 }
 if(require.main===module){if(process.argv[2]==='--test')test();else{const [base,out]=process.argv.slice(2);const report=summarize(base);fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ENGINE_CHANGE_JOURNAL '+JSON.stringify({commits:report.commitsCompared,total:report.total,retained:report.retained,counts:report.counts,warnings:report.warnings.length}));}}
