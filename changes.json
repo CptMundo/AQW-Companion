@@ -1,0 +1,694 @@
+{
+  "schema": 1,
+  "baseSha": "a6159a99ac01991d5f9b264a1348098495699315",
+  "scope": "Tracked public data merged in recent first-parent Git history; not deployment or engine authorship verification. Selected structured sources only.",
+  "commitsCompared": 20,
+  "total": 42,
+  "retained": 42,
+  "counts": {
+    "skill": 32,
+    "artwork": 5,
+    "class": 5
+  },
+  "batches": [
+    {
+      "commit": "2250fe27cbf3a7b1b896808612564e9ceed10fa9",
+      "at": "2026-12-11T15:17:59+01:00",
+      "counts": {
+        "skill": 24,
+        "artwork": 5,
+        "class": 5
+      },
+      "total": 34,
+      "changes": [
+        {
+          "kind": "skill",
+          "name": "Alpha Omega",
+          "source": null,
+          "field": "Auto Attack",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Auto_Attack.png",
+            0,
+            2,
+            "Physical",
+            "Single enemy; weapon-based strike."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Alpha Omega",
+          "source": null,
+          "field": "Double Strike",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill81.png",
+            5,
+            2,
+            "Hybrid",
+            "Single enemy; scales with remaining health and reduces damage resistance 15% for 5s."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Alpha Omega",
+          "source": null,
+          "field": "Maul",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill18.png",
+            20,
+            10,
+            "Physical",
+            "Single enemy; 3s stun and Decay (blocks healing other than life steal)."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Alpha Omega",
+          "source": null,
+          "field": "Field Medic",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill01.png",
+            20,
+            10,
+            "Hybrid",
+            "Up to 7 allies; healing plus 10s HoT and 30% damage/DoT resistance."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Alpha Omega",
+          "source": null,
+          "field": "Blood Commander",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Passive_Skill.png",
+            null,
+            null,
+            "Passive",
+            "+10% strength and physical damage."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Alpha Omega",
+          "source": null,
+          "field": "Hybrid Armor",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Passive_Skill.png",
+            null,
+            null,
+            "Passive",
+            "+15% physical and magical resistance."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Alpha Omega",
+          "source": null,
+          "field": "Bunker Buster",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill62.png",
+            10,
+            15,
+            "True Damage",
+            "Single enemy; unavoidable critical true damage, stronger at lower enemy HP."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Alpha Omega",
+          "source": null,
+          "field": "Deadly Precision",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Passive_Skill.png",
+            null,
+            null,
+            "Passive",
+            "+30% hit chance and +10% haste."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "CardClasher",
+          "source": null,
+          "field": "Duel",
+          "action": "added",
+          "before": null,
+          "after": [
+            "CC1.png",
+            0,
+            1.75,
+            "Physical",
+            "Single enemy; each Raise the Stakes stack adds 50% damage."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "CardClasher",
+          "source": null,
+          "field": "Draw",
+          "action": "added",
+          "before": null,
+          "after": [
+            "CC2.png",
+            0,
+            1.5,
+            "Physical",
+            "Assigns a random card to self and opponent; replaces unused cards."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "CardClasher",
+          "source": null,
+          "field": "Play",
+          "action": "added",
+          "before": null,
+          "after": [
+            "CC3.png",
+            0,
+            9,
+            "Physical",
+            "Consumes opponent card and Stakes; PaladinSlayer: defense/haste −20%, 6s healing block; Necromancer: damage −40% for 12s; DoomKnight: defense/crit/dodge −50% for 12s."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "CardClasher",
+          "source": null,
+          "field": "Deal",
+          "action": "added",
+          "before": null,
+          "after": [
+            "CC4.png",
+            0,
+            9,
+            "True Damage",
+            "Up to 4 allies; consumes held card and Stakes. Paladin: 3s HoT and +70% defenses; Bard: 18s HoT, +20% damage, +10% haste, +5% crit, −20% mana cost; Legendary Hero: 6s +40% STR/INT/LCK and crit damage, +25% damage."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "CardClasher",
+          "source": null,
+          "field": "Stacked Deck",
+          "action": "added",
+          "before": null,
+          "after": [
+            "CCpassive.png",
+            null,
+            null,
+            "Passive",
+            "+10% dodge/haste; +20% crit chance."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "CardClasher",
+          "source": null,
+          "field": "Luck of the Draw",
+          "action": "added",
+          "before": null,
+          "after": [
+            "CCpassive.png",
+            null,
+            null,
+            "Passive",
+            "+10% luck."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "CardClasher",
+          "source": null,
+          "field": "Card Toss",
+          "action": "added",
+          "before": null,
+          "after": [
+            "CC5.png",
+            0,
+            1.5,
+            "Physical",
+            "Single enemy; each unused card grants a 10s Stakes stack, +50% skill damage per stack (max 4); Play or Deal consumes stacks."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "CardClasher",
+          "source": null,
+          "field": "Topdecking",
+          "action": "added",
+          "before": null,
+          "after": [
+            "CCpassive.png",
+            null,
+            null,
+            "Passive",
+            "Rank 1 onward, skills cannot be avoided; repeat Deal under card effects to apply them again to selected target."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Arcana Invoker",
+          "source": null,
+          "field": "Anagenesis",
+          "action": "added",
+          "before": null,
+          "after": [
+            "AIaa.png",
+            0,
+            2.2,
+            "Physical",
+            "Two enemies; damage scales with attack and spell power."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Arcana Invoker",
+          "source": null,
+          "field": "The Beginning and the End",
+          "action": "added",
+          "before": null,
+          "after": [
+            "AIa1.png",
+            0,
+            5,
+            "Magical",
+            "Single enemy; Fool grants 80% damage resistance for 122s. With Judgement, invokes World (40% resistance, 122s); while World is active, damage scales with End of the World. Otherwise resets cycle. Cannot miss."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Arcana Invoker",
+          "source": null,
+          "field": "Arcana Invocation",
+          "action": "added",
+          "before": null,
+          "after": [
+            "AIa2.png",
+            0,
+            3,
+            "Magical",
+            "Single enemy; advances Arcana in sequence, retains prior buffs, loses 2% resistance per Arcana. During World: 8s End of the World stacks enhance damage, −4% resistance each. Returns 15 mana on hit; cannot miss."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Arcana Invoker",
+          "source": null,
+          "field": "Arcana Revocation",
+          "action": "added",
+          "before": null,
+          "after": [
+            "AIa3.png",
+            40,
+            3,
+            "Magical",
+            "Two enemies; applies corresponding Reversed effect (normally 22s). Judgement adds damage; World applies all reversed stat debuffs and half-strength stuns for 5s. Cannot miss in World."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Arcana Invoker",
+          "source": null,
+          "field": "The Arcana",
+          "action": "added",
+          "before": null,
+          "after": [
+            "AIp.png",
+            null,
+            null,
+            "Passive",
+            "Sequential buffs cover attributes, damage, healing, haste, dodge, hit/crit, resistances, mana costs, HoT/MoT; Judgement enables World. See source for the full 20-stage table."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Arcana Invoker",
+          "source": null,
+          "field": "The Arcana (Reversed)",
+          "action": "added",
+          "before": null,
+          "after": [
+            "AIp.png",
+            null,
+            null,
+            "Passive",
+            "Enemy effects include resistance, damage, crit, haste, dodge and hit reductions, DoTs, 15s Decay and a 50% chance of a 4s stun. See source for full stage table."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Arcana Invoker",
+          "source": null,
+          "field": "One With the Cycle",
+          "action": "added",
+          "before": null,
+          "after": [
+            "AIa4.png",
+            0,
+            9,
+            "Magical",
+            "Two enemies; Sacrifice increases successive hits by 150% per stack (max 22). In World, 3s Erasure DoT scales with End of the World."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Arcana Invoker",
+          "source": null,
+          "field": "Arcana's Blessing",
+          "action": "added",
+          "before": null,
+          "after": [
+            "AIp.png",
+            null,
+            null,
+            "Passive",
+            "+22% haste, hit and critical chance."
+          ]
+        },
+        {
+          "kind": "artwork",
+          "name": "Alpha Omega (Legend)",
+          "source": "https://aqwwiki.wikidot.com/alpha-omega-legend",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/d0lvSFw.png",
+            "alternates": [
+              "https://i.imgur.com/5Um3sCh.png"
+            ],
+            "credit": "Dannyg64, Frozen, ingomarelementary and Oblivious"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Alpha Omega (Non-Legend)",
+          "source": "https://aqwwiki.wikidot.com/alpha-omega-non-legend",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/d0lvSFw.png",
+            "alternates": [
+              "https://i.imgur.com/5Um3sCh.png"
+            ],
+            "credit": "Dannyg64, Frozen, Maho the legend, ingomarelementary, Skit-Boy and Oblivious"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Alpha DOOMmega",
+          "source": "https://aqwwiki.wikidot.com/alpha-doommega",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/d0lvSFw.png",
+            "alternates": [
+              "https://i.imgur.com/5Um3sCh.png"
+            ],
+            "credit": "Apus, Dannyg64, Frozen, ingomarelementary, Oblivious and Skit-Boy"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "CardClasher (Class)",
+          "source": "https://aqwwiki.wikidot.com/cardclasher-class",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/1QaCPlN.png",
+            "alternates": [
+              "https://i.imgur.com/yAMN3hW.png"
+            ],
+            "credit": "1c3 r3b0rn, Damasa47, L0re, Major Night and mturf"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Arcana Invoker",
+          "source": "https://aqwwiki.wikidot.com/arcana-invoker",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/JWGdbUP.png",
+            "alternates": [
+              "https://i.imgur.com/M7egeaX.png"
+            ],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "class",
+          "name": "Alpha Omega (Legend)",
+          "source": "https://aqwwiki.wikidot.com/alpha-omega-legend",
+          "field": "Class profile",
+          "action": "added",
+          "before": null,
+          "after": {
+            "family": "Alpha Omega",
+            "baseEnhancement": "Fighter"
+          }
+        },
+        {
+          "kind": "class",
+          "name": "Alpha Omega (Non-Legend)",
+          "source": "https://aqwwiki.wikidot.com/alpha-omega-non-legend",
+          "field": "Class profile",
+          "action": "added",
+          "before": null,
+          "after": {
+            "family": "Alpha Omega",
+            "baseEnhancement": "Fighter"
+          }
+        },
+        {
+          "kind": "class",
+          "name": "Alpha DOOMmega",
+          "source": "https://aqwwiki.wikidot.com/alpha-doommega",
+          "field": "Class profile",
+          "action": "added",
+          "before": null,
+          "after": {
+            "family": "Alpha Omega",
+            "baseEnhancement": "Fighter"
+          }
+        },
+        {
+          "kind": "class",
+          "name": "CardClasher (Class)",
+          "source": "https://aqwwiki.wikidot.com/cardclasher-class",
+          "field": "Class profile",
+          "action": "added",
+          "before": null,
+          "after": {
+            "family": "CardClasher",
+            "baseEnhancement": "Lucky or Thief"
+          }
+        },
+        {
+          "kind": "class",
+          "name": "Arcana Invoker",
+          "source": "https://aqwwiki.wikidot.com/arcana-invoker",
+          "field": "Class profile",
+          "action": "added",
+          "before": null,
+          "after": {
+            "family": "Arcana Invoker",
+            "baseEnhancement": "Wizard"
+          }
+        }
+      ]
+    },
+    {
+      "commit": "f81249ca4b996b4ee2ea6a19afbb6204c871655c",
+      "at": "2026-12-11T14:33:41+01:00",
+      "counts": {
+        "skill": 8
+      },
+      "total": 8,
+      "changes": [
+        {
+          "kind": "skill",
+          "name": "ShadowScythe General",
+          "source": null,
+          "field": "Shadow Slam",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill268.png",
+            0,
+            3,
+            "Physical",
+            "Single target; builds Consuming Shadows, trades resistance for skill damage and briefly reduces enemy haste and damage."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "ShadowScythe General",
+          "source": null,
+          "field": "Shadow Blast",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill269.png",
+            0,
+            8,
+            "Hybrid",
+            "Up to six enemies; chance to petrify, stacks Consuming Shadows and grants haste."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "ShadowScythe General",
+          "source": null,
+          "field": "Bone Picker",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill270.png",
+            0,
+            6,
+            "Hybrid",
+            "Up to six enemies; builds Consuming Shadows and stacking damage/healing power."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "ShadowScythe General",
+          "source": null,
+          "field": "Undead Rebirth",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill271.png",
+            0,
+            10,
+            "Hybrid",
+            "Self healing over time, Decay on up to six enemies and Shadow Seal against specified light auras."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "ShadowScythe General",
+          "source": null,
+          "field": "Shadow Void",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill272.png",
+            0,
+            12,
+            "Hybrid",
+            "Consumes Consuming Shadows for a guaranteed critical hit; up to six targets, reduces dodge and hit chance."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "ShadowScythe General",
+          "source": null,
+          "field": "Living Dead",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill273.png",
+            null,
+            null,
+            "Passive",
+            "Damage resistance up to 80% and resistance to damage-resistance debuffs."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "ShadowScythe General",
+          "source": null,
+          "field": "Unblindable",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill273.png",
+            null,
+            null,
+            "Passive",
+            "+30% hit chance."
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "ShadowScythe General",
+          "source": null,
+          "field": "Sepulchure's Blessing",
+          "action": "added",
+          "before": null,
+          "after": [
+            "Skill273.png",
+            null,
+            null,
+            "Passive",
+            "+20% critical chance."
+          ]
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "commit": "2250fe27cbf3a7b1b896808612564e9ceed10fa9",
+      "path": "index.html",
+      "reason": "Source format unavailable or unsupported"
+    },
+    {
+      "commit": "ac95c7f813efce76c2657c691107f79b33d15da5",
+      "path": "index.html",
+      "reason": "Source format unavailable or unsupported"
+    },
+    {
+      "commit": "20cfc88623f7ee958397a0235d651ccabacd4855",
+      "path": "index.html",
+      "reason": "Source format unavailable or unsupported"
+    },
+    {
+      "commit": "ab5b07af3fd77e808e122772d95f29cf2ea583aa",
+      "path": "index.html",
+      "reason": "Source format unavailable or unsupported"
+    },
+    {
+      "commit": "f81249ca4b996b4ee2ea6a19afbb6204c871655c",
+      "path": "index.html",
+      "reason": "Source format unavailable or unsupported"
+    },
+    {
+      "commit": "1d10a4dff20abdcfe76c0af7a517ad44522fdc83",
+      "path": "index.html",
+      "reason": "Source format unavailable or unsupported"
+    },
+    {
+      "commit": "ac2b174f574a3f07b6391d2444e4acd42ec0b6c7",
+      "path": "index.html",
+      "reason": "Source format unavailable or unsupported"
+    },
+    {
+      "commit": "9de4de2a75f90484ecdb46ca2b502c73d8b0807e",
+      "path": "index.html",
+      "reason": "Source format unavailable or unsupported"
+    }
+  ]
+}
