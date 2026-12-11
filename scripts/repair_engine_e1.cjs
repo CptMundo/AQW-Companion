@@ -4,6 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex'),read=p=>JSON.parse(fs.readFileSync(p,'utf8')),hex=/^[a-f0-9]{64}$/;
 const {wiki}=require('../js/wishlist-collections.js'),audit=require('./autonomous_catalog_audit.cjs'),resolver=require('./audit_wishlist_resolver.cjs'),planner=require('./repair_engine_v2.cjs'),d3=require('./repair_engine_d3.cjs'),d4=require('./repair_engine_d4.cjs'),d5=require('./repair_engine_d5.cjs');
+const sourcePolicy=require('./repair_engine_e2.cjs');
 const fields={category:'Confirm exact item variant, canonical category and source.',recipe:'Confirm the exact acquisition route and complete ingredient quantities, including alternatives.',artwork:'Confirm exact item variant, image URL, credit and permission to reuse.',join:'Confirm exact monster, drop relationship and all applicable map joins.'};
 const priority={recipe:1,category:2,join:3,artwork:4};
 function requests(db,art,categories,recipes,artwork,joins){
@@ -12,7 +13,7 @@ function requests(db,art,categories,recipes,artwork,joins){
   const id=hash([family,target]),fingerprint=hash([family,target,context]);
   assert.ok(!ids.has(id),'Duplicate evidence request identity');ids.add(id);
   const source=wiki(row.source);
-  out.push({id,fingerprint,family,priority:priority[family],name:row.name,sourceHint:source,reason:row.reason,request:fields[family],target,context,status:'awaiting-evidence'});
+  out.push({id,fingerprint,family,priority:priority[family],name:row.name,sourceHint:source,reason:row.reason,request:fields[family],target,context,suggestedSources:sourcePolicy.suggestions(family),status:'awaiting-evidence'});
  }
  for(const row of categories.filter(x=>x.status==='blocked')){
   const pair=db.acquisition[Number(row.id)];assert.ok(pair);
@@ -48,12 +49,11 @@ function intake(queue,manifest){
   assert.ok(e&&typeof e==='object');assert.match(e.requestId,hex);assert.match(e.fingerprint,hex);
   assert.ok(!seen.has(e.requestId),'Duplicate submitted request');seen.add(e.requestId);
   const q=byId.get(e.requestId);
-  const validSource=wiki(e.sourceUrl);
-  const allowedMethod=['manual-source-review','permitted-export'].includes(e.method);
+  const policy=q?sourcePolicy.check(e.sourceId,e.sourceUrl,e.method,q.family):null;
   const validDate=typeof e.observedOn==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.observedOn)&&!Number.isNaN(Date.parse(e.observedOn))&&new Date(e.observedOn).toISOString().slice(0,10)===e.observedOn;
   const validText=(v,n)=>typeof v==='string'&&v.trim().length>0&&v.length<=n;
-  const reason=!q?'unknown-or-resolved-request':q.fingerprint!==e.fingerprint?'stale-request':!validSource?'invalid-source-url':!allowedMethod?'unsupported-collection-method':!validDate||!validText(e.provenance,1000)||!validText(e.permissionBasis,1000)||!validText(e.observation,2000)?'incomplete-provenance':null;
-  results.push({requestId:e.requestId,status:reason?'blocked':'ready-for-human-review',reason:reason||'Submitted evidence matches current request; source accuracy and permission still require review'});
+  const reason=!q?'unknown-or-resolved-request':q.fingerprint!==e.fingerprint?'stale-request':policy.reason?policy.reason:!validDate||!validText(e.provenance,1000)||!validText(e.permissionBasis,1000)||!validText(e.observation,2000)?'incomplete-provenance':null;
+  results.push({requestId:e.requestId,sourceId:e.sourceId??null,lineage:reason?null:policy.lineage,independentConfirmed:false,status:reason?'blocked':'ready-for-human-review',reason:reason||'Submitted evidence matches current request; source accuracy and permission still require review'});
  }
  return results;
 }
@@ -73,7 +73,7 @@ function selftest(){
  assert.equal(q.length,1);assert.deepEqual(q,requests(db,[],cats,[],[],[]));
  const changed=requests({...db,acquisition:[['example',{...db.acquisition[0][1],flags:['Rare']}]]},[],cats,[],[],[]);
  assert.equal(q[0].id,changed[0].id);assert.notEqual(q[0].fingerprint,changed[0].fingerprint);
- const entry={requestId:q[0].id,fingerprint:q[0].fingerprint,sourceUrl:src,method:'manual-source-review',observedOn:'2026-12-11',provenance:'fixture',permissionBasis:'fixture',observation:'fixture'};
+ const entry={requestId:q[0].id,fingerprint:q[0].fingerprint,sourceId:'aqw-wiki',sourceUrl:src,method:'manual-source-review',observedOn:'2026-12-11',provenance:'fixture',permissionBasis:'fixture',observation:'fixture'};
  assert.equal(intake(q,{schema:1,submissions:[entry]})[0].status,'ready-for-human-review');
  assert.equal(intake(changed,{schema:1,submissions:[entry]})[0].reason,'stale-request');
  assert.equal(intake(q,{schema:1,submissions:[{...entry,sourceUrl:'https://example.com/'}]})[0].status,'blocked');
