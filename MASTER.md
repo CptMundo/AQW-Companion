@@ -34,5 +34,8 @@ Owner approved implementation of all four phases, not explicit merge; PR437–44
 - PR440 https://github.com/CptMundo/AQW-Companion/pull/440 head 27c8b36511863e5422a92189104135ebefeef45b, main base, last 3/6 green, visual/browser/UX pending. API readiness synthetic fixture run 48783113974 SUCCESS: nonempty recipe candidate and rollback, alternate routes, duplicate identity, invalid quantities, stale/conflicting evidence, unapproved method, 401/403/429/503 simulated cooldown, simulation isolation. No real markup parser, authorized live transport or real game observations; no V5 enablement.
 No new Wiki requests, catalog changes, public history writes or unrelated PR changes. Next: owner merge authorization; finish CI; merge 437/438, retarget 439 after 437 and check new base, merge 439/440 only green; verify main and Pages/history. Then tackle 114 unresolved E1 exact identities, nonempty real-catalog release gate, actual import/browser performance. API V5 remains gated.
 
+## Communication — 2026-12-11
+Owner requested a short English Discord DM responding to a request for project updates. Draft only: seasonal collection by event/map, account-aware missing items, offline data quality and shared source plan, feedback welcome. Distinguish ongoing work from released features; no claim of permission, independent source verification or live API use. No DM sent, no product code or PR state changed, prior CI snapshot not refreshed for this writing-only turn.
+
 ## Handoff
 Update compact MASTER and dated log every project reply; verified downloadable checkpoint. No background chat work. Preserve approved UX and player data.
