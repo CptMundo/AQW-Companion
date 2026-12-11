@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/adaptive_audit_engine.cjs'
       - 'scripts/adaptive_audit_v2.cjs'
+      - 'scripts/adaptive_audit_v3.cjs'
       - '.github/workflows/adaptive-audit.yml'
       - 'docs/ADAPTIVE_AUDIT.md'
   workflow_dispatch:
@@ -22,6 +23,7 @@ jobs:
           node-version: '22'
       - run: node scripts/adaptive_audit_engine.cjs --test
       - run: node scripts/adaptive_audit_v2.cjs
+      - run: node scripts/adaptive_audit_v3.cjs
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/adaptive-audit --budget 1000000
       - run: node scripts/repair_engine_e1.cjs review_output/adaptive-audit review_output/adaptive-evidence
       - run: node scripts/adaptive_audit_engine.cjs review_output/adaptive-evidence/requests.json review_output/adaptive-plan
