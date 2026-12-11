@@ -12,12 +12,12 @@ function renderHistory(rows){
  cards.replaceChildren();
  const defs=[
  ['Audit Engine','Offline checks completed',m.checks,[['Checks planned',m.totalChecks],['Identity review records',m.identityReview]],'Counts are checks in the latest report, not distinct corrected bugs.'],
- ['Adaptive Audit Engine','Requests with a source',m.routed,[['Evidence requests',m.requests],['Without a source',m.unrouted],['External calls in this report',m.externalCalls]],'Offline routing only. Live Wiki access is disabled.'],
- ['Artwork coverage','Missing exact references',m.missingArt,[],'Coverage signals only; missing references are not necessarily broken image files.'],
+ ['Adaptive Audit Engine','Requests with a source',m.routed,[['Evidence requests',m.requests],['Without a source',m.unrouted],['Unique source pages',m.sourcePages],['External calls in this report',m.externalCalls]],'Offline routing only. Live Wiki access is disabled.'],
+ ['Artwork coverage','Missing exact references',m.missingArt,[['Catalog records examined',m.artworkRecords]],'Coverage signals only; missing references are not necessarily broken image files.'],
  ['Class Data Engine','Incomplete class entries',m.classIncomplete,[['Catalog entries',m.classEntries],['Class groups',m.classGroups],['Artwork references',m.classArt],['Skill profiles',m.classSkills],['Role labels',m.classRoles],['Evidence requests',m.classRequests],['Routed requests',m.classRouted],['No source',m.classUnrouted]],'Offline class coverage, not completed additions.'],
- ['Seasonal coverage','Unassigned records',m.seasonalUnassigned,[],'Local seasonal metadata coverage.'],
- ['Repair Engine','Evidence requests',m.requests,[],'Evidence queue from the shared report. Individual repair candidate counts are not yet recorded here.','repair-engine-d6.yml'],
- ['Autonomous Publisher','Published changes in report',m.productionApplied,[],'This is the audit report’s production-edit counter, not the total of all repository publications. Independent publisher activity is not yet measured.','repair-engine-d6.yml']
+ ['Seasonal coverage','Unassigned records',m.seasonalUnassigned,[['Seasonal records known',m.seasonalKnown],['Assigned to known maps',m.seasonalAssigned]],'Local seasonal metadata coverage.'],
+ ['Repair Engine','Validated candidate changes',m.repairCandidateChanges,[['Blocked review signals',m.repairBlockedSignals],['Manual evidence observations',m.manualObservations],['Reviewed candidates',m.reviewedCandidates],['Eligible reviewed candidates',m.eligibleCandidates]],'Isolated offline repair run, not merged changes. Blocked signals may overlap.','repair-engine-d6.yml'],
+ ['Autonomous Publisher','Independent publications',undefined,[['Production edits by this audit',m.productionApplied]],'Publisher activity is not measured independently yet. Actual merged data changes are listed below, without attributing them to an engine.','repair-engine-d6.yml']
  ];
  for(const [name,label,value,details,description,workflow] of defs){
   const card=node('article',undefined,'tile');card.dataset.engine=name;
