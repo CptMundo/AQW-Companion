@@ -35,6 +35,10 @@ function format(value,kind){
  if(value&&value.truncated===true)return String(value.preview)+' … (truncated)';
  if(kind==='recipe'&&Array.isArray(value)&&value.every(r=>Array.isArray(r)&&r.length===2))return value.map(([name,n])=>name+' × '+n).join('\n')||'No ingredients';
  if(kind==='skill'&&Array.isArray(value)&&value.length===5)return ['Icon: '+value[0],'Mana: '+(value[1]??'—'),'Cooldown: '+(value[2]??'—'),'Type: '+value[3],value[4]].join('\n');
+ if(value&&typeof value==='object'&&!Array.isArray(value)){
+  const labels={frequency:'Frequency',join:'Map',rewards:'Rewards',note:'Notes',image:'Image',alternates:'Alternate images',credit:'Credit',family:'Class family',baseEnhancement:'Base enhancement',type:'Type',flags:'Flags',stack:'Stack limit'};
+  return Object.entries(value).map(([k,v])=>(labels[k]||k)+': '+(v==null?'—':Array.isArray(v)?v.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(', ')||'—':typeof v==='object'?JSON.stringify(v):String(v))).join('\n')||'No fields';
+ }
  if(typeof value==='object')return JSON.stringify(value,null,2);
  return String(value);
 }
