@@ -134,3 +134,123 @@ Existing local list: Bag of Dirt × 400; The Contract of Nulgath × 1; Tainted G
 Compared list: Small Hammer × 1; Tainted Gem × 1; Dark Crystal Shard × 1; Essence of Nulgath × 1; Gem of Nulgath × 1
 
 Neither list is selected as correct by this report.
+
+## Existing acquisition-page hints (not confirmed item pages)
+114 of 114 requests retain an acquisition-page hint. These are research leads only, not a resolution of the item identity.
+
+| Family | Item | Existing route page(s) |
+|---|---|---|
+| recipe | Klaatu's Necronomicon | https://aqwwiki.wikidot.com/noxus-quests |
+| recipe | Nulgath Nation House | https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Icy Bone | https://aqwwiki.wikidot.com/lady-celestia-s-quests |
+| category | Meresankh's Forbidden Gem | https://aqwwiki.wikidot.com/crulon-s-quests |
+| category | A Whisper | https://aqwwiki.wikidot.com/gravelyn-s-quests |
+| category | Obliterator Droid's Generator | https://aqwwiki.wikidot.com/ae-25-s-quests |
+| category | Underworld Linen | https://aqwwiki.wikidot.com/iamus-quests |
+| category | Yellow Flame of Citrinitas | https://aqwwiki.wikidot.com/tara-s-quests |
+| category | 6th Betrayal Blade of Nulgath Pet | https://aqwwiki.wikidot.com/mini-king-klunk-s-quests; https://aqwwiki.wikidot.com/nulgath-larvae-s-quests; https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Furry Ticket | https://aqwwiki.wikidot.com/neighbeleen-s-quests |
+| category | Eye of the Underworld | https://aqwwiki.wikidot.com/undead-weaponscrafter-s-quest; https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest |
+| category | Cryostorm Warrior Locks | https://aqwwiki.wikidot.com/abel-s-quests |
+| category | 4th Betrayal Blade of Nulgath Pet | https://aqwwiki.wikidot.com/bamboozle-s-quests; https://aqwwiki.wikidot.com/swindle-bilk-s-quests; https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests |
+| category | Delta Fragment | https://aqwwiki.wikidot.com/kylokos-quests |
+| category | Shi Wa Lam's Blessing | https://aqwwiki.wikidot.com/shi-wa-lam-s-quests |
+| category | 8th Betrayal Blade of Nulgath | https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Klaatu's Necronomicon | https://aqwwiki.wikidot.com/noxus-quests |
+| category | Pirate Remains | https://aqwwiki.wikidot.com/lady-celestia-s-quests |
+| category | Eye of the Underworld Scythe | https://aqwwiki.wikidot.com/undead-weaponscrafter-s-quest; https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest |
+| category | Miko's Blessing | https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests |
+| category | Steel Ingot | https://aqwwiki.wikidot.com/warlic-s-quests |
+| category | Temporal Sock Fiber | https://aqwwiki.wikidot.com/cysero-s-quests |
+| category | A Memory | https://aqwwiki.wikidot.com/zhoom-s-quests |
+| category | Water Weaver Swords | https://aqwwiki.wikidot.com/aria-s-quests |
+| category | Grace Orb | https://aqwwiki.wikidot.com/lae-s-quests |
+| category | Venomous Rose | https://aqwwiki.wikidot.com/yulgar-s-quests |
+| category | Village's Grace | https://aqwwiki.wikidot.com/yiren-s-quests |
+| category | Silver Victory Laurel | https://aqwwiki.wikidot.com/keelia-s-quests |
+| category | Bride&Groom Souvenir | https://aqwwiki.wikidot.com/cinazool-s-quests |
+| category | Crimson Silk | https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests |
+| category | Bounty Hunter Dubloon | https://aqwwiki.wikidot.com/lolosia-s-quests |
+| category | Bioluminessence | https://aqwwiki.wikidot.com/tara-s-quests |
+| category | Doom Doubloon | https://aqwwiki.wikidot.com/dusk-s-quests |
+| category | Rubies (1) | https://aqwwiki.wikidot.com/rayne-s-quests; https://aqwwiki.wikidot.com/safiria-s-quests |
+| category | Dragon Defeated | https://aqwwiki.wikidot.com/catapult-s-quest; https://aqwwiki.wikidot.com/sir-render-s-quests; https://aqwwiki.wikidot.com/death-s-quests; https://aqwwiki.wikidot.com/khuddar-khamundi-s-quests |
+| category | Baoyu's Red Envelope | https://aqwwiki.wikidot.com/baoyu-lin-s-quests |
+| category | Non-Melt Ice | https://aqwwiki.wikidot.com/blank-reflection-s-quests |
+| category | Bony Ticket | https://aqwwiki.wikidot.com/neighbeleen-s-quests |
+| category | Legion Token Pile | https://aqwwiki.wikidot.com/bright-paragon-pet-s-quests |
+| category | Sobekemsaph's Hieroglyph | https://aqwwiki.wikidot.com/djeba-s-quests |
+| category | Sea Creature Membrane | https://aqwwiki.wikidot.com/holothurian-s-quests |
+| category | Eternal Scale | https://aqwwiki.wikidot.com/inevitabilis-quests |
+| category | 5th Betrayal Blade of Nulgath Pet | https://aqwwiki.wikidot.com/mini-king-klunk-s-quests; https://aqwwiki.wikidot.com/nulgath-larvae-s-quests; https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Blood Testament Trophy | https://aqwwiki.wikidot.com/regina-vile-s-quests; https://aqwwiki.wikidot.com/skoll-hook-s-quests |
+| category | Water Weaver Staff | https://aqwwiki.wikidot.com/aria-s-quests |
+| category | Midnight Silk | https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests |
+| category | Jade Silk | https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests |
+| category | 2nd Betrayal Blade of Nulgath Pet | https://aqwwiki.wikidot.com/bamboozle-s-quests; https://aqwwiki.wikidot.com/swindle-bilk-s-quests; https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests |
+| category | Vindicator Crest | https://aqwwiki.wikidot.com/lae-s-quests |
+| category | Anqa's Feather | https://aqwwiki.wikidot.com/zhoom-s-quests |
+| category | Termina Sigil | https://aqwwiki.wikidot.com/lady-celestia-s-quests |
+| category | Facet of Hyonix | https://aqwwiki.wikidot.com/aria-s-quests |
+| category | Wrought Ironblood Armblade | https://aqwwiki.wikidot.com/mini-king-klunk-s-quests; https://aqwwiki.wikidot.com/nulgath-larvae-s-quests; https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Water Weaver Scythe | https://aqwwiki.wikidot.com/aria-s-quests |
+| category | Noxus' Favor | https://aqwwiki.wikidot.com/noxus-quests |
+| category | Lunar Fragment | https://aqwwiki.wikidot.com/yue-huang-s-quests |
+| category | Fiendish Stormbringer Reaver | https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests |
+| category | Wrought Ironblood Armblades | https://aqwwiki.wikidot.com/mini-king-klunk-s-quests; https://aqwwiki.wikidot.com/nulgath-larvae-s-quests; https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Gorillaphant Defeated | https://aqwwiki.wikidot.com/catapult-s-quest; https://aqwwiki.wikidot.com/sir-render-s-quests; https://aqwwiki.wikidot.com/death-s-quests; https://aqwwiki.wikidot.com/khuddar-khamundi-s-quests |
+| category | Pristine Skull | https://aqwwiki.wikidot.com/grimskull-noxus-quests |
+| category | Reaper's Oath | https://aqwwiki.wikidot.com/dage-the-evil-s-quests |
+| category | Pristine Deepsea Pearl | https://aqwwiki.wikidot.com/lady-nialla-granville-s-quests; https://aqwwiki.wikidot.com/lieber-s-quests |
+| category | Floofy Ticket | https://aqwwiki.wikidot.com/neighbeleen-s-quests |
+| category | 8th Betrayal Blade of Nulgath Pet | https://aqwwiki.wikidot.com/mini-king-klunk-s-quests; https://aqwwiki.wikidot.com/nulgath-larvae-s-quests; https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Hoppy Ticket | https://aqwwiki.wikidot.com/neighbeleen-s-quests |
+| category | Platinum Victory Laurel | https://aqwwiki.wikidot.com/keelia-s-quests |
+| category | Dwarven Metal | https://aqwwiki.wikidot.com/bro-nez-ty-tanium-s-quests |
+| category | Lothian's Lightning | https://aqwwiki.wikidot.com/kieran-lathurna-s-quests |
+| category | Pwny Ticket | https://aqwwiki.wikidot.com/neighbeleen-s-quests |
+| category | Skye's Lightning | https://aqwwiki.wikidot.com/felix-taylor-s-quests |
+| category | Costume Piece | https://aqwwiki.wikidot.com/samba-s-quests |
+| category | Rand's Approval | https://aqwwiki.wikidot.com/rand-s-quests |
+| category | Bocklin Ornament | https://aqwwiki.wikidot.com/victoria-alteon-s-quests |
+| category | Heart of Steel | https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests |
+| category | Fwog Egg | https://aqwwiki.wikidot.com/twiggu-s-quests |
+| category | Divina Voluntas | https://aqwwiki.wikidot.com/aranx-s-quests |
+| category | Depths Scale | https://aqwwiki.wikidot.com/juvania-s-quests |
+| category | Nulgath Nation House | https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Cold Maw Bow | https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/sword-of-nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Deepdark Pearl | https://aqwwiki.wikidot.com/astero-s-quests; https://aqwwiki.wikidot.com/lady-laidronette-cavendish-s-quests |
+| category | Blood From the Void | https://aqwwiki.wikidot.com/jadzia-s-quests |
+| category | Fiendish Stormbringer Reavers | https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests |
+| category | Empowered Charged Oblivion Blade | https://aqwwiki.wikidot.com/nulgath-s-quests |
+| category | Alpha Rogue Knife | https://aqwwiki.wikidot.com/twilly-s-quests |
+| category | Dual Void Cowboy Pistols | https://aqwwiki.wikidot.com/nulgath-s-quests |
+| category | Etokoun Residue | https://aqwwiki.wikidot.com/yue-huang-s-quests |
+| category | Water Weaver Sword | https://aqwwiki.wikidot.com/aria-s-quests |
+| category | Thronekeeper's Rune | https://aqwwiki.wikidot.com/richard-vaughn-s-quests |
+| category | Baoyu's Flaming Envelope | https://aqwwiki.wikidot.com/baoyu-lin-s-quests |
+| category | Void of Nulgath (Rare) | https://aqwwiki.wikidot.com/arcane-orb-s-quests; https://aqwwiki.wikidot.com/nulgath-s-temporary-quests; https://aqwwiki.wikidot.com/shadow-orb-s-quests; https://aqwwiki.wikidot.com/sword-of-nulgath-s-quests |
+| category | Lycan Spirit Katana | https://aqwwiki.wikidot.com/rustclaw-s-quests; https://aqwwiki.wikidot.com/flintfang-s-quests |
+| category | Yang's Favor | https://aqwwiki.wikidot.com/yang-s-quests |
+| category | 7th Betrayal Blade of Nulgath Pet | https://aqwwiki.wikidot.com/mini-king-klunk-s-quests; https://aqwwiki.wikidot.com/nulgath-larvae-s-quests; https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests; https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests |
+| category | Undine Base Scrip | https://aqwwiki.wikidot.com/dr-song-rivale-s-quests |
+| category | Sapphires (1) | https://aqwwiki.wikidot.com/constantin-s-quests; https://aqwwiki.wikidot.com/saros-quests |
+| category | 3rd Betrayal Blade of Nulgath Pet | https://aqwwiki.wikidot.com/bamboozle-s-quests; https://aqwwiki.wikidot.com/swindle-bilk-s-quests; https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests |
+| category | Love Locked Token | https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests |
+| category | Elodie's Trinket | https://aqwwiki.wikidot.com/lady-elodie-clere-s-quests |
+| category | Dwarven Alloy | https://aqwwiki.wikidot.com/gole-den-s-quests |
+| category | 1st Betrayal Blade of Nulgath Pet | https://aqwwiki.wikidot.com/bamboozle-s-quests; https://aqwwiki.wikidot.com/swindle-bilk-s-quests; https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests |
+| category | Condensed Grace | https://aqwwiki.wikidot.com/mysterious-figure-s-quests |
+| category | Cyber Crystal | https://aqwwiki.wikidot.com/twiggu-s-quests; https://aqwwiki.wikidot.com/hammer-wateru-s-quests |
+| category | Grimskull's Favor | https://aqwwiki.wikidot.com/grimskull-s-quests |
+| category | Gold Victory Laurel | https://aqwwiki.wikidot.com/keelia-s-quests |
+| category | Frogzard Defeated | https://aqwwiki.wikidot.com/catapult-s-quest; https://aqwwiki.wikidot.com/sir-render-s-quests; https://aqwwiki.wikidot.com/death-s-quests; https://aqwwiki.wikidot.com/khuddar-khamundi-s-quests |
+| category | Slobber Ticket | https://aqwwiki.wikidot.com/neighbeleen-s-quests |
+| category | Abyssal Fang | https://aqwwiki.wikidot.com/q-jadzia-q-s-quests |
+| category | Sword of Nulgath | https://aqwwiki.wikidot.com/nulgath-s-quests; https://aqwwiki.wikidot.com/tendurrr-the-assistant-s-quests |
+| category | Mushy Ticket | https://aqwwiki.wikidot.com/neighbeleen-s-quests |
+| category | Hollow Essence | https://aqwwiki.wikidot.com/shadowslayer-d-s-quests |
+| category | River Glowstone | https://aqwwiki.wikidot.com/iamus-quests |
+| category | Aiwass Diamond | https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests |
+| category | Fancy Ticket | https://aqwwiki.wikidot.com/neighbeleen-s-quests |
+| category | Black Flame of Maleno | https://aqwwiki.wikidot.com/aleister-s-quests |
