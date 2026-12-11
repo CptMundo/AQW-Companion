@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "Regression checkpoint from PR334 artifact 15400954552; not live source certification",
-  "catalogHash": "dd52f39485af68788fc5195da9307fba56507e20d834fa72a127b00e6a37851e",
+  "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
   "total": 48624,
   "statusCounts": {
     "direct-source-match": 365,
@@ -9,7 +9,7 @@
     "non-item-source-reviewed": 7,
     "unverified": 47540
   },
-  "reviewedIdentitySha256": "331de119244cc7e33997b787ae05dc177a9edad3657f4cae91703bec7a323473",
+  "reviewedIdentitySha256": "a73abba0048616f7986abe539b673eb9bbb3a5d4973fab2c945229391d1567b2",
   "unresolvedSignals": [
     {
       "name": "HypeFiend's Locks + Eyemask (Merge)",
