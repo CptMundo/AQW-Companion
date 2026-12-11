@@ -144,6 +144,33 @@
         "externalCalls": 0,
         "productionApplied": 0
       }
+    },
+    {
+      "runId": "48809586928",
+      "at": "2026-12-11T15:06:30.000Z",
+      "baseSha": "42e118798fa85cafb1a2847d3494726cb047872d",
+      "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
+      "metrics": {
+        "checks": 237999,
+        "totalChecks": 237999,
+        "requests": 3012,
+        "routed": 2898,
+        "unrouted": 114,
+        "missingArt": 42096,
+        "identityReview": 5903,
+        "seasonalUnassigned": 6091,
+        "externalCalls": 0,
+        "productionApplied": 0,
+        "classEntries": 300,
+        "classGroups": 298,
+        "classArt": 55,
+        "classSkills": 13,
+        "classRoles": 26,
+        "classIncomplete": 293,
+        "classRequests": 806,
+        "classRouted": 806,
+        "classUnrouted": 0
+      }
     }
   ]
 }
