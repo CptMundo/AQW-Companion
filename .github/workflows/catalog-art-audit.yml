@@ -1,138 +1,25 @@
 name: Catalog artwork inventory and bounded audit
+# Legacy external collection paused pending explicit source authorization.
+# Preserve historical observations on data/artwork-audit-state; do not write
+# that branch or perform network collection from any workflow trigger.
 on:
   pull_request:
     paths:
       - 'scripts/audit_catalog_art.py'
       - '.github/workflows/catalog-art-audit.yml'
-  schedule:
-    - cron: '43 */2 * * *'
   workflow_dispatch:
-    inputs:
-      offset:
-        description: 'Offset in selected category (snapshot-specific)'
-        default: '0'
-        required: true
-      after_key:
-        description: 'Resume after the last exact catalog key (leave empty for first batch)'
-        required: false
-        default: ''
-      category:
-        description: 'Audit category'
-        type: choice
-        options:
-          - all
-          - Class
-          - Armor
-          - Helm
-          - Cape
-          - Pet
-          - Weapon
-          - Other wearable/decor
-          - Material/other
-          - Unclassified
-        default: all
 permissions:
   contents: read
-  actions: read
 jobs:
   audit:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     runs-on: ubuntu-latest
-    timeout-minutes: 18
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: python scripts/audit_catalog_art.py --self-test
-      - name: Recover previous audit evidence for next batch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p audit-seed
-          gh run download 47571400942 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
-      - name: Restore cumulative state
-        run: |
-          if [ -f audit-seed/catalog-art-state.json ]; then cp audit-seed/catalog-art-state.json catalog-art-state.json; fi
-      - name: Index all catalog entries and check up to 100 exact pages
-        env:
-          OFFSET: ${{ inputs.offset || '0' }}
-          CATEGORY: ${{ inputs.category || 'all' }}
-          AFTER_KEY: ${{ inputs.after_key || '' }}
-        run: |
-          args=()
-          if [ -n "$AFTER_KEY" ]; then args+=(--after-key "$AFTER_KEY"); fi
-          python scripts/audit_catalog_art.py --offset "$OFFSET" --category "$CATEGORY" --limit 100 --state catalog-art-state.json --seed audit-seed/catalog-art-batch.json "${args[@]}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: catalog-art-audit
-          path: |
-            catalog-art-index.json
-            catalog-art-batch.json
-            catalog-art-state.json
-          retention-days: 14
-
-  persistent:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 18
-    concurrency:
-      group: catalog-art-persistent-state
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      actions: read
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: data/artwork-audit-state
-          path: audit-state
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - run: python scripts/audit_catalog_art.py --self-test
-      - name: Recover previous audit evidence once
-        if: hashFiles('audit-state/catalog-art-state.json') == ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p audit-seed
-          gh run download 47571400942 --repo "$GITHUB_REPOSITORY" --name catalog-art-audit --dir audit-seed || echo 'Prior report unavailable; start from current evidence.'
-      - name: Restore cumulative state if absent
-        run: |
-          if [ ! -f audit-state/catalog-art-state.json ] && [ -f audit-seed/catalog-art-state.json ]; then cp audit-seed/catalog-art-state.json audit-state/catalog-art-state.json; fi
-      - name: Resume bounded audit
-        env:
-          CATEGORY: ${{ inputs.category || 'all' }}
-          OFFSET: ${{ inputs.offset || '0' }}
-          AFTER_KEY: ${{ inputs.after_key || '' }}
-        run: |
-          args=()
-          if [ -n "$AFTER_KEY" ]; then args+=(--after-key "$AFTER_KEY"); fi
-          python scripts/audit_catalog_art.py --offset "$OFFSET" --category "$CATEGORY" --limit 100 --state audit-state/catalog-art-state.json --seed audit-seed/catalog-art-batch.json "${args[@]}"
-      - name: Preserve observations without changing production assets
-        working-directory: audit-state
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog-art-state.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Record catalog artwork audit observations"
-            git push origin HEAD:refs/heads/data/artwork-audit-state
-          fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: catalog-art-audit
-          path: |
-            catalog-art-index.json
-            catalog-art-batch.json
-          retention-days: 14
+      - run: git diff --exit-code && git diff --cached --exit-code
