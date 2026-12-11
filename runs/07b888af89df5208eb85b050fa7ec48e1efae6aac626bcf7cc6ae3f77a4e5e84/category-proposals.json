@@ -1,0 +1,2471 @@
+{
+  "scope": "Candidates only; no automatic changes",
+  "proposals": [
+    {
+      "domain": "acquisition",
+      "id": "16046",
+      "name": "Radiant Euphoria Blade",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/radiant-euphoria-blade",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Sword",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/radiant-euphoria-blade"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "16083",
+      "name": "Castle Dragon Statue",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/castle-dragon-statue",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "House Floor Item",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/castle-dragon-statue"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "16106",
+      "name": "Northlands Dragonsworn",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/northlands-dragonsworn",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Armor",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/northlands-dragonsworn"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "16111",
+      "name": "Northlands Dragonsworn Morph",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/northlands-dragonsworn-morph",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Helm",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/northlands-dragonsworn-morph"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "16915",
+      "name": "Queen Iona's Royal Attire",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/queen-iona-s-royal-attire",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Armor",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/queen-iona-s-royal-attire"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "16961",
+      "name": "Nicto's Necronomicon",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/nicto-s-necronomicon",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nicto-s-necronomicon"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "17210",
+      "name": "Dual Doom Fail-Flails",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/dual-doom-fail-flails",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "17406",
+      "name": "Skye Warden of the East",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/skye-warden-of-the-east",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Armor",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/skye-warden-of-the-east"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "17407",
+      "name": "Skye Warrior (Armor)",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/skye-warrior-armor",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Armor",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/skye-warrior-armor"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "18216",
+      "name": "Skye Cailleach (Armor)",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/skye-cailleach-armor",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Armor",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/skye-cailleach-armor"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "18217",
+      "name": "Skye Warden of the South",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/skye-warden-of-the-south",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Armor",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/skye-warden-of-the-south"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "18301",
+      "name": "StormKing's Storm Bolt",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/stormking-s-storm-bolt",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/stormking-s-storm-bolt"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "18321",
+      "name": "Skye Executor (Armor)",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/skye-executor-armor",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Armor",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/skye-executor-armor"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "18322",
+      "name": "Skye Warden of the West",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/skye-warden-of-the-west",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Armor",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/skye-warden-of-the-west"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20259",
+      "name": "Honorable Koi Ningyo Tachi",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/honorable-koi-ningyo-tachi",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20260",
+      "name": "Polar Royalty Rapier",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/polar-royalty-rapier",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20263",
+      "name": "Snuggle Berserker Axe",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/snuggle-berserker-axe",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20264",
+      "name": "Snowy Lotus Gauntlets",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/snowy-lotus-gauntlets",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20265",
+      "name": "Underworld Mecha Ghoul's Cannon",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/underworld-mecha-ghoul-s-cannon",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20266",
+      "name": "Blazing Summer Zilla Floaties",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/blazing-summer-zilla-floaties",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20267",
+      "name": "Blazing Zilla Purses",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/blazing-zilla-purses",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20268",
+      "name": "Carotene Hull Breakers",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/carotene-hull-breakers",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20269",
+      "name": "Honorable Koi Ningyo Tachis",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/honorable-koi-ningyo-tachis",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20270",
+      "name": "Intergalactic Revolver + Kitten Gun",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/intergalactic-revolver-kitten-gun",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20271",
+      "name": "Iridescent Party Flames (0 AC)",
+      "type": "Other",
+      "source": "https://aqwwiki.wikidot.com/iridescent-party-flames-0-ac",
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-2"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20478",
+      "name": "Aiwass Diamond",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20481",
+      "name": "Cryostorm Warrior Locks",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Helm",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20535",
+      "name": "Obliterator Droid's Generator",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/ae-25-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20629",
+      "name": "Black Flame of Maleno",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/aleister-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20713",
+      "name": "Divina Voluntas",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/aranx-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20725",
+      "name": "Void of Nulgath (Rare)",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Armor",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nulgath-s-temporary-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20827",
+      "name": "Water Weaver Sword",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/aria-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20828",
+      "name": "Water Weaver Swords",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/aria-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20830",
+      "name": "Water Weaver Staff",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/aria-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20832",
+      "name": "Water Weaver Scythe",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/aria-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20834",
+      "name": "Facet of Hyonix",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/aria-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "20995",
+      "name": "Deepdark Pearl",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/astero-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21074",
+      "name": "Heart of Steel",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21133",
+      "name": "4th Betrayal Blade of Nulgath Pet",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Pet",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21134",
+      "name": "3rd Betrayal Blade of Nulgath Pet",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Pet",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21135",
+      "name": "2nd Betrayal Blade of Nulgath Pet",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Pet",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21136",
+      "name": "1st Betrayal Blade of Nulgath Pet",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Pet",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21143",
+      "name": "Baoyu's Red Envelope",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21144",
+      "name": "Baoyu's Flaming Envelope",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21310",
+      "name": "Non-Melt Ice",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/blank-reflection-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21395",
+      "name": "Legion Token Pile",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/bright-paragon-pet-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21396",
+      "name": "Dwarven Metal",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/bro-nez-ty-tanium-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21539",
+      "name": "Frogzard Defeated",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/death-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21540",
+      "name": "Gorillaphant Defeated",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/death-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21541",
+      "name": "Dragon Defeated",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/death-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21573",
+      "name": "Bride&Groom Souvenir",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/cinazool-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21599",
+      "name": "Sapphires (1)",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/constantin-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21647",
+      "name": "Meresankh's Forbidden Gem",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/crulon-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21676",
+      "name": "8th Betrayal Blade of Nulgath Pet",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Pet",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21677",
+      "name": "7th Betrayal Blade of Nulgath Pet",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Pet",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21678",
+      "name": "6th Betrayal Blade of Nulgath Pet",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Pet",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21679",
+      "name": "5th Betrayal Blade of Nulgath Pet",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Pet",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21680",
+      "name": "Wrought Ironblood Armblade",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21681",
+      "name": "Wrought Ironblood Armblades",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21749",
+      "name": "Condensed Grace",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/mysterious-figure-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21757",
+      "name": "Furry Ticket",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21758",
+      "name": "Slobber Ticket",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21759",
+      "name": "Floofy Ticket",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21760",
+      "name": "Fancy Ticket",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21761",
+      "name": "Hoppy Ticket",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21762",
+      "name": "Mushy Ticket",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21763",
+      "name": "Bony Ticket",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21765",
+      "name": "Pwny Ticket",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21786",
+      "name": "Noxus' Favor",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/noxus-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21787",
+      "name": "Klaatu's Necronomicon",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/noxus-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21812",
+      "name": "8th Betrayal Blade of Nulgath",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21831",
+      "name": "Dual Void Cowboy Pistols",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21835",
+      "name": "Cold Maw Bow",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21836",
+      "name": "Sword of Nulgath",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Pet",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21843",
+      "name": "Nulgath Nation House",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "House",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "21864",
+      "name": "Empowered Charged Oblivion Blade",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22179",
+      "name": "Rand's Approval",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/rand-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22189",
+      "name": "Rubies (1)",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/safiria-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22199",
+      "name": "Blood Testament Trophy",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/skoll-hook-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22204",
+      "name": "Thronekeeper's Rune",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/richard-vaughn-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22245",
+      "name": "Lycan Spirit Katana",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/flintfang-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22268",
+      "name": "Costume Piece",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/samba-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22338",
+      "name": "Hollow Essence",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/shadowslayer-d-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22385",
+      "name": "Shi Wa Lam's Blessing",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/shi-wa-lam-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22430",
+      "name": "Love Locked Token",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22519",
+      "name": "Bioluminessence",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/tara-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22526",
+      "name": "Yellow Flame of Citrinitas",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/tara-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22858",
+      "name": "Fwog Egg",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/twiggu-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22859",
+      "name": "Cyber Crystal",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/twiggu-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22901",
+      "name": "Alpha Rogue Knife",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/twilly-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22927",
+      "name": "Eye of the Underworld Scythe",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "22928",
+      "name": "Eye of the Underworld",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23039",
+      "name": "Bocklin Ornament",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/victoria-alteon-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23200",
+      "name": "Steel Ingot",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/warlic-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23226",
+      "name": "Yang's Favor",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/yang-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23239",
+      "name": "Village's Grace",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/yiren-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23260",
+      "name": "Lunar Fragment",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/yue-huang-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23261",
+      "name": "Etokoun Residue",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/yue-huang-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23276",
+      "name": "Venomous Rose",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/yulgar-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23308",
+      "name": "Anqa's Feather",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/zhoom-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23310",
+      "name": "A Memory",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/zhoom-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23381",
+      "name": "Temporal Sock Fiber",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23391",
+      "name": "Reaper's Oath",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23574",
+      "name": "Sobekemsaph's Hieroglyph",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/djeba-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23622",
+      "name": "Undine Base Scrip",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/dr-song-rivale-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23680",
+      "name": "Doom Doubloon",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/dusk-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23738",
+      "name": "Miko's Blessing",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23740",
+      "name": "Crimson Silk",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23741",
+      "name": "Midnight Silk",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23742",
+      "name": "Jade Silk",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23836",
+      "name": "Skye's Lightning",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/felix-taylor-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23843",
+      "name": "Fiendish Stormbringer Reaver",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23844",
+      "name": "Fiendish Stormbringer Reavers",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Weapon",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "23984",
+      "name": "Dwarven Alloy",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/gole-den-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24025",
+      "name": "A Whisper",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24043",
+      "name": "Pristine Skull",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/grimskull-noxus-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24055",
+      "name": "Grimskull's Favor",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/grimskull-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24128",
+      "name": "Sea Creature Membrane",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/holothurian-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24157",
+      "name": "Underworld Linen",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/iamus-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24158",
+      "name": "River Glowstone",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/iamus-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24197",
+      "name": "Eternal Scale",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/inevitabilis-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24217",
+      "name": "Abyssal Fang",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/q-jadzia-q-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24219",
+      "name": "Blood From the Void",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/jadzia-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24254",
+      "name": "Depths Scale",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/juvania-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24278",
+      "name": "Silver Victory Laurel",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/keelia-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24279",
+      "name": "Gold Victory Laurel",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/keelia-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24280",
+      "name": "Platinum Victory Laurel",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/keelia-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24306",
+      "name": "Lothian's Lightning",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/lothian-s-lightning"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24466",
+      "name": "Delta Fragment",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/kylokos-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24471",
+      "name": "Termina Sigil",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24476",
+      "name": "Pirate Remains",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24479",
+      "name": "Icy Bone",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24480",
+      "name": "Elodie's Trinket",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/lady-elodie-clere-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24490",
+      "name": "Pristine Deepsea Pearl",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/lady-nialla-granville-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24578",
+      "name": "Grace Orb",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/lae-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24579",
+      "name": "Vindicator Crest",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/lae-s-quests"
+      }
+    },
+    {
+      "domain": "acquisition",
+      "id": "24652",
+      "name": "Bounty Hunter Dubloon",
+      "type": "Other",
+      "source": null,
+      "findings": [
+        "unknown-category",
+        "no-exact-key-metadata"
+      ],
+      "proposal": {
+        "kind": "category-candidate",
+        "from": "Other",
+        "to": "Misc",
+        "evidence": "exact-reviewed-route",
+        "source": "https://aqwwiki.wikidot.com/lolosia-s-quests"
+      }
+    }
+  ]
+}

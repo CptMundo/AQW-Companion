@@ -1,0 +1,1555 @@
+[
+  {
+    "domain": "drops",
+    "id": "12364:0",
+    "name": "Crimson Kama",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/crimson-kama",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12370:0",
+    "name": "Sora's Eldritch Hourglass",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/sora-s-eldritch-hourglass",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kathool (Level 50) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12371:0",
+    "name": "Sora's Big Cute Plushie",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/sora-s-big-cute-plushie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12374:0",
+    "name": "Sora's Manatee Plushie",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/sora-s-manatee-plushie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12376:0",
+    "name": "Sora's Turkey Plushie",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/sora-s-turkey-plushie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12377:0",
+    "name": "Sora's Walrus Birthday Plushie",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/sora-s-walrus-birthday-plushie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12387:0",
+    "name": "Stolen Teddy Bear",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/stolen-teddy-bear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12388:0",
+    "name": "Stone Hammer",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/stone-hammer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Stone Golem",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12402:0",
+    "name": "Autumn Magic Harvest Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/autumn-magic-harvest-scythe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12405:0",
+    "name": "Bright Spear of Light",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/bright-spear-of-light",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12406",
+    "name": "Bright Warlord of Nulgath Polearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/bright-warlord-of-nulgath-polearm",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12422",
+    "name": "DragonSlayer Spear of Poking +15",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/dragonslayer-spear-of-poking-15",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12431",
+    "name": "Evil Lance Of Prevarication (Merge)",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/evil-lance-of-prevarication-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "12432:0",
+    "name": "Evisceration Reaper",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/evisceration-reaper",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "5 Headed Dracolich (1st Head)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12451:0",
+    "name": "Hollowborn DragonSlayer's Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-dragonslayer-s-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Lord (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12458:0",
+    "name": "Hyaline Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12463:0",
+    "name": "Infamous Revenge",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12473:0",
+    "name": "Kalestri Polearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/kalestri-polearm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12479:0",
+    "name": "Kiss of Venom",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/kiss-of-venom",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12484",
+    "name": "Lucky Staff",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/lucky-staff",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12485",
+    "name": "Lusè Shu Naginata",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/luse-shu-naginata",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "12489:0",
+    "name": "Memehano's Blaze",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/memehano-s-blaze",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Memehano",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12494",
+    "name": "Mortal Fiend Fangs Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-fangs-spear",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12496:0",
+    "name": "Mudluk's Tadpolearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/mudluk-s-tadpolearm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12498:0",
+    "name": "Murgish Shortspear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/ancient-mudluk-forge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ancient Mudluk Forge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12499:0",
+    "name": "Mushroom Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/mushroom-scythe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12505:0",
+    "name": "Necrotic Caster Grave Spade",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/necrotic-caster-grave-spade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shrade (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12517:0",
+    "name": "O-dokuro Glaive",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/o-dokuro-glaive",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "O-dokuro (Level 19) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12529",
+    "name": "Rage Against the Scythe (Legend)",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/rage-against-the-scythe-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "12529",
+    "name": "Rage Against the Scythe (Legend)",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/rage-against-the-scythe-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "12534:0",
+    "name": "Red Naginata",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/red-naginata",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12542:0",
+    "name": "Rip Tide",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/rip-tide",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12546:0",
+    "name": "Royalty Of SwordHaven",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/royalty-of-swordhaven",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dreadhaven General (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12551:0",
+    "name": "Shattered Soul Harvester",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shattered-soul-harvester",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12552:0",
+    "name": "Sheer Polearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12562:0",
+    "name": "Solidified Lightning Staff",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/solidified-lightning-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12566:0",
+    "name": "Translucent Axe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12567",
+    "name": "Tribal SkinWalker's Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/tribal-skinwalker-s-spear",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12569:0",
+    "name": "Trident of the Depths",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/trident-of-the-depths",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Spectral Jellyfish (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12570:0",
+    "name": "Trident of the Sea Witch",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/trident-of-the-sea-witch",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12573:0",
+    "name": "Twisted Eldritch Polearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/twisted-eldritch-polearm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kathool (Level 50) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12579:0",
+    "name": "Ultimate ShadowFlame Fang",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-champion-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Champion Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12579:1",
+    "name": "Ultimate ShadowFlame Fang",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-warrior-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Warrior Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12580:0",
+    "name": "Ultimate Necrotic Fang Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-champion-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Champion Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12580:1",
+    "name": "Ultimate Necrotic Fang Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-warrior-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Warrior Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12583:0",
+    "name": "ULTRA Shadow Legion Vampire Scythe +10",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/evolved-legion-vampire-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Evolved Legion Vampire (Shop)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12586:0",
+    "name": "Underworld Anguish Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/underworld-anguish-scythe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Trolluk (Level 50)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12587:0",
+    "name": "Underworld Gladiator's Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/underworld-gladiator-s-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Legion Gladiator (Level 35)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12599:0",
+    "name": "Void BattleMage Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/void-battlemage-scythe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Flame Dragon General",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12601:0",
+    "name": "Void BattleMage ShadowSpear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/void-battlemage-shadowspear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Flame Dragon General",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12604:0",
+    "name": "Warlic's Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/warlic-s-scythe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12607:0",
+    "name": "Wisterrora's Reach",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/wisterrora-s-reach",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Wisterrora (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12617:0",
+    "name": "Crimson Bonelord Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/crimson-bonelord-scythe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12618:0",
+    "name": "Crimson Star Reaper",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/crimson-star-reaper",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "maladrite,Maladrite",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12633:0",
+    "name": "Death Of Time Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/death-of-time-scythe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Mors Temporis",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12642:0",
+    "name": "Divine Retribution",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12651:0",
+    "name": "Sea King's Trident",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/sea-king-s-trident",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12655:0",
+    "name": "Shadow Legion Vampire Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/evolved-legion-vampire-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Evolved Legion Vampire (Shop)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12659:0",
+    "name": "ShadowFlame Glaive",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-glaive",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Warrior (Monster) (Level 40)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12664",
+    "name": "Abaddon's Terror",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/abaddon-s-terror",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12678:0",
+    "name": "Arch Lich's Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/arch-lich-s-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Queen of Hope (Monster)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12679",
+    "name": "ArchFiend Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/archfiend-spear",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "12691:0",
+    "name": "Bogbreather Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/ancient-mudluk-forge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ancient Mudluk Forge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12693:0",
+    "name": "Caliente Feather Fan",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/caliente-feather-fan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12694:0",
+    "name": "Cadaverous Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/cadaverous-scythe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Dragon (Level 25)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12700:0",
+    "name": "Chaos Energy Polearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/chaos-energy-polearm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12716:0",
+    "name": "Dark Devourer of Souls Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12730:0",
+    "name": "Ectoplasmic Pole",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/ectoplasmic-pole",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12735:0",
+    "name": "Elite Dragonspear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/elite-dragonspear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Gladius",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12745",
+    "name": "Enchanted ShadowFlame Great Harp",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/enchanted-shadowflame-great-harp",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "12751",
+    "name": "Fallen Scythe of Vengeance",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/fallen-scythe-of-vengeance",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "12752:0",
+    "name": "FallFire Staff",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/fall-dryad-merge-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Fall Dryad Merge Shop",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12766",
+    "name": "Formal Battle Cane (Merge)",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/formal-battle-cane-ac",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "12766",
+    "name": "Formal Battle Cane (Merge)",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/formal-battle-cane-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "12774:0",
+    "name": "Gears of Melancholy",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/gears-of-melancholy",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12792:0",
+    "name": "Great Spear Of Flame",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/great-spear-of-flame",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12794:0",
+    "name": "Greater Necrotic Flame's Fang",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-champion-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Champion Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12794:1",
+    "name": "Greater Necrotic Flame's Fang",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-warrior-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Warrior Merge",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12795",
+    "name": "Lán sè Shu Naginata",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/lan-se-shu-naginata",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "12797:0",
+    "name": "Lance of the Depths",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/lance-of-the-depths",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Spectral Jellyfish (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12803:0",
+    "name": "Legendary Retribution",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12806:0",
+    "name": "Legion Crypt Key Polearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/lord-of-broken-bones-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Lord of Broken Bones 1",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12806:1",
+    "name": "Legion Crypt Key Polearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/warlord-of-broken-bones-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Warlord of Broken Bones 2",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12808:0",
+    "name": "Legion Devourer of Souls Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12809",
+    "name": "Legion DoomBringer Polearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/legion-doombringer-polearm",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12813",
+    "name": "Legion Wolf Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/legion-wolf-scythe",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "12824:0",
+    "name": "Pestilence Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/pestilence-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sanguine Souleater",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12840:0",
+    "name": "Prime Necrotic Flame's Fang",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-champion-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Champion Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12840:1",
+    "name": "Prime Necrotic Flame's Fang",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-warrior-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Warrior Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12841",
+    "name": "Prime ShadowFlame Fang",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/prime-shadowflame-fang",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "12841:0",
+    "name": "Prime ShadowFlame Fang",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-champion-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Champion Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12841:1",
+    "name": "Prime ShadowFlame Fang",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-warrior-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadowflame Warrior Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12844:0",
+    "name": "Primitive Stonehead Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/primitive-stonehead-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zardman Hunter",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12847:0",
+    "name": "Sand Spear Sickle",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/sand-spear-sickle",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Tibicenas (Monster) (Level 40)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12850:0",
+    "name": "Scavenged Infernal Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/scavenged-infernal-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Giant Worm of Teeth (Level 45)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12852:0",
+    "name": "Scorpion Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/committed-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Committed Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12853:0",
+    "name": "Scorpion Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/scorpion-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12854:0",
+    "name": "Scroll Keeper's Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/scroll-keeper-s-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Scroll Keeper (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12858:0",
+    "name": "Scythe Of Gourds",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/scythe-of-gourds",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12862:0",
+    "name": "Scythe of Sisyphean",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/scythe-of-sisyphean",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12864",
+    "name": "Techno Armored Spear (Legend)",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/techno-armored-spear-non-legend",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "12864",
+    "name": "Techno Armored Spear (Legend)",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/techno-armored-spear-non-legend",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "acquisition",
+    "id": "12866",
+    "name": "Taco on a Stick",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/taco-on-a-stick",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12866",
+    "name": "Taco on a Stick",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/taco-on-a-stick",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12870:0",
+    "name": "The Grave Spade",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/the-grave-spade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12871:0",
+    "name": "The Everglaive",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/ancient-mudluk-forge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ancient Mudluk Forge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12880:0",
+    "name": "Thunderborn Trident",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/thunderborn-trident",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12886",
+    "name": "Toxic Alchemist's Noxious Lance",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/toxic-alchemist-s-noxious-lance",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12896:0",
+    "name": "Sweet Scythe of Pain",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/sweet-scythe-of-pain",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12898:0",
+    "name": "Spear of 100 Bodies",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/spear-of-100-bodies",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12901:0",
+    "name": "Spear of the Depths",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/spear-of-the-depths",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Spectral Jellyfish (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12906:0",
+    "name": "Spear of Virtue",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/spear-of-virtue",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Dragon (Level 25)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12910:0",
+    "name": "Spider Scythe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/spider-scythe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "12933",
+    "name": "Enchanted Volleyballer's Surfboard",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/enchanted-volleyballer-s-surfboard",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12943:0",
+    "name": "Frozen Aurora Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/frozen-aurora-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "2022 Ball",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12946:0",
+    "name": "Great Void Vertebrae",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/great-void-vertebrae",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12948:0",
+    "name": "Green Rat Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/green-rat-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Greenrat (Level 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12952:0",
+    "name": "Heart of the Void",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/heart-of-the-void",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Void Dragon (Level 30 (Version 1))",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12953",
+    "name": "Heartstone Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/heartstone-staff",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "12959:0",
+    "name": "Hollowborn Cryomancer's Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/aciel-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Gifts of the Cryomancer"
+  },
+  {
+    "domain": "recipes",
+    "id": "12959",
+    "name": "Hollowborn Cryomancer's Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-cryomancer-s-staff",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "12960:0",
+    "name": "Hollowborn Calamity Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-calamity-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frozen Pyromancer (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12967:0",
+    "name": "Horc Warrior Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/horc-warrior-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "12974",
+    "name": "Jade Mage's Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/jade-mage-s-staff",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "12979:0",
+    "name": "Lavarissa",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/lavarissa",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12982:0",
+    "name": "Legion CryptBreaker Scythe",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/lord-of-broken-bones-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Lord of Broken Bones 1",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12982:1",
+    "name": "Legion CryptBreaker Scythe",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/warlord-of-broken-bones-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Warlord of Broken Bones 2",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "12990:0",
+    "name": "Liliknot",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/ancient-mudluk-forge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ancient Mudluk Forge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "12993:0",
+    "name": "Lurker Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/lurker-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Marsh Lurker",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13000",
+    "name": "Nian Lantern",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/nian-lantern",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13000",
+    "name": "Nian Lantern",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/nian-lantern",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13006:0",
+    "name": "O-dokuro Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/o-dokuro-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "O-dokuro (Level 19) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13010",
+    "name": "Orb of Alexander",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/orb-of-alexander",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  }
+]

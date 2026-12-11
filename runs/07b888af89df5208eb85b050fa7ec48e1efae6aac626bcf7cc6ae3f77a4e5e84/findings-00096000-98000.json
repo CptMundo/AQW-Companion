@@ -1,0 +1,1590 @@
+[
+  {
+    "domain": "drops",
+    "id": "2382:0",
+    "name": "Ukki's Tail",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/ukki-s-tail",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ukki",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2403",
+    "name": "Vampire Lord Cape (Merge)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/vampire-lord-cape-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2409:0",
+    "name": "Vanta Double BackBlades",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/vanta-double-backblades",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Undead Legend (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2412:0",
+    "name": "Venezuela Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/venezuela-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "2416:0",
+    "name": "Vhall's Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2417:0",
+    "name": "Wales Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/wales-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2431",
+    "name": "Warp Pack",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/warp-pack",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2436:0",
+    "name": "Weaver Knight Armed Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/weaver-knight-armed-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2437:0",
+    "name": "Weaver Knight Back Spears",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/weaver-knight-back-spears",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2438:0",
+    "name": "Weaver Knight Back Blades",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/weaver-knight-back-blades",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2439:0",
+    "name": "Weaver Mage Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/weaver-mage-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "2440",
+    "name": "Archfiend Warlord Wings + Tail",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/archfiend-warlord-wings-tail",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "2445:0",
+    "name": "Argentina Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/argentina-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2447:0",
+    "name": "Armenia Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/armenia-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2449",
+    "name": "Artifact Hunter Cape (Merge)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/artifact-hunter-cape-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "2449",
+    "name": "Artifact Hunter Cape (Merge)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/artifact-hunter-cape-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "shops",
+    "id": "2459:0",
+    "name": "Bluddron's Bestial Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2460",
+    "name": "Blue Giftbox Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/blue-giftbox-cape",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2461:0",
+    "name": "Blue Kappa Shell",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/blue-kappa-shell",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kappa Ninja (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2475:0",
+    "name": "Chaotic Draconian Wings",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/chaotic-draconian-wings",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaotic Draconian",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2478:0",
+    "name": "Chaotic Tentacles (1)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/chaotic-tentacles-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2482:0",
+    "name": "Cheering Skull Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/cheering-skull-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2491:0",
+    "name": "England Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/england-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2495",
+    "name": "Eternal Dark Caster Runes (Merge)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/eternal-dark-caster-runes-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "2495",
+    "name": "Eternal Dark Caster Runes (Merge)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/eternal-dark-caster-runes-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "2505:0",
+    "name": "France Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/france-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2507",
+    "name": "Freak on a Leash Hands Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/freak-on-a-leash-hands-cape",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2509:0",
+    "name": "Franken Cannon",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/franken-cannon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "2516",
+    "name": "Gong Gyeog on your Back",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/gong-gyeog-on-your-back",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "2517:0",
+    "name": "Golgar's Wings",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/golgar-s-wings",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golgar",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2521:0",
+    "name": "Grass Cloak",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/grass-cloak",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2522",
+    "name": "Grave Digger Accoutrements",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/grave-digger-accoutrements",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2523",
+    "name": "Grave Digger Tools",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/grave-digger-tools",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2530:0",
+    "name": "Hunter's Moon Rifles",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/hunter-s-moon-rifles",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2531:0",
+    "name": "Hungary Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/hungary-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2541:0",
+    "name": "Lucky Monkey On Your Back",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/lucky-monkey-on-your-back",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2546",
+    "name": "Lusè Shu Tail",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/luse-shu-tail",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2547",
+    "name": "Lusè Shu Streamers",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/luse-shu-streamers",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "2559",
+    "name": "Prismatic LightningLord Rune",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/prismatic-lightninglord-rune",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "2560",
+    "name": "Prismatic Maugs Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/prismatic-maugs-cape",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2561",
+    "name": "Prismatic Paragon Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/prismatic-paragon-cape",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2584",
+    "name": "Shadowed Legion Vampire Bats",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/shadowed-legion-vampire-bats",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2596:0",
+    "name": "Twisted Eldritch Infernal Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/twisted-eldritch-infernal-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kathool (Level 50) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2597:0",
+    "name": "Uruguay Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/uruguay-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "2598",
+    "name": "Usan",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/usan",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "2599:0",
+    "name": "US Virgin Islands Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/us-virgin-islands-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2601:0",
+    "name": "Uw3017 Sword + Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/uw3017-sword-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2603:0",
+    "name": "Vorefax Tentacle Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/vorefax-tentacle-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vorefax",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2614",
+    "name": "Cyber Legion DoomKnight Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cyber-legion-doomknight-armor-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2616:0",
+    "name": "Dr. Eisenbacke (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dr-eisenbacke-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dr Eisenbacke (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2623:0",
+    "name": "Dragon Disciple Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dragon-disciple-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2627",
+    "name": "Dragon Shinobi Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dragon-shinobi-armor-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "2627",
+    "name": "Dragon Shinobi Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dragon-shinobi-armor-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "2628:0",
+    "name": "Dragon Summoner (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dragon-summoner-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Proto-Earth Dracolich (Level 27)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "2635",
+    "name": "Soul Scorned",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/soul-scorned",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "2640",
+    "name": "Special Infantry Legion",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/special-infantry-legion",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2642",
+    "name": "Arcane Dark Caster Bats",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/arcane-dark-caster-bats",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2644:0",
+    "name": "Arcane LightCaster's Rune",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/arcane-lightcaster-s-rune",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2645",
+    "name": "Arcane Paragon Pet Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/arcane-paragon-pet-cape",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2646:0",
+    "name": "Arch Lich's Blessed Scrolls",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/arch-lich-s-blessed-scrolls",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Queen of Hope (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2647:0",
+    "name": "Arch Lich's Runes",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/arch-lich-s-runes",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Queen of Hope (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2648:0",
+    "name": "Arch Lich's Scrolls",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/arch-lich-s-scrolls",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Queen of Hope (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2649:0",
+    "name": "Arch Lich's Spears",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/arch-lich-s-spears",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Queen of Hope (Monster)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2652",
+    "name": "BladeMaster Shuriken Cape (AC)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/blademaster-shuriken-cape-legend",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "2652",
+    "name": "BladeMaster Shuriken Cape (AC)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/blademaster-shuriken-cape-legend",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "acquisition",
+    "id": "2654",
+    "name": "BladeMaster's Side Swords",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/blademaster-s-side-swords",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "2657:0",
+    "name": "Blessed Inquisitor Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "2659:0",
+    "name": "Blessed Karok Wings",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2684:0",
+    "name": "Chaos Lord Alteon's Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/chaos-lord-alteon-s-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "2693:0",
+    "name": "Dark Stalker's Kit",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/darknight-stalker-shop-tier-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Darknight Stalker (Shop) (Tier 1)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "2693:1",
+    "name": "Dark Stalker's Kit",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/darknight-stalker-shop-tier-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Darknight Stalker (Shop) (Tier 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2696:0",
+    "name": "Dark Tempest Soldier Jetpack",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/dark-tempest-soldier-jetpack",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Tempest Soldier",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "2697:0",
+    "name": "Dark Thief's Cloak",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend One HeroPoint"
+  },
+  {
+    "domain": "drops",
+    "id": "2707:0",
+    "name": "Enchanted Necrayaya's Coffin Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/enchanted-necrayaya-s-coffin-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2708:0",
+    "name": "Enchanted Necrayaya's Eternal Musicians",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/enchanted-necrayaya-s-eternal-musicians",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "2717",
+    "name": "Enchanted Spellsword's Hip Blade",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/enchanted-spellsword-s-hip-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "2738:0",
+    "name": "Golden Dragon Banner",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "2742",
+    "name": "Golden Hanzo Katana Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/golden-hanzo-katana-cape",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "2743",
+    "name": "Golden Hanzo Void Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/golden-hanzo-void-cape",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "2744:0",
+    "name": "Lil' Tendou on your back",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/lil-tendou-on-your-back",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "dark-makai,Dark Makai (Level 10) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2747:0",
+    "name": "Lithuania Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/lithuania-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2751:0",
+    "name": "Love Knight's Cloak",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/love-knight-s-cloak",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2752:0",
+    "name": "Love Knight's Wings",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/love-knight-s-wings",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2754:0",
+    "name": "Moldova Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/moldova-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2756:0",
+    "name": "Monaco Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/monaco-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2757:0",
+    "name": "Mongolia Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/mongolia-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2763:0",
+    "name": "Montenegro Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/montenegro-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2768:0",
+    "name": "Mozambique Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/mozambique-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2769:0",
+    "name": "Mr Happy",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/mr-happy",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vorefax",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2772:0",
+    "name": "Poland Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/poland-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2773:0",
+    "name": "Polish Flag on Your Back",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/polish-flag-on-your-back",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2775:0",
+    "name": "Portugal Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/portugal-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2777:0",
+    "name": "Pride Of SwordHaven",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/pride-of-swordhaven",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dreadhaven General (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2783:0",
+    "name": "Romania Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/romania-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2792",
+    "name": "Royal Vampire Lord Cape (Merge)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/royal-vampire-lord-cape-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2793",
+    "name": "Shadow Duplicate (Merge)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/shadow-duplicate-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "2793",
+    "name": "Shadow Duplicate (Merge)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/shadow-duplicate-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "2811:0",
+    "name": "TreasureHunter's Sea Wrap",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/treasurehunter-s-sea-wrap",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2816:0",
+    "name": "Trinidad and Tobago Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/trinidad-and-tobago-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "2821",
+    "name": "Ttogttoghan on your Back",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/ttogttoghan-on-your-back",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "2822:0",
+    "name": "Tunisia Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/tunisia-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2826:0",
+    "name": "Turkey Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/turkey-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "2840",
+    "name": "Ascended Overfiend Backblades (Merge)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/ascended-overfiend-backblades-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "2841:0",
+    "name": "Ash of the Embers",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/ash-of-the-embers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "2847",
+    "name": "Astralnomically Pink Wings",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/astralnomically-pink-wings",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "2858:0",
+    "name": "Botswana Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/botswana-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2859:0",
+    "name": "Bosnia and Herzegovina Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/bosnia-and-herzegovina-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2860:0",
+    "name": "Bounded Bat Broad Blade",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/bounded-bat-broad-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2861:0",
+    "name": "Brasil Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/brasil-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2864:0",
+    "name": "Chile Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/chile-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2865:0",
+    "name": "China Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/china-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2877:0",
+    "name": "Denmark Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/denmark-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2895:0",
+    "name": "Ethereal Sky Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/ethereal-sky-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "2903:0",
+    "name": "Evil Monkey On Your Back",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/voltaire-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Creepy Monkey Quest"
+  },
+  {
+    "domain": "drops",
+    "id": "2907:0",
+    "name": "Frost Drake Wings",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/frost-drake-wings",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frostwyrm Rider",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2909:0",
+    "name": "Frost Wyrm Rider Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/frost-wyrm-rider-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frostwyrm Rider",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "2912:0",
+    "name": "Great Thief's Wrap",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend One HeroPoint"
+  },
+  {
+    "domain": "drops",
+    "id": "2914:0",
+    "name": "Greece Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/greece-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2941:0",
+    "name": "PUNisher Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/punisher-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ubear (Monster",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2963:0",
+    "name": "Austria Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/austria-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2973:0",
+    "name": "Azerbaijan Spirit Scarf (1)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/azerbaijan-spirit-scarf-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2974:0",
+    "name": "Azerbaijan Spirit Scarf (2)",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/azerbaijan-spirit-scarf-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2980:0",
+    "name": "Bulgaria Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/bulgaria-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2988:0",
+    "name": "Cloak of the North Wind",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/cloak-of-the-north-wind",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Northlands Polar Bear",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2994:0",
+    "name": "Collar Bone Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/collar-bone-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "2996:0",
+    "name": "Colombia Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/colombia-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "3006",
+    "name": "Dragon Guardians of Carnax",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/dragon-guardians-of-carnax",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "3009",
+    "name": "Evolved Paragon Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/evolved-paragon-cape",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "3018:0",
+    "name": "Groglurk Knight Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/groglurk-knight-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Scarletta",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "3024:0",
+    "name": "Guatemala Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/guatemala-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "3025:0",
+    "name": "Guiding Stars Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/guiding-stars-cape",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "3026:0",
+    "name": "Guinea-Bissau Spirit Scarf",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/guinea-bissau-spirit-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "3030",
+    "name": "Pyojun on your Back",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/pyojun-on-your-back",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "3033:0",
+    "name": "Sheathed Rifle",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/sheathed-rifle",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "3037",
+    "name": "Shower of Flowers Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/shower-of-flowers-cape",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "3038:0",
+    "name": "Shroud Of Dreams",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/shroud-of-dreams",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  }
+]
