@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/autonomous_catalog_audit.cjs'
       - 'scripts/repair_engine_phase_c.cjs'
+      - 'scripts/repair_engine_phase_c3.cjs'
+      - 'scripts/repair_engine_decisions.cjs'
+      - 'scripts/repair_engine_v2.cjs'
       - 'scripts/test_autonomous_catalog_audit.cjs'
       - '.github/workflows/autonomous-catalog-audit.yml'
       - 'data/**'
@@ -43,6 +46,7 @@ jobs:
           node-version: '22'
       - run: node scripts/test_autonomous_catalog_audit.cjs
       - run: node scripts/repair_engine_phase_c.cjs
+      - run: node scripts/repair_engine_decisions.cjs --test
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 1000
       - name: Resume using verified task partitions
         shell: bash
@@ -53,6 +57,13 @@ jobs:
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 500000
       - run: node -e "const s=require('./review_output/catalog-audit/summary.json');if(!s.complete||s.independentLiveChecks!==0)process.exit(1)"
       - run: node -e 'const a=require("node:assert/strict"),s=require("./review_output/catalog-audit/summary.json"),r=require("./review_output/catalog-audit/repair-v2/records.json"),d=require("./review_output/catalog-audit/repair-v2/delta.json");require("./scripts/repair_engine_phase_c.cjs").validate(r);a.equal(r.count,s.total);a.equal(r.signature,s.signature);a.equal(d.recordsHash,r.recordsHash);a.equal(d.counts.added,s.total);const api=require("./scripts/repair_engine_phase_c.cjs"),q=require("./review_output/catalog-audit/repair-v2/queue.json");api.validateQueue(q);a.ok(api.validateCheckpoint("./review_output/catalog-audit",s.signature));a.equal(q.counts.open,d.changedFlagged);a.equal(q.counts.proposal,s.categoryCandidates)'
+      - name: Persist and verify repeatable proposal decisions
+        run: |
+          node scripts/repair_engine_decisions.cjs review_output/catalog-audit
+          node -e 'const a=require("node:assert/strict"),d=require("./review_output/catalog-audit/repair-v2/decisions.json"),s=require("./review_output/catalog-audit/summary.json");require("./scripts/repair_engine_decisions.cjs").verify(d);a.equal(d.counts.current,s.categoryCandidates);a.equal(d.counts.eligible+d.counts.blocked,s.categoryCandidates)'
+          sha256sum review_output/catalog-audit/repair-v2/decisions.json > "$RUNNER_TEMP/decisions.sha"
+          node scripts/repair_engine_decisions.cjs review_output/catalog-audit
+          sha256sum --check "$RUNNER_TEMP/decisions.sha"
       - uses: actions/upload-artifact@v4
         with:
           name: autonomous-audit-pilot
@@ -95,6 +106,7 @@ jobs:
           set -euo pipefail
           node scripts/test_autonomous_catalog_audit.cjs
           node scripts/repair_engine_phase_c.cjs
+          node scripts/repair_engine_decisions.cjs --test
           if [ "$EVENT" != workflow_dispatch ]; then
             # Explicit cancellation survives every automatic trigger.
             if [ -f "$STATE/active.json" ] && node -e 'process.exit(JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).cancelled === true ? 0 : 1)' "$STATE/active.json"; then
@@ -106,6 +118,7 @@ jobs:
             MODE=start
           fi
           node scripts/autonomous_catalog_audit.cjs --state "$STATE" --mode "$MODE" --budget "$BUDGET"
+          if [ "$MODE" != cancel ] && [ -f "$STATE/summary.json" ]; then node scripts/repair_engine_decisions.cjs "$STATE"; fi
           if [ -f "$STATE/summary.md" ]; then cat "$STATE/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Persist state only
         env:

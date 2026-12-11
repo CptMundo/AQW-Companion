@@ -236,7 +236,7 @@ function main(){
  if(mode==='resume'&&prev.signature!==signature){atomic(active,{...prev,active:false,reason:'inputs-changed-start-new-audit'});console.log('Inputs changed; start a new audit. Prior results retained.');return;}
  const previousManifest=path.join(state,'runs',signature,'manifest.json');
  if(fs.existsSync(previousManifest)){
-  const prior=read(previousManifest);if(prior.cursor===prior.total){manifestFor(state,signature,prior.total);const done=path.join(state,'summary.json');if(fs.existsSync(done)&&read(done).signature===signature&&read(done).complete&&require('./repair_engine_phase_c.cjs').validateCheckpoint(state,signature)){atomic(active,{signature,active:false,complete:true});console.log('Unchanged audit already complete');return;}}
+  const prior=read(previousManifest);if(prior.cursor===prior.total){manifestFor(state,signature,prior.total);const done=path.join(state,'summary.json');if(fs.existsSync(done)&&read(done).signature===signature&&read(done).complete&&require('./repair_engine_phase_c.cjs').validateCheckpoint(state,signature)){const previousSummary=read(done);if(process.env.GITHUB_SHA&&previousSummary.codeSha!==process.env.GITHUB_SHA)atomic(done,{...previousSummary,codeSha:process.env.GITHUB_SHA});atomic(active,{signature,active:false,complete:true});console.log('Unchanged audit already complete');return;}}
 
  }
  const db=read(path.join(root,inputs[0])),manifest=read(path.join(root,inputs[1])),build=read(path.join(root,inputs[2])),checkpoint=read(path.join(root,inputs[3]));
