@@ -1192,9 +1192,17 @@ function wishlistArtworkType(type){
  if(['house','houses','floor item','floor items','wall item','wall items','house item','house items','house floor item','house wall item','house guest','house guests','ground','grounds','necklace','necklaces','accessory','accessories'].includes(key))return 'Other wearable/decor';
  return itemTypeGroup(type);
 }
+let wishlistArtLookup=null;
+function wishlistRegisteredArt(key,group,exactType){
+ if(!wishlistArtLookup){
+  wishlistArtLookup=new Map();
+  for(const a of WISHLIST_ART){const k=JSON.stringify([normalizedName(a.name),a.type]);if(!wishlistArtLookup.has(k))wishlistArtLookup.set(k,[]);wishlistArtLookup.get(k).push(a)}
+ }
+ return (wishlistArtLookup.get(JSON.stringify([key,group]))||[]).find(a=>!a.catalogTypes||a.catalogTypes.includes(exactType));
+}
 function wishlistArtFor(name,type){
  const key=normalizedName(canonicalItemName(name)),group=wishlistArtworkType(type),exactType=String(type||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
- const exact=WISHLIST_ART.find(a=>normalizedName(a.name)===key&&a.type===group&&(!a.catalogTypes||a.catalogTypes.includes(exactType)));
+ const exact=wishlistRegisteredArt(key,group,exactType);
  if(exact)return exact;
  // Reuse existing class portraits for exact class names only. Never strip variant
  // suffixes or infer ownership/type from artwork; the linked page may be representative.

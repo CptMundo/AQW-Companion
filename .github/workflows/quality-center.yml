@@ -1,0 +1,48 @@
+name: Companion Quality Center
+on:
+  pull_request:
+    paths:
+      - 'scripts/quality_center.cjs'
+      - 'scripts/test_artwork_lookup.cjs'
+      - '.github/workflows/quality-center.yml'
+      - 'index.html'
+      - 'data/companion_database.json'
+      - 'js/wishlist-collections.js'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/quality_center.cjs'
+      - 'scripts/test_artwork_lookup.cjs'
+      - '.github/workflows/quality-center.yml'
+      - 'index.html'
+      - 'data/companion_database.json'
+      - 'js/wishlist-collections.js'
+  workflow_dispatch:
+  schedule:
+    - cron: '53 */6 * * *'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/quality_center.cjs --test
+      - run: node scripts/test_artwork_lookup.cjs
+      - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/quality-audit --budget 1000000
+      - run: node scripts/repair_engine_e1.cjs review_output/quality-audit review_output/quality-evidence
+      - run: node scripts/quality_center.cjs review_output/quality-audit/summary.json review_output/quality-evidence/summary.json review_output/quality-center
+      - run: cp review_output/artwork-lookup-benchmark.json review_output/quality-center/
+      - run: git diff --exit-code && git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: companion-quality-center
+          path: review_output/quality-center/
+          if-no-files-found: error
+          retention-days: 30
