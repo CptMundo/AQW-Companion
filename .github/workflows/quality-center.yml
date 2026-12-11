@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/quality_center.cjs'
+      - 'scripts/adaptive_audit*.cjs'
       - 'scripts/test_artwork_lookup.cjs'
       - '.github/workflows/quality-center.yml'
       - 'index.html'
@@ -12,6 +13,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/quality_center.cjs'
+      - 'scripts/adaptive_audit*.cjs'
       - 'scripts/test_artwork_lookup.cjs'
       - '.github/workflows/quality-center.yml'
       - 'index.html'
@@ -37,7 +39,10 @@ jobs:
       - run: node scripts/test_artwork_lookup.cjs
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/quality-audit --budget 1000000
       - run: node scripts/repair_engine_e1.cjs review_output/quality-audit review_output/quality-evidence
-      - run: node scripts/quality_center.cjs review_output/quality-audit/summary.json review_output/quality-evidence/summary.json review_output/quality-center
+      - run: node scripts/adaptive_audit_engine.cjs review_output/quality-evidence/requests.json review_output/quality-plan
+      - run: node scripts/adaptive_audit_v4.cjs review_output/quality-evidence/requests.json review_output/quality-plan/plan.json review_output/quality-evidence/summary.json review_output/quality-adaptive
+      - run: node scripts/quality_center.cjs review_output/quality-audit/summary.json review_output/quality-evidence/summary.json review_output/quality-center review_output/quality-adaptive/summary.json
+      - run: grep -F 'Adaptive Audit Engine' review_output/quality-center/index.html && test -f review_output/quality-center/adaptive-summary.json
       - run: cp review_output/artwork-lookup-benchmark.json review_output/quality-center/
       - run: git diff --exit-code && git diff --cached --exit-code
       - uses: actions/upload-artifact@v4
