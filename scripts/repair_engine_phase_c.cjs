@@ -126,7 +126,7 @@ function selftest(){
  const q4=buildQueue(q1,changed.snapshot,[a,changedB]);assert.equal(q4.counts.changed,1);assert.equal(q4.entries[0].firstSeen,changed.snapshot.signature);
  assert.throws(()=>validateQueue({...q1,entriesHash:'bad'}));
  const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'repair-c-'));
- try{const d=save(dir,'a'.repeat(64),[a,b],db,[],empty);assert.equal(d.queueCounts.open,1);assert.ok(validateCheckpoint(dir,'a'.repeat(64)));assert.deepEqual(save(dir,'a'.repeat(64),[a,b],db,[],empty),d);fs.unlinkSync(path.join(dir,'repair-v2','queue.json'));assert.equal(validateCheckpoint(dir,'a'.repeat(64)),false);
+ try{const d=save(dir,'a'.repeat(64),[a,b],db,[],empty);assert.equal(d.queueCounts.open,1);assert.ok(validateCheckpoint(dir,'a'.repeat(64)));assert.deepEqual(save(dir,'a'.repeat(64),[a,b],db,[],empty),JSON.parse(JSON.stringify(d)));fs.unlinkSync(path.join(dir,'repair-v2','queue.json'));assert.equal(validateCheckpoint(dir,'a'.repeat(64)),false);
  let calls=0;const compute=()=>{calls++;return {tasks:[a,b],sources:[]}};
  assert.equal(partition(dir,'catalog',['a'],compute).reused,false);assert.equal(partition(dir,'catalog',['a'],compute).reused,true);assert.equal(calls,1);
  assert.equal(partition(dir,'catalog',['b'],compute).reused,false);assert.equal(calls,2);
