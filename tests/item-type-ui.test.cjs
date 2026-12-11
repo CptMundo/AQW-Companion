@@ -26,10 +26,10 @@ for(const [value,label] of [["all","All types"],["Class","Classes"],["Weapon","W
 assert.ok(!menu[1].includes('>Other</option>'),"Visible menu label should use Misc");
 assert.ok(html.includes("if(q||filter!=='all')"),
  "Helm/Cape/Misc can browse items without a typed search");
-assert.ok(html.includes("itemTypeGroup(x.type)===filter"),
+assert.ok(html.includes("type:canonicalWishlistType(x.name,x.type)")&&html.includes("itemTypeGroup(item.type)!==filter"),
  "Explore filter must use normalized types");
-assert.ok(html.includes(".slice(0,80);$('discoverytitle')"),
- "Filter before limiting results, so new types cannot be truncated away");
+assert.ok(html.includes("results=limitDiscoveryResults(results,filter,hide);"),
+ "Explore uses bounded filter before rendering");
 assert.ok(html.includes("itemTypeNode(canonicalWishlistType(project.name,project.type))"),"Wishlist cards use shared Explore icons with reviewed category");
 assert.ok(html.includes("itemTypeNode(candidate.type)"),"Wishlist suggestions use shared Explore icons");
 assert.ok(html.includes("itemTypeLabel(canonicalWishlistType(project.name,project.type))"),"Wishlist headings display the reviewed category");
@@ -56,6 +56,14 @@ const context=vm.createContext({
  node(tag,body,className){return {tagName:tag.toUpperCase(),textContent:body,className}}
 });
 vm.runInContext(html.slice(helperStart,helperEnd),context,{timeout:2000});
+context.canonicalWishlistType=(name,type)=>name==='Alias helm'?'Helm':type;
+context.owned=name=>name==='Owned helm';
+const discoveryRows=[...Array.from({length:100},(_,i)=>({name:'Sword '+i,type:'Sword'})),{name:'Alias helm',type:'Other'},{name:'Owned helm',type:'Helm'},...Array.from({length:90},(_,i)=>({name:'Helm '+i,type:'Helm'}))];
+const limited=context.limitDiscoveryResults(discoveryRows,'Helm',true);
+assert.equal(limited.length,80,"Filter before limit");
+assert.equal(limited[0].name,'Alias helm',"Use canonical type");
+assert.ok(limited.every(r=>r.type==='Helm'&&r.name!=='Owned helm'));
+assert.equal(limited[79].name,'Helm 78',"Preserve order and exact cap");
 for(const [raw,expected,icon] of [
  ["Class","Class","⚔️"],["Sword","Weapon","🗡️"],
  ["Weapon","Weapon","🗡️"],["Armor","Armor","🛡️"],
