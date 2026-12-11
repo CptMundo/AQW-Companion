@@ -6,6 +6,8 @@ on:
       - 'scripts/adaptive_audit_v2.cjs'
       - 'scripts/adaptive_audit_v3.cjs'
       - 'scripts/adaptive_audit_v4.cjs'
+      - 'scripts/class_data_engine.cjs'
+      - 'js/class-index.js'
       - '.github/workflows/adaptive-audit.yml'
       - 'docs/ADAPTIVE_AUDIT.md'
   workflow_dispatch:
@@ -22,6 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/class_data_engine.cjs --test
       - run: node scripts/adaptive_audit_engine.cjs --test
       - run: node scripts/adaptive_audit_v2.cjs
       - run: node scripts/adaptive_audit_v3.cjs

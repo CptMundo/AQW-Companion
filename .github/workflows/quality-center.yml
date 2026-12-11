@@ -4,9 +4,13 @@ on:
     paths:
       - 'scripts/quality_center.cjs'
       - 'scripts/quality_history.cjs'
+      - 'scripts/engine_change_journal.cjs'
       - 'quality-center.html'
       - 'js/quality-center-live.js'
       - 'scripts/adaptive_audit*.cjs'
+      - 'scripts/class_data_engine.cjs'
+      - 'js/class-index.js'
+      - 'js/routine-library.js'
       - 'scripts/test_artwork_lookup.cjs'
       - '.github/workflows/quality-center.yml'
       - 'index.html'
@@ -17,9 +21,13 @@ on:
     paths:
       - 'scripts/quality_center.cjs'
       - 'scripts/quality_history.cjs'
+      - 'scripts/engine_change_journal.cjs'
       - 'quality-center.html'
       - 'js/quality-center-live.js'
       - 'scripts/adaptive_audit*.cjs'
+      - 'scripts/class_data_engine.cjs'
+      - 'js/class-index.js'
+      - 'js/routine-library.js'
       - 'scripts/test_artwork_lookup.cjs'
       - '.github/workflows/quality-center.yml'
       - 'index.html'
@@ -38,11 +46,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 21
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node scripts/quality_history.cjs --test
+      - run: node scripts/engine_change_journal.cjs --test
       - run: node --check js/quality-center-live.js
+      - run: node scripts/class_data_engine.cjs --test
       - run: node scripts/quality_center.cjs --test
       - run: node scripts/test_artwork_lookup.cjs
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/quality-audit --budget 1000000
@@ -50,9 +61,12 @@ jobs:
       - run: node scripts/adaptive_audit_engine.cjs review_output/quality-evidence/requests.json review_output/quality-plan
       - run: node scripts/adaptive_audit_v4.cjs review_output/quality-evidence/requests.json review_output/quality-plan/plan.json review_output/quality-evidence/summary.json review_output/quality-adaptive
       - run: node scripts/quality_center.cjs review_output/quality-audit/summary.json review_output/quality-evidence/summary.json review_output/quality-center review_output/quality-adaptive/summary.json
-      - run: grep -F 'Adaptive Audit Engine' review_output/quality-center/index.html && test -f review_output/quality-center/adaptive-summary.json
+      - run: grep -F 'Adaptive Audit Engine' review_output/quality-center/index.html && grep -F 'Class Data Engine' review_output/quality-center/index.html && test -f review_output/quality-center/adaptive-summary.json && test -f review_output/quality-center/class-evidence.json
       - run: cp review_output/artwork-lookup-benchmark.json review_output/quality-center/
-      - run: node scripts/quality_history.cjs review_output/quality-center/summary.json review_output/quality-center/history.json "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      - run: node scripts/engine_change_journal.cjs "$GITHUB_SHA" review_output/quality-center/changes.json
+      - run: node scripts/repair_engine_d6.cjs review_output/quality-repair
+      - run: cp review_output/quality-repair/report.json review_output/quality-center/repair-summary.json
+      - run: node scripts/quality_history.cjs review_output/quality-center/summary.json review_output/quality-center/history.json "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" review_output/quality-center/repair-summary.json
       - run: git diff --exit-code && git diff --cached --exit-code
       - uses: actions/upload-artifact@v4
         with:
@@ -93,8 +107,15 @@ jobs:
             git worktree add --detach "$dir" HEAD
             git -C "$dir" switch --orphan quality-history-bootstrap
           fi
-          node scripts/quality_history.cjs review_output/report/summary.json "$dir/history.json" "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          node scripts/quality_history.cjs review_output/report/summary.json "$dir/history.json" "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" review_output/report/repair-summary.json
+          node -e 'const a=require("node:assert/strict"),s=require("./review_output/report/changes.json");a.equal(s.baseSha,process.env.GITHUB_SHA);a.ok(s.retained<=1000&&s.commitsCompared<=20)'
+          # Do not replace the current journal with a stale concurrent run.
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" ]; then
+            cp review_output/report/changes.json "$dir/changes.json"
+          fi
           git -C "$dir" add -- history.json
-          test "$(git -C "$dir" diff --cached --name-only)" = history.json
+          if [ -f "$dir/changes.json" ]; then git -C "$dir" add -- changes.json; fi
+          unexpected="$(git -C "$dir" diff --cached --name-only | grep -Ev '^(history|changes)\.json$' || true)"
+          test -z "$unexpected"
           git -C "$dir" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Quality aggregate run $GITHUB_RUN_ID"
           git -C "$dir" push origin HEAD:refs/heads/quality-history
