@@ -5,6 +5,7 @@ on:
       - 'scripts/adaptive_audit_engine.cjs'
       - 'scripts/adaptive_audit_v2.cjs'
       - 'scripts/adaptive_audit_v3.cjs'
+      - 'scripts/adaptive_audit_v4.cjs'
       - '.github/workflows/adaptive-audit.yml'
       - 'docs/ADAPTIVE_AUDIT.md'
   workflow_dispatch:
@@ -27,6 +28,8 @@ jobs:
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/adaptive-audit --budget 1000000
       - run: node scripts/repair_engine_e1.cjs review_output/adaptive-audit review_output/adaptive-evidence
       - run: node scripts/adaptive_audit_engine.cjs review_output/adaptive-evidence/requests.json review_output/adaptive-plan
+      - run: node scripts/adaptive_audit_v4.cjs review_output/adaptive-evidence/requests.json review_output/adaptive-plan/plan.json review_output/adaptive-evidence/summary.json review_output/adaptive-integration
+      - run: cp review_output/adaptive-integration/summary.json review_output/adaptive-plan/integration-summary.json
       - run: git diff --exit-code && git diff --cached --exit-code
       - uses: actions/upload-artifact@v4
         with:
