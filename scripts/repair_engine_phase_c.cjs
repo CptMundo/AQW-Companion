@@ -45,15 +45,53 @@ function reconcile(previous,signature,tasks,db,art,report){
  const delta={schema:SCHEMA,signature,previousSignature:previous?.signature||null,counts,domains,changedFlagged:pending.length,independentLiveChecks:0,scope:'Offline check-unit result and primary record fingerprints; changed/new flagged units only, not verified repairs or a durable evidence backlog',pending};
  return {snapshot,delta};
 }
+// A queue is a record of unresolved offline signals, not a list of verified bugs.
+// No retry, fix or external verification is inferred from observing a snapshot.
+function validateQueue(q){
+ assert.equal(q.schema,1);assert.match(q.signature,HEX);assert.match(q.recordsHash,HEX);
+ assert.ok(Array.isArray(q.entries));assert.equal(q.entriesHash,hash(q.entries),'Corrupt evidence queue');
+ const seen=new Set();
+ for(const e of q.entries){assert.ok(!seen.has(e.key));seen.add(e.key);assert.match(e.fingerprint,HEX);assert.match(e.firstSeen,HEX);assert.match(e.lastChanged,HEX);assert.ok(['awaiting-rule-review','awaiting-permitted-evidence'].includes(e.state));}
+ assert.equal(q.counts.open,q.entries.length);
+}
+function buildQueue(previous,snapshot,tasks){
+ if(previous)validateQueue(previous);
+ const prior=new Map((previous?.entries||[]).map(e=>[e.key,e])),entries=[],counts={open:0,new:0,changed:0,retained:0,noLongerFlagged:0,proposal:0,evidence:0};
+ for(const t of tasks){
+  if(!t.findings.length&&!t.proposal)continue;
+  const key=JSON.stringify([t.domain,String(t.id)]),fingerprint=snapshot.records[key],old=prior.get(key),same=old?.fingerprint===fingerprint;
+  assert.match(fingerprint,HEX);
+  counts[!old?'new':same?'retained':'changed']++;
+  // Position-based keys invalidate conservatively; reset provenance on changed identity.
+  entries.push({key,domain:t.domain,id:String(t.id),name:t.name,source:t.source,signals:[...new Set(t.findings)].sort(),fingerprint,firstSeen:same?old.firstSeen:snapshot.signature,lastChanged:same?old.lastChanged:snapshot.signature,state:t.proposal?'awaiting-rule-review':'awaiting-permitted-evidence'});
+  counts[t.proposal?'proposal':'evidence']++;prior.delete(key);
+ }
+ counts.noLongerFlagged=prior.size;counts.open=entries.length;
+ entries.sort((a,b)=>(a.state==='awaiting-rule-review'?0:1)-(b.state==='awaiting-rule-review'?0:1)||a.key.localeCompare(b.key));
+ const q={schema:1,signature:snapshot.signature,recordsHash:snapshot.recordsHash,entriesHash:hash(entries),counts,scope:'Unresolved overlapping offline signals, not verified bugs; no longer flagged does not mean repaired',entries};
+ validateQueue(q);return q;
+}
+function validateCheckpoint(state,signature){
+ const dir=path.join(state,'repair-v2'),files=['records.json','delta.json','queue.json'];
+ if(files.some(p=>!fs.existsSync(path.join(dir,p))))return false;
+ const [r,d,q]=files.map(p=>JSON.parse(fs.readFileSync(path.join(dir,p),'utf8')));
+ validate(r);validateQueue(q);
+ return r.signature===signature&&d.signature===signature&&q.signature===signature&&d.recordsHash===r.recordsHash&&q.recordsHash===r.recordsHash&&r.queueHash===q.entriesHash&&r.deltaHash===hash(d);
+}
 function save(state,signature,tasks,db,art,report){
- const dir=path.join(state,'repair-v2'),file=path.join(dir,'records.json'),out=path.join(dir,'delta.json');
+ const dir=path.join(state,'repair-v2'),file=path.join(dir,'records.json'),out=path.join(dir,'delta.json'),queueFile=path.join(dir,'queue.json');
  fs.mkdirSync(dir,{recursive:true});
  const previous=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null;
- if(previous?.signature===signature&&fs.existsSync(out)){validate(previous);const d=JSON.parse(fs.readFileSync(out,'utf8'));if(d.signature===signature&&d.recordsHash===previous.recordsHash)return d;}
+ if(validateCheckpoint(state,signature))return JSON.parse(fs.readFileSync(out,'utf8'));
+ const oldQueue=fs.existsSync(queueFile)?JSON.parse(fs.readFileSync(queueFile,'utf8')):null;
+ // A partial interrupted write cannot supply prior provenance unless it matches the committed record index.
+ const priorQueue=oldQueue&&previous&&oldQueue.signature===previous.signature&&oldQueue.recordsHash===previous.recordsHash&&oldQueue.entriesHash===previous.queueHash?oldQueue:null;
  const {snapshot,delta}=reconcile(previous,signature,tasks,db,art,report);
- delta.recordsHash=snapshot.recordsHash;
- // Write report first: if interrupted, a differing signature/hash forces a rebuild.
- for(const [p,value] of [[out,delta],[file,snapshot]]){fs.writeFileSync(p+'.tmp',JSON.stringify(value)+'\n');fs.renameSync(p+'.tmp',p);}
+ const queue=buildQueue(priorQueue,snapshot,tasks);
+ delta.recordsHash=snapshot.recordsHash;delta.queueCounts=queue.counts;
+ snapshot.queueHash=queue.entriesHash;snapshot.deltaHash=hash(delta);
+ // Publish the record index last as commit marker. A mismatched bundle is never a no-op.
+ for(const [p,value] of [[out,delta],[queueFile,queue],[file,snapshot]]){fs.writeFileSync(p+'.tmp',JSON.stringify(value)+'\n');fs.renameSync(p+'.tmp',p);}
  return delta;
 }
 function selftest(){
@@ -65,7 +103,15 @@ function selftest(){
  const next=reconcile(first.snapshot,'c'.repeat(64),[a],updated,[],empty);assert.equal(next.delta.counts.changed,1);assert.equal(next.delta.counts.removed,1);
  assert.throws(()=>reconcile(first.snapshot,'d'.repeat(64),[a,a],db,[],empty));
  assert.throws(()=>validate({...first.snapshot,recordsHash:'bad'}));
- console.log('Phase C1 record checkpoint fixtures passed');
+ const q1=buildQueue(null,first.snapshot,[a,b]);assert.equal(q1.counts.open,1);assert.equal(q1.counts.new,1);
+ const q2=buildQueue(q1,same.snapshot,[a,b]);assert.equal(q2.counts.retained,1);assert.equal(q2.entries[0].firstSeen,first.snapshot.signature);
+ const q3=buildQueue(q2,next.snapshot,[a]);assert.equal(q3.counts.noLongerFlagged,1);assert.equal(q3.counts.open,0);
+ const changedB={...b,findings:['different']},changed=reconcile(first.snapshot,'e'.repeat(64),[a,changedB],db,[],empty);
+ const q4=buildQueue(q1,changed.snapshot,[a,changedB]);assert.equal(q4.counts.changed,1);assert.equal(q4.entries[0].firstSeen,changed.snapshot.signature);
+ assert.throws(()=>validateQueue({...q1,entriesHash:'bad'}));
+ const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'repair-c-'));
+ try{const d=save(dir,'a'.repeat(64),[a,b],db,[],empty);assert.equal(d.queueCounts.open,1);assert.ok(validateCheckpoint(dir,'a'.repeat(64)));assert.deepEqual(save(dir,'a'.repeat(64),[a,b],db,[],empty),d);fs.unlinkSync(path.join(dir,'repair-v2','queue.json'));assert.equal(validateCheckpoint(dir,'a'.repeat(64)),false);}finally{fs.rmSync(dir,{recursive:true,force:true});}
+ console.log('Phase C record checkpoint and durable queue fixtures passed');
 }
 if(require.main===module)selftest();
-module.exports={save,reconcile,validate};
+module.exports={save,reconcile,validate,validateQueue,validateCheckpoint,buildQueue};
