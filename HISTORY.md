@@ -11,5 +11,7 @@ This is a small chronological decision ledger, not the entire legacy archive. Gi
 - #394 direct-role parity, 18/18 at recorded head; #393 design rollout, #392 inline Forge, #391 startup hotfix, #390 Nulgath and Dage alternatives, #389 mechanics rows, #386 unified strategy. Dage screenshot approved. Guide design is not gameplay validation.
 ## 2026-12-08 and earlier
 - #371–377 Smart Quest Path / roadmap polish; #357–358 compact Wishlist; #354–356 artwork batches; #349–351 release/artwork/guide review; #331–348 reliability, item hub, badge sync, SEO; #239–254 roadmap stages. Earlier details in GitHub PRs and full legacy archive.
+## 2026-12-12 — API request follow-up
+- Owner screenshot confirms request posted 11 Dec 11:23; approval unconfirmed. Official account key location, site-side permission and two-week PM follow-up documented in MASTER. Main unchanged; no API ingestion or product changes.
 ## Append rule
 Add dated compact decision/change with PR/head, test evidence, limitations, next action only when useful. For high-volume audits use per-topic/per-batch files, keep this index compact and archive old ledger segments; do not concatenate full history into MASTER. All earlier revisions recoverable from Git history. Never write account-private data here.
