@@ -1,0 +1,6524 @@
+[
+  {
+    "domain": "artwork-registry",
+    "id": "26",
+    "name": "Frostval Barbarian (0 AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/frostval-barbarian-ac",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/GkVr9PW.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "85",
+    "name": "10th Anniversary Birthday Cake!",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/10th-anniversary-birthday-cake",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/10th-anniversary-birthday-cake/10thAnniversaryBirthdayCake.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "94",
+    "name": "10th Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/10th-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/RcGKHxJ.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "97",
+    "name": "11th Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/11th-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Of9u9Dn.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "100",
+    "name": "12th Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/12th-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/OQdeiRC.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "130",
+    "name": "13th Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/13th-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/kgIEbnq.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "138",
+    "name": "Arachnomancer (Non-AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/arachnomancer-0-ac",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/KvHMFpv.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "139",
+    "name": "Darkblood StormKing (Non-AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/darkblood-stormking-0-ac",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/9WPdaFZ.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "140",
+    "name": "DeathKnight (Class) (Non-AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/deathknight-class-0-ac",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/xWfACuD.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "141",
+    "name": "DeathKnight Lord (Class) (AC) (1)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/deathknight-lord-ac-1",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/bELNtN1.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "142",
+    "name": "DeathKnight Lord (Class) (Merge)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/deathknight-lord-merge",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/bELNtN1.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "143",
+    "name": "DeathKnight Lord (Class) (AC) (2)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/deathknight-lord-ac-2",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/bELNtN1.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "144",
+    "name": "UndeadSlayer (Non-AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/undeadslayer-0-ac",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/tMvrr7z.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "169",
+    "name": "1st Class House Trophy",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/1st-class-house-trophy",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/1st-class-house-trophy/1stClassHouseTrophy.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "174",
+    "name": "1st Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/1st-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Pn8T1I2.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "175",
+    "name": "2 Broken Heart Balloons",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/2-broken-heart-balloons",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/CTNMqIs.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "208",
+    "name": "3rd Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/3rd-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Irg66V5.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "209",
+    "name": "2nd Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/2nd-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/FYSliDg.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "210",
+    "name": "4 Broken Heart Balloons",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/4-broken-heart-balloons",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/rGBuGvs.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "211",
+    "name": "20th Anniversary Balloon",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/20th-anniversary-balloon",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/IxCjXQx.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "242",
+    "name": "5th Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/5th-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/HKVTdBz.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "243",
+    "name": "4th Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/4th-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/xcgMILn.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "244",
+    "name": "6th Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/6th-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/GHfJsgv.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "245",
+    "name": "7th Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/7th-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/ePS7yXj.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "246",
+    "name": "8-Bit Pet Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-pet-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-pet-painting/8-BitPetPainting.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "247",
+    "name": "7th Head of Orochi (House Item)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/7th-head-of-orochi-house-item",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/KT0gSho.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "248",
+    "name": "8- Bit Pet Rug",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-pet-rug",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/PLWTckT.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "249",
+    "name": "8-Bit Azalea Tree",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-azalea-tree",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-azalea-tree/8-BitAzaleaTree.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "250",
+    "name": "8-Bit Anvil",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-anvil",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-anvil/8-BitAnvil.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "251",
+    "name": "8-Bit Chicken",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-chicken",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-chicken/8-BitChicken.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "252",
+    "name": "8-Bit Dartboard",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-dartboard",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-dartboard/8-BitDartboard.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "253",
+    "name": "8-Bit Gravy Spill",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-gravy-spill",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-gravy-spill/8-BitGravySpill.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "254",
+    "name": "8-Bit Grey Rug",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-grey-rug",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-grey-rug/8-BitGreyRug.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "255",
+    "name": "8-Bit Plum Tree",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-plum-tree",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-plum-tree/8-BitPlumTree.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "256",
+    "name": "8-bit Jukebox",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-jukebox",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-jukebox/8-BitJukebox.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "257",
+    "name": "8-Bit Green Slime Spill",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-green-slime-spill",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-green-slime-spill/8-BitGreenSlimeSpill.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "258",
+    "name": "8-Bit Rat",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-rat",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-rat/8BitRat.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "259",
+    "name": "8-Bit Shrub",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-shrub",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-shrub/8-BitShrub.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "280",
+    "name": "8th Lord of Chaos Painting",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8th-lord-of-chaos-painting",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/f1dzKKU.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "290",
+    "name": "A Vampire Study",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/a-vampire-study",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/MnrlnD1.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "314",
+    "name": "2020 IS FINE",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/2020-is-fine",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/e7x8ZQ7.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "315",
+    "name": "5 Elements Stance Guard (L)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/5-elements-stance-guard-l",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/l4mTB2k.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "316",
+    "name": "5 Elements Stance Guard (R)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/5-elements-stance-guard-r",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/RYXRvYG.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "342",
+    "name": "8-Bit Alteon (Right)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-alteon-r",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-alteon-r/8-BitAlteon(Right).png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "343",
+    "name": "8-Bit Alteon (Left)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-alteon-l",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-alteon-l/8-BitAlteon(Left).png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "344",
+    "name": "8-bit Yulgar's Inn (AC)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/8-bit-yulgar-s-inn-ac",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/8-bit-yulgar-s-inn-ac/House.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "346",
+    "name": "3rd Betrayal Blade of Nulgath (Sword)",
+    "type": "Weapon",
+    "source": "https://aqwwiki.wikidot.com/3rd-betrayal-blade-of-nulgath",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/m5lJkM2.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "359",
+    "name": "Abyssal Commander's Ground (AC)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/abyssal-commander-s-ground-ac",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/0amcJ7K.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "421",
+    "name": "1st Betrayal Blade of Nulgath (Sword)",
+    "type": "Weapon",
+    "source": "https://aqwwiki.wikidot.com/1st-betrayal-blade-of-nulgath",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/oJie30r.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "422",
+    "name": "2nd Betrayal Blade of Nulgath (Sword)",
+    "type": "Weapon",
+    "source": "https://aqwwiki.wikidot.com/2nd-betrayal-blade-of-nulgath",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/PuCJFkN.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "423",
+    "name": "4th Betrayal Blade of Nulgath (Sword)",
+    "type": "Weapon",
+    "source": "https://aqwwiki.wikidot.com/4th-betrayal-blade-of-nulgath",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/sXeoFcF.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "424",
+    "name": "5th Betrayal Blade of Nulgath (Sword)",
+    "type": "Weapon",
+    "source": "https://aqwwiki.wikidot.com/5th-betrayal-blade-of-nulgath",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/lQm6D00.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "425",
+    "name": "6th Betrayal Blade of Nulgath (Sword)",
+    "type": "Weapon",
+    "source": "https://aqwwiki.wikidot.com/6th-betrayal-blade-of-nulgath",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/4znN6te.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "426",
+    "name": "7th Betrayal Blade of Nulgath (Sword)",
+    "type": "Weapon",
+    "source": "https://aqwwiki.wikidot.com/7th-betrayal-blade-of-nulgath",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/dFuDitB.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "460",
+    "name": "Aciel Plushie",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/aciel-plushie",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/1IIZ1Av.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "461",
+    "name": "Aciel Birthday Plushie",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/aciel-birthday-plushie",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/xEPNqv9.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "462",
+    "name": "Ada Statue",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ada-statue",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/QbXfXtw.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "463",
+    "name": "Adult Fluffy Guard",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/adult-fluffy-guard",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/t3Qawuw.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "505",
+    "name": "AFK Wall Hologram",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/afk-wall-hologram",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/iQrZc4c.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "531",
+    "name": "Ai No Miko Plushie",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ai-no-miko-plushie",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/ODrlk87.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "590",
+    "name": "Alchemy Banner II (Left)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alchemy-banner-ii-left",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/dcJEFOg.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "591",
+    "name": "Alchemy Banner I (Left)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alchemy-banner-i-left",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/dcJEFOg.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "592",
+    "name": "Alice In Chains Lycan Thrasher",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alice-in-chains-lycan-thrasher",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/4hY4DYw.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "593",
+    "name": "Alice In Chains Dancer",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alice-in-chains-dancer",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/alice-in-chains-dancer/AliceinChainsDancer.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "594",
+    "name": "Alice In Chains Vampire Rocker",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alice-in-chains-vampire-rocker",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/uEIwl1e.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "595",
+    "name": "Alien Furnace",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alien-furnace",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/alien-furnace/AlienFurnace.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "641",
+    "name": "Alien Turret",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alien-turret",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/alien-turret/AlienTurret.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "642",
+    "name": "Alien Water Heater",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alien-water-heater",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://aqwwiki.wdfiles.com/local--files/alien-water-heater/AlienWaterHeater.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "643",
+    "name": "Alina Plushie",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alina-plushie",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/FMItEIm.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "644",
+    "name": "Altar of Caladbacon",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/altar-of-caladbacon",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/3Ec53vW.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "645",
+    "name": "Altar Of Caladbolg (0 AC)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/altar-of-caladbolg-0-ac",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/9wypL98.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "669",
+    "name": "Altar Of Ragnarok",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/altar-of-ragnarok",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/p2k4zxt.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "670",
+    "name": "Altar Of Sanguine",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/altar-of-sanguine",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/9KKryQG.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "671",
+    "name": "Altar Of Vordred",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/altar-of-vordred",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/vz4ltWD.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "672",
+    "name": "Alteon Plushie",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/alteon-plushie",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/jmeztyx.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "690",
+    "name": "Ambitious EbilCorp Zorbak",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ambitious-ebilcorp-zorbak",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/6g8RAJD.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "774",
+    "name": "Ancient Monitor",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-monitor",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/BLLZReO.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "775",
+    "name": "Ancient Mecha's Arm",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-mecha-s-arm",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/uW5dsnI.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "776",
+    "name": "Ancient Mecha's Torso",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-mecha-s-torso",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/NhejT1n.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "777",
+    "name": "Ancient Miniature Telescope (L)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-miniature-telescope-l",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/tLeh5jL.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "778",
+    "name": "Ancient Mecha's Head",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-mecha-s-head",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Rpw3elD.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "779",
+    "name": "Ancient Substance",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-substance",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/AEKsUwo.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "780",
+    "name": "Ancient Miniature Telescope (R)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-miniature-telescope-r",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/7L5D8WF.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "781",
+    "name": "Ancient Treasure Chest (L)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-treasure-chest-l",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/0L2bqJO.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "782",
+    "name": "Ancient Treasure Chest (R)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-treasure-chest-r",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/41Xg1Qn.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "783",
+    "name": "Ancient Turret (House Item)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/ancient-turret-house-item",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/nlQHzyH.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "837",
+    "name": "Angled Bookcase (1)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/angled-bookcase-1",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Lv65PX3.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "838",
+    "name": "Angled Bookcase (2)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/angled-bookcase-2",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/gPqcqdL.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "839",
+    "name": "Angled Feast Table",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/angled-feast-table",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/dxDXIum.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "840",
+    "name": "Angled Table (1)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/angled-table-1",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/sVqpcbv.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "841",
+    "name": "Angled Table (2)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/angled-table-2",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/dTXbisM.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "880",
+    "name": "Anti-Negg (House Item)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/anti-negg-house-item",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/N5cLQv7.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "899",
+    "name": "Anvil",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/anvil",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/YIZjxzF.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "948",
+    "name": "Apocalyptic LichKing Guard",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/apocalyptic-lichking-guard",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/6BZNrJj.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "951",
+    "name": "Apocalyptic LichKing's Banner",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/apocalyptic-lichking-s-banner",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/32Os3vi.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "954",
+    "name": "Apocalyptic LichKing's Orb",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/apocalyptic-lichking-s-orb",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/47J8j4b.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "976",
+    "name": "Apple",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/apple",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/IPGjh5j.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "978",
+    "name": "Apple Pie (Mem)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/apple-pie-mem",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/hP5FxPC.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "1003",
+    "name": "Aquarium",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/aquarium",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/hho7214.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "1041",
+    "name": "Aranx Plushie",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/aranx-plushie",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/u515aL5.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "1131",
+    "name": "Arcane Sigil",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/arcane-sigil",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/9Rjj1Rh.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "1135",
+    "name": "Arcangrove Banner I (Left)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/arcangrove-banner-i-left",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/GBlGIbv.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "1136",
+    "name": "Arcangrove Banner II (Left)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/arcangrove-banner-ii-left",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/GBlGIbv.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "1189",
+    "name": "Archfiend DragonLord Statue (L)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/archfiend-dragonlord-statue-l",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/zy2g6ar.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "1190",
+    "name": "Archfiend DragonLord Statue (R)",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/archfiend-dragonlord-statue-r",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/75VQ2W3.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "artwork-registry",
+    "id": "1271",
+    "name": "Archfiend's Birthday Cake",
+    "type": "Other wearable/decor",
+    "source": "https://aqwwiki.wikidot.com/archfiend-s-birthday-cake",
+    "findings": [
+      "art-metadata-identity-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Pq16CIL.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "resolver",
+    "id": "0",
+    "name": "(Necro) Scroll of Dark Arts",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "1",
+    "name": "#1 Battle Babysitter Character Page Badge",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/blinding-light-of-destiny-s-quests",
+    "findings": [
+      "no-resolved-checklist",
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "non-item-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "2",
+    "name": "1st Betrayal Blade of Nulgath (Sword)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "3",
+    "name": "1st Betrayal Blade of Nulgath Pet",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "4",
+    "name": "2nd Betrayal Blade of Nulgath (Sword)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "5",
+    "name": "2nd Betrayal Blade of Nulgath Pet",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "6",
+    "name": "3rd Betrayal Blade of Nulgath (Sword)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "7",
+    "name": "3rd Betrayal Blade of Nulgath Pet",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "8",
+    "name": "4th Betrayal Blade of Nulgath (Sword)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "9",
+    "name": "4th Betrayal Blade of Nulgath Pet",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "10",
+    "name": "5th Betrayal Blade of Nulgath (Sword)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "11",
+    "name": "5th Betrayal Blade of Nulgath Pet",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "12",
+    "name": "6th Betrayal Blade of Nulgath (Sword)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "13",
+    "name": "6th Betrayal Blade of Nulgath Pet",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "14",
+    "name": "7th Betrayal Blade of Nulgath (Sword)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "15",
+    "name": "7th Betrayal Blade of Nulgath Pet",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "16",
+    "name": "8th Betrayal Blade of Nulgath",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "17",
+    "name": "8th Betrayal Blade of Nulgath Pet",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "18",
+    "name": "A Blade too Cold to Hold",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/a-blade-too-cold-to-hold",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 2,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "19",
+    "name": "A Memory",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/zhoom-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "20",
+    "name": "A Salt",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "21",
+    "name": "A Salt and Battery Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "22",
+    "name": "A Whisper",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "25",
+    "name": "Abyssal Fang",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/q-jadzia-q-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "26",
+    "name": "Abyssal Lore Scrap",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/jadzia-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "28",
+    "name": "Air Defender Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/hs-sakar-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "29",
+    "name": "Aiwass Diamond",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "30",
+    "name": "Akriloth's Scale",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/kyron-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "32",
+    "name": "Alpha DOOMmega",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/alpha-doommega",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "33",
+    "name": "Alpha Hunter",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "34",
+    "name": "Alpha Hunter Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "35",
+    "name": "Alpha Hunter Hood",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "36",
+    "name": "Alpha Hunter Hood + Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "37",
+    "name": "Alpha Hunter Hood + Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "38",
+    "name": "Alpha Hunter Rifle",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "39",
+    "name": "Alpha Omega (Non-Legend)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/alpha-omega-non-legend",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "41",
+    "name": "Alpha Rogue",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "42",
+    "name": "Alpha Rogue Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "43",
+    "name": "Alpha Rogue Hat + Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "44",
+    "name": "Alpha Rogue Hood + Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "45",
+    "name": "Alpha Rogue Hood + Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "46",
+    "name": "Alpha Rogue Knife",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "47",
+    "name": "Alpha Rogue Knives",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/twilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "48",
+    "name": "Ancient Artifact",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "49",
+    "name": "Ancient Sigil",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/angelina-rayder-s-quests",
+    "findings": [
+      "ownership-only",
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "54",
+    "name": "Anqa's Feather",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/zhoom-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "55",
+    "name": "Anti-Au Crystals",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "59",
+    "name": "Apprentice of the Light",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "60",
+    "name": "Apprentice of the Light Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "61",
+    "name": "Apprentice of the Light Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "62",
+    "name": "Aquella's Water Pumper",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "67",
+    "name": "Arcane Class Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/arcane-paragon-pet-npc-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "70",
+    "name": "ArchFiend (AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/archfiend-ac",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "72",
+    "name": "Archfiend's Favor",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dirtlicker-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "73",
+    "name": "Archfiend's Spikes",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "74",
+    "name": "ArchFiend's Vampragon",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "83",
+    "name": "Astice's Claw",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "85",
+    "name": "Bag of Dirt",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "86",
+    "name": "Bane of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "87",
+    "name": "Baoyu's Flaming Envelope",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "88",
+    "name": "Baoyu's Red Envelope",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/baoyu-lin-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "93",
+    "name": "Battle Sassafras 12 (Quest)",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "100",
+    "name": "Bee Sting Dagger",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "102",
+    "name": "Beleen's Gratitude",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "108",
+    "name": "Black Flame of Maleno",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/aleister-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "109",
+    "name": "Black Voucher",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/pre-black-friday-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "115",
+    "name": "Blademaster Sword Scroll",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "119",
+    "name": "Blinding Aura",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "126",
+    "name": "Blood Ancient (Merge)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/blood-ancient-merge",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "127",
+    "name": "Blood From the Void",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/jadzia-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "128",
+    "name": "Blood Legion Battle-Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/j6-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "129",
+    "name": "Blood Moon Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/safiria-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "131",
+    "name": "Blood Testament Trophy",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/skoll-hook-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "132",
+    "name": "Blood Titan (Legend)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/blood-titan-legend",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "133",
+    "name": "Blood Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/j6-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "136",
+    "name": "Bloodtusk Ravine Music Download",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bachius-quests",
+    "findings": [
+      "ownership-only",
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "137",
+    "name": "Bocklin Ornament",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/victoria-alteon-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "138",
+    "name": "Bone Sigil",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/axeros-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "139",
+    "name": "Bone Walking Cane",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "140",
+    "name": "Bony Ticket",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "141",
+    "name": "Bounty Hunter Dubloon",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/lolosia-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "142",
+    "name": "Bow of Destiny",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/light-merge",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 6,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "145",
+    "name": "Bride&Groom Souvenir",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/cinazool-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "146",
+    "name": "Bright Aura",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/light-merge",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "149",
+    "name": "Bright Daggers of Destiny",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/light-merge",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 4,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "152",
+    "name": "Brilliant Aura",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/light-merge",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "153",
+    "name": "Broadsword of Bane",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 5,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "154",
+    "name": "Broadsword of Destiny",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/light-merge",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 5,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "155",
+    "name": "Bronze Arena Coin",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bryce-platinum-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "156",
+    "name": "Brute Cutters",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/horc-war-shop",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 3,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "159",
+    "name": "C-Armor Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "160",
+    "name": "C-Hammer Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "163",
+    "name": "Carnaval Invitation",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "164",
+    "name": "Carnaval Supplies",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "167",
+    "name": "Catmera",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "168",
+    "name": "Catmera Battlepet",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "169",
+    "name": "Ceremonial Temple Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "170",
+    "name": "Ceremonial Temple Outfit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "172",
+    "name": "Champion Drakath Insignia",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/hero-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "173",
+    "name": "Chaorrupted Gem",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "177",
+    "name": "Chaos Defender Badge",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/khaollater-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "187",
+    "name": "Chaos War Medal",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/loremaster-maya-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "188",
+    "name": "Chaotic Bookmark",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/loremaster-anka-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "190",
+    "name": "Charged Grenade",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/captain-stratos-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "193",
+    "name": "Chrono Chaorruptor",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "194",
+    "name": "Chrono Commandant",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/chrono-commandant",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "195",
+    "name": "Chrono DataKnight",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/chrono-dataknight",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "200",
+    "name": "Chronomancer Prime",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/chronomancer-prime",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "202",
+    "name": "Chunin Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "203",
+    "name": "Citadel's Light Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "221",
+    "name": "Claw of Nulgath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "225",
+    "name": "Compass Stone",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/aeneas-and-sibyl-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "226",
+    "name": "Condensed Grace",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/mysterious-figure-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "229",
+    "name": "Corrupt Spirit Orb",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "231",
+    "name": "Costume Material",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "232",
+    "name": "Costume Piece",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/samba-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "233",
+    "name": "Credits",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/kotaro-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "234",
+    "name": "Crimson Face Plate of Nulgath",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "235",
+    "name": "Crimson Plate of Nulgath",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "236",
+    "name": "Crimson Silk",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "237",
+    "name": "Cruel Dagger Of Nulgath",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "240",
+    "name": "Cryostorm Warrior",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "241",
+    "name": "Cryostorm Warrior Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "242",
+    "name": "Cryostorm Warrior Locks",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "243",
+    "name": "Crystal of Hatoth",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ptahmun-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "245",
+    "name": "Crystallized Chaos",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "246",
+    "name": "Crystallized Crowbar",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+    "findings": [
+      "ownership-only",
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "248",
+    "name": "Cursed Naval Blood Blade",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "249",
+    "name": "Curve Bladed Polearm",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "250",
+    "name": "Curved Beastbow of the Underworld",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "251",
+    "name": "Cute Santa",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "252",
+    "name": "Cutlass of the Dead",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cutlass-of-the-dead",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 2,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "253",
+    "name": "Cyber Crystal",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/twiggu-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "260",
+    "name": "Daggers of Destiny",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/light-merge",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 3,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "265",
+    "name": "Dark Air Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dr-rader-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "269",
+    "name": "Dark Caster's Tome",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "271",
+    "name": "Dark Corsair",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/captain-rhubarb-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "273",
+    "name": "Dark Cyclops Face",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "275",
+    "name": "Dark Dual Manslayer of Taro",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "276",
+    "name": "Dark Earth Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dr-rader-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "277",
+    "name": "Dark Fire Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dr-rader-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "280",
+    "name": "Dark Lord",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/dark-lord",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "284",
+    "name": "Dark Pirate Caster's Pistol",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/underworld-pirate-caster-s-pet-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "285",
+    "name": "Dark Scroll of Wave Control",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/underworld-pirate-caster-s-pet-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "286",
+    "name": "Dark Spirit Orb",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "287",
+    "name": "Dark Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/caelgar-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "289",
+    "name": "Dark Water Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dr-rader-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "292",
+    "name": "Darkblood War Medal",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/madra-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "293",
+    "name": "Darkon's Debris 66 Halo Horns Bang",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/darkon-s-merge",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 3,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "294",
+    "name": "Darkon's Receipt",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/darkon-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "297",
+    "name": "Ddog's Sea Serpent Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "298",
+    "name": "Deadtech War Medal",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/stellaria-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "304",
+    "name": "Deepdark Pearl",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/astero-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "305",
+    "name": "Deepest Desire",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/shorinzan-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "306",
+    "name": "Defend Castle",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/rufus-quests",
+    "findings": [
+      "no-resolved-checklist",
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "non-item-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "310",
+    "name": "Defender's Winged Armet",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "311",
+    "name": "Delta Fragment",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/kylokos-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "312",
+    "name": "Depths Scale",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/juvania-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "313",
+    "name": "Desoloth Warrior Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/x-dir-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "315",
+    "name": "Diabolical Aura",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "316",
+    "name": "Diamond of Nulgath",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "318",
+    "name": "Disarmed Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "319",
+    "name": "Divina Voluntas",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/aranx-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "320",
+    "name": "Doge the Bounty Hunter Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "321",
+    "name": "Doge the Evil",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 3,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "322",
+    "name": "Doom Aura",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/doom-aura",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "323",
+    "name": "Doom Doubloon",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/dusk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "331",
+    "name": "Doom Sigil",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "338",
+    "name": "Dracolich Baby Dragon",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/death-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "339",
+    "name": "Dragon Bone Hammer",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "340",
+    "name": "Dragon Crystal",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "341",
+    "name": "Dragon Defeated",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/death-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "345",
+    "name": "Dragon Scales",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "347",
+    "name": "Dragon Shinobi Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "348",
+    "name": "Dragon Talon",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-birthday-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "349",
+    "name": "DragonBlade of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "350",
+    "name": "Dragonbone Axe",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "351",
+    "name": "Dragonbone Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "352",
+    "name": "Dragonbone Key",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/zorbak-s-quests",
+    "findings": [
+      "ownership-only",
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "353",
+    "name": "DragonFire of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "355",
+    "name": "DragonLord Grandmaster",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "356",
+    "name": "Dragonlord GrandMaster Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "359",
+    "name": "DragonSlayer Trophy (Misc)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "360",
+    "name": "DragonSoul Shinobi (Class)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/dragonsoul-shinobi-class",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "362",
+    "name": "Drakath's Epic Armor Character Page Badge",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/confrontation-s-quests",
+    "findings": [
+      "no-resolved-checklist",
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "non-item-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "366",
+    "name": "Drudgen the Assistant",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "367",
+    "name": "Druid Fabric",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/moonwrath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "372",
+    "name": "Dual Ceremonial Temple Blades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "382",
+    "name": "Dual Harvest Hunter's Blade",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "393",
+    "name": "Dual Underworld Reavers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "395",
+    "name": "Duck on a Stick",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "396",
+    "name": "DuckStick2000",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "397",
+    "name": "Dungeon Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/mirror-drakath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "398",
+    "name": "Dwarven Alloy",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/gole-den-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "399",
+    "name": "Dwarven Metal",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/bro-nez-ty-tanium-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "400",
+    "name": "Earth Defender Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/hs-sakar-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "401",
+    "name": "Ebilbuck",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/zorbak-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "403",
+    "name": "Elders' Blood",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "406",
+    "name": "Elemental Embers",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "407",
+    "name": "Elodie's Trinket",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/lady-elodie-clere-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "408",
+    "name": "Emblem Mace",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "409",
+    "name": "Emblem of Good Luck",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "410",
+    "name": "Emblem of Knowledge",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "411",
+    "name": "Emblem of Longevity",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "412",
+    "name": "Emblem of Righteousness",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "414",
+    "name": "Empowered Voidstone",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "415",
+    "name": "Empyrean Chronomancer",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/empyrean-chronomancer",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "416",
+    "name": "Enchanted Gauntlet Leather",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "417",
+    "name": "Enchanted Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/elissa-keelhaul-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "420",
+    "name": "Especially Unbroken Skull",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/vordred-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "421",
+    "name": "Essence of Nulgath",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "422",
+    "name": "Essence of the Blood Void",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "423",
+    "name": "Essence of the Hex Void",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "424",
+    "name": "Essence of the Shadow Void",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "425",
+    "name": "Essence of the Void Fiend",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "426",
+    "name": "Essence of Treachery",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/virgil-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "427",
+    "name": "Essence of Violence",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/virgil-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "428",
+    "name": "Essence of Wrath",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/virgil-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "432",
+    "name": "Eternal Legion Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "433",
+    "name": "Eternal Scale",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/inevitabilis-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "434",
+    "name": "Eternal Skull Pirate Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dread-pirate-king-skull-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "435",
+    "name": "Etokoun Residue",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/yue-huang-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "436",
+    "name": "Evil Defender Badge",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "437",
+    "name": "Evil Soul",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/yorumi-eienyuki-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "438",
+    "name": "Evolved Blood of Nulgath",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/evolved-blood-orb-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "441",
+    "name": "Evolved Hex of Nulgath",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/evolved-hex-orb-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "443",
+    "name": "Evolved Pumpkin Lord (Non-Legend)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "444",
+    "name": "Evolved Shadow of Nulgath",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/evolved-shadow-orb-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "445",
+    "name": "Evolved Shaman (AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/evolved-shaman-ac",
+    "findings": [
+      "ownership-only"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "447",
+    "name": "Evolved Warlord Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/evolved-warlord-orb-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "448",
+    "name": "Evolved Warlord Hammer",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/evolved-warlord-orb-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "449",
+    "name": "Exalted Harbinger",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/exalted-harbinger",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "451",
+    "name": "Eye of the Underworld",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "452",
+    "name": "Eye of the Underworld Scythe",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "453",
+    "name": "Facet of Hyonix",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/aria-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "454",
+    "name": "Fame Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/arctikiller-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "455",
+    "name": "Fancy Ticket",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "456",
+    "name": "Festa da Ferocious",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "457",
+    "name": "Fiend Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/fiend-token",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "459",
+    "name": "Fiendish Stormbringer Reaver",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "460",
+    "name": "Fiendish Stormbringer Reavers",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/fiendish-storm-orb-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "461",
+    "name": "Fire Defender Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/hs-sakar-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "463",
+    "name": "Fishin' Chips",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/faith-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "466",
+    "name": "Flaming Toxic Top Hat + Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/legendary-naval-top-hats",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 2,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "467",
+    "name": "Floofy Ticket",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "469",
+    "name": "Forge Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/general-phyrz-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "470",
+    "name": "Fowl Victory Character Page Badge",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "no-resolved-checklist",
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "non-item-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "476",
+    "name": "Fresh Ectoplasm",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/adam1a1-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "477",
+    "name": "Frogzard Defeated",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/death-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "478",
+    "name": "Frost Defanged Character Page Badge",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/yorumi-eienyuki-s-quests",
+    "findings": [
+      "no-resolved-checklist",
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "non-item-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "479",
+    "name": "Frost SpiritReaver (Class)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 2,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "480",
+    "name": "Frostval Barbarian (0 AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/frostval-barbarian-0-ac",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "483",
+    "name": "Frozen Tower Merge Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/lorentz-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "484",
+    "name": "Fuchsia Dye",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "485",
+    "name": "Furred Ruff of the Light",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "486",
+    "name": "Furry Ticket",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "487",
+    "name": "Fwog Egg",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/twiggu-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "490",
+    "name": "Get Your Blinding Light of Destiny",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "492",
+    "name": "Giant Dakka Fang",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/wraith-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "493",
+    "name": "Giftbox (Class)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/giftbox-class",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "494",
+    "name": "Gilded Claw",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "495",
+    "name": "Gilded Fang",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "498",
+    "name": "Glacera Ice Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "500",
+    "name": "Glaceran Gem",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "505",
+    "name": "Glamorous Material",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/beleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "506",
+    "name": "Glowball",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/voltabolt-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "507",
+    "name": "Glowing Pumpkinseed",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/clara-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "509",
+    "name": "Gold Arena Coin",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bryce-platinum-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "510",
+    "name": "Gold Victory Laurel",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/keelia-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "513",
+    "name": "Golden Laurel Character Page Badge",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/aranx-s-quests",
+    "findings": [
+      "no-resolved-checklist",
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "non-item-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "514",
+    "name": "Good Defender Badge",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "515",
+    "name": "Good Soul",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/issik-the-vile-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "516",
+    "name": "Gorillaphant Defeated",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/death-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "517",
+    "name": "Grace Orb",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/lae-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "518",
+    "name": "GrandMaster Back Blade",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "519",
+    "name": "GrandMaster Enchanted Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "520",
+    "name": "GrandMaster Enchanted Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "521",
+    "name": "GrandMaster Enchanted Bow",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "522",
+    "name": "GrandMaster Enchanted Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "523",
+    "name": "GrandMaster Enchanted Spear",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "524",
+    "name": "GrandMaster Enchanted Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "525",
+    "name": "GrandMaster Glowing Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "526",
+    "name": "GrandMaster Glowing Plume",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "527",
+    "name": "GrandMaster Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "528",
+    "name": "GrandMaster Hip Blade",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "529",
+    "name": "GrandMaster Hip Katana",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "530",
+    "name": "GrandMaster Plume",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "531",
+    "name": "Gravelyn's Blessing",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "532",
+    "name": "Great Thief",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/great-thief",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "536",
+    "name": "Grief Medal",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/blizzy-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "538",
+    "name": "Grim Skull",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/sally-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "539",
+    "name": "Grimskull's Favor",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/grimskull-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "541",
+    "name": "Guard's Key",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/final-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "543",
+    "name": "Harvest Hunter Bow",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "544",
+    "name": "Harvest Hunter Bow + Quiver",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "545",
+    "name": "Harvest Hunter Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "546",
+    "name": "Harvest Hunter Horns",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "547",
+    "name": "Harvest Hunter Quiver Cape",
+    "type": "capes-back-items",
+    "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "548",
+    "name": "Harvest Hunter's Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "551",
+    "name": "Heart of Steel",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "555",
+    "name": "Henry Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/robert-parker-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "557",
+    "name": "Hex Blade of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "558",
+    "name": "Hidden Hope",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/shorinzan-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "561",
+    "name": "Hollow Essence",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/shadowslayer-d-s-quests",
+    "findings": [
+      "ownership-only",
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "562",
+    "name": "Hollow Soul (Misc)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "563",
+    "name": "Hollowborn Oblivion Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/lae-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "564",
+    "name": "Hollowborn Residue",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dr-neelo-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "565",
+    "name": "Hollowborn Spirit",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/l-dia-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "566",
+    "name": "Hollowborn Spite",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/l-dia-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "568",
+    "name": "Hollowborn Writ",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/hel-fo-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "571",
+    "name": "Hoppy Ticket",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "573",
+    "name": "Horc Slime Dumper",
+    "type": "guns",
+    "source": "https://aqwwiki.wikidot.com/aquella-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "574",
+    "name": "Hun'Gar Medal",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/general-hun-gar-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "575",
+    "name": "Hunter's Gutter Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/brentan-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "576",
+    "name": "HypeFiend's Locks + Eyemask (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/hypefiend-s-locks-eyemask-merge",
+    "findings": [
+      "no-resolved-checklist",
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "unverified",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "577",
+    "name": "Ice Shard (1)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "579",
+    "name": "Icy Bone",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "582",
+    "name": "Immortal Dark Caster (Class) (AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "584",
+    "name": "Infantry Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "585",
+    "name": "Infantry Pole Axe",
+    "type": "polearms",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "587",
+    "name": "Infinite Dark Caster (AC)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-ac",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "592",
+    "name": "IOU Slip",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/adam1a1-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "594",
+    "name": "Iron Plate Hammer",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "595",
+    "name": "Jade Silk",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "596",
+    "name": "Kaiju Slayer Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/battle-omgzilla-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "597",
+    "name": "Keeper of the Amazon",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/batista-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "598",
+    "name": "Key to Valhalla",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ulfgar-geirsson-s-quests",
+    "findings": [
+      "ownership-only",
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "600",
+    "name": "Klaatu's Necronomicon",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 4,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "603",
+    "name": "Koi Fish in a Sphere",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "609",
+    "name": "Legion Daimyo Armor",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 3,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "610",
+    "name": "Legion Defender Medal",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/commander-rand-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "615",
+    "name": "Legion Evolved Dark Caster (Class)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/legion-evolved-dark-caster-class",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "616",
+    "name": "Legion Overfiend Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-paragon-quest-pet-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "618",
+    "name": "Legion Retreat",
+    "type": "houses",
+    "source": "https://aqwwiki.wikidot.com/bonefire-warlord-s-wolf-pet-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "622",
+    "name": "Legion SwordMaster Assassin",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "623",
+    "name": "Legion Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "624",
+    "name": "Legion Token Pile",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/bright-paragon-pet-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "626",
+    "name": "Level 10+ Shop Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/the-ogre-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "627",
+    "name": "Level 30+ Shop Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/the-ogre-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "628",
+    "name": "Level 40+ Shop Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/the-ogre-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "629",
+    "name": "Level 50+ Shop Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/the-ogre-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "634",
+    "name": "LightMage",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/lightmage",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "635",
+    "name": "Limited Event Coin",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/yoshino-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "636",
+    "name": "Long Cute Santa's Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/athon-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "639",
+    "name": "Lorekeeper Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dedara-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "640",
+    "name": "Lost Celebration Items",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/akiba-guard-s-quests",
+    "findings": [
+      "no-resolved-checklist",
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "non-item-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "641",
+    "name": "Lothian's Lightning",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/lothian-s-lightning",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "643",
+    "name": "Love Hurts (Sword)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/mia-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "644",
+    "name": "Love Locked Token",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/sora-to-hoshi-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "645",
+    "name": "Loyal Spirit Orb",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/light-merge",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 1,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "646",
+    "name": "Luckier Red Envelope",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "647",
+    "name": "Lucky Clover",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/mog-o-rahilly-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "648",
+    "name": "Lucky Red Envelope",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "649",
+    "name": "Lunar Fragment",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/yue-huang-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "650",
+    "name": "Lunar Wolf",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "652",
+    "name": "Lycan Shinobi",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "653",
+    "name": "Lycan Shinobi Scarf",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "654",
+    "name": "Lycan Spirit Katana",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/flintfang-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "655",
+    "name": "Mace of Destiny",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/light-merge",
+    "findings": [
+      "checklist-differs-from-all-catalog-candidates"
+    ],
+    "evidence": "direct-source-match",
+    "steps": 5,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "659",
+    "name": "Makai Bloodtaker",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/carnage-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "660",
+    "name": "Makai Eradicator",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/carnage-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "661",
+    "name": "Makai Savager",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/carnage-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "665",
+    "name": "Mayhem Key Fragment",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/jackery-tombstone-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "666",
+    "name": "MechaJouster",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/mechajouster",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "667",
+    "name": "Medal of Honor",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "668",
+    "name": "Medal of Justice",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "669",
+    "name": "Medal of Light",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "671",
+    "name": "Menacing Underworld Dagger",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter-s-quest",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "672",
+    "name": "Mercury Elixir",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dark-loremaster-s-quests",
+    "findings": [
+      "ownership-only",
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "673",
+    "name": "Meresankh's Forbidden Gem",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/crulon-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "676",
+    "name": "Midnight Silk",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "677",
+    "name": "Miko's Blessing",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/empress-ai-no-miko-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "678",
+    "name": "Militia Merit",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/iaste-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "681",
+    "name": "Mushy Ticket",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/neighbeleen-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "682",
+    "name": "Mysterious Walking Cane",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "683",
+    "name": "Mystic Parchment",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "684",
+    "name": "Mystic Quills",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "685",
+    "name": "Mystic Shards",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/warlic-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "688",
+    "name": "Nation Defender Medal",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/skew-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "689",
+    "name": "Naval Commander (Class)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/0-ac-naval-commander",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "697",
+    "name": "Necrotic Chronomancer",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "703",
+    "name": "Nightmare Medal",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/aurelio-voltaire-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "708",
+    "name": "Non-Melt Ice",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/blank-reflection-s-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  },
+  {
+    "domain": "resolver",
+    "id": "715",
+    "name": "Noxus' Favor",
+    "type": "Other",
+    "source": "https://aqwwiki.wikidot.com/noxus-quests",
+    "findings": [
+      "known-ingredients-not-in-checklist",
+      "multiple-candidate-routes"
+    ],
+    "evidence": "method-source-reviewed",
+    "steps": 0,
+    "priority": 1
+  }
+]

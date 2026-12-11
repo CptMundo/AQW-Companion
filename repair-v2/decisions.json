@@ -1,0 +1,3368 @@
+{
+  "schema": 1,
+  "auditSignature": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+  "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
+  "queueHash": "72c2f7645d3e4b96779dd62ae1523549e4cb46bd3b5165c4aaa64b1f980811e8",
+  "ruleCodeHash": "6b4aafd12bfb9910a0e92853d2c7841c94304eeb38e9af2ab2d5cfb733a06b4d",
+  "counts": {
+    "current": 124,
+    "new": 124,
+    "changed": 0,
+    "retained": 0,
+    "noLongerProposed": 0,
+    "eligible": 0,
+    "blocked": 124
+  },
+  "entriesHash": "f5f1c18239ab5cd3d27354d3c2b77983b102107139ae32897df3383e70423258",
+  "scope": "Freshly recomputed exact-rule decisions; retained means unchanged, not independently verified or applied; no longer proposed is not proof of repair",
+  "entries": [
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"1st betrayal blade of nulgath pet\\\",\\\"1st Betrayal Blade of Nulgath Pet\\\",null]\",\"[\\\"acquisition\\\",\\\"21136\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "9a63ee317dcd9c090f8dd119ca6c2abcca80d3f004953f5ac58362fbe385890b",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21136\"]",
+        "catalogKey": "1st betrayal blade of nulgath pet",
+        "name": "1st Betrayal Blade of Nulgath Pet",
+        "source": null,
+        "fingerprint": "8e0252c33bac952e2259dd2e0d2ee3650f66a9eeeebe4943fadc8870ed77d622",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "b7fef9961c1ce70ee0db456dc1d77aae62dee626a34e3556359c1f1673817bab",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "c3225f4106b9dc12fdc4fae06301a6a2fac5d8b749d4a0fafdeec719796fc4a1",
+        "routeFingerprint": "9f96ae8b356271db8f7ad81a2638a8d25fb59d483bae611af92220171877e762",
+        "before": "Other",
+        "after": "Pet",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"2nd betrayal blade of nulgath pet\\\",\\\"2nd Betrayal Blade of Nulgath Pet\\\",null]\",\"[\\\"acquisition\\\",\\\"21135\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "a866e1096381a8b63a627a7188f786115d401c9dc2f63b28924df8ff83fdebc1",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21135\"]",
+        "catalogKey": "2nd betrayal blade of nulgath pet",
+        "name": "2nd Betrayal Blade of Nulgath Pet",
+        "source": null,
+        "fingerprint": "a212b622980a0896419a538a56ef04957d53e9eee1d49e517e34eb4f2ac7d0cc",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "b7fef9961c1ce70ee0db456dc1d77aae62dee626a34e3556359c1f1673817bab",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "f3b1d3b8af80c6dd97494641f84f07b9cb1d7f8cab2d0a0e88c6ba9ca031d9ba",
+        "routeFingerprint": "38f5e8ba45e41aa4bc5d1c2abaa34a5ee6abdcbb603d194d708ea7146fdc94c7",
+        "before": "Other",
+        "after": "Pet",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"3rd betrayal blade of nulgath pet\\\",\\\"3rd Betrayal Blade of Nulgath Pet\\\",null]\",\"[\\\"acquisition\\\",\\\"21134\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "531a894b7570f37b1b6aa1532cc2b9e9f4fafbe677654eb029469add428ccc5a",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21134\"]",
+        "catalogKey": "3rd betrayal blade of nulgath pet",
+        "name": "3rd Betrayal Blade of Nulgath Pet",
+        "source": null,
+        "fingerprint": "ecee84aeb28c284b9addbb1691dc7b634e039340ce948b34091edd195df09ae1",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "b7fef9961c1ce70ee0db456dc1d77aae62dee626a34e3556359c1f1673817bab",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "258a31c0ad9583b16b222d095e1fd33459cd285fe5e25a00e189ce4623d4d2ff",
+        "routeFingerprint": "7dcf3ff5d4a8d666442455e9a81bcceb808e5b84db7f2538d67945eaabfed0a5",
+        "before": "Other",
+        "after": "Pet",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"4th betrayal blade of nulgath pet\\\",\\\"4th Betrayal Blade of Nulgath Pet\\\",null]\",\"[\\\"acquisition\\\",\\\"21133\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "ea644ae64e721635affc60bef9e0cfacc187f300308eb8dd1b33d998685b9c8d",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21133\"]",
+        "catalogKey": "4th betrayal blade of nulgath pet",
+        "name": "4th Betrayal Blade of Nulgath Pet",
+        "source": null,
+        "fingerprint": "a336fbb3b96f817d8bf363e91d4f4555fd1fd651be9c76de8c251d7f1db61148",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "b7fef9961c1ce70ee0db456dc1d77aae62dee626a34e3556359c1f1673817bab",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "fb26bb80120018df5b1ddfa3a92bae16239f34ada89d3b497a01547239118c61",
+        "routeFingerprint": "b93234468d790d51ed2ce52a575bd2e687cc09eaf2604effe11cac548a34702b",
+        "before": "Other",
+        "after": "Pet",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"5th betrayal blade of nulgath pet\\\",\\\"5th Betrayal Blade of Nulgath Pet\\\",null]\",\"[\\\"acquisition\\\",\\\"21679\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "c06a0e6ca4d340fa8bc44609ff1089a254b1d59cafcaa46e61511d566ee26bb1",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21679\"]",
+        "catalogKey": "5th betrayal blade of nulgath pet",
+        "name": "5th Betrayal Blade of Nulgath Pet",
+        "source": null,
+        "fingerprint": "21047865b07d3e5afd3dd80b24a86074fd2f9ff79c97977e0655e8953889345d",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "49eff511d8d1a526737d1eb02062c566c81998e69bef62a4af432874a51081f6",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "3845a18aed3a3d36cd141b550d512c7b464e005d1c981c4cf8bfc350533b7d7d",
+        "routeFingerprint": "dca17573286ef3e00afe89f914fdfc4a1c7857d14fcf6fb5efe31e28cb506249",
+        "before": "Other",
+        "after": "Pet",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"6th betrayal blade of nulgath pet\\\",\\\"6th Betrayal Blade of Nulgath Pet\\\",null]\",\"[\\\"acquisition\\\",\\\"21678\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "80046b6b95796367f43dff633dc746a679dddd859ccdcf2e70491d17fcfe85f7",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21678\"]",
+        "catalogKey": "6th betrayal blade of nulgath pet",
+        "name": "6th Betrayal Blade of Nulgath Pet",
+        "source": null,
+        "fingerprint": "49c8ceb90027512a9ce09e11b059c2cc1918c786a2c749209e7564bb67c1447f",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "49eff511d8d1a526737d1eb02062c566c81998e69bef62a4af432874a51081f6",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "b69acfc2ffd361f6ad49f2a8b8420b0552c64a9cfe3650281d8aa415306e2b5f",
+        "routeFingerprint": "4a1d3b5139a3a7fb3de06aeefe80cd3dee8198c6a01f714be9651e6d3353bf26",
+        "before": "Other",
+        "after": "Pet",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"7th betrayal blade of nulgath pet\\\",\\\"7th Betrayal Blade of Nulgath Pet\\\",null]\",\"[\\\"acquisition\\\",\\\"21677\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "30dc8a49085521d244ebad2df7af8f858f5c3bf81cf54b82461108fe5b50e2be",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21677\"]",
+        "catalogKey": "7th betrayal blade of nulgath pet",
+        "name": "7th Betrayal Blade of Nulgath Pet",
+        "source": null,
+        "fingerprint": "32e6a8aa28ebceecc82c99eaeebe23ef3e4b18fad1605e3178b0e8a003e78a33",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "49eff511d8d1a526737d1eb02062c566c81998e69bef62a4af432874a51081f6",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "48cc65d4b2f3818d4bb086d61d42791efdd97b35f1d8145d79475799decb1f04",
+        "routeFingerprint": "33d923d6bd504b5eaf14eefaf7811f5377e1a40ea713d6482b5d32c2c48a669f",
+        "before": "Other",
+        "after": "Pet",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"8th betrayal blade of nulgath pet\\\",\\\"8th Betrayal Blade of Nulgath Pet\\\",null]\",\"[\\\"acquisition\\\",\\\"21676\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "9f714681a04a955a7679c1ce49032bef2296cdbeff89c4f4d757155b51082cc5",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21676\"]",
+        "catalogKey": "8th betrayal blade of nulgath pet",
+        "name": "8th Betrayal Blade of Nulgath Pet",
+        "source": null,
+        "fingerprint": "398d431b90016128e845e5f1ac81543c19844f0e407a82fb2562314dc8b7d5be",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "49eff511d8d1a526737d1eb02062c566c81998e69bef62a4af432874a51081f6",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "af64dc6fba02d49c5f7c7ba1319ed2013ed91b49139e3e3f35968581d4fe6878",
+        "routeFingerprint": "97b9ff203f2d3ad228be5bb34de460ddf4aa5c90204d4e5695935ca6ab1b6e6b",
+        "before": "Other",
+        "after": "Pet",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"8th betrayal blade of nulgath\\\",\\\"8th Betrayal Blade of Nulgath\\\",null]\",\"[\\\"acquisition\\\",\\\"21812\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "3344b2169fbf3b32bf8a53632e882cb29df368ff744022d060fb7e1581b6b264",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21812\"]",
+        "catalogKey": "8th betrayal blade of nulgath",
+        "name": "8th Betrayal Blade of Nulgath",
+        "source": null,
+        "fingerprint": "7575d2de49c6d4d8caa713fa95c2eb0e6c76797c04deffe21b2c392ef2d77033",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "492771a60619905267f56c01ebc1a7bd938a554ddbff96e67c4fb653061d96be",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "99dbf765540da98e96a97e24ec3d227cf55760419483741241ba164f6d9bc0ec",
+        "routeFingerprint": "9c01ae87b93b8a2c0efcb4ddcaa29ed6080c44e456ac278512c32f0cb57d0a13",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"a memory\\\",\\\"A Memory\\\",null]\",\"[\\\"acquisition\\\",\\\"23310\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "ac6160441ef6b559028d8527f0e97506b9e16207f1b0b9cc6474ab23a928cea3",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23310\"]",
+        "catalogKey": "a memory",
+        "name": "A Memory",
+        "source": null,
+        "fingerprint": "ec3a79e9e69d3d13dcc2163adba5de25daa9a48d55b9b049cb15e4af390eafcc",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2dad5b38c8b10caa8f74deb905d0272d30d6e38db3f9907171fb96c065e9b264",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "08338db7616765357f57418588ec0cb18418e0c5edb952c61f47c4dabcd459d2",
+        "routeFingerprint": "23229c2f57a8d26846b2e8ca3b347472d0078e6dcb1287b4689bed46fde3bb33",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"a whisper\\\",\\\"A Whisper\\\",null]\",\"[\\\"acquisition\\\",\\\"24025\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "7e864b0875c595c4f1418d1635ad7588748c4f2f5a375d7dc710ef732b007381",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24025\"]",
+        "catalogKey": "a whisper",
+        "name": "A Whisper",
+        "source": null,
+        "fingerprint": "4ec5149039097a16cabad40cc31edf3eb945e7335c27b4089923f46f40c5d73c",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "1c4e109e6f66ee8a1fee2905aadf0e49fc0bfc9c2c3c60ff39a5ddbf59ce9065",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "467c6c98480560aadd839b1dcf00671f5024e944576019bd4f36867c9e32376f",
+        "routeFingerprint": "1d8febabeb3bcfdbde73f7553912d62c126d3f52a02953cde92007c3c0d5345d",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"abyssal fang\\\",\\\"Abyssal Fang\\\",null]\",\"[\\\"acquisition\\\",\\\"24217\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "721838837d3df82c96a6d2347fa4dc9ce38062db6b197380da58e730783836eb",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24217\"]",
+        "catalogKey": "abyssal fang",
+        "name": "Abyssal Fang",
+        "source": null,
+        "fingerprint": "97bc7e43a8d7b11768c2ff1ae0543423306702e14282ea0f3d455bb96ff4535e",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2d8fa33231ff45ff8c88ec8727e21d7ee7b10e9f183736d4194960bdbcc82a0a",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "8f60c1146aa11a91b0871c2618269cb7e7e21d84f044cde6d11089a9ced23389",
+        "routeFingerprint": "543c70af765245de682ae7eab546f2bbeae206dd4f83998f5a9aa3fe5d4a2f77",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"aiwass diamond\\\",\\\"Aiwass Diamond\\\",null]\",\"[\\\"acquisition\\\",\\\"20478\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "8cb1fdf676182e0eafaf7e66a331ca916e3f25a55049b8a534375babd04c358c",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20478\"]",
+        "catalogKey": "aiwass diamond",
+        "name": "Aiwass Diamond",
+        "source": null,
+        "fingerprint": "fe50d74d4781ec13698d563bacfb0ce302131f8bdeb82ea6566282654e096d6a",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "3555091c45ebd0db5ac815bfbac20efdd3a0741c111b5c441fd2b6bd8d6ef4b5",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "59d2a99422fa4a1a491319e4c0dd65c5625c4c7aa818f2190339f88d85592d58",
+        "routeFingerprint": "512df5512c6a9407d7839c144a1cc1b454bc1fd0914ff88228309cf23d2ac647",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"alpha rogue knife\\\",\\\"Alpha Rogue Knife\\\",null]\",\"[\\\"acquisition\\\",\\\"22901\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "de09b01d55b299e9a1d35f0c6794641aa92f55840f8caed144e8d4e279b02730",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22901\"]",
+        "catalogKey": "alpha rogue knife",
+        "name": "Alpha Rogue Knife",
+        "source": null,
+        "fingerprint": "a1c23818683fb96179b564c27210fac7c4d59fb2b3478f76d9040da29a8ff273",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "603d4e27de5b8f3660c8b5b29e938eabcfb29935f7cf7467b42ad0636bd4584b",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "e390fd76f5c2e3facf5c7bf2f386c76210d3b6235943240d6b90a3f114f5ff8e",
+        "routeFingerprint": "b4db855a8ead6dd28e15b09cf3578452f91568f680b22277da8f454e42857228",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"anqa's feather\\\",\\\"Anqa's Feather\\\",null]\",\"[\\\"acquisition\\\",\\\"23308\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "6edf52e0f7d361be33a6e2315d01f827af3a470a0cf891f22e2c6a5b17c58ed7",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23308\"]",
+        "catalogKey": "anqa's feather",
+        "name": "Anqa's Feather",
+        "source": null,
+        "fingerprint": "cdf098d5c0dc3619ff5bfd56d18b125ff0b82c731dc64a20bb76bb7a35711b2c",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2dad5b38c8b10caa8f74deb905d0272d30d6e38db3f9907171fb96c065e9b264",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "c666d3a2d0809bb246021b0f54634db5a2da93d9ecf456f0d302bec7e6427238",
+        "routeFingerprint": "8af726d2c6c9cd80560dc69e2714368adef50f44c34773256c1f942ad71a7787",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"baoyu's flaming envelope\\\",\\\"Baoyu's Flaming Envelope\\\",null]\",\"[\\\"acquisition\\\",\\\"21144\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "7e0d2d75b0e52cf20b7b227c7c4e74d9f0d31ed419dc224d263acd67df81a79b",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21144\"]",
+        "catalogKey": "baoyu's flaming envelope",
+        "name": "Baoyu's Flaming Envelope",
+        "source": null,
+        "fingerprint": "f0517800f1962372efc619030d89a9a3e9bdac722cf05d10ee0e9ca33f3484f6",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "e958f6ee262406a5716b3c9e499ecbec31e7d2438425e1f4f675612a32875a10",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "7d76c44c8d6028e4b0ebaa00340be1af77db39496737b67028778b9cb224df3f",
+        "routeFingerprint": "3632e8143d7cc9312ac3e39830c2bd8360298cc4ca0dcb493e8477e146d37f83",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"baoyu's red envelope\\\",\\\"Baoyu's Red Envelope\\\",null]\",\"[\\\"acquisition\\\",\\\"21143\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "6c1631979833c8f2d927910aef465eb8bf11d50a434d3f9ba54050d447486f98",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21143\"]",
+        "catalogKey": "baoyu's red envelope",
+        "name": "Baoyu's Red Envelope",
+        "source": null,
+        "fingerprint": "95d5309d0d7447fba245b3e326f356f3d16ccf24fef79cc9a9dfb3955bc0c80c",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "e958f6ee262406a5716b3c9e499ecbec31e7d2438425e1f4f675612a32875a10",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "e8f698a904b6717a1e53f26772b21c8230050ffe921203bd914ce374912ea10f",
+        "routeFingerprint": "f97a588aaddd6db74d864d4e63673b4eadb7b9491a0cdf5b5a3499d96b4dfc28",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"bioluminessence\\\",\\\"Bioluminessence\\\",null]\",\"[\\\"acquisition\\\",\\\"22519\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "0739a6177a04ffa54c691fa6926425cda517946c0f3d64b5bc1c4b485c95a813",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22519\"]",
+        "catalogKey": "bioluminessence",
+        "name": "Bioluminessence",
+        "source": null,
+        "fingerprint": "9e6affaafdf0444818fd01a77b9dccb6140605a17320e3b2ddbd1bc5ce5e6926",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "3208b493b05b32f1b8e592d5eabb28b47a63f7dc3f7e128a73333949fbfe6d69",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "d05cb0c2f895da6b62997b762b421caca3885016592c3d66cd4de3a1e900816d",
+        "routeFingerprint": "07e1db1c336f9a5577a2cdc907d294eb5363f872c4deac39c4042361524c2795",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"black flame of maleno\\\",\\\"Black Flame of Maleno\\\",null]\",\"[\\\"acquisition\\\",\\\"20629\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "16f7dee0cf66e463c2664f1eb54633b71767d34ca73e9c1442d7eab15d17cbd4",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20629\"]",
+        "catalogKey": "black flame of maleno",
+        "name": "Black Flame of Maleno",
+        "source": null,
+        "fingerprint": "5b7955a5aeadaf05ed4369320475ab09f989adcff585c7cee70837778aa02262",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "3efcd1615539acb57685463d8d607576aff9c271cf14fc1332024efa3a23763f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "1612726b12ef0199f9e638f0c216ca5e58f2c845d1b458453a76388d6b57db7c",
+        "routeFingerprint": "b481d40ef8863962adbf0bb50aecb196f5fe397ffbdd1e9cee243d75729785f4",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"blood from the void\\\",\\\"Blood From the Void\\\",null]\",\"[\\\"acquisition\\\",\\\"24219\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "390598ccc5087d5bcac02a4783cc78dc9f299c8db61998ca3d2bb88ff72f887b",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24219\"]",
+        "catalogKey": "blood from the void",
+        "name": "Blood From the Void",
+        "source": null,
+        "fingerprint": "f73f11d43797d2ddf003d64ac7697def52b9f09f1a9948a5ac11cc46892c8de4",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "26d4c06b31b0d50845c4e49af23922824dca7e19a706c55d86f52b2f6eb6268f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "d77f2364013e919fb47dfe8b9e189652d83ac4c31dd8080863a00ded1e72f961",
+        "routeFingerprint": "7c6033efac886b3ca62b6897f9f85a85278ea9a6d7c0875270de46cd80e06858",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"blood testament trophy\\\",\\\"Blood Testament Trophy\\\",null]\",\"[\\\"acquisition\\\",\\\"22199\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "cde149c53e29282efdaa4d3e3cf9553b0b6d33246c145e5587b44ac7cce4a5ad",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22199\"]",
+        "catalogKey": "blood testament trophy",
+        "name": "Blood Testament Trophy",
+        "source": null,
+        "fingerprint": "fd7d91bc8b08bbf369f552ec16f97c7226e923300e749e235fd475fb3e210b6e",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "66ac6869a5811ec8c9ab826116682be6c5851876c68081771cc5786c910ca41d",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "18ae4106ddc5cdf7fe84b933cae04e41d79e7dd4782fcb96ee35da58c8034020",
+        "routeFingerprint": "9e4cf89cb5a28975db28b4d507899e21b35211bb2cd04e61a25ef3d219edfa81",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"bocklin ornament\\\",\\\"Bocklin Ornament\\\",null]\",\"[\\\"acquisition\\\",\\\"23039\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "1256aa5d0efe916af1033a2f2d50ec90d215dba9df8d6229205e814dcb32dd20",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23039\"]",
+        "catalogKey": "bocklin ornament",
+        "name": "Bocklin Ornament",
+        "source": null,
+        "fingerprint": "9b5a43401b6359147fb5beac4f7ecee4a4159ea8a46a892648955b4b0eff49ec",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "bc843addac76bb7bfdbaedb8431a4952241ce9c86cf2cf983037a254244d95cb",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "4c77ad2d54b97c4af37f71bbf3f262285d3062f8e12de10f908c48bc9a3ffa96",
+        "routeFingerprint": "7cff16fefbd76957c6a04f2555b1ad476bcee827fa4833b1a192628c87c12611",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"bony ticket\\\",\\\"Bony Ticket\\\",null]\",\"[\\\"acquisition\\\",\\\"21763\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "c289bf8a38451f118a05a02e68e912d075a2bb4e8b0a64531b3a7f0894dc24ac",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21763\"]",
+        "catalogKey": "bony ticket",
+        "name": "Bony Ticket",
+        "source": null,
+        "fingerprint": "ae718f819689b87ae4426b2f7dec7d6b7d7279af0577739c71fafe8242164014",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "32af82cf5ce53ccacea93e5baa9db19e15f52c940523dc142c636ae086e7e83a",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "387e900dc15d5809772f380d21ced33c94a1db8d8e33d3b0344425fb0b088c65",
+        "routeFingerprint": "b719cbd77688e4de1c888a2e94705f7b46af5461f88244e85318fcf1725f79ee",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"bounty hunter dubloon\\\",\\\"Bounty Hunter Dubloon\\\",null]\",\"[\\\"acquisition\\\",\\\"24652\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "a40d9f29b46701383511eb2366bd30dfa9b160717ccd75ba57792974bc987e0e",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24652\"]",
+        "catalogKey": "bounty hunter dubloon",
+        "name": "Bounty Hunter Dubloon",
+        "source": null,
+        "fingerprint": "d663497da5bf58414b8d493da7d7bd829570dc40488a6fc899acf6cf42f75707",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "94a83f0881117be7b27e7876c5cad86cc378136dfaf8f44b3f1dd417665864c0",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "a778ad8b767ba688306a4e6b58d4ba5aad2b540ba30081788233074fd66ad38b",
+        "routeFingerprint": "0d3fcffa9ed1febbaefbfdee32dafa887c9112fbdbbe99cb2d96c4ab7c52ffba",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"bride&groom souvenir\\\",\\\"Bride&Groom Souvenir\\\",null]\",\"[\\\"acquisition\\\",\\\"21573\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "7fc9625a4bb06288a9140872dc5f219b67ef9a93246611055a727af101c80888",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21573\"]",
+        "catalogKey": "bride&groom souvenir",
+        "name": "Bride&Groom Souvenir",
+        "source": null,
+        "fingerprint": "b3582b0e3e28660e87ef92c01185d636415c4a886b0d42baccaed8b9ef5af8b3",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "4bff77e6ac145b7fb2149d03575992eec6a663b31e12efad7e25b17d09714d96",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "51e2409a098f2f9627e890550e00cd43c5fb34f61ff716381b7ec7c4b7175a9f",
+        "routeFingerprint": "f196b66a73f7673c5041ecb2d6bcf8b237f3b983fb90a6bcf56b5c9cbc2faf5b",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"cold maw bow\\\",\\\"Cold Maw Bow\\\",null]\",\"[\\\"acquisition\\\",\\\"21835\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "755095c02d5150de76c931eb63b8a0e9a613f69b951089205994f3f299abc392",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21835\"]",
+        "catalogKey": "cold maw bow",
+        "name": "Cold Maw Bow",
+        "source": null,
+        "fingerprint": "0647ffc2dd56ed2c3a6b0309bf4f19da2c0ed109cd5964d8cbc212cf95104d14",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "67dd335fb5bc3b086a83d0d474ea71147241f63931914c38024ea143a79c05f9",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "7fdff9fba20b43cc384e2ef1e17d068055ebd051e81527b772ef14545409e866",
+        "routeFingerprint": "9b4761a07d230465711b1045519a8e09d782d0d86d02471ba6ca822f6ecd8705",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"condensed grace\\\",\\\"Condensed Grace\\\",null]\",\"[\\\"acquisition\\\",\\\"21749\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "a70622a3ee10d347ad7f2bd8ffcafa815c814146ffbedbf88e4934e976e226ec",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21749\"]",
+        "catalogKey": "condensed grace",
+        "name": "Condensed Grace",
+        "source": null,
+        "fingerprint": "50e0c88eaa2b2e3279905664cc8b31997c8fb9a2d84259160cab5cfd79895ed9",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "21f43c93d263f4a633a9fb3b579fc0dbcdb070dcbd29c3b3d478e221697d3f54",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "1f802bb898ac5bcc366567a4d00ebf709e384faa52d95609ccc2d2a28894d526",
+        "routeFingerprint": "626b8a4167aef87c2b86d044278b4e383c0672111c15f21f545c0d936b7488bd",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"costume piece\\\",\\\"Costume Piece\\\",null]\",\"[\\\"acquisition\\\",\\\"22268\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "eb760071cdc1f88cdc15b0fae2b581902bdabbb1a21a138fa0d13b88a47bf5de",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22268\"]",
+        "catalogKey": "costume piece",
+        "name": "Costume Piece",
+        "source": null,
+        "fingerprint": "958716b1bf1a07e97aa5c1622cfcec50de8fae368f1a6b05d3f257009eb6b372",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "3ba0c3e71ae21de40f05a9c07b747bd9ad943aaf9ec5a2c0358d1119a5fef5be",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "c9e506299962e352cc0247cc1cc4fde27e4d6b6426ae37653c1da2c6b5127389",
+        "routeFingerprint": "78e04ff82071e3fdb97f97abf37d23609685132c45067386139286b1391641ca",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"crimson silk\\\",\\\"Crimson Silk\\\",null]\",\"[\\\"acquisition\\\",\\\"23740\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "0b491c86f2ba727027f4920bb65a9f00818bd0a53060f835591c6e5e9f629c0c",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23740\"]",
+        "catalogKey": "crimson silk",
+        "name": "Crimson Silk",
+        "source": null,
+        "fingerprint": "e423a96d11303760144ea5f9ca6cd7fdb55ea0638077a9f38e96f6833e23f149",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "484f8f62e8fdb6d44bb4750fabcbdaeaaf440bbbd95b281546d56005cf443524",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "92a982f1e6ac4425f022b23a10edf55f0898950b59b3e7164d93ea8b10209f47",
+        "routeFingerprint": "513d0c7f75ee8d4b58f2d250ad5029c2a0944766339727e4ed04421a9ac8e8be",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"cryostorm warrior locks\\\",\\\"Cryostorm Warrior Locks\\\",null]\",\"[\\\"acquisition\\\",\\\"20481\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "ad1967b9072ae5b4ba2855ad59440c2f612ce8b9a4a8bdf780ea08a9c3d95477",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20481\"]",
+        "catalogKey": "cryostorm warrior locks",
+        "name": "Cryostorm Warrior Locks",
+        "source": null,
+        "fingerprint": "13a9a7fb7457ab1a3d1ced2e9556834850f5c06909cbe5d7e89205532f1c36be",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "99c3814fc330ebc43db31b9f7bc723a0403621993cf4926032ac53ee605ce9b2",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "f5a9b7030068a1f43dcf20801c67db67ece12359413987a625d2ac8c86bf98cc",
+        "routeFingerprint": "49775578135fddff8ed192b6687617df839644696ef034da2f82dedba71c9955",
+        "before": "Other",
+        "after": "Helm",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"cyber crystal\\\",\\\"Cyber Crystal\\\",null]\",\"[\\\"acquisition\\\",\\\"22859\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "1640f7c0694dc61fbefad9c221c382d35637164d06859e9d20d12922ed153813",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22859\"]",
+        "catalogKey": "cyber crystal",
+        "name": "Cyber Crystal",
+        "source": null,
+        "fingerprint": "f80e7d428ebef57ed9f6ff76305e845a0afda698807697b34443015e7fd9de12",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "a05278a2e6451842a0288d1adaf166ee64e88eda81881abbba98d36e04a3d64c",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "30edf5a1c2d87a89b8bbc5b30eb6a0c86d80116fc49d5eeb7087fb8d987e7951",
+        "routeFingerprint": "7b5f3202b20a4c081147b8dd31724e96629850af54548e8484320453a27fc56b",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"deepdark pearl\\\",\\\"Deepdark Pearl\\\",null]\",\"[\\\"acquisition\\\",\\\"20995\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "2955812b8cedadc6ae014a9d55a53812e91771a0823b8bc2d46df1cbeae238fa",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20995\"]",
+        "catalogKey": "deepdark pearl",
+        "name": "Deepdark Pearl",
+        "source": null,
+        "fingerprint": "556a728cf2da53676e9bc5b8d99647ebe8531b53f7f5775c7df8f61ce9ffdc75",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "c73f8ebdc867b7ec080a4f7c30c83fea97fe31ee97edcb330a6277508ff73c79",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "605d3a17a6c50ee14e86a6ab9834d64055b70d192302152fd915892f89c73273",
+        "routeFingerprint": "49e573b99125001ed747b7bf1155feab274464f12be6d252328f4a8384381518",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"delta fragment\\\",\\\"Delta Fragment\\\",null]\",\"[\\\"acquisition\\\",\\\"24466\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "f73f8f79229b7f8f77be430f56daaf73aedeb80e65bc784a3d838b5099c32069",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24466\"]",
+        "catalogKey": "delta fragment",
+        "name": "Delta Fragment",
+        "source": null,
+        "fingerprint": "7e9dcd59cf0632ed0e6b95e32fb1bb52e0a99dd2d50e91b19a4b98668c99a5f7",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "da4c4e0be89ef8c20bd04882d292968090898b43ffcdeb1eea8968adc9786954",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "5e3088fa391cb04164ee23e3b77e355c025116677e863fc0bba4b648fdb9f34b",
+        "routeFingerprint": "7555018c1136fa777a6d1f6d6723219eb237afe7281dfe17586e51710b1ea775",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"depths scale\\\",\\\"Depths Scale\\\",null]\",\"[\\\"acquisition\\\",\\\"24254\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "e8f04aca9d2b4fc89580f1f694ee60ec2b4ceea9541442a1372f24d239e947be",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24254\"]",
+        "catalogKey": "depths scale",
+        "name": "Depths Scale",
+        "source": null,
+        "fingerprint": "b22d3b66a5dd7485d678b59182c59ff7067c141d6a8a93f0992c56dceb78af11",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "a97e45de6415baf40ea6e97e61fc32403255e8a5b0a844d3dca328fe0a517269",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "6be0551cefc78365cfebbde736eb277c700e6dacefe276de33a9100b26aba127",
+        "routeFingerprint": "505116b641e411ff2e76de03a5751dd1b7ac63a2676c89e489eba92f1dfb7a74",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"divina voluntas\\\",\\\"Divina Voluntas\\\",null]\",\"[\\\"acquisition\\\",\\\"20713\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "4ba764df87065940719c6c8d2a8af7a876faf43944b4adb2e44d1cf3f5aa496e",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20713\"]",
+        "catalogKey": "divina voluntas",
+        "name": "Divina Voluntas",
+        "source": null,
+        "fingerprint": "29aaa16fb710056dde5a44d476075d8a557786e06873e8e1e3dcd41b83cea9bc",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "b8b5ebffc171ffaa4bf7ae0a9dcf4573900ce1696fe88cf64a6922387d852b77",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "2f9ca7cc2e4eb5407931cbb711b1ffa14cfed30f2bb366d1b5e8f02caae5ad7d",
+        "routeFingerprint": "436c2a45d61cf1f192a985db6018a27f4270b28dce88ee00cd555d83f2866e11",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"doom doubloon\\\",\\\"Doom Doubloon\\\",null]\",\"[\\\"acquisition\\\",\\\"23680\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "82f9d46dbb8b54b66d947d5a85a04a187b16df237622abde25b1935a06120754",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23680\"]",
+        "catalogKey": "doom doubloon",
+        "name": "Doom Doubloon",
+        "source": null,
+        "fingerprint": "8726ea106773fb0ed3d16bd3268d2740e53949da502d86b31e1b8cbf7fcf4fdd",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "5c0a9cbeba5fd114dda01b4be2e5f3a825172754302ec0f69a8c04baf05da8a9",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "82cc6bfdd66e5ce90e4693cab8b5527e1e6daf2b767065137eddbd76fcf7d56b",
+        "routeFingerprint": "bd7d03a9b57f09465577e6c0dc7247d976bc1c1cd3d24f289392fa9971404ee9",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"dragon defeated\\\",\\\"Dragon Defeated\\\",null]\",\"[\\\"acquisition\\\",\\\"21541\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "c67b4c39ac2e1437bb0607b280e29e7a947a79d740d27ddfc9cc9ab83a122028",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21541\"]",
+        "catalogKey": "dragon defeated",
+        "name": "Dragon Defeated",
+        "source": null,
+        "fingerprint": "64414435262bd62726b717d9033f62ec9612de337b662904144a2afd51f3859d",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "0bc65847547be469e8ebbbaef76f2dadb57ec6e964ce42514cbcdfa0c3c9cb9b",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "476802718ba5660a152b49cd19e7398a9cf64dd9ddb047dd5583e973275c4bad",
+        "routeFingerprint": "2331e0a927c53406cc93b910fea0dc4fef34cf20abeedbc9d38752cdd5fb0366",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"dual void cowboy pistols\\\",\\\"Dual Void Cowboy Pistols\\\",null]\",\"[\\\"acquisition\\\",\\\"21831\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "040ff4a742e3285f51c40bdbe1ee0031d637d1b9d679fc4aeb7065b27211cb28",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21831\"]",
+        "catalogKey": "dual void cowboy pistols",
+        "name": "Dual Void Cowboy Pistols",
+        "source": null,
+        "fingerprint": "3deea943f672d524de4a853dc12158acffe1a0015f05f2a27866b13d663663fd",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "492771a60619905267f56c01ebc1a7bd938a554ddbff96e67c4fb653061d96be",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "208e06c43d0db715825f6f263047676cd047524366127ae493249dc96f076538",
+        "routeFingerprint": "ba521aa54b11b585b22f51213507add647759bd117f1d5275e04dc2ce078ba32",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"dwarven alloy\\\",\\\"Dwarven Alloy\\\",null]\",\"[\\\"acquisition\\\",\\\"23984\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "88a7d4f3f1ef48f569956f2421cead9ffe459a30d2f08b9ab16a77e83c6f9b00",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23984\"]",
+        "catalogKey": "dwarven alloy",
+        "name": "Dwarven Alloy",
+        "source": null,
+        "fingerprint": "88f3a54748e071f39f22d3cb585bbbce669eddc5306d239ec4cc6ee93a73be8d",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "6d2ce4b010da740566b6966cac7ed96563c6e9b2883857ef8e67e22eae35c116",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "1761335f79f56d76e5e72b58b067e3bc63ef824a0c071ab7c680d02ff5525158",
+        "routeFingerprint": "c3039d0963432d54a4ca742f390a8d3a2798ea2a3e7b29e7a03198e38c6bc8a9",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"dwarven metal\\\",\\\"Dwarven Metal\\\",null]\",\"[\\\"acquisition\\\",\\\"21396\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "ca04a275548523f25362765dfb6c344118257fcb589f641144e1015f7ecd9365",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21396\"]",
+        "catalogKey": "dwarven metal",
+        "name": "Dwarven Metal",
+        "source": null,
+        "fingerprint": "eb6a1886093a00a9a1f3dfc131457c32b01a6abeab2ac19da977be35936fee1c",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "e98e8d5b4f056a73edc9fbd82f0e8eced01811ba0597adb2ee75dfd945e35938",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "3a47b1d555293e6880bb3d8eb0dd36b1551291be73596ec32a665a2d8932a67c",
+        "routeFingerprint": "6787bffb7e2fe85263dfba637c0c5aa6d6df9ed09622e49df936d9b03d6f8e81",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"elodie's trinket\\\",\\\"Elodie's Trinket\\\",null]\",\"[\\\"acquisition\\\",\\\"24480\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "adbeb92cb260ae45976543a40c2a33f8dacd01705da09326589c084afbb1fbe6",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24480\"]",
+        "catalogKey": "elodie's trinket",
+        "name": "Elodie's Trinket",
+        "source": null,
+        "fingerprint": "1b1061c062c57f93f116bdff4231d20a2d8dcd06fc8b275b924c10450a056be8",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "baf925ade38c5b44aca6eef5a99d11f37d389b962d0836b6bc8d670037ad279d",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "e67a986b28ee82ea277a212d290a90bf68952151b3622bdc7585be39f801753b",
+        "routeFingerprint": "2957b30cee420a0bef6120d0828a5756a5b6fd775d5a98006e203f4470f70849",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"empowered charged oblivion blade\\\",\\\"Empowered Charged Oblivion Blade\\\",null]\",\"[\\\"acquisition\\\",\\\"21864\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "bb2cae166f4b85375d5d0e653820297f8e7dbf70472ce0edb3f412022864847f",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21864\"]",
+        "catalogKey": "empowered charged oblivion blade",
+        "name": "Empowered Charged Oblivion Blade",
+        "source": null,
+        "fingerprint": "81cf430a43064e5633429f1e0fccaefec0dac1faf4206389c32be178ca204170",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "492771a60619905267f56c01ebc1a7bd938a554ddbff96e67c4fb653061d96be",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "7d3a44a154b8bf77f9200f71d571e0e02ebb698d53674375a0238ad495e7544c",
+        "routeFingerprint": "e4565af9db495e4a2c03fb434b2302b3bfbb49316e3caf77cfdce15e5c5968d5",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"eternal scale\\\",\\\"Eternal Scale\\\",null]\",\"[\\\"acquisition\\\",\\\"24197\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "9275e90d8f4af01309464afac29174926a09b2a947d46c0ce51be432188c19bd",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24197\"]",
+        "catalogKey": "eternal scale",
+        "name": "Eternal Scale",
+        "source": null,
+        "fingerprint": "c96ce48e65a6a6f2edd5abd06550e9e77cd3784a89391dc65209857fb5104b65",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "6ea47a08ae159a2f03d9ddaf026e2e1dcbb43b1a5992e50ce36212cb07ef9d7d",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "0de614afddc6f1dfa9c59bf4cdcd56c4825fe09995896870aef45a32b73e1b5d",
+        "routeFingerprint": "ff4e39114dd3bd3bbd403514bf180f5acd8ef7bdf488664366688edac4ef21be",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"etokoun residue\\\",\\\"Etokoun Residue\\\",null]\",\"[\\\"acquisition\\\",\\\"23261\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "71420588604308ccd26f9d91dcc408278e12716679ed978d53fc5aef3b14b14c",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23261\"]",
+        "catalogKey": "etokoun residue",
+        "name": "Etokoun Residue",
+        "source": null,
+        "fingerprint": "c5d9e1b3cc5f220db353cad907b8a5848eac530a5639c91f00bc54236a150431",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "f55705f232e948e5d831c24d36308bd666c417562cab614a331ad1ca37d23baa",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "4d025e0498fb95581416f48900a9ed1ac7024640243ed5432bcc9b6abc8a5846",
+        "routeFingerprint": "ebf3e709da34eb3a0c9fc65a6d690fce03973d658d37b234002cf38968d2515e",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"eye of the underworld scythe\\\",\\\"Eye of the Underworld Scythe\\\",null]\",\"[\\\"acquisition\\\",\\\"22927\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "3202f19b120a11abaf36448ed95ecff14f9f49c3f568767f6d49a05b6c2f2035",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22927\"]",
+        "catalogKey": "eye of the underworld scythe",
+        "name": "Eye of the Underworld Scythe",
+        "source": null,
+        "fingerprint": "f5dcb8a9d9f0c904c176c3d1aee1d714d97e9e5373b902c8aa3feccd46a7151c",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "6533b9d8a1dc5fd95358d59b7483aeb741a841e2d97c554ae309af06f7b5009d",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "100ed5bc28ea095a95248e43ca3b17c3b901feafb86530bc97b6b799083d288c",
+        "routeFingerprint": "eaf1c3b3da342246fb608eaab3883940cc678bc5ee4aee9ed61699c1ce1821d7",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"eye of the underworld\\\",\\\"Eye of the Underworld\\\",null]\",\"[\\\"acquisition\\\",\\\"22928\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "6ecdd52a7ee0fa5ebdb7eba1a6227134237ddd3b3331b677293828525a6731f6",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22928\"]",
+        "catalogKey": "eye of the underworld",
+        "name": "Eye of the Underworld",
+        "source": null,
+        "fingerprint": "6611c9b82427d9574b915de4941a5243a66cb77a6fcff7f9cf2ab22d9b723314",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "6533b9d8a1dc5fd95358d59b7483aeb741a841e2d97c554ae309af06f7b5009d",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "758e5347b97d84f4b950577da22b80e33062a78d3cece87529c43f48095d59b1",
+        "routeFingerprint": "bccf7d7decaa29b1bef6ee506dd670a8a3a1e3f9c3f6fbe0e070f1b5d6e1a300",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"facet of hyonix\\\",\\\"Facet of Hyonix\\\",null]\",\"[\\\"acquisition\\\",\\\"20834\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "de9106a59ae7b935322429dafe578723f2c72acccb8dfe7dd8a3fc494ebd4be7",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20834\"]",
+        "catalogKey": "facet of hyonix",
+        "name": "Facet of Hyonix",
+        "source": null,
+        "fingerprint": "d8b3cfa52236bca82513f7572b739466185d9403a37981c0a7bab46ed94d7723",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "f16a7cd9f68959bc4725f1a5510468c07a0b40341932f434f716cb5feae357e2",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "2cd70e18fb6bc755fb3a218141e32af0a8d9906a85c2b09ac49eba2a6e3982a0",
+        "routeFingerprint": "f093d95718f709bfe9e7e469f140a17435f1c1e7b02232a841a2c0d7caa17df1",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"fancy ticket\\\",\\\"Fancy Ticket\\\",null]\",\"[\\\"acquisition\\\",\\\"21760\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "b27043057a362d38aacb017a8de5058cd71dc71cb7e5fa65261704b2bf417fb2",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21760\"]",
+        "catalogKey": "fancy ticket",
+        "name": "Fancy Ticket",
+        "source": null,
+        "fingerprint": "6b4c603e52855814076d260df1895ed8383ce1eaa2d41bf364658d4598dbf922",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "32af82cf5ce53ccacea93e5baa9db19e15f52c940523dc142c636ae086e7e83a",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "5ba40218449ca742811d28cc97f3ba6ad0d141a1a3648edf743fa31673bf90f9",
+        "routeFingerprint": "118889e231a9ce98ed6327ca568afa27bb4af42b51e3c8992ca456a0e55455d9",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"fiendish stormbringer reaver\\\",\\\"Fiendish Stormbringer Reaver\\\",null]\",\"[\\\"acquisition\\\",\\\"23843\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "c574f6c0ed58e703ab9b39d0c9a80285f0c954ec407a485ba659871b308c621d",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23843\"]",
+        "catalogKey": "fiendish stormbringer reaver",
+        "name": "Fiendish Stormbringer Reaver",
+        "source": null,
+        "fingerprint": "9b861a934c74f190831b3c8ba0a0ad6d70fe86dd4eac4710eb543f52122817d2",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "fdc03942ae9fede2d50112f7c5ad7f0b5096e2e1f951ea3701cfc737e1c0f324",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "ecff19837cc64312ef8ef90c762b91561a2bc403a593c01d7464b0747e429dae",
+        "routeFingerprint": "091dfe9bce12e9194903087933dabc6fba147af0f13e87080bb9a6e066363e23",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"fiendish stormbringer reavers\\\",\\\"Fiendish Stormbringer Reavers\\\",null]\",\"[\\\"acquisition\\\",\\\"23844\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "eb16c1827da1670e6ed733e5cb808951e3318ec5411c2d72d052baa019d63de6",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23844\"]",
+        "catalogKey": "fiendish stormbringer reavers",
+        "name": "Fiendish Stormbringer Reavers",
+        "source": null,
+        "fingerprint": "2b7ded3588dc6dde76478652251470ac55754d86c330299f912b5adfb1f2e871",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "fdc03942ae9fede2d50112f7c5ad7f0b5096e2e1f951ea3701cfc737e1c0f324",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "7c3a13a7a77130e78b5e90be61ecafccbb83563cfc4f5fd8223b939a44abc1a6",
+        "routeFingerprint": "7c8eb03259cf1042cbe1eba5deaa184c42de6c39e98e395aa1a56e73d375e63d",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"floofy ticket\\\",\\\"Floofy Ticket\\\",null]\",\"[\\\"acquisition\\\",\\\"21759\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "83e364cb7554e6e88ba046a182f2182f5baa29ad788d2ca5da532d96e540ec2b",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21759\"]",
+        "catalogKey": "floofy ticket",
+        "name": "Floofy Ticket",
+        "source": null,
+        "fingerprint": "3aa38de04c4d468140e9e1988446e61efac9f87e7dab564c57087f5bf7e69133",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "32af82cf5ce53ccacea93e5baa9db19e15f52c940523dc142c636ae086e7e83a",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "053c84a18b906b4862cbbcc4fe4f22a2fdecab55291a08cd6f20b445cdfa3f4b",
+        "routeFingerprint": "1997f2dff319745f5907f1a37106817640bce6937ab0df852262ad2eda72dbaf",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"frogzard defeated\\\",\\\"Frogzard Defeated\\\",null]\",\"[\\\"acquisition\\\",\\\"21539\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "2c50151f86c4e95199127f277ab94ebc83b0931a5eb79d3fc677e18b42029a47",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21539\"]",
+        "catalogKey": "frogzard defeated",
+        "name": "Frogzard Defeated",
+        "source": null,
+        "fingerprint": "a7f683217eb8297199536fa207e6eb9fdb44cc0e2902cc9c9e3f32a6650669b8",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "0bc65847547be469e8ebbbaef76f2dadb57ec6e964ce42514cbcdfa0c3c9cb9b",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "270b2142ffa89e7166d2b151d27c84cb4c274d2f9973cbca084f7a3715fd9bbe",
+        "routeFingerprint": "ab9f7f24defc0e0b005bbbd88beb9ef889c868192f92643dd2e023d69946a307",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"furry ticket\\\",\\\"Furry Ticket\\\",null]\",\"[\\\"acquisition\\\",\\\"21757\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "dee8751412f0936b7d3ceb6f1d61e68c49996a453d026f483ba1a87f7533e169",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21757\"]",
+        "catalogKey": "furry ticket",
+        "name": "Furry Ticket",
+        "source": null,
+        "fingerprint": "3cfc17c0d8b87348a2baf47dcf740a280c2165e00620971b844095805f46feb1",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "32af82cf5ce53ccacea93e5baa9db19e15f52c940523dc142c636ae086e7e83a",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "f3968a0c8bff99a4edbd80091010797860ee5d352f705aa045959f56b06e8005",
+        "routeFingerprint": "96b55b8426b3054a8e42d161b349d43d0f4169ebb64c755e154fbea3cf66178c",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"fwog egg\\\",\\\"Fwog Egg\\\",null]\",\"[\\\"acquisition\\\",\\\"22858\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "4364d5e2fce69552697c06f0e23e6f2831b62c0b3114d46d6f5d16923bdef51f",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22858\"]",
+        "catalogKey": "fwog egg",
+        "name": "Fwog Egg",
+        "source": null,
+        "fingerprint": "36382f01c19d65e4a58ab7cef54a21ad0fe7491ab74c219221f69d893a353e90",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "a05278a2e6451842a0288d1adaf166ee64e88eda81881abbba98d36e04a3d64c",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "a88ce5280a05ab9c95e5c447999e83a6872b4e176c642ddf6e45c3502e902798",
+        "routeFingerprint": "c751bddde833446e5dc730ee5e3a56323a140647773576b5acfee09434fb9325",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"gold victory laurel\\\",\\\"Gold Victory Laurel\\\",null]\",\"[\\\"acquisition\\\",\\\"24279\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "2ecb5fa95061a139e7bc1541e3b8d8e4eae4ae06e2ff8ae139ebb1dda3bca532",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24279\"]",
+        "catalogKey": "gold victory laurel",
+        "name": "Gold Victory Laurel",
+        "source": null,
+        "fingerprint": "7d4d3342da5f0757bf0c316ead1fcc230c063316e9bdfff495732eeba26f79f2",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "634c7646072eca431be2018f0e08a0652675dd591a1efb66d2e74eb3cc3d2c2d",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "83a36c36f7584f42a3b08cf90203d4a172dc5c48f7a5696074d727692989fcb3",
+        "routeFingerprint": "845ffbd0507fcae6c2c6dc033017670015ad5ea7c86878c28c67938b51f9ba00",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"gorillaphant defeated\\\",\\\"Gorillaphant Defeated\\\",null]\",\"[\\\"acquisition\\\",\\\"21540\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "c125ab2eaa5997080160493b2591c2ec489116c65fad92b00559d297b7e63a96",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21540\"]",
+        "catalogKey": "gorillaphant defeated",
+        "name": "Gorillaphant Defeated",
+        "source": null,
+        "fingerprint": "08bebce3760be6dc853ee99281cec0762a9d85fc61f467f44772e116b8394367",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "0bc65847547be469e8ebbbaef76f2dadb57ec6e964ce42514cbcdfa0c3c9cb9b",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "bf517f5d6985690f6fd3e78d4735908c205ee023db719dab3d4343db14c7f804",
+        "routeFingerprint": "357c6618065547b73d2907249490b6d2ab6f37aa673cbac4bba7d7d76bfbdc21",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"grace orb\\\",\\\"Grace Orb\\\",null]\",\"[\\\"acquisition\\\",\\\"24578\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "601566d06dbca34b94e86ffca73c6a0f708c67aca4ac863b08a6ce81c5188167",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24578\"]",
+        "catalogKey": "grace orb",
+        "name": "Grace Orb",
+        "source": null,
+        "fingerprint": "038d8cf68f4401a6556f914654febf21d290ebc8c098c04f2d7d4c8ffdb88117",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2b0b899a17c4e54a13631534e63d6d7a2d09e2cb8558b14c9944a5b70f579445",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "76351d052164dff7502e20d92e4a0ce858349424f11c1fd4db353652f36d144e",
+        "routeFingerprint": "2f3a69041fc96c1a99f5a4c13cb9998b854ff616de43c2bc8d5d6f23fe5b46b3",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"grimskull's favor\\\",\\\"Grimskull's Favor\\\",null]\",\"[\\\"acquisition\\\",\\\"24055\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "b252caaaba719d5613b3174bca5e2235e1051622259bb6a1d4aa20ce58585e1e",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24055\"]",
+        "catalogKey": "grimskull's favor",
+        "name": "Grimskull's Favor",
+        "source": null,
+        "fingerprint": "b6f39747b69ed2c6a7ef03924da57c8a83cca8737d7d61cf12002c1176c2401a",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "84dfb66bc72f430ae243865e91bf320c1dde028bb3682205a65ee2924ea9c414",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "39babc78fe699ed2543b494ca01bf29d92f4039b2570b82ba4c0faac61dabc1a",
+        "routeFingerprint": "607e54d5f286c51a18a958f78e38ca9d2e7c79be663eb63b372139eaa3123726",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"heart of steel\\\",\\\"Heart of Steel\\\",null]\",\"[\\\"acquisition\\\",\\\"21074\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "7447ec998fc14346ed3cb0bda233c54417fb64f97143fe8711cb661e9999bf4e",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21074\"]",
+        "catalogKey": "heart of steel",
+        "name": "Heart of Steel",
+        "source": null,
+        "fingerprint": "e91833eabe19ac1d0bf6f3ece5e223fdad794501f80a12437ba4144f4ff18ede",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2b92bd2d5a0adf60a74e62afdddceb7530c4e613dd42fb17f5ff0e6901b99355",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "f4018b28ded958bf38eeaa97f49ad1042be0eef56c840f84ad45c7eb3b644edf",
+        "routeFingerprint": "55ec740f1bbd4273e3821a79fba8e0f5e5c654a47028d8d3ab7f4f5d39ff7324",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"hollow essence\\\",\\\"Hollow Essence\\\",null]\",\"[\\\"acquisition\\\",\\\"22338\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "dfcbaeb8e9ba2f35f4fec099224b31c9a8993ee726895da1d55105f8ee31e176",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22338\"]",
+        "catalogKey": "hollow essence",
+        "name": "Hollow Essence",
+        "source": null,
+        "fingerprint": "9d22029c2e6d8b525087861cb6b38a8b53a9c35c3677a6f1c3fc7f795eb41e3b",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "d6d4babb6ab3444c0988b4705e51a91565bd2d4c2906bc86d454f746ca771cba",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "11760fc92104a4c59954a3e15fce6aebd78d09951ad6d95665f3c71256c8a437",
+        "routeFingerprint": "2a25821ff07d76528cb59bb31bf4ff79c3175ab2d89bea0d2c54be5ed973e0da",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"hoppy ticket\\\",\\\"Hoppy Ticket\\\",null]\",\"[\\\"acquisition\\\",\\\"21761\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "852411c4b8d68b88e6ff41d6794129ac832702b91b25a25d6bee5487fa6ac912",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21761\"]",
+        "catalogKey": "hoppy ticket",
+        "name": "Hoppy Ticket",
+        "source": null,
+        "fingerprint": "8936479ebbafbda55677a640d6fac425dd04a4d6a631ee603c7ef9438b7856ae",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "32af82cf5ce53ccacea93e5baa9db19e15f52c940523dc142c636ae086e7e83a",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "9581fd7be9037c55d02dfd0052232ae82fd10ebffd1ed887328f164dc5aa487a",
+        "routeFingerprint": "2b7576628d34f5606512a321f34adf10c6505f121e5546cb790b7e311e657ce1",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"icy bone\\\",\\\"Icy Bone\\\",null]\",\"[\\\"acquisition\\\",\\\"24479\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "569c53406eacb1c8ca3a3c4fdf632e4b20d6a3885e15554c2ae454681e29f81f",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24479\"]",
+        "catalogKey": "icy bone",
+        "name": "Icy Bone",
+        "source": null,
+        "fingerprint": "1fc1ea66b1a15750758e3a45c64fa86322d27dba3dc855231328296c829d345f",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "dd78485c9b020d334197ff055c4c2535f861d4e67f7a66a2439c942b07bdf0d9",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "0dcda74fcbc36e297aa654aae677a37604c8a3d02eb132234cdd4dce56ebe7ae",
+        "routeFingerprint": "aa8604978669fb3703c7431860bf910ef247e9a96e84ef9bae1202a7593cbe47",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"jade silk\\\",\\\"Jade Silk\\\",null]\",\"[\\\"acquisition\\\",\\\"23742\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "69071c3e7d2123c96e3e7ea42a7ab18dfe1bfcff716d1fb9f9c9b2911957c1f8",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23742\"]",
+        "catalogKey": "jade silk",
+        "name": "Jade Silk",
+        "source": null,
+        "fingerprint": "01a4db22562171036b014686e9ece8087863d44540079cf5ff802d575053d109",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "484f8f62e8fdb6d44bb4750fabcbdaeaaf440bbbd95b281546d56005cf443524",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "2172f5c592b5a6db4f07f7e59d5cea9b7a4e7b271637224c47cefd77554b96c8",
+        "routeFingerprint": "aba692df22b80a60b6df753b14d4793c877a71902ef97c695bc9006ecddada67",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"klaatu's necronomicon\\\",\\\"Klaatu's Necronomicon\\\",null]\",\"[\\\"acquisition\\\",\\\"21787\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "49cbee00c7f7585ba407627cf14f551e69e48fb7273435273ac9128b9e1bd70a",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21787\"]",
+        "catalogKey": "klaatu's necronomicon",
+        "name": "Klaatu's Necronomicon",
+        "source": null,
+        "fingerprint": "45da89f0ead0ef9cc09c16ca922e8e634ba5a005b88454dbf3d28f130d6dc46a",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2adc4a1c1470f9c916843a9820a5a6e34be767658bf6ab394ab8402fc14428ac",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "7daf9b83d48f60956699a0da2c6137f967be4124499f7eb4f4ba357799f7947a",
+        "routeFingerprint": "1de17bd294b7ccc24d23fa99c299b2d6f7f339be309b11f2e45082ff5c77e9cb",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"legion token pile\\\",\\\"Legion Token Pile\\\",null]\",\"[\\\"acquisition\\\",\\\"21395\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "685e73d59ffc31acc7b1e10c57e19d2a510b49a0eb3dcd4f2f4728f8e9b98ea9",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21395\"]",
+        "catalogKey": "legion token pile",
+        "name": "Legion Token Pile",
+        "source": null,
+        "fingerprint": "368f5c1f818b3cea9c66e7b9f8e66472c9148b5786258361361ffcb6e6586433",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "82c968605a0b8611f83d7c4bc44e051fe6c8345081a792207475db2159b103d7",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "2bb483930efbd52f3c36b4ebe2084a774e7fb993cdd7155c86f9ae1efa9e5b61",
+        "routeFingerprint": "a97e2be2ebd17ccd7eb311baee6b242835d0feeb233ee185dd0caeebc3f43fd6",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"lothian's lightning\\\",\\\"Lothian's Lightning\\\",null]\",\"[\\\"acquisition\\\",\\\"24306\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "edceb09653dcc70d97d9ccaf66daadd931f9cb6dccdd9a3b8628e5d8a096b32a",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24306\"]",
+        "catalogKey": "lothian's lightning",
+        "name": "Lothian's Lightning",
+        "source": null,
+        "fingerprint": "f3713ac4c2de3386207b0e9afedaee0c4436492b12df520683696b9a08a07b0c",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "ebdb870394a2f52e92077c1d2695472fa2a99dc0d5a27e5b156e36a27d7a0917",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "1c0d28902cb8f65fa30091060be543bca31acb1935c24cab232f3e8160d8e404",
+        "routeFingerprint": "abd14b4e8deec30441bae5d1227b358ae8643976bebb391a4838717391984aaf",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"love locked token\\\",\\\"Love Locked Token\\\",null]\",\"[\\\"acquisition\\\",\\\"22430\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "5637fe3c829edb8282d5ddc0153a1b6afafede17d3f242844583c3a77a791a56",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22430\"]",
+        "catalogKey": "love locked token",
+        "name": "Love Locked Token",
+        "source": null,
+        "fingerprint": "8cfcf256926f992951500bb2f152d249ea96b79e879f78d2ab1134ad40056e03",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "028495325dd6548c181d0f55582f6829506549b90768f467d222c94b384ef6b1",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "48ea6767b3c377c7a49726830d5740efb70a6ac3d3fa7d1fb3412bcbefce30fd",
+        "routeFingerprint": "9fd6abd5df115ed8fc3d4f2369652adff29d7133250ab51e9f55f04905446cff",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"lunar fragment\\\",\\\"Lunar Fragment\\\",null]\",\"[\\\"acquisition\\\",\\\"23260\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "b47e1a41f5f80f3537ef9e84eb4502bd0b96fc3514314c437c74b416db64d71b",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23260\"]",
+        "catalogKey": "lunar fragment",
+        "name": "Lunar Fragment",
+        "source": null,
+        "fingerprint": "25d835ac21eb14d54b62e5bc477d9fe36cc1dcb44eb971513809cc2cfec6afbb",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "f55705f232e948e5d831c24d36308bd666c417562cab614a331ad1ca37d23baa",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "e2b34a0046403a50816f2162c6b4122b428ece63d886fe6b72f831ef4ac8f1e3",
+        "routeFingerprint": "8b8e11871ad564b12531322d733cae848f1b088abc471f6a38fe5675f61bdd77",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"lycan spirit katana\\\",\\\"Lycan Spirit Katana\\\",null]\",\"[\\\"acquisition\\\",\\\"22245\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "599494ebad0a664c07aac6a32ab815e44fd772ae33a7a13646524491385a9816",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22245\"]",
+        "catalogKey": "lycan spirit katana",
+        "name": "Lycan Spirit Katana",
+        "source": null,
+        "fingerprint": "73023220e654233eefec01db333e5c63e5e241e596c8f288cd8008bfb3058c5c",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "21a2a33e05b3b5e5bdec06b27276567944857dc63a7c6ce439714186e673daae",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "b8cd319dcc65af8709f79e4aea3502ffb0f5027222a373de4898d956dcc8d8ad",
+        "routeFingerprint": "e0b38da263f36c24094a8fc0efb8871763e90a2ef30e7d2a764c098315fa7b12",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"meresankh's forbidden gem\\\",\\\"Meresankh's Forbidden Gem\\\",null]\",\"[\\\"acquisition\\\",\\\"21647\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "628c119615a819b490df4cb477f31525e074b749db0f40a225adabe3bd00189b",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21647\"]",
+        "catalogKey": "meresankh's forbidden gem",
+        "name": "Meresankh's Forbidden Gem",
+        "source": null,
+        "fingerprint": "45dbe7b4a450869106448b3d4196dfdd943b27f31e561bff2d2e7cb62fbcc166",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2fb1d3362df53f802334732a100598bcfeb2117b7a5fcb2c8906262fa740b057",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "a4600373a5eed143491d006d56e2fa1740d2659fcfeab337cd2d02d6b5c8c582",
+        "routeFingerprint": "e6f4a4995c46624cfb4fc4fcd0d41b773292bb70d216c678d3cdea428c154de5",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"midnight silk\\\",\\\"Midnight Silk\\\",null]\",\"[\\\"acquisition\\\",\\\"23741\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "3692f80d42da7150b050abb3c12f82264eb0b59288e359d05c471a1c87910e9a",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23741\"]",
+        "catalogKey": "midnight silk",
+        "name": "Midnight Silk",
+        "source": null,
+        "fingerprint": "5f2e065db10f543f93cf1c1b1aefde60bc57fe961698d5adbd6c388ea18625a8",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "484f8f62e8fdb6d44bb4750fabcbdaeaaf440bbbd95b281546d56005cf443524",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "5517af170c1c0abcebdea13b6801c5e796b1a022428f58996e897aa5e524e161",
+        "routeFingerprint": "c5c82bfec60da9eb2743570b6e12240bf7832455cf18ce675497d1f81c23b5e0",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"miko's blessing\\\",\\\"Miko's Blessing\\\",null]\",\"[\\\"acquisition\\\",\\\"23738\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "08f25df81491d591c5559d716cdc3f05048a2a8c6f0cc26a6aeb1417b9c6bcd9",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23738\"]",
+        "catalogKey": "miko's blessing",
+        "name": "Miko's Blessing",
+        "source": null,
+        "fingerprint": "6ba8507460e9ac00b71418c1ce1692030c45e3db771117bb0aefac7208c70254",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "484f8f62e8fdb6d44bb4750fabcbdaeaaf440bbbd95b281546d56005cf443524",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "d9752e7f9d6eb3077113fa9517bc21815fbe490e591bb2900540b2a11db54587",
+        "routeFingerprint": "8a277f78cab822d15bf35bbb4bca3fc3f652d3541532fd848b9df2817ad3c26e",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"mushy ticket\\\",\\\"Mushy Ticket\\\",null]\",\"[\\\"acquisition\\\",\\\"21762\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "6e4f56338ce2b6cad97e8cdeca0e9eb9b21180cbbb8fbf286753add4379097c4",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21762\"]",
+        "catalogKey": "mushy ticket",
+        "name": "Mushy Ticket",
+        "source": null,
+        "fingerprint": "d91263e6d9fefb2cb2ee4f961840ec89015ce55081680d3c4512a9cd47879ba9",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "32af82cf5ce53ccacea93e5baa9db19e15f52c940523dc142c636ae086e7e83a",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "d570f61eca4dfd38b440a58436568af9e090e5ad04bfabe8f8f21f736eb8c418",
+        "routeFingerprint": "16aadb24402f6798e2e8c725c36ccd6678ee527fe43a14237b544e58186898ba",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"non-melt ice\\\",\\\"Non-Melt Ice\\\",null]\",\"[\\\"acquisition\\\",\\\"21310\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "0859775343da4efdbd84eccad65b81836b3fbff0e6cf4d6cbed5511f479e9e40",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21310\"]",
+        "catalogKey": "non-melt ice",
+        "name": "Non-Melt Ice",
+        "source": null,
+        "fingerprint": "5629f0ce8c1ad56cd9996c88c7e5c04fb714666dc39ec0e21802e390840207dc",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "441df75f04f61cb65dce2219edb0d96ddc9a3897402baf51c0e4e923ebaadbfc",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "ca8f838d756930930f6e65f4669bb0a56085bb55c854b1b3c3cc4ec93d8490bb",
+        "routeFingerprint": "15d0ff86f469e5ffa90d1dbe86b4b4fd104b2af6478b944ce0a319c6a9d07db7",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"noxus' favor\\\",\\\"Noxus' Favor\\\",null]\",\"[\\\"acquisition\\\",\\\"21786\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "af8f2042555166ff3e2400e9c0a2f253a05259aa4b6884d9a1947e417d401f24",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21786\"]",
+        "catalogKey": "noxus' favor",
+        "name": "Noxus' Favor",
+        "source": null,
+        "fingerprint": "33bea0390d349c2a708d0b96ed41d10d7e0e0237c1035abda5a12fa2fd8cae7d",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2adc4a1c1470f9c916843a9820a5a6e34be767658bf6ab394ab8402fc14428ac",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "fe613543a89f40f27aee2de0b5c37d88e49d0a95f762661f14f752461ef0d528",
+        "routeFingerprint": "e264a5e99d40db2ef6ad196813cbdf3307f9d148a8ec6cc9f53b03422c519a42",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"nulgath nation house\\\",\\\"Nulgath Nation House\\\",null]\",\"[\\\"acquisition\\\",\\\"21843\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "5e8419ccb81374b6789564f8485fd7ba394314225f8901667d55aa7ee62051d6",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21843\"]",
+        "catalogKey": "nulgath nation house",
+        "name": "Nulgath Nation House",
+        "source": null,
+        "fingerprint": "37519ca38779bd96d2486c34fde95bcf9228a44db412fe17796b4402ee96e8c1",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "fe06f95755db15dba30fe60183956682e180550b392f76a41b5a03840b83dfd4",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "d6626edac58bcde3bced6fc3219f79e040b7d1de04c02aa530830832d9eb2ea9",
+        "routeFingerprint": "a0399f3ec89f24e0be45a1bfd3353847b9155c79502a2cd7396ad6cbba62647e",
+        "before": "Other",
+        "after": "House",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"obliterator droid's generator\\\",\\\"Obliterator Droid's Generator\\\",null]\",\"[\\\"acquisition\\\",\\\"20535\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "290dc306a6adb90f47fea51e9f1db3c7f2dce425b559525a8302f2c41d86420b",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20535\"]",
+        "catalogKey": "obliterator droid's generator",
+        "name": "Obliterator Droid's Generator",
+        "source": null,
+        "fingerprint": "a118a4e750fbb046e7bcd697f32dbda4c022a8049157a7b290248e700fee4779",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2b78eb36d7b580cf5d71300767d26689753255547ebaa6c42ffc626115d0aa49",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "559d32131b5331d2f298ba88fee01edcd84b010f79be3e90558ffe780cfa0633",
+        "routeFingerprint": "558dc13ec90464f253c4338b5870361154ef38de5020b4fa4e003227cdf8fd40",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"pirate remains\\\",\\\"Pirate Remains\\\",null]\",\"[\\\"acquisition\\\",\\\"24476\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "8a4946f0a6b6e1c8d9c04f52d5209113fa01257c7c31096de1783874283446b5",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24476\"]",
+        "catalogKey": "pirate remains",
+        "name": "Pirate Remains",
+        "source": null,
+        "fingerprint": "e43e4481d70abd17a40f2b5c55ca9fc3a5b2966f9dd22e468d7cf408eada6fb4",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "dd78485c9b020d334197ff055c4c2535f861d4e67f7a66a2439c942b07bdf0d9",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "7d9027971ab38fe727f85ca5336e064b7ba84e9a82b0270d82290f3f28b75a8f",
+        "routeFingerprint": "f8834dcaa329632660c281d1309719d0da2f1041cd6cec061cd061d223b1f26e",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"platinum victory laurel\\\",\\\"Platinum Victory Laurel\\\",null]\",\"[\\\"acquisition\\\",\\\"24280\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "306a5b3d840872bfeb59f17dd0b7f7b5a40d90806c94e4c4f5b40a7a6f5b2388",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24280\"]",
+        "catalogKey": "platinum victory laurel",
+        "name": "Platinum Victory Laurel",
+        "source": null,
+        "fingerprint": "5fb4260cae88352b14ef55f9ef4a82c26c836ab44bbbb4989f8321e0402c643a",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "634c7646072eca431be2018f0e08a0652675dd591a1efb66d2e74eb3cc3d2c2d",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "fb3d662f37f16f1b9d6f28d7e71aceb483cc0fe38a77580ac343604b96439670",
+        "routeFingerprint": "898e6146a67eeb5ca9777dc62db72dcc2a17292d90809cc4f34a64e611689dcf",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"pristine deepsea pearl\\\",\\\"Pristine Deepsea Pearl\\\",null]\",\"[\\\"acquisition\\\",\\\"24490\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "7896472e71f459cd5dbc927b3352e6cb0375b68b8c6fc71c42a9689a6c57a014",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24490\"]",
+        "catalogKey": "pristine deepsea pearl",
+        "name": "Pristine Deepsea Pearl",
+        "source": null,
+        "fingerprint": "e49b3155fbcdae3b5f65bbfd5da6c9f9cdac8d2a88971450e14588650c6efa38",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "f2e33e275f6faa1dfda0f3e531b3fcd3abe67e1e8ca33720872c0ceac9e3bea1",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "04d1ffbbf7adcca5e58baf346c762a7146e05b0814bbd239d847c0e317dc5dc8",
+        "routeFingerprint": "459a8877bc114a1135ac50603decdbf019307bf688610c2e6f538fae2a45921e",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"pristine skull\\\",\\\"Pristine Skull\\\",null]\",\"[\\\"acquisition\\\",\\\"24043\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "609dfd7ad1dad287d7675e495737290c0db6b89aa09d7a2a60754b404dbaacbf",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24043\"]",
+        "catalogKey": "pristine skull",
+        "name": "Pristine Skull",
+        "source": null,
+        "fingerprint": "b7fb9df4b885c6dd2f085c736bfa61d6b338985a8bf71f79a08a9e101483d298",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "4926d15ed7828be493d0b9789ce4bc8beed6dfaeb0c7fae77dba9f052d9ff6e1",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "92ae7fbe3c68f4a1a0059f0b38c8af704e8492a4e74193eb37fd2ff25bd458b7",
+        "routeFingerprint": "c00cfd2cf92372fe136bb0114e8cb891e262865918b40a773b6b7e572d99ef1c",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"pwny ticket\\\",\\\"Pwny Ticket\\\",null]\",\"[\\\"acquisition\\\",\\\"21765\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "0b28fe899bb3e2c08404254e42e607fdb33bb2f4437384c51973bb73f09067a9",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21765\"]",
+        "catalogKey": "pwny ticket",
+        "name": "Pwny Ticket",
+        "source": null,
+        "fingerprint": "2dcf01b127f37aded4f1598ca47f36a914ca57425e46369f2f5d362db3ce1a83",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "32af82cf5ce53ccacea93e5baa9db19e15f52c940523dc142c636ae086e7e83a",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "08bf1ff259c74bec66d72ae576cdeab885448f8f37ff86ea77220d1c42a96ea6",
+        "routeFingerprint": "b75deb7ca7cb9b560088b393965a9124803124dd32c4162ccb1a730f1410cbbc",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"rand's approval\\\",\\\"Rand's Approval\\\",null]\",\"[\\\"acquisition\\\",\\\"22179\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "b13f80e33dcabee5d6ed4f23bf0d203f41a36f29021b3974c69a6509a2cc459e",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22179\"]",
+        "catalogKey": "rand's approval",
+        "name": "Rand's Approval",
+        "source": null,
+        "fingerprint": "c58dfee645cecaaa2df58b54401e54e9879c654229811eab115cd8f3bec19eed",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "192acf6570277bc8bb2ec5a380a46d24fba245231018f51aa2d3c8eae050eaa5",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "1798ef555df6bf3c7b77b5f9b9bc133b8f627cc3234671eca2be3cb39a8a035e",
+        "routeFingerprint": "3dab2d8426cdf5ac3f49fa9f46725ae9c818ffe77a117f9ca06bc82b0a6fbd27",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"reaper's oath\\\",\\\"Reaper's Oath\\\",null]\",\"[\\\"acquisition\\\",\\\"23391\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "5f5d9203a6a7a39c6af88752c7808e777b013886e7658ec510b687c387c71c99",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23391\"]",
+        "catalogKey": "reaper's oath",
+        "name": "Reaper's Oath",
+        "source": null,
+        "fingerprint": "1103e7a17bbde1109bac4e109d79533d1a872151c76806914ba5e28906a9cb25",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "85604ece454b5e4a1964971fe94a651ac6b179f8c101b346a1592e578453eeda",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "0f60435f03cdb97903163b456a6c5e7ec87895235b16112f016724a22cda301e",
+        "routeFingerprint": "844374fd776d8941a3c8d2f933e170f4230d61abd3e35e1718d30688c8576a11",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"river glowstone\\\",\\\"River Glowstone\\\",null]\",\"[\\\"acquisition\\\",\\\"24158\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "9e955ea163ec7451642dc0a942473f8afc5631c724b5598be04c2a2e92fa878b",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24158\"]",
+        "catalogKey": "river glowstone",
+        "name": "River Glowstone",
+        "source": null,
+        "fingerprint": "d0d521876e412f578a77c2bc6b886e3a143cd0fb3659e5c3a0e402ffcec137a3",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "b2ffbd952e30c727402a03640af68721c646b6789d0d600d9154155e6f45cdc0",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "c400f6fa1b59f6ae3d2b51e279311282dff14d4ebaf07b2d3f19a82fae2ffc26",
+        "routeFingerprint": "c1eb6a5654529494e10e4ce8eb09008a01f4d367bd6fb53607b1b97868c2bef3",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"rubies (1)\\\",\\\"Rubies (1)\\\",null]\",\"[\\\"acquisition\\\",\\\"22189\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "e2cfaabe0c6d9b827cc8853e1d62558761e2b3596c4f71419b68e525687c3891",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22189\"]",
+        "catalogKey": "rubies (1)",
+        "name": "Rubies (1)",
+        "source": null,
+        "fingerprint": "94eb86907797c4fb2000aaea21dfaf7d14ebca57b5abf7be63ec945b3708aa86",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "0dd9f565dc51ac0c6d7e5d03c425d52301ed5998fc18a3556295ea6613a4fb52",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "77ab9a2953919010169dea93e15c4337b7eb6e276a86cef52fafecc70b1f9fcf",
+        "routeFingerprint": "b868ee28f0f55b791a878538afc132c6cee0af648e93087ae0b9ca824e0ed977",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"sapphires (1)\\\",\\\"Sapphires (1)\\\",null]\",\"[\\\"acquisition\\\",\\\"21599\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "2b472df7aa6e383e4f45be2ae7db2f503f599819991902a6b74f512c907fda78",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21599\"]",
+        "catalogKey": "sapphires (1)",
+        "name": "Sapphires (1)",
+        "source": null,
+        "fingerprint": "50028fbe9ea989895e8dda2713f9a3b0430cdfc94e8d8658ecfce5fe23b0197b",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "6e8c5bff702da43b99bc2243f67a3b3327d50a216d6688471e70e1f004def9a3",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "8d33f1cb7f216a737c491deb32ff6d3a17f9ce5aaaf1d380ecfd7d4fc67ffc9b",
+        "routeFingerprint": "7efd1fe9bbc268d7af80209326b6e3194c9eb9ba5e4a15c663e571af30aa6f7d",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"sea creature membrane\\\",\\\"Sea Creature Membrane\\\",null]\",\"[\\\"acquisition\\\",\\\"24128\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "15f09040468f741fd9e9bc6f4c9fc6479c7efbccaec6f6af9bac68219b3bc306",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24128\"]",
+        "catalogKey": "sea creature membrane",
+        "name": "Sea Creature Membrane",
+        "source": null,
+        "fingerprint": "6c7a6c7f7b5e6f1d0a9b3453fdcbd075883811469598e24c4c193fc0eeab68ba",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "590c599d53d6ddd31b23d80233926f974cac93ebb1e524aa3bb9daf76551cab2",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "836c0608fd8ba85d81a1d1caac74d8e8139a373bacb80847a3332445a74806a1",
+        "routeFingerprint": "3b77040b76995ffc7e1352e561a597be501d5abc39f9c721c5f03197b92799e6",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"shi wa lam's blessing\\\",\\\"Shi Wa Lam's Blessing\\\",null]\",\"[\\\"acquisition\\\",\\\"22385\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "23f7da31460910e1d4529280b0e2d051690a371aae5556917fc8d382869f1ba4",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22385\"]",
+        "catalogKey": "shi wa lam's blessing",
+        "name": "Shi Wa Lam's Blessing",
+        "source": null,
+        "fingerprint": "010052fce1732f984727346d2bbaef3ba5dcf8df6c2a436d8d9db9dc39a749a8",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "4c405083c0f35203e24ffe4dd02e621768f73781e4c571d3de1d05f83bf25915",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "6658b8c345c3bf3d2870f1ae2e5fd784f885c610c27c47118d2cd765217a0036",
+        "routeFingerprint": "4b33a8592ff989d2ba2abb905cc7cdf034189e0fb151561546b45191de15da4f",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"silver victory laurel\\\",\\\"Silver Victory Laurel\\\",null]\",\"[\\\"acquisition\\\",\\\"24278\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "e39ffb2c18e54e912c4e22496e7377dec9489c7e4cb9f6c34289e37a6b2563bd",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24278\"]",
+        "catalogKey": "silver victory laurel",
+        "name": "Silver Victory Laurel",
+        "source": null,
+        "fingerprint": "9c14ddc54caee75ca9d2b42bc1ffa9f50ba87e8e36cfb29a599a0d78f9bce6cb",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "634c7646072eca431be2018f0e08a0652675dd591a1efb66d2e74eb3cc3d2c2d",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "22e22ba5fcefafa6e6f00ce28b5135cb4c9929855e05eec25247b3d7c33d358e",
+        "routeFingerprint": "5799e0181615e023eb07d50bcbfecd575416320f1eddd79d5ec76aa2ea8b67bd",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"skye's lightning\\\",\\\"Skye's Lightning\\\",null]\",\"[\\\"acquisition\\\",\\\"23836\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "379ab3046932ad95c07e867bbc03fa3fa34685f9faded4f264521bc02b3bf46f",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23836\"]",
+        "catalogKey": "skye's lightning",
+        "name": "Skye's Lightning",
+        "source": null,
+        "fingerprint": "25986084d0ee087c323a373c9982202811589f7de1e0fd89608085c9e9ff7ad8",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "5c34698c321cbc206b1b6b7ac81ca69daff0b8e62d48b5e6eabe54bfbe5ee695",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "39ff004f50de478ea325d9014ccd5310a97666e55c999df196e1f1757e53d823",
+        "routeFingerprint": "02625bfea649740b1112d39ee4c634592ee828b605be9026b56d10446bc8eae5",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"slobber ticket\\\",\\\"Slobber Ticket\\\",null]\",\"[\\\"acquisition\\\",\\\"21758\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "62578a15fed79f6678113964a3d8b8afb2616f8929274794b418ca65977a6e4a",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21758\"]",
+        "catalogKey": "slobber ticket",
+        "name": "Slobber Ticket",
+        "source": null,
+        "fingerprint": "27769ea8de0cda626d11888dbc5c9758a6c6b4f178dce7694d478f66eec978d7",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "32af82cf5ce53ccacea93e5baa9db19e15f52c940523dc142c636ae086e7e83a",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "658de1b33cb74cff0933981d5878f8096999c17207e02b4b5af3b4f7df9f744f",
+        "routeFingerprint": "614fe4a5d5134409a71cb9ab59313895647adacfdb72e71188dd2048f464fe6a",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"sobekemsaph's hieroglyph\\\",\\\"Sobekemsaph's Hieroglyph\\\",null]\",\"[\\\"acquisition\\\",\\\"23574\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "1db6c2c8d61f3b3b0bd7b49379ff9706b912bcd9e7dba050a59b8147325f09c1",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23574\"]",
+        "catalogKey": "sobekemsaph's hieroglyph",
+        "name": "Sobekemsaph's Hieroglyph",
+        "source": null,
+        "fingerprint": "851d6bf57d812111d22e6915701e563d290ccea88075d9d0ecdf62650fbccd96",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "746cd97c6af250df5c7639a02a01cae3bca1ae15329861a063531b860c2ea477",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "94d7f3bf12557c1965fdc6ab3487893817960462558d6e464ad91ae4ae136196",
+        "routeFingerprint": "9f5415a3d374658e463307a3cb105e3afb80a2608b0eb311391dd03a87d35b5a",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"steel ingot\\\",\\\"Steel Ingot\\\",null]\",\"[\\\"acquisition\\\",\\\"23200\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "66252c8d02afb39c429f307cb914bef256c93505657c5befd07a90895f469e2e",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23200\"]",
+        "catalogKey": "steel ingot",
+        "name": "Steel Ingot",
+        "source": null,
+        "fingerprint": "f2fb990986fb68bdfb5debeac7edc962bc7084e10444314ed3d0c808f6f45780",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "b470490a962e90736962835ccf350e92d40247427045d00058422c5a7b889780",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "a54a544bcc6eb81b43fba8f72cbb7885a992df0f14bc3fb33ed6f369c3f36d5d",
+        "routeFingerprint": "ea8624c83b9797c23fae49b849e7672d11997f7b38fe427c2e0397243f3a3adb",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"sword of nulgath\\\",\\\"Sword of Nulgath\\\",null]\",\"[\\\"acquisition\\\",\\\"21836\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "a8aa7d4ccc7184da82bb1118c894a6a5b627c78c37dea67512aca139209c05c8",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21836\"]",
+        "catalogKey": "sword of nulgath",
+        "name": "Sword of Nulgath",
+        "source": null,
+        "fingerprint": "b92e9eb8596364da509e21effcf238fa8392ef24628c8613388dfea61a18a2ab",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "49eff511d8d1a526737d1eb02062c566c81998e69bef62a4af432874a51081f6",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "e88e67f8a88ae2d2179ddb460aab4be113e4decbf4e2675b2f49bf81f4093e29",
+        "routeFingerprint": "3a70dc2993d34b2ff8987aac24ce67ec68c215721eefa4e684af759c85adce95",
+        "before": "Other",
+        "after": "Pet",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"temporal sock fiber\\\",\\\"Temporal Sock Fiber\\\",null]\",\"[\\\"acquisition\\\",\\\"23381\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "f5da614dd737ccf7ed5bfe86ac2a01347a181c98dd8523bbf6c7ab15e6f086c5",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23381\"]",
+        "catalogKey": "temporal sock fiber",
+        "name": "Temporal Sock Fiber",
+        "source": null,
+        "fingerprint": "b99468798d33ba53e79188687844439736f5f3c944676cca577975188af9762d",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "f46e744dd187d1d6b6951bf5d5dea524f186dd5d59bde9dbd96479f2753bc5e8",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "15b160eeb1f9ebd51b5e485aa4231040450657f9523212f2033625d4278ce88b",
+        "routeFingerprint": "b553b73ccaf56ccfe135ce156fb0ce042c54badb559bf24cb657173ffca9c41e",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"termina sigil\\\",\\\"Termina Sigil\\\",null]\",\"[\\\"acquisition\\\",\\\"24471\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "75c12eece65d90e9bf71f0836ca354e3115f033e3adcd0d05e3608d7d6731050",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24471\"]",
+        "catalogKey": "termina sigil",
+        "name": "Termina Sigil",
+        "source": null,
+        "fingerprint": "addcbea670d5edcfc811f0d090ecb515c4bd05af4e22647786d3c7a49c878ba7",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "dd78485c9b020d334197ff055c4c2535f861d4e67f7a66a2439c942b07bdf0d9",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "6db1f6fd0f1c2dd830788c6f097f06908ef2d58468fc6818e663180b24bc31af",
+        "routeFingerprint": "4cd8aefcca2d37e2d4b965b4d0b06849ca73f0d2a304c8480b522c9d32fe143b",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"thronekeeper's rune\\\",\\\"Thronekeeper's Rune\\\",null]\",\"[\\\"acquisition\\\",\\\"22204\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "9738759f8b2b72c9f34837d194a111834ad9f5ba2f5b295fb5d499d2576e55f4",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22204\"]",
+        "catalogKey": "thronekeeper's rune",
+        "name": "Thronekeeper's Rune",
+        "source": null,
+        "fingerprint": "c2c1a413165526514aa98263d2982b1e48ea73289c69886c98efda4f6f28dad7",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "5fd21b9726d200fc5685d8c3b26c9bb7283df4f6d85cc30dc2fd6493002d55dd",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "c9bd2415221495ac8a57000c53af4c9a27ca4af58e04827e00267583c10016d6",
+        "routeFingerprint": "35a6f43cead2298764b0e4e4fcb20e3ce43fb490c1a3ffa9e7b2abc93543d294",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"underworld linen\\\",\\\"Underworld Linen\\\",null]\",\"[\\\"acquisition\\\",\\\"24157\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "757927883be41866cc131fec91f14a5b2b52ffe585549cd56b8849469f33b07a",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24157\"]",
+        "catalogKey": "underworld linen",
+        "name": "Underworld Linen",
+        "source": null,
+        "fingerprint": "a92cd0a195427bbc43127370a5841167e2035d7569d52604218e44cf1092e45b",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "b2ffbd952e30c727402a03640af68721c646b6789d0d600d9154155e6f45cdc0",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "2300be3bb46f33b1cd8f062857c057fcd9cebbd2ddf0c4f6a3f0cde051480106",
+        "routeFingerprint": "d8f4d2d9889c482cd3d79965b88155a25cb890cd36bddf763e41ee3159c5de0f",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"undine base scrip\\\",\\\"Undine Base Scrip\\\",null]\",\"[\\\"acquisition\\\",\\\"23622\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "182381308d4eceb0c8f9579d40f43a0bb52dfb5425ff089b0e9d3433012dbd77",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23622\"]",
+        "catalogKey": "undine base scrip",
+        "name": "Undine Base Scrip",
+        "source": null,
+        "fingerprint": "96f928e72ff833d9c4d4dcc8ad4f12bb4c25276e8a787718c8b19e7dfd6cc863",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "b3534674252d1e8ef0cd23db81317ab9fe396e1269640ac4bf1fcc57c35a57ac",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "fb366d4ea2da203a336b480d56b2061fdcb29908f3d464b94d818b252125bbe4",
+        "routeFingerprint": "ee6eae5001b584a15a1a11dc5cbd16cdda1b7b79b2ed4af8447a5884bec9ac58",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"venomous rose\\\",\\\"Venomous Rose\\\",null]\",\"[\\\"acquisition\\\",\\\"23276\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "d62370de785e540b881a8d117e8a70e885a67705770d2a96dd9f22717835a9c9",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23276\"]",
+        "catalogKey": "venomous rose",
+        "name": "Venomous Rose",
+        "source": null,
+        "fingerprint": "38cf105d71f1c772e2f491003cb7a026e8c466d7b3c065c14435200d2d02a97e",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "0489c76959932a737573654af485c0888e11e57a8465def127afb537de90c7e9",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "4315e1d0082089401ce67dd1066dc1feaf4430c0c02a352a011418afa091dfb8",
+        "routeFingerprint": "0c707a04412260cb065d5f72eb72d15443264447d0f94348d874de8cf0f26043",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"village's grace\\\",\\\"Village's Grace\\\",null]\",\"[\\\"acquisition\\\",\\\"23239\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "d640c4349e6ddf46dfd9ca8bc66d16b282735e00fc2a9ee9f8c47e97f379e607",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23239\"]",
+        "catalogKey": "village's grace",
+        "name": "Village's Grace",
+        "source": null,
+        "fingerprint": "4fb5451474f163e7fba30d68e064acf2e099224fc5a3eab374f84eb2e5ea6fc6",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "18098fd115e8bc052b196b970fc3708bce8ca6758dbd983daa53545cea24eb30",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "d78912cb3168388285b84a89758ce3b000dedab4e3eb4935dc6124f1ec97bb0f",
+        "routeFingerprint": "291ce1ff47489f8c7e0b41d8485371034473191876091238d6d820439309cab8",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"vindicator crest\\\",\\\"Vindicator Crest\\\",null]\",\"[\\\"acquisition\\\",\\\"24579\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "e7a8c79740432dfa6bd7ba59ea37d0a94a19f28bcee35fb9452259ba6924c8a6",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"24579\"]",
+        "catalogKey": "vindicator crest",
+        "name": "Vindicator Crest",
+        "source": null,
+        "fingerprint": "1791c08be7a96d31154d8b00e23f8e7cdc824bd699020e73252a18247e6136fd",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2b0b899a17c4e54a13631534e63d6d7a2d09e2cb8558b14c9944a5b70f579445",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "38bba2d1caf8712aeb74703b3fb7870e53b933b67ac99cd5bb4e79613a03501f",
+        "routeFingerprint": "58b7d9e592932577e40445cd7d198cdf1245c0bd405bf7de10a8e1f531f0615c",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"void of nulgath (rare)\\\",\\\"Void of Nulgath (Rare)\\\",null]\",\"[\\\"acquisition\\\",\\\"20725\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "03aa659251fa48190d3d708b3e42a45877bc766f985e39d2d15b0860ea289f41",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20725\"]",
+        "catalogKey": "void of nulgath (rare)",
+        "name": "Void of Nulgath (Rare)",
+        "source": null,
+        "fingerprint": "7350ac727b313adfed1219f8aa9261abf9bb1661874e56b728caf3bcae7e966f",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "a57d12c7e50ff969e89cd25df259dad24ab3cdad22f2cb434740e125cf13df4c",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "f26ab489a909068e2454632f80f9fe510f60a0d978eecb6d42a6e42da65fcbc5",
+        "routeFingerprint": "bbf2faae303b0f0b41c19b203e75a01113d99d2883b8cefb625bbd156b5e8ca8",
+        "before": "Other",
+        "after": "Armor",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"water weaver scythe\\\",\\\"Water Weaver Scythe\\\",null]\",\"[\\\"acquisition\\\",\\\"20832\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "3f39eaf0a94a738ca5612cc1538a3e42d18a674b64af637a2124f85a0aec3bb9",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20832\"]",
+        "catalogKey": "water weaver scythe",
+        "name": "Water Weaver Scythe",
+        "source": null,
+        "fingerprint": "74eb08597afeb8d15011f952df1a9d42daff1190fc774c4bcc25bfef462bf6bb",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "c5c08a8ee23e4861ef107a57b4d1c36f27723152ec74921c13fd8bb8dcffabf0",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "9655e1671bdeb578432d4fd3068028b69ac81278971958c1bb2aa25c18aede0a",
+        "routeFingerprint": "deb541eea2a35454aa1c2078bb38ce8c86b38efccbc1d5ad05069b9093087e14",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"water weaver staff\\\",\\\"Water Weaver Staff\\\",null]\",\"[\\\"acquisition\\\",\\\"20830\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "998e731793caa4ee54c43db2e09555aff372210a74d0e64b6fb1d0c14c42dd50",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20830\"]",
+        "catalogKey": "water weaver staff",
+        "name": "Water Weaver Staff",
+        "source": null,
+        "fingerprint": "e4052f7dc6bf259db4893e53d922a37f3394c185f262cae8047f6180aed8903e",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "c5c08a8ee23e4861ef107a57b4d1c36f27723152ec74921c13fd8bb8dcffabf0",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "5bc51a7cf8a565ebd7baef976fe36d5bbad7f0358dfeb1e9e0a877e748fe87b7",
+        "routeFingerprint": "04dc2e5f53e6756a6abaf98948ae837f69851ab3cb0c269b0bd6866ca588ee01",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"water weaver sword\\\",\\\"Water Weaver Sword\\\",null]\",\"[\\\"acquisition\\\",\\\"20827\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "f87e5820a5ef3f65b8b615c7ad7cb1e6c034b4a9158d2517cbef27fcb66f4fd5",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20827\"]",
+        "catalogKey": "water weaver sword",
+        "name": "Water Weaver Sword",
+        "source": null,
+        "fingerprint": "e21427792d256d6a61dcdd03aa6094e255f3ba2111ce9ef5ca99f32193e6759b",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "c5c08a8ee23e4861ef107a57b4d1c36f27723152ec74921c13fd8bb8dcffabf0",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "9061e71c94910587f151fb09af17f0b40be60cdedbcc8b27810b5896312053de",
+        "routeFingerprint": "92e3f441963875a13925a6c35bcf1e2990a0df7452f206f0ccdeda6422eb933c",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"water weaver swords\\\",\\\"Water Weaver Swords\\\",null]\",\"[\\\"acquisition\\\",\\\"20828\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "00279299526091768655dbecf442cf9485444625f3a157d42843fd9b2e7c8b7a",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20828\"]",
+        "catalogKey": "water weaver swords",
+        "name": "Water Weaver Swords",
+        "source": null,
+        "fingerprint": "293e4a764853ac90cec13694bf4da5429ad4bddae83bfb3fc747f43bde4cb72e",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "c5c08a8ee23e4861ef107a57b4d1c36f27723152ec74921c13fd8bb8dcffabf0",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "19a92040d8f2d558c08ee58d98666e22ae4d18cdf58ac2869a9b6f5c4d92b77b",
+        "routeFingerprint": "98912ae2d7404b00ff55b68655737a923d594630b671944c9394d95f4942ddf8",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"wrought ironblood armblade\\\",\\\"Wrought Ironblood Armblade\\\",null]\",\"[\\\"acquisition\\\",\\\"21680\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "7acb8e179e23cf2921a8b64b16500c71fffc24668a3612f23197ec4a0f4a6326",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21680\"]",
+        "catalogKey": "wrought ironblood armblade",
+        "name": "Wrought Ironblood Armblade",
+        "source": null,
+        "fingerprint": "781bbd9cb1fd8e4b42bc4c8d092c3429006a8f28558968ddd814fa10691c82e3",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2aa0075422b6b62c74ca7970bc6ebd399fc87827dfa3bc0ace4e572ffe0264d8",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "90a6e6542758bd471471bd8152c9e44dc4b52d3d9837260ebac6d6724769aeee",
+        "routeFingerprint": "1f62c11b2fd9bb165c140359f105ee651a8ea057afe244c70157ae92457b1c2b",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"wrought ironblood armblades\\\",\\\"Wrought Ironblood Armblades\\\",null]\",\"[\\\"acquisition\\\",\\\"21681\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "ba0190c5af012282dfe49e8f2f7437ea3ba7421f4629e614a1afa333e49ed040",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"21681\"]",
+        "catalogKey": "wrought ironblood armblades",
+        "name": "Wrought Ironblood Armblades",
+        "source": null,
+        "fingerprint": "b9ba77bb0c5f8006408f9640ecd83486a97292953dfa63a238e6ebe9f27b2f48",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "2aa0075422b6b62c74ca7970bc6ebd399fc87827dfa3bc0ace4e572ffe0264d8",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "8ed68bc4bea9d0223506cfa0e1e0915aa17f4a471dd845fd8e5ebbe52c2b4425",
+        "routeFingerprint": "cbcde0358e7a1084563ae58dac9efc511fb50a5a453ce0f04eeb1a2a19616a42",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"yang's favor\\\",\\\"Yang's Favor\\\",null]\",\"[\\\"acquisition\\\",\\\"23226\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "cf248a468cc07e934be662b0f46ad66107ac28e7bf61f125b80e5913a85c94c0",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"23226\"]",
+        "catalogKey": "yang's favor",
+        "name": "Yang's Favor",
+        "source": null,
+        "fingerprint": "87482e0042c48b3a8e5513ce07b2b271b7b52be51f6df8ee01c4cc7b34fdc588",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "dbd39f8bea3ebc58ef57f69832125091c59b7e7de0f30e0e1ebfdaeb54d0dea1",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "d8e128916dcb964b8cbe019399d99c973457c4e862ea3d9ab38ebae3a62639f9",
+        "routeFingerprint": "889d557842e1184ecd401b6256e55ded4e1d0dc89ee126a6c39b38a0fb81d056",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"[\\\"category.exact-reviewed-source\\\",\\\"yellow flame of citrinitas\\\",\\\"Yellow Flame of Citrinitas\\\",null]\",\"[\\\"acquisition\\\",\\\"22526\\\"]\",\"73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8\"]",
+      "ambiguous": true,
+      "decisionHash": "f7890442aedf34334d55858e660fc56803aad88cee61c474b61e4d80ee12ea96",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"22526\"]",
+        "catalogKey": "yellow flame of citrinitas",
+        "name": "Yellow Flame of Citrinitas",
+        "source": null,
+        "fingerprint": "bedf05fc05397a69c333531273c6db6cfefb8420b224850ca207355d28f9f224",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "3208b493b05b32f1b8e592d5eabb28b47a63f7dc3f7e128a73333949fbfe6d69",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "c95fc38b7f5ab7182cfa301ee184ee83d5483fbd5dfcf5ab0c08ebd909212eed",
+        "routeFingerprint": "b6fdd01476992ce8f3f31ebe9c656cf7567f76344c3a39ec195ddcf47347fb47",
+        "before": "Other",
+        "after": "Misc",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"blazing summer zilla floaties\",\"Blazing Summer Zilla Floaties\",\"https://aqwwiki.wikidot.com/blazing-summer-zilla-floaties\"]",
+      "ambiguous": false,
+      "decisionHash": "a1ad96bd837bacc6ff0ea3aac24c583607698370e0a4c1dca821bee8ae29d384",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20266\"]",
+        "catalogKey": "blazing summer zilla floaties",
+        "name": "Blazing Summer Zilla Floaties",
+        "source": "https://aqwwiki.wikidot.com/blazing-summer-zilla-floaties",
+        "fingerprint": "ea36140dabbdd25cb98b2182727d62f7c4e9db05b59ecd2fd1999c707a1e9d35",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "f5da24493e9f747919801fb0a9d513f94d117aef3718dd66e84acc251d50d27f",
+        "routeFingerprint": "0bdc646034cfcb9f1d3edf8b3624a1af17d67bb48e7069cec253a2c0f8e056f1",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"blazing zilla purses\",\"Blazing Zilla Purses\",\"https://aqwwiki.wikidot.com/blazing-zilla-purses\"]",
+      "ambiguous": false,
+      "decisionHash": "26a7288e0d7e2f23013e2a02bc30ed469b122772bb720f94ad49f3e50464ce99",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20267\"]",
+        "catalogKey": "blazing zilla purses",
+        "name": "Blazing Zilla Purses",
+        "source": "https://aqwwiki.wikidot.com/blazing-zilla-purses",
+        "fingerprint": "9193756c9a3c3626431a97055d9c2a009069f94382a74edfbd7b5ac602cfc520",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "6666f813126718c4a4c55665209f63b7f09ac87c34da335f0ce5fac5c1e3cb98",
+        "routeFingerprint": "e5e4220cb2fa7267b6fceef7db73d6da168c8f29424967371bdcee0f2559ebf5",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"carotene hull breakers\",\"Carotene Hull Breakers\",\"https://aqwwiki.wikidot.com/carotene-hull-breakers\"]",
+      "ambiguous": false,
+      "decisionHash": "4a3bb1597721e9377bd025a47c76aa952e980965594c21aaaea730e4d7ef4bde",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20268\"]",
+        "catalogKey": "carotene hull breakers",
+        "name": "Carotene Hull Breakers",
+        "source": "https://aqwwiki.wikidot.com/carotene-hull-breakers",
+        "fingerprint": "164aca04cd21d940f5ceee5043a4a7992790e9979960a6b1f0d1a7ff28a7a74e",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "f205098d478cfbb12a56ea6b8484e7e33e730b0933954655ddaab4efd044158a",
+        "routeFingerprint": "57598a017fd8cfd6fea17c4d166eecd3d7961d5a176c05f9048e55dd4433a2c7",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"dual doom fail-flails\",\"Dual Doom Fail-Flails\",\"https://aqwwiki.wikidot.com/dual-doom-fail-flails\"]",
+      "ambiguous": false,
+      "decisionHash": "e7b3e46b1b3294a656f8282ea44e3510d277814d7c3cb31c6d2b2f90fa1421fd",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"17210\"]",
+        "catalogKey": "dual doom fail-flails",
+        "name": "Dual Doom Fail-Flails",
+        "source": "https://aqwwiki.wikidot.com/dual-doom-fail-flails",
+        "fingerprint": "6bff1d59d43dd93cd3ce9f69c40941dbacdb718fe55801af955aacb529e44dcf",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "5d67fa69cdb1d82113a990c35a0f15a464c5a8f4c2a9285569777475221ddc3e",
+        "routeFingerprint": "bc77ba608b7da393f13ca10b5f2c0170e4fcf45c91e0dab149f2fc231f861d57",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"honorable koi ningyo tachi\",\"Honorable Koi Ningyo Tachi\",\"https://aqwwiki.wikidot.com/honorable-koi-ningyo-tachi\"]",
+      "ambiguous": false,
+      "decisionHash": "99e11917ad90582e7d10c40f480dbd97cee61dc6630512b6e091e69f24c87f17",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20259\"]",
+        "catalogKey": "honorable koi ningyo tachi",
+        "name": "Honorable Koi Ningyo Tachi",
+        "source": "https://aqwwiki.wikidot.com/honorable-koi-ningyo-tachi",
+        "fingerprint": "e2d22f0ed84eee7a1c9649e91eaf354c4fd0417c22b31c0e8352192c28c8177b",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "d3fb2c5b68df4e74173ff10bd65d934ca4d45940c0fe6f704fb3fea53bdb73d3",
+        "routeFingerprint": "9bd294a3e7e6c9e95a882d063b1233ec7b74b718231057fc8d8fc38180cc3fec",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"honorable koi ningyo tachis\",\"Honorable Koi Ningyo Tachis\",\"https://aqwwiki.wikidot.com/honorable-koi-ningyo-tachis\"]",
+      "ambiguous": false,
+      "decisionHash": "3500d2bdc98db06e2853eab1280c0c1e10696d44935574c8eb706bba12d6d858",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20269\"]",
+        "catalogKey": "honorable koi ningyo tachis",
+        "name": "Honorable Koi Ningyo Tachis",
+        "source": "https://aqwwiki.wikidot.com/honorable-koi-ningyo-tachis",
+        "fingerprint": "5e32562711acfcf269303e80d343d5fb214c9921c22d41e7a635f2868b6c778a",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "1db9e1e06aaa08e8e1c655c6f72e50938595905f192f23eb6b01860f67de8cac",
+        "routeFingerprint": "f7f03db1fc944beac42d64e0f8db47d7762540b6ef1a8bef52d747c1babf94c5",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"intergalactic revolver + kitten gun\",\"Intergalactic Revolver + Kitten Gun\",\"https://aqwwiki.wikidot.com/intergalactic-revolver-kitten-gun\"]",
+      "ambiguous": false,
+      "decisionHash": "27c7b52cd34b1b3c5a459f367bbff7e5bc64271f02d9a5bb7c0be34c06f996fa",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20270\"]",
+        "catalogKey": "intergalactic revolver + kitten gun",
+        "name": "Intergalactic Revolver + Kitten Gun",
+        "source": "https://aqwwiki.wikidot.com/intergalactic-revolver-kitten-gun",
+        "fingerprint": "466edce233398c6fa324110f767254553dd8afea9f884051f0acc4b65e082f5f",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "cb1217e348358c905abd58217ea0f384d1244e01903874d75e86186651c72370",
+        "routeFingerprint": "674de5cf2bb1681d38022969036036b06f9bb986646d57b6ac1fa4dbad41a240",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"iridescent party flames\",\"Iridescent Party Flames (0 AC)\",\"https://aqwwiki.wikidot.com/iridescent-party-flames-0-ac\"]",
+      "ambiguous": false,
+      "decisionHash": "b1d5beff5a64bcdbfea014acb6832e71776a0578937e48777e33d97ab9694185",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20271\"]",
+        "catalogKey": "iridescent party flames",
+        "name": "Iridescent Party Flames (0 AC)",
+        "source": "https://aqwwiki.wikidot.com/iridescent-party-flames-0-ac",
+        "fingerprint": "c3f273734270b18a7b7916db0bffa57f0b1d2dd6fae151230cb0a61915ac9a23",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "bf8eb9e1ad60bfb6a80fb60b3d02c744e6b989bec0562426e719a29724b87a5e",
+        "routeFingerprint": "03d626fdd71a222516ce91b04f6bd5f950e5a63df9d9662e6bc2c9a1d05d021e",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"polar royalty rapier\",\"Polar Royalty Rapier\",\"https://aqwwiki.wikidot.com/polar-royalty-rapier\"]",
+      "ambiguous": false,
+      "decisionHash": "67e1e72ef2f172ce45f2a6b9e00f6368aa3a223c51c16b5ebead476afa4b20b0",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20260\"]",
+        "catalogKey": "polar royalty rapier",
+        "name": "Polar Royalty Rapier",
+        "source": "https://aqwwiki.wikidot.com/polar-royalty-rapier",
+        "fingerprint": "efef74835ae8d5bc2829bd2223b3901cf312debe6ea98cace0bf31488969f560",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "dd4db8d5f6975d93bd5abdbed477994a2788da336ed0e685f7347d25859881ed",
+        "routeFingerprint": "3331da1d85712151c503fa86a3f40b92e2e15cced14066d23f91a23daac1b177",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"snowy lotus gauntlets\",\"Snowy Lotus Gauntlets\",\"https://aqwwiki.wikidot.com/snowy-lotus-gauntlets\"]",
+      "ambiguous": false,
+      "decisionHash": "70d35e31c83fb2011c44f6fff6f264c3e70fca74aeb0649d8aa0d4ca7f4b06de",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20264\"]",
+        "catalogKey": "snowy lotus gauntlets",
+        "name": "Snowy Lotus Gauntlets",
+        "source": "https://aqwwiki.wikidot.com/snowy-lotus-gauntlets",
+        "fingerprint": "e9e5fddaeaf2dd1028407dea415278ea8b67156b26775ebcdfae83cfa42042f0",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "6ad5dee7645c9d26ad7c359510b87bbcc969fe3aeafe91cfd8d13a39a78da75a",
+        "routeFingerprint": "f9249dd537b8bf7bf27b65d5593abecc60da70f555dcdd42bb75cb7b75b72e4e",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"snuggle berserker axe\",\"Snuggle Berserker Axe\",\"https://aqwwiki.wikidot.com/snuggle-berserker-axe\"]",
+      "ambiguous": false,
+      "decisionHash": "539aaefdaeeac66e2c75b4d693ad482e9eb9918f96155f2dd736aba881e16ad8",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20263\"]",
+        "catalogKey": "snuggle berserker axe",
+        "name": "Snuggle Berserker Axe",
+        "source": "https://aqwwiki.wikidot.com/snuggle-berserker-axe",
+        "fingerprint": "683c7b9d1e3aed395a9cccb971dd33d4262758b163024da4e5c4a47566612419",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "702b883578a8174cfb16288d896a13de6e382419d84201b66468159b698c69e8",
+        "routeFingerprint": "d9555ff44977b4b4865a43f254ef3c78fb72309fb915f8e353c8baaf48280342",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    },
+    {
+      "identity": "[\"category.exact-reviewed-source\",\"underworld mecha ghoul's cannon\",\"Underworld Mecha Ghoul's Cannon\",\"https://aqwwiki.wikidot.com/underworld-mecha-ghoul-s-cannon\"]",
+      "ambiguous": false,
+      "decisionHash": "91345e72a4ad81600336126217243410f4ccb1737555a27a845e35698e4d9def",
+      "firstSeen": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "lastChanged": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+      "decision": {
+        "key": "[\"acquisition\",\"20265\"]",
+        "catalogKey": "underworld mecha ghoul's cannon",
+        "name": "Underworld Mecha Ghoul's Cannon",
+        "source": "https://aqwwiki.wikidot.com/underworld-mecha-ghoul-s-cannon",
+        "fingerprint": "ce70f371bd5af9cb56085c8c89312c9918850f954454b87899c5870ba183cce0",
+        "signals": [
+          "no-exact-key-metadata",
+          "unknown-category"
+        ],
+        "proposalHash": "eb95779f6ac48fe638094e5343727d55385ed9238052504fbc6c79ae8482a21f",
+        "rule": "category.exact-reviewed-source",
+        "ruleVersion": 1,
+        "recordFingerprint": "be1104e9d317d10339ff8c8d2b8a38e8f4967f704d3e8860928a2371753a62be",
+        "routeFingerprint": "967a8813cc0124e591b1dce0199fa19e1fc1916fae0f66d5d24f173bce9528d8",
+        "before": "Other",
+        "after": "Weapon",
+        "disposition": "blocked",
+        "reason": "ambiguous-or-conflicting-source"
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 offline snapshot / registered evidence only; all live source, artwork rendering, availability, combat and unsupported data remain unverified
 
 237998 / 237998 check units (overlapping domains, not unique items).
-Category proposals: 137
+Category proposals: 124
 
 | Domain | Scanned | With findings | Proposals |
 |---|---:|---:|---:|
@@ -13,7 +13,7 @@ Category proposals: 137
 | classes | 276 | 17 | 0 |
 | misc-artwork | 2897 | 2897 | 0 |
 | housing | 2107 | 6 | 0 |
-| acquisition | 24843 | 5878 | 137 |
+| acquisition | 24843 | 5878 | 124 |
 | recipes | 24843 | 8696 | 0 |
 | drops | 8850 | 1901 | 0 |
 | shops | 11757 | 430 | 0 |
@@ -37,4 +37,4 @@ Category proposals: 137
 | calendar-events | 30 | 0 | 0 |
 | boost-artwork | 106 | 54 | 0 |
 
-Full evidence gaps and proposals: runs/07b888af89df5208eb85b050fa7ec48e1efae6aac626bcf7cc6ae3f77a4e5e84/findings-*.json. No automatic fixes or guide changes.
+Full evidence gaps and proposals: runs/73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8/findings-*.json. No automatic fixes or guide changes.

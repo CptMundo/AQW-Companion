@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "signature": "07b888af89df5208eb85b050fa7ec48e1efae6aac626bcf7cc6ae3f77a4e5e84",
-  "codeSha": "63d0f9ae3fa475ecca24dd761994df28358977d0",
+  "signature": "73ea83d3313704bac7c3a48be134ce2aebbda46a0e1563f536c72f6e382ec5a8",
+  "codeSha": "f031c675ad34c0dc222b7bd68423cb2ece7191ca",
   "catalogCounts": {
     "items": 43217,
     "acquisition": 24843,
     "locationKeys": 5581,
     "resolverRows": 48624
   },
-  "catalogHash": "dd52f39485af68788fc5195da9307fba56507e20d834fa72a127b00e6a37851e",
+  "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
   "sourceBaseline": "User-uploaded upstream files, 2026-11-15 (not verified against live upstream commit)",
   "scanned": 237998,
   "total": 237998,
@@ -54,7 +54,7 @@
     "acquisition": {
       "scanned": 24843,
       "withFindings": 5878,
-      "proposals": 137,
+      "proposals": 124,
       "sourceLinked": 23529
     },
     "recipes": {
@@ -215,11 +215,11 @@
     "recipes:base:conflicting-quantity": 3,
     "quest-methods:no-join-evidence": 1269,
     "quest-routes:route:self-dependency": 20,
-    "acquisition:unknown-category": 5398,
+    "acquisition:unknown-category": 5385,
     "unknown-acquisition-artwork:no-unique-exact-art-reference": 5261,
-    "housing-acquisition:unknown-category": 2,
     "housing-acquisition:no-exact-key-metadata": 8,
     "quest-routes:route:conflicting-quantity": 1,
+    "housing-acquisition:unknown-category": 1,
     "quest-routes:route:duplicate-ingredient": 4,
     "locations:invalid-or-missing-join": 9,
     "artwork-registry:art-metadata-identity-unconfirmed": 106,
@@ -238,7 +238,7 @@
     "class-build-links:class-build-identity-unconfirmed": 7,
     "boost-artwork:boost-art-catalog-slug-unconfirmed": 54
   },
-  "categoryCandidates": 137,
+  "categoryCandidates": 124,
   "uniqueSourceLinks": 49589,
   "independentLiveChecks": 0,
   "scope": "offline snapshot / registered evidence only; all live source, artwork rendering, availability, combat and unsupported data remain unverified"
