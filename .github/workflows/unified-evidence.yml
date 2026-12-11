@@ -1,0 +1,31 @@
+name: Unified evidence queue
+on:
+  pull_request:
+    paths: ['scripts/unified_evidence_queue.cjs','scripts/adaptive_audit_engine.cjs','scripts/artwork_engine_v2.cjs','scripts/seasonal_engine_v2.cjs','scripts/quality_center.cjs','scripts/repair_engine_e1.cjs','data/companion_database.json','.github/workflows/unified-evidence.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/unified_evidence_queue.cjs','scripts/adaptive_audit_engine.cjs','scripts/artwork_engine_v2.cjs','scripts/seasonal_engine_v2.cjs','scripts/quality_center.cjs','scripts/repair_engine_e1.cjs','data/companion_database.json','.github/workflows/unified-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/unified_evidence_queue.cjs --test
+      - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/unified-audit --budget 1000000
+      - run: node scripts/repair_engine_e1.cjs review_output/unified-audit review_output/unified-evidence
+      - run: node scripts/unified_evidence_queue.cjs review_output/unified-evidence/requests.json review_output/unified-evidence/summary.json review_output/unified-queue
+      - run: git diff --exit-code && git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unified-evidence-queue
+          path: review_output/unified-queue/
+          if-no-files-found: error
