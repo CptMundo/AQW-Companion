@@ -22,6 +22,10 @@ function skills(row,existing){
 }
 function filter(rows,q,role,own){return rows.filter(r=>norm(r.name).includes(norm(q))&&(role==='all'||r.roles.includes(role)||(role==='pending'&&!r.roles.length))&&(own==='all'||r.ownership===own));}
 let selection=null,limit=48;
+function setSelection(id){selection=typeof id==='string'?id:null;}
+// History state is namespaced; never change the URL or extension deep-link hash.
+function readRoute(state){const r=state?.aqwcNavigation;return r&&typeof r.tab==='string'&&/^[a-z][a-z0-9-]*$/.test(r.tab)?{tab:r.tab,classId:r.tab==='class-index'&&typeof r.classId==='string'?r.classId:null}:null;}
+function recordRoute(history,tab,classId=null,mode='push'){if(mode==='none')return;const next={tab,classId:tab==='class-index'&&typeof classId==='string'?classId:null},prev=readRoute(history.state);if(prev?.tab===next.tab&&prev.classId===next.classId)return;const state={...(history.state||{}),aqwcNavigation:next};if(mode==='replace')history.replaceState(state,'');else history.pushState(state,'');}
 function render(root,ctx){
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const button=(text,fn,cls='smallbutton')=>{const n=el('button',text,cls);n.type='button';n.onclick=fn;return n;};
@@ -29,9 +33,10 @@ function render(root,ctx){
  const rows=build(ctx.meta,ctx.acq,ctx.inventory,ctx.loaded,ctx.art),grid=root.querySelector('[data-ci-grid]'),detail=root.querySelector('[data-ci-detail]'),search=root.querySelector('[data-ci-search]'),role=root.querySelector('[data-ci-role]'),own=root.querySelector('[data-ci-own]'),summary=root.querySelector('[data-ci-summary]'),mode=root.querySelector('[data-ci-mode]');
  function picture(row){const frame=el('div',undefined,'ci-art'),fallback=el('span','Class artwork pending','muted tiny');frame.append(fallback);if(row.art){const img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>{fallback.hidden=true;img.classList.add('loaded');};const alternatives=[...new Set(row.art.alternates||[])].filter(u=>/^https:\/\//.test(u)&&u!==row.art.image);img.onerror=()=>{if(alternatives.length)img.src=alternatives.shift();else{img.remove();fallback.hidden=false;}};img.src=row.art.image;frame.title='Artwork: '+row.art.credit+' · AQW Wiki';frame.append(img);}return frame;}
  function tags(r){const n=el('p',r.roles.length?r.roles.join(' · '):'Role review pending','ci-roles');if(r.roles.length)n.title='Editorial capability labels; not measured rankings';return n;}
- function show(r){selection=r.id;draw();}
+ function navigate(id){if(ctx.navigate)ctx.navigate(id);else{setSelection(id);draw();}}
+ function show(r){navigate(r.id);}
  function profile(r){
-  grid.hidden=true;detail.hidden=false;detail.replaceChildren(button('← All classes',()=>{selection=null;draw();search.focus();}));const head=el('div',undefined,'ci-profile-head'),info=el('div');info.append(el('h2',r.name),tags(r),el('p',r.ownership+' · '+r.flags.join(' · '),'muted tiny'));if(r.source)info.append(link('AQW Wiki · source ↗',r.source));info.append(button('How to obtain',()=>ctx.obtain(r.name)));head.append(picture(r),info);detail.append(head);
+  grid.hidden=true;detail.hidden=false;detail.replaceChildren(button('← All classes',()=>{navigate(null);search.focus();}));const head=el('div',undefined,'ci-profile-head'),info=el('div');info.append(el('h2',r.name),tags(r),el('p',r.ownership+' · '+r.flags.join(' · '),'muted tiny'));if(r.source)info.append(link('AQW Wiki · source ↗',r.source));info.append(button('How to obtain',()=>ctx.obtain(r.name)));head.append(picture(r),info);detail.append(head);
   const ss=skills(r,ctx.skillRows),sec=el('section',undefined,'ci-section');sec.append(el('h3','Skills & effects'),el('p','Base mana and cooldown before modifiers. Source summaries, not encounter rotations.','muted tiny'));
   if(!ss.length)sec.append(el('p','Skill profile pending documentary review. See the linked class page for current skills.','muted'));
   for(const [slot,name,file,mana,cd,type,effect] of ss){const row=el('div',undefined,'ci-skill'),ico=el('span',slot,'ci-skill-icon'),img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>{ico.firstChild.textContent='';};img.onerror=()=>img.remove();img.src=ctx.icons?.[file]?.data||'https://aqwwiki.wdfiles.com/local--files/classes-skills/'+file;ico.append(img);const body=el('div');body.append(el('strong',slot+' · '+name),el('p',mana===null?'Passive':mana+' mana · '+cd+'s · '+type,'muted tiny'),el('p',effect));row.append(ico,body);sec.append(row);}
@@ -47,8 +52,8 @@ function render(root,ctx){
   if(matches.length>limit)grid.append(button('Show more ('+(matches.length-limit)+')',()=>{limit+=48;draw();}));
   if(!matches.length)grid.append(el('p',rows.length?'No matching classes.':'Catalog loading or unavailable.','muted'));
  }
- for(const input of [search,role,own,mode])input[input===search?'oninput':'onchange']=()=>{selection=null;limit=48;draw();};
+ for(const input of [search,role,own,mode])input[input===search?'oninput':'onchange']=()=>{limit=48;if(selection!==null)navigate(null);else draw();};
  draw();
 }
-return {build,skills,filter,roles,render};
+return {build,skills,filter,roles,render,setSelection,readRoute,recordRoute};
 });
