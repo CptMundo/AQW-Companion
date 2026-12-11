@@ -47,13 +47,13 @@ function intake(queue,manifest){
  const byId=new Map(queue.map(q=>[q.id,q])),seen=new Set(),results=[];
  for(const e of manifest.submissions){
   assert.ok(e&&typeof e==='object');assert.match(e.requestId,hex);assert.match(e.fingerprint,hex);
-  assert.ok(!seen.has(e.requestId),'Duplicate submitted request');seen.add(e.requestId);
+  const observationId=require('./repair_engine_e3.cjs').observationId(e);assert.ok(!seen.has(observationId),'Duplicate submitted observation');seen.add(observationId);
   const q=byId.get(e.requestId);
   const policy=q?sourcePolicy.check(e.sourceId,e.sourceUrl,e.method,q.family):null;
   const validDate=typeof e.observedOn==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.observedOn)&&!Number.isNaN(Date.parse(e.observedOn))&&new Date(e.observedOn).toISOString().slice(0,10)===e.observedOn;
   const validText=(v,n)=>typeof v==='string'&&v.trim().length>0&&v.length<=n;
   const reason=!q?'unknown-or-resolved-request':q.fingerprint!==e.fingerprint?'stale-request':policy.reason?policy.reason:!validDate||!validText(e.provenance,1000)||!validText(e.permissionBasis,1000)||!validText(e.observation,2000)?'incomplete-provenance':null;
-  results.push({requestId:e.requestId,sourceId:e.sourceId??null,lineage:reason?null:policy.lineage,independentConfirmed:false,status:reason?'blocked':'ready-for-human-review',reason:reason||'Submitted evidence matches current request; source accuracy and permission still require review'});
+  results.push({requestId:e.requestId,observationId,sourceId:e.sourceId??null,lineage:reason?null:policy.lineage,independentConfirmed:false,status:reason?'blocked':'ready-for-human-review',reason:reason||'Submitted evidence matches current request; source accuracy and permission still require review'});
  }
  return results;
 }
