@@ -1,0 +1,29 @@
+name: Repair Engine Phase D3
+on:
+  pull_request:
+    paths:
+      - 'scripts/repair_engine_d3.cjs'
+      - '.github/workflows/repair-engine-d3.yml'
+      - 'data/companion_database.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/repair_engine_d3.cjs --test
+      - run: node scripts/repair_engine_d3.cjs
+      - run: git diff --exit-code && git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-d3-review
+          path: review_output/repair-d3.json
+          if-no-files-found: error
