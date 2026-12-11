@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/quality_center.cjs'
       - 'scripts/quality_history.cjs'
+      - 'scripts/unified_evidence_queue.cjs'
+      - 'scripts/artwork_engine_v2.cjs'
+      - 'scripts/seasonal_engine_v2.cjs'
       - 'quality-center.html'
       - 'js/quality-center-live.js'
       - 'scripts/adaptive_audit*.cjs'
@@ -17,6 +20,9 @@ on:
     paths:
       - 'scripts/quality_center.cjs'
       - 'scripts/quality_history.cjs'
+      - 'scripts/unified_evidence_queue.cjs'
+      - 'scripts/artwork_engine_v2.cjs'
+      - 'scripts/seasonal_engine_v2.cjs'
       - 'quality-center.html'
       - 'js/quality-center-live.js'
       - 'scripts/adaptive_audit*.cjs'
@@ -44,12 +50,15 @@ jobs:
       - run: node scripts/quality_history.cjs --test
       - run: node --check js/quality-center-live.js
       - run: node scripts/quality_center.cjs --test
+      - run: node scripts/unified_evidence_queue.cjs --test
       - run: node scripts/test_artwork_lookup.cjs
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/quality-audit --budget 1000000
       - run: node scripts/repair_engine_e1.cjs review_output/quality-audit review_output/quality-evidence
       - run: node scripts/adaptive_audit_engine.cjs review_output/quality-evidence/requests.json review_output/quality-plan
       - run: node scripts/adaptive_audit_v4.cjs review_output/quality-evidence/requests.json review_output/quality-plan/plan.json review_output/quality-evidence/summary.json review_output/quality-adaptive
-      - run: node scripts/quality_center.cjs review_output/quality-audit/summary.json review_output/quality-evidence/summary.json review_output/quality-center review_output/quality-adaptive/summary.json
+      - run: node scripts/unified_evidence_queue.cjs review_output/quality-evidence/requests.json review_output/quality-evidence/summary.json review_output/quality-unified
+      - run: node scripts/quality_center.cjs review_output/quality-audit/summary.json review_output/quality-evidence/summary.json review_output/quality-center review_output/quality-adaptive/summary.json review_output/quality-unified/summary.json
+      - run: grep -F 'Unified Evidence Queue' review_output/quality-center/index.html && test -f review_output/quality-center/unified-summary.json
       - run: grep -F 'Adaptive Audit Engine' review_output/quality-center/index.html && test -f review_output/quality-center/adaptive-summary.json
       - run: cp review_output/artwork-lookup-benchmark.json review_output/quality-center/
       - run: node scripts/quality_history.cjs review_output/quality-center/summary.json review_output/quality-center/history.json "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
