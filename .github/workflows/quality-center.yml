@@ -111,10 +111,7 @@ jobs:
           fi
           git -C "$dir" add -- history.json
           if [ -f "$dir/changes.json" ]; then git -C "$dir" add -- changes.json; fi
-          git -C "$dir" diff --cached --name-only | grep -Ev '^(history|changes)\.json
-          git -C "$dir" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Quality aggregate run $GITHUB_RUN_ID"
-          git -C "$dir" push origin HEAD:refs/heads/quality-history
- > /tmp/quality-unexpected || true
-          test ! -s /tmp/quality-unexpected
+          unexpected="$(git -C "$dir" diff --cached --name-only | grep -Ev '^(history|changes)\.json$' || true)"
+          test -z "$unexpected"
           git -C "$dir" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Quality aggregate run $GITHUB_RUN_ID"
           git -C "$dir" push origin HEAD:refs/heads/quality-history
