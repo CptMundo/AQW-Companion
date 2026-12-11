@@ -514,6 +514,7 @@ console.log('Import & Sync primary action, advanced tools and confirmed sync fee
   respond({ok:true,appearance:{background}});
   assert.equal(answer.ok,true);assert.equal(attrs['data-aqwc-background'],background);assert.equal(styles.length,1);
   assert.equal(attrs['data-aqwc-banner'],'prometheus');
+  assert.ok(styles[0].textContent.includes('.collapsible-block-folded,.collapsible-block-unfolded-link'));assert.ok(styles[0].textContent.includes('a.collapsible-block-link:focus-visible'));assert.ok(styles[0].textContent.includes('background:var(--aqwc-theme-panel2,#1c2c3d)!important'));
  }
  listener({type:'aqwc-theme-changed'},{id:'bad'},()=>{throw Error('untrusted message')});
  assert.equal(attrs['data-aqwc-background'],'companion');
