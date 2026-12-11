@@ -9,7 +9,7 @@ const groups=[...html.matchAll(/<button\b[^>]*data-group="([^"]+)"/g)].map(m=>m[
 const tabs=[...html.matchAll(/<button\b[^>]*data-tab="([^"]+)"[^>]*data-parent="([^"]+)"/g)].map(m=>({tab:m[1],group:m[2]}));
 const sections=[...html.matchAll(/<section\s+id="([^"]+)"\s+class="view\b/g)].map(m=>m[1]);
 assert.ok(groups.includes("builds"),"Existing navigation group remains stable");
-assert.ok(html.includes('<button data-group="builds">⚒️ Builds &amp; Forge</button>'));
+assert.ok(html.includes('<button data-group="builds">⚒️ Classes &amp; Forge</button>'));
 assert.match(html,/<button data-tab="builds" data-parent="builds">/);
 assert.match(html,/<section id="builds" class="view">/);
 assert.ok(!html.includes("if(tab==='builds')tab='forge'"));
@@ -17,7 +17,7 @@ assert.ok(html.includes("e.dataset.parent===group&&!e.hidden"));
 assert.ok(!groups.includes("forge"),"Forge belongs on secondary nav, not main nav");
 assert.equal(tabs.filter(t=>t.tab==="builds"&&t.group==="builds").length,1);
 assert.equal(tabs.filter(t=>t.tab==="forge"&&t.group==="builds").length,1);
-assert.ok(sections.includes("builds")&&sections.includes("forge"));
+assert.ok(sections.includes("builds")&&sections.includes("forge")&&sections.includes("class-index"));assert.equal(tabs.filter(t=>t.tab==="class-index"&&t.group==="builds").length,1);
 for(const t of tabs)assert.ok(sections.includes(t.tab),"secondary tab missing view: "+t.tab);
 assert.ok(!html.includes("builds-tab-forge")&&!html.includes("builds-tab-planner"));
 assert.ok(!html.includes("builds-panel-forge")&&!html.includes("builds-panel-planner"));
@@ -31,7 +31,7 @@ assert.ok(html.includes("['Class builds',()=>{initClassBuildPlanner()}]"));
 assert.ok(!html.includes("initClassBuildPlanner();initForgeTracker()"));
 assert.ok(siteCss.includes("#forge .forge-tracker-items"),"Forge CSS must target its own section");
 assert.ok(!siteCss.includes("#builds .forge-tracker-items"),"old selector cannot remain");
-assert.ok(html.includes("groupDefaults={")&&html.includes("builds:'builds'"),"normal tab navigation remains");
+assert.ok(html.includes("groupDefaults={")&&html.includes("builds:'class-index'"),"normal tab navigation remains");
 for(const [i,m] of [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].entries()){
  if(m[1].trim())new vm.Script(m[1],{filename:"script-"+i});
 }
