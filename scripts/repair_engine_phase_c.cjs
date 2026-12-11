@@ -7,7 +7,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const SCHEMA=1, HEX=/^[a-f0-9]{64}$/;
 const itemDomains=new Set(['items','classes','housing','misc-artwork','unknown-artwork','artwork-coverage']);
-const acqDomains=new Set(['acquisition','class-acquisition','housing-acquisition','misc-acquisition-artwork','unknown-acquisition-artwork','acquisition-artwork','quest-routes','merge-routes','recipes','drops','shops','quest-methods']);
+const acqDomains=new Set(['acquisition','class-acquisition','housing-acquisition','misc-acquisition-artwork','unknown-acquisition-artwork','acquisition-artwork','quest-routes','merge-routes','recipes','drops','shops','quest-methods','other-methods']);
 function recordInput(t,db,art,report){
  const i=Number(String(t.id).split(':')[0]);
  if(itemDomains.has(t.domain))return db.items[i];
@@ -94,6 +94,22 @@ function save(state,signature,tasks,db,art,report){
  for(const [p,value] of [[out,delta],[queueFile,queue],[file,snapshot]]){fs.writeFileSync(p+'.tmp',JSON.stringify(value)+'\n');fs.renameSync(p+'.tmp',p);}
  return delta;
 }
+// Cache complete pure task partitions, not source verification or resolver gate.
+// A key includes the exact inputs and code dependencies declared by the caller.
+function partition(state,name,dependencies,compute){
+ assert.ok(['catalog','auxiliary'].includes(name));
+ const zlib=require('node:zlib'),dir=path.join(state,'repair-v2','cache'),file=path.join(dir,name+'.json.gz'),key=hash([1,process.versions.node,dependencies]);
+ fs.mkdirSync(dir,{recursive:true});
+ if(fs.existsSync(file)){
+  const saved=JSON.parse(zlib.gunzipSync(fs.readFileSync(file),{maxOutputLength:160*1024*1024}).toString('utf8'));
+  assert.equal(saved.schema,1);assert.match(saved.key,HEX);assert.equal(saved.contentHash,hash(saved.value),'Corrupt task partition');
+  if(saved.key===key){assert.ok(Array.isArray(saved.value.tasks)&&Array.isArray(saved.value.sources));return {value:saved.value,reused:true};}
+ }
+ const value=compute();assert.ok(Array.isArray(value.tasks)&&Array.isArray(value.sources));
+ const payload={schema:1,key,contentHash:hash(value),value};
+ fs.writeFileSync(file+'.tmp',zlib.gzipSync(JSON.stringify(payload)));fs.renameSync(file+'.tmp',file);
+ return {value,reused:false};
+}
 function selftest(){
  const a={domain:'items',id:'0',name:'A',type:'Sword',source:null,findings:[]},b={...a,id:'1',name:'B',findings:['unknown']};
  const db={items:[['a',{name:'A',quantity:1}],['b',{name:'B'}]],acquisition:[],locations:[]},empty={queue:[]};
@@ -110,8 +126,12 @@ function selftest(){
  const q4=buildQueue(q1,changed.snapshot,[a,changedB]);assert.equal(q4.counts.changed,1);assert.equal(q4.entries[0].firstSeen,changed.snapshot.signature);
  assert.throws(()=>validateQueue({...q1,entriesHash:'bad'}));
  const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'repair-c-'));
- try{const d=save(dir,'a'.repeat(64),[a,b],db,[],empty);assert.equal(d.queueCounts.open,1);assert.ok(validateCheckpoint(dir,'a'.repeat(64)));assert.deepEqual(save(dir,'a'.repeat(64),[a,b],db,[],empty),d);fs.unlinkSync(path.join(dir,'repair-v2','queue.json'));assert.equal(validateCheckpoint(dir,'a'.repeat(64)),false);}finally{fs.rmSync(dir,{recursive:true,force:true});}
+ try{const d=save(dir,'a'.repeat(64),[a,b],db,[],empty);assert.equal(d.queueCounts.open,1);assert.ok(validateCheckpoint(dir,'a'.repeat(64)));assert.deepEqual(save(dir,'a'.repeat(64),[a,b],db,[],empty),d);fs.unlinkSync(path.join(dir,'repair-v2','queue.json'));assert.equal(validateCheckpoint(dir,'a'.repeat(64)),false);
+ let calls=0;const compute=()=>{calls++;return {tasks:[a,b],sources:[]}};
+ assert.equal(partition(dir,'catalog',['a'],compute).reused,false);assert.equal(partition(dir,'catalog',['a'],compute).reused,true);assert.equal(calls,1);
+ assert.equal(partition(dir,'catalog',['b'],compute).reused,false);assert.equal(calls,2);
+ fs.writeFileSync(path.join(dir,'repair-v2','cache','catalog.json.gz'),'bad');assert.throws(()=>partition(dir,'catalog',['b'],compute));}finally{fs.rmSync(dir,{recursive:true,force:true});}
  console.log('Phase C record checkpoint and durable queue fixtures passed');
 }
 if(require.main===module)selftest();
-module.exports={save,reconcile,validate,validateQueue,validateCheckpoint,buildQueue};
+module.exports={save,reconcile,validate,validateQueue,validateCheckpoint,buildQueue,partition};
