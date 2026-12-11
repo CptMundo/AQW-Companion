@@ -30,7 +30,7 @@ function triage(db,findings,records,queue,ledger,routeApi){
  for(const row of fresh.ledger){
   const k=key('acquisition',row.id),entry=rows.get(k);assert.ok(entry);rows.delete(k);
   const disposition=row.status==='eligible-proposal'?'eligible-for-isolated-validation':'blocked';
-  decisions.push({key:k,catalogKey:row.key,name:row.name,source:row.source,fingerprint:entry.fingerprint,rule:row.rule,ruleVersion:row.ruleVersion,recordFingerprint:row.recordFingerprint,routeFingerprint:row.routeFingerprint,before:row.before,after:row.after,disposition,reason:row.reason});
+  decisions.push({key:k,catalogKey:row.key,name:row.name,source:row.source,fingerprint:entry.fingerprint,signals:entry.signals,proposalHash:hash(expected.get(k).proposal),rule:row.rule,ruleVersion:row.ruleVersion,recordFingerprint:row.recordFingerprint,routeFingerprint:row.routeFingerprint,before:row.before,after:row.after,disposition,reason:row.reason});
   reasons.set(row.reason,(reasons.get(row.reason)||0)+1);
  }
  assert.equal(rows.size,0);
