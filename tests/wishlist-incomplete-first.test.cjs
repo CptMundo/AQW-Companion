@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),html=fs.readFileSync('index.html','utf8');
+assert.ok(html.includes('const previewSteps=sortedSteps,preview='));
+const expr=html.match(/const sortedSteps=(\[\.\.\.allSteps\.filter[^;]+\]);/)[1];
+const a=[{status:'done',id:1},{status:'unknown',id:2},{status:'done',id:3},{status:'pending',id:4}];
+assert.deepEqual(Array.from(vm.runInNewContext(expr,{allSteps:a,stepRead:null,stepStatus:s=>s.status}),s=>s.id),[2,4,1,3]);
+assert.equal(a[0].id,1);
+const art=JSON.parse(html.match(/const WISHLIST_ART=Object\.freeze\((\[.*?\])\);/)[1]);
+const row=art.find(x=>x.name==='ShadowScythe General (Class) (Merge)');assert.equal(row.source,'https://aqwwiki.wikidot.com/shadowscythe-general-class-merge');assert.equal(row.credit,'Apus');
+console.log('Wishlist stable incomplete-first preview and exact credited illustration passed');
