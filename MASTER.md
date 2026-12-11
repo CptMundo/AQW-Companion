@@ -40,5 +40,8 @@ Owner requested a short English Discord DM responding to a request for project u
 ## Communication clarification — 2026-12-11
 Owner clarified that smarter Wishlist tracking is still under construction, Ultra Boss guide improvements remain unfinished and are the highest priority, and offline audit automation is recent and still being refined. External project communications must present these as ongoing work, not finished features. Draft only; no message sent, code or PR changes. Existing technical CI checkpoint unchanged.
 
+## Communication feature shortlist — 2026-12-11
+Read main README (Beta 0.13.20) and continuity roadmap to ground Discord update. Suggested existing account-aware features: user-initiated Chrome sync, Home, manual daily/weekly tracking, saved snapshot statistics, Class Builds/Forge, Badge Hunter/Story, Explore/Boost Finder. Smart Quest Path, Wishlist, seasonal coverage and guides remain under refinement; Ultra guide review is highest owner priority. Recommended five real screenshots: Home, Ultra Dage, Frostval collection, Smart Quest Path, Account Statistics; optional Wishlist; hide private account details. Draft/advice only; no screenshots captured, no DM sent, no code changes or merge, previous CI status not refreshed. No claims of live API permission or independent verification.
+
 ## Handoff
 Update compact MASTER and dated log every project reply; verified downloadable checkpoint. No background chat work. Preserve approved UX and player data.
