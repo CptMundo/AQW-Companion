@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/repair_engine_e1.cjs'
       - 'scripts/repair_engine_e2.cjs'
+      - 'scripts/repair_engine_e3.cjs'
       - 'data/repair_evidence_sources.json'
       - 'scripts/repair_engine_d*.cjs'
       - 'scripts/repair_engine_v2.cjs'
@@ -29,9 +30,16 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/repair_engine_e2.cjs
+      - run: node scripts/repair_engine_e3.cjs --test
       - run: node scripts/repair_engine_e1.cjs --test
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/repair-e1-audit --budget 1000000
       - run: node scripts/repair_engine_e1.cjs review_output/repair-e1-audit review_output/repair-e1
+      - name: Verify durable evidence memory
+        run: |
+          node scripts/repair_engine_e3.cjs review_output/repair-e1/requests.json review_output/repair-e1/memory.json
+          sha256sum review_output/repair-e1/memory.json > "$RUNNER_TEMP/e3.sha"
+          node scripts/repair_engine_e3.cjs review_output/repair-e1/requests.json review_output/repair-e1/memory.json
+          sha256sum --check "$RUNNER_TEMP/e3.sha"
       - name: Verify complete request grouping
         run: |
           node -e 'const a=require("node:assert/strict"),s=require("./review_output/repair-e1/summary.json"),r=require("./review_output/repair-e1/requests.json");a.equal(s.baseSha,process.env.GITHUB_SHA);a.equal(s.total,r.queue.length);a.equal(new Set(r.queue.map(q=>q.id)).size,s.total);a.deepEqual(r.batches.flatMap(b=>b.requests).sort(),r.queue.map(q=>q.id).sort());a.equal(s.independentlyVerified,0);a.equal(s.productionApplied,0)'
