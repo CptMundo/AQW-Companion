@@ -1,0 +1,31 @@
+name: Artwork Engine v2
+on:
+  pull_request:
+    paths: ['scripts/artwork_engine_v2.cjs','.github/workflows/artwork-v2.yml','data/companion_database.json','index.html']
+  push:
+    branches: [main]
+    paths: ['scripts/artwork_engine_v2.cjs','.github/workflows/artwork-v2.yml','data/companion_database.json','index.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/artwork_engine_v2.cjs --test
+      - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/art-v2-audit --budget 1000000
+      - run: node scripts/repair_engine_e1.cjs review_output/art-v2-audit review_output/art-v2-evidence
+      - run: node scripts/artwork_engine_v2.cjs review_output/art-v2-evidence/requests.json
+      - run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artwork-v2-review
+          path: review_output/artwork-v2/
+          if-no-files-found: error
