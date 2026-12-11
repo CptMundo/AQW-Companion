@@ -1,0 +1,41 @@
+name: Repair Engine Phase E1
+on:
+  pull_request:
+    paths:
+      - 'scripts/repair_engine_e1.cjs'
+      - 'scripts/repair_engine_d*.cjs'
+      - 'scripts/repair_engine_v2.cjs'
+      - 'scripts/autonomous_catalog_audit.cjs'
+      - '.github/workflows/repair-engine-e1.yml'
+      - 'data/repair_evidence_submissions.json'
+      - 'data/companion_database.json'
+      - 'js/wishlist-routes.js'
+      - 'js/wishlist-collections.js'
+      - 'index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/repair_engine_e1.cjs --test
+      - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/repair-e1-audit --budget 1000000
+      - run: node scripts/repair_engine_e1.cjs review_output/repair-e1-audit review_output/repair-e1
+      - name: Verify complete request grouping
+        run: |
+          node -e 'const a=require("node:assert/strict"),s=require("./review_output/repair-e1/summary.json"),r=require("./review_output/repair-e1/requests.json");a.equal(s.baseSha,process.env.GITHUB_SHA);a.equal(s.total,r.queue.length);a.equal(new Set(r.queue.map(q=>q.id)).size,s.total);a.deepEqual(r.batches.flatMap(b=>b.requests).sort(),r.queue.map(q=>q.id).sort());a.equal(s.independentlyVerified,0);a.equal(s.productionApplied,0)'
+      - run: git diff --exit-code && git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-e1-evidence-requests
+          path: review_output/repair-e1/
+          retention-days: 30
+          if-no-files-found: error
