@@ -9379,8 +9379,8 @@ function renderCollections(){
 }
 function renderBoostFinder(){window.AQWCBoostFinder?.render?.(()=>({items,loaded:!!current,tracked:unlocks.map(x=>x.name)}),(name,type)=>addProjectByName(name,type,true))}
 function activateTab(tab,{classId=null,historyMode='push',resetIndexMode=false}={}){const b=document.querySelector('[data-tab="'+tab+'"]');if(!b&&tab!=='overview')return;
- const classIndex=window.AQWCClassIndex;
- classIndex?.recordRoute(history,tab,classId,historyMode);
+ const classIndex=globalThis.window?.AQWCClassIndex;
+ if(classIndex&&globalThis.history)classIndex.recordRoute(globalThis.history,tab,classId,historyMode);
  classIndex?.setSelection(tab==='class-index'?classId:null);
  if(tab==='class-index'&&resetIndexMode){const mode=document.querySelector('[data-ci-mode]');if(mode)mode.value='index';}
  const group=tab==='overview'?'home':b.dataset.parent;lastTabByGroup[group]=tab;
@@ -9399,8 +9399,7 @@ function activateTab(tab,{classId=null,historyMode='push',resetIndexMode=false}=
 }
 document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.group==='planner'?'planner':b.dataset.group==='builds'?'class-index':lastTabByGroup[b.dataset.group]||groupDefaults[b.dataset.group],{resetIndexMode:b.dataset.group==='builds'})));
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab,{resetIndexMode:b.dataset.tab==='class-index'})));
-const initialNavigation=window.AQWCClassIndex?.readRoute(history.state);
-activateTab('overview',{historyMode:initialNavigation?'none':'replace'});
+activateTab('overview',{historyMode:'replace'});
 window.addEventListener('popstate',event=>{const route=window.AQWCClassIndex?.readRoute(event.state);if(route)activateTab(route.tab,{classId:route.classId,historyMode:'none'});});
 $('opencommunityadvanced').onclick=()=>activateTab('database');$('aqwc-start-import').onclick=()=>$('file').click();$('aqwc-start-explore').onclick=()=>selectTab('discover');{const notice=$('aqwc-privacy-notice'),close=$('aqwc-privacy-notice-close'),key='aqwc-privacy-notice-dismissed-v1';try{notice.hidden=localStorage.getItem(key)==='1'}catch{}close.addEventListener('click',()=>{notice.hidden=true;try{localStorage.setItem(key,'1')}catch{}})}
 renderUltras();renderPlanner();$('homeplanner').onclick=()=>selectTab('planner');$('homeprojects').onclick=()=>selectTab('unlocks');$('homeexplore').onclick=()=>selectTab('discover');$('homecompare').onclick=()=>{selectTab('compare');const ordered=[...snapshots].sort((a,b)=>new Date(a.importedAt||a.exportedAt||0)-new Date(b.importedAt||b.exportedAt||0));if(ordered.length>=2){$('oldselect').value=ordered.at(-2).uid;$('newselect').value=ordered.at(-1).uid;comparison()}};for(let id of ['search','type','location','order','rarity','qtymin','qtymax','datefrom','dateto'])$(id).addEventListener(['search','qtymin','qtymax'].includes(id)?'input':'change',()=>{page=0;renderItems()});$('resetinventoryfilters').onclick=()=>{for(const id of ['search','qtymin','qtymax','datefrom','dateto'])$(id).value='';for(const id of ['type','location','rarity'])$(id).value='';$('order').value='name';page=0;renderItems()};$('prev').onclick=()=>{page--;renderItems()};$('next').onclick=()=>{page++;renderItems()};$('addgoal').onclick=()=>{let name=$('goalname').value.trim(),target=Number($('goaltarget').value);if(!name||!Number.isSafeInteger(target)||target<1){message('Enter an item name and a positive whole-number target.');return}goals.push({id:crypto.randomUUID(),name,target});saveGoals();$('goalname').value='';$('goaltarget').value='';renderGoals()};$('startergoals').onclick=()=>{for(let [name,target]of [['Void Aura',7500],['Bone Dust',6666]])if(!goals.some(g=>g.name===name))goals.push({id:crypto.randomUUID(),name,target});saveGoals();renderGoals()};$('comparebtn').onclick=comparison;$('backup').onclick=()=>{
@@ -10227,7 +10226,6 @@ function initUnifiedSync(){
 }
 
 async function init(){
- if(initialNavigation&&!location.hash)activateTab(initialNavigation.tab,{classId:initialNavigation.classId,historyMode:'none'});
  initStackAlerts();
  $('inventory-storage-diagnostic')?.addEventListener('click',showInventoryDiagnostic);
  // Restore personal inventory first. Other dashboards must not block recovery.
