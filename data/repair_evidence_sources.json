@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "aqw-wiki",
+      "name": "AQW Wiki",
+      "url": "https://aqwwiki.wikidot.com/",
+      "role": "primary",
+      "lineage": "wiki-community",
+      "families": [
+        "category",
+        "recipe",
+        "artwork",
+        "join"
+      ],
+      "hosts": [
+        "aqwwiki.wikidot.com"
+      ],
+      "access": "manual",
+      "policyUrl": "https://www.wikidot.com/legal:terms-of-service",
+      "note": "Official community encyclopedia; API access requires application; text license and image rights assessed separately.",
+      "automatedAccess": false,
+      "exportApproved": false,
+      "reviewedOn": "2026-12-11"
+    },
+    {
+      "id": "artix-notes",
+      "name": "Artix Design Notes",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "role": "official-release",
+      "lineage": "artix",
+      "families": [
+        "category",
+        "recipe",
+        "join"
+      ],
+      "hosts": [
+        "www.aq.com"
+      ],
+      "access": "manual",
+      "policyUrl": "https://www.aq.com/gamedesignnotes/",
+      "note": "Official announcements and patches; exact claim required, not a full catalog.",
+      "automatedAccess": false,
+      "exportApproved": false,
+      "reviewedOn": "2026-12-11"
+    },
+    {
+      "id": "solaris",
+      "name": "Solaris AQW",
+      "url": "https://solarisaqw.lol/guides",
+      "role": "community-guide",
+      "lineage": "community-unconfirmed",
+      "families": [
+        "recipe",
+        "join"
+      ],
+      "hosts": [
+        "solarisaqw.lol"
+      ],
+      "access": "manual",
+      "policyUrl": "https://solarisaqw.lol/guides",
+      "note": "Guide reference; origin of each claim and reuse permission need review.",
+      "automatedAccess": false,
+      "exportApproved": false,
+      "reviewedOn": "2026-12-11"
+    },
+    {
+      "id": "aqw-hub",
+      "name": "AQW Hub",
+      "url": "https://www.aqwhub.com/",
+      "role": "community-guide",
+      "lineage": "community-unconfirmed",
+      "families": [
+        "recipe",
+        "join"
+      ],
+      "hosts": [
+        "www.aqwhub.com",
+        "aqwhub.com"
+      ],
+      "access": "manual",
+      "policyUrl": "https://www.aqwhub.com/",
+      "note": "Community-reviewed aim, links Wiki; no independent evidence assumed.",
+      "automatedAccess": false,
+      "exportApproved": false,
+      "reviewedOn": "2026-12-11"
+    },
+    {
+      "id": "aqwikitools",
+      "name": "AQWikiTools",
+      "url": "https://github.com/R41CY/AQWikiTools",
+      "role": "derived-dataset",
+      "lineage": "wiki-community",
+      "families": [
+        "category",
+        "recipe",
+        "join"
+      ],
+      "hosts": [
+        "github.com"
+      ],
+      "access": "manual",
+      "policyUrl": "https://github.com/R41CY/AQWikiTools",
+      "note": "Existing pinned snapshot useful for provenance; code MIT does not imply all game data/artwork rights.",
+      "automatedAccess": false,
+      "exportApproved": false,
+      "reviewedOn": "2026-12-11"
+    },
+    {
+      "id": "aqw-tracker",
+      "name": "AQW Tracker",
+      "url": "https://aqwtracker.com/",
+      "role": "community-tool",
+      "lineage": "community-unconfirmed",
+      "families": [
+        "recipe",
+        "join"
+      ],
+      "hosts": [
+        "aqwtracker.com"
+      ],
+      "access": "manual",
+      "policyUrl": "https://aqwtracker.com/",
+      "note": "Comparison only; data lineage not independently established.",
+      "automatedAccess": false,
+      "exportApproved": false,
+      "reviewedOn": "2026-12-11"
+    },
+    {
+      "id": "aqw-checklist",
+      "name": "AQW Checklist",
+      "url": "https://aqwchecklist.com/",
+      "role": "derived-dataset",
+      "lineage": "wiki-community",
+      "families": [
+        "category",
+        "recipe"
+      ],
+      "hosts": [
+        "aqwchecklist.com"
+      ],
+      "access": "manual",
+      "policyUrl": "https://aqwchecklist.com/",
+      "note": "Wiki-derived data; no independent confirmation.",
+      "automatedAccess": false,
+      "exportApproved": false,
+      "reviewedOn": "2026-12-11"
+    },
+    {
+      "id": "unofficial-wiki",
+      "name": "Unofficial AQWorlds Wiki",
+      "url": "https://aqworldswiki.com/",
+      "role": "unverified",
+      "lineage": "unconfirmed",
+      "families": [],
+      "hosts": [
+        "aqworldswiki.com"
+      ],
+      "access": "disabled",
+      "policyUrl": "https://support.artix.com/hc/en-us/articles/115000797191-AQWorlds-Wikis-and-Fan-Pages",
+      "note": "Listed by Artix; site could not be accessed during research, freshness not established.",
+      "automatedAccess": false,
+      "exportApproved": false,
+      "reviewedOn": "2026-12-11"
+    }
+  ],
+  "policy": "Manual research and references only; no automated external access or export approval. Sources do not prove facts or reuse permissions."
+}
