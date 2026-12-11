@@ -37,5 +37,8 @@ No new Wiki requests, catalog changes, public history writes or unrelated PR cha
 ## Communication — 2026-12-11
 Owner requested a short English Discord DM responding to a request for project updates. Draft only: seasonal collection by event/map, account-aware missing items, offline data quality and shared source plan, feedback welcome. Distinguish ongoing work from released features; no claim of permission, independent source verification or live API use. No DM sent, no product code or PR state changed, prior CI snapshot not refreshed for this writing-only turn.
 
+## Communication clarification — 2026-12-11
+Owner clarified that smarter Wishlist tracking is still under construction, Ultra Boss guide improvements remain unfinished and are the highest priority, and offline audit automation is recent and still being refined. External project communications must present these as ongoing work, not finished features. Draft only; no message sent, code or PR changes. Existing technical CI checkpoint unchanged.
+
 ## Handoff
 Update compact MASTER and dated log every project reply; verified downloadable checkpoint. No background chat work. Preserve approved UX and player data.
