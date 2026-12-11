@@ -62,7 +62,9 @@ jobs:
       - run: grep -F 'Adaptive Audit Engine' review_output/quality-center/index.html && grep -F 'Class Data Engine' review_output/quality-center/index.html && test -f review_output/quality-center/adaptive-summary.json && test -f review_output/quality-center/class-evidence.json
       - run: cp review_output/artwork-lookup-benchmark.json review_output/quality-center/
       - run: node scripts/engine_change_journal.cjs "$GITHUB_SHA" review_output/quality-center/changes.json
-      - run: node scripts/quality_history.cjs review_output/quality-center/summary.json review_output/quality-center/history.json "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      - run: node scripts/repair_engine_d6.cjs review_output/quality-repair
+      - run: cp review_output/quality-repair/report.json review_output/quality-center/repair-summary.json
+      - run: node scripts/quality_history.cjs review_output/quality-center/summary.json review_output/quality-center/history.json "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" review_output/quality-center/repair-summary.json
       - run: git diff --exit-code && git diff --cached --exit-code
       - uses: actions/upload-artifact@v4
         with:
@@ -103,7 +105,7 @@ jobs:
             git worktree add --detach "$dir" HEAD
             git -C "$dir" switch --orphan quality-history-bootstrap
           fi
-          node scripts/quality_history.cjs review_output/report/summary.json "$dir/history.json" "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          node scripts/quality_history.cjs review_output/report/summary.json "$dir/history.json" "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" review_output/report/repair-summary.json
           node -e 'const a=require("node:assert/strict"),s=require("./review_output/report/changes.json");a.equal(s.baseSha,process.env.GITHUB_SHA);a.ok(s.retained<=1000&&s.commitsCompared<=20)'
           # Do not replace the current journal with a stale concurrent run.
           if [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" ]; then
