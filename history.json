@@ -18,6 +18,24 @@
         "externalCalls": 0,
         "productionApplied": 0
       }
+    },
+    {
+      "runId": "48773709946",
+      "at": "2026-12-11T11:31:13.000Z",
+      "baseSha": "ac2b174f574a3f07b6391d2444e4acd42ec0b6c7",
+      "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
+      "metrics": {
+        "checks": 237998,
+        "totalChecks": 237998,
+        "requests": 3012,
+        "routed": 2898,
+        "unrouted": 114,
+        "missingArt": 42097,
+        "identityReview": 5903,
+        "seasonalUnassigned": 6091,
+        "externalCalls": 0,
+        "productionApplied": 0
+      }
     }
   ]
 }
