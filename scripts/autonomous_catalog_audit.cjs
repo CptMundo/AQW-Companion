@@ -230,22 +230,30 @@ function main(){
  const active=path.join(state,'active.json'),prev=fs.existsSync(active)?read(active):null;
  if(mode==='cancel'){atomic(active,{...prev,active:false,cancelled:true});console.log('Audit cancelled; checkpoint retained');return;}
  if(mode==='resume'&&!prev?.active){console.log('No active audit');return;}
- const inputs=['data/companion_database.json','data/source_manifest.json','data/build_report.json','data/recipe_release_checkpoint.json','index.html','js/wishlist-collections.js','js/wishlist-routes.js','js/recipe-integrity.js','js/quest-dependencies.js','scripts/audit_recipe_catalog.cjs','scripts/audit_wishlist_resolver.cjs','scripts/verify_recipe_release.cjs','scripts/autonomous_catalog_audit.cjs','js/routine-library.js','js/badge-catalog.js','js/meta-class-builds.js','data/story-badge-audit.json','data/aqw-calendar.json','data/boost-artwork.json'];
- const signature=hash(JSON.stringify(inputs.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))])));
+ const inputs=['data/companion_database.json','data/source_manifest.json','data/build_report.json','data/recipe_release_checkpoint.json','index.html','js/wishlist-collections.js','js/wishlist-routes.js','js/recipe-integrity.js','js/quest-dependencies.js','scripts/audit_recipe_catalog.cjs','scripts/audit_wishlist_resolver.cjs','scripts/verify_recipe_release.cjs','scripts/autonomous_catalog_audit.cjs','scripts/repair_engine_phase_c.cjs','js/routine-library.js','js/badge-catalog.js','js/meta-class-builds.js','data/story-badge-audit.json','data/aqw-calendar.json','data/boost-artwork.json'];
+ const inputHashes=Object.fromEntries(inputs.map(p=>[p,hash(fs.readFileSync(path.join(root,p)))]));
+ const signature=hash(JSON.stringify(Object.entries(inputHashes)));
  if(mode==='resume'&&prev.signature!==signature){atomic(active,{...prev,active:false,reason:'inputs-changed-start-new-audit'});console.log('Inputs changed; start a new audit. Prior results retained.');return;}
  const previousManifest=path.join(state,'runs',signature,'manifest.json');
  if(fs.existsSync(previousManifest)){
-  const prior=read(previousManifest);if(prior.cursor===prior.total){manifestFor(state,signature,prior.total);const done=path.join(state,'summary.json');if(fs.existsSync(done)&&read(done).signature===signature&&read(done).complete){atomic(active,{signature,active:false,complete:true});console.log('Unchanged audit already complete');return;}}
+  const prior=read(previousManifest);if(prior.cursor===prior.total){manifestFor(state,signature,prior.total);const done=path.join(state,'summary.json');if(fs.existsSync(done)&&read(done).signature===signature&&read(done).complete&&require('./repair_engine_phase_c.cjs').validateCheckpoint(state,signature)){atomic(active,{signature,active:false,complete:true});console.log('Unchanged audit already complete');return;}}
+
  }
  const db=read(path.join(root,inputs[0])),manifest=read(path.join(root,inputs[1])),build=read(path.join(root,inputs[2])),checkpoint=read(path.join(root,inputs[3]));
  const report=resolver.audit(db);
  require('./verify_recipe_release.cjs').verify(report,checkpoint,build,manifest);
- const base=buildTasks(db,artwork(fs.readFileSync(path.join(root,'index.html'),'utf8')),report);
- const extra=auxiliaryTasks(db,{badges:require('../js/badge-catalog.js'),routine:require('../js/routine-library.js'),builds:require('../js/meta-class-builds.js'),dependencies:require('../js/quest-dependencies.js'),story:read(path.join(root,'data/story-badge-audit.json')),calendar:read(path.join(root,'data/aqw-calendar.json')),boostArt:read(path.join(root,'data/boost-artwork.json'))});
+ const art=artwork(fs.readFileSync(path.join(root,'index.html'),'utf8')),phaseC=require('./repair_engine_phase_c.cjs');
+ const code=['scripts/autonomous_catalog_audit.cjs','scripts/repair_engine_phase_c.cjs','js/wishlist-collections.js','js/wishlist-routes.js'].map(p=>[p,inputHashes[p]]);
+ const basePartition=phaseC.partition(state,'catalog',[code,inputHashes['data/companion_database.json'],hash(JSON.stringify(art)),hash(JSON.stringify(report.queue))],()=>buildTasks(db,art,report));
+ const auxiliaryFiles=['js/badge-catalog.js','js/routine-library.js','js/meta-class-builds.js','js/quest-dependencies.js','data/story-badge-audit.json','data/aqw-calendar.json','data/boost-artwork.json'];
+ const extraPartition=phaseC.partition(state,'auxiliary',[code,hash(JSON.stringify(db.items)),auxiliaryFiles.map(p=>[p,inputHashes[p]])],()=>auxiliaryTasks(db,{badges:require('../js/badge-catalog.js'),routine:require('../js/routine-library.js'),builds:require('../js/meta-class-builds.js'),dependencies:require('../js/quest-dependencies.js'),story:read(path.join(root,'data/story-badge-audit.json')),calendar:read(path.join(root,'data/aqw-calendar.json')),boostArt:read(path.join(root,'data/boost-artwork.json'))}));
+ const base=basePartition.value,extra=extraPartition.value;
+ console.log('REPAIR_PARTITIONS '+JSON.stringify({catalogReused:basePartition.reused,auxiliaryReused:extraPartition.reused}));
  const tasks=[...base.tasks,...extra.tasks],sources=[...new Set([...base.sources,...extra.sources])].sort();
  atomic(path.join(state,'runs',signature,'sources.json'),{scope:'unique existing source links, not fetched; external evidence blocked until permitted adapter',sources});
  atomic(active,{signature,active:true});
  const m=advance(state,signature,tasks,budget),s=summary(state,m,{catalogHash:report.catalogHash,sourceBaseline:manifest.baseline,sources,catalogCounts:{items:db.items.length,acquisition:db.acquisition.length,locationKeys:db.locations.length,resolverRows:report.queue.length}});
+ if(s.complete){const delta=require('./repair_engine_phase_c.cjs').save(state,signature,tasks,db,art,report);console.log('REPAIR_PHASE_C2 '+JSON.stringify({counts:delta.counts,changedFlagged:delta.changedFlagged,queue:delta.queueCounts}));}
  atomic(active,{signature,active:!s.complete,complete:s.complete});
  console.log('CATALOG_AUDIT '+JSON.stringify({scanned:s.scanned,total:s.total,remaining:s.remaining,categoryCandidates:s.categoryCandidates,domains:s.domains,independentLiveChecks:0}));
 }
