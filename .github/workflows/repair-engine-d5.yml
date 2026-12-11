@@ -1,0 +1,29 @@
+name: Repair Engine Phase D5
+on:
+  pull_request:
+    paths:
+      - 'scripts/repair_engine_d5.cjs'
+      - '.github/workflows/repair-engine-d5.yml'
+      - 'data/companion_database.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/repair_engine_d5.cjs --test
+      - run: node scripts/repair_engine_d5.cjs
+      - run: git diff --exit-code && git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-d5-review
+          path: review_output/repair-d5.json
+          if-no-files-found: error
