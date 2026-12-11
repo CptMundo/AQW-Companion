@@ -6,3 +6,29 @@ assert.equal(r.filter(x=>['A','A (AC)','C'].includes(x.name)).length,3);assert.e
 assert.ok(api.build(meta,acq,[],false,[]).every(x=>x.ownership==='Unknown'));assert.equal(api.skills({name:'ShadowScythe General (Class) (Merge)',source:url('shadowscythe-general-class-merge')},{}).length,8);assert.equal(api.skills({name:'ShadowScythe General (Class) (Merge)',source:url('wrong')},{}).length,0);
 const html=fs.readFileSync('index.html','utf8'),art=JSON.parse(html.match(/const WISHLIST_ART=Object\.freeze\((\[.*?\])\);/)[1]),existing=JSON.parse(html.match(/const workbookSkillDetails=(.*?);\n/)[1]);
 const all=api.build(new Map(db.items),new Map(db.acquisition),[],false,art);assert.ok(all.length>=200);assert.ok(all.filter(x=>api.skills(x,existing).length).length>=6);assert.ok(all.some(x=>x.name==='Legion Revenant (Class)'&&api.skills(x,existing).length===8));assert.ok(html.includes("if(tab==='class-index')renderClassIndex()"));assert.ok(html.includes('data-ci-detail'));console.log('CLASS_INDEX '+JSON.stringify({catalogVariants:all.length,exactArt:all.filter(x=>x.art).length,skills:all.filter(x=>api.skills(x,existing).length).length,roleLabels:all.filter(x=>x.roles.length).length}));
+
+// Exercise the actual navigation wiring with a small DOM and a browser-history model.
+const vm=require('node:vm');
+const historyEntries=[{external:'preserve'}];let cursor=0,pop;
+const history={get state(){return historyEntries[cursor]},pushState(state,title,...url){assert.equal(url.length,0,'preserve extension hash / URL');historyEntries.splice(++cursor,Infinity,state)},replaceState(state,title,...url){assert.equal(url.length,0);historyEntries[cursor]=state},back(){if(cursor>0)pop({state:historyEntries[--cursor]})},forward(){if(cursor+1<historyEntries.length)pop({state:historyEntries[++cursor]})}};
+function element(dataset={},id=''){const set=new Set();return {dataset,id,hidden:false,classList:{toggle(k,v){if(v)set.add(k);else set.delete(k)},contains:k=>set.has(k)},setAttribute(){},removeAttribute(){},addEventListener(type,fn){this[type]=fn}};}
+const groups=['home','builds','planner','explore'].map(group=>element({group}));
+const tabs=[['overview','home'],['class-index','builds'],['builds','builds'],['forge','builds'],['planner','planner'],['discover','explore']].map(([tab,parent])=>element({tab,parent}));
+const views=tabs.map(t=>element({},t.dataset.tab));const ids=new Map();
+const indexMode={value:'tier'};
+const doc={querySelector:s=>s==='[data-ci-mode]'?indexMode:tabs.find(t=>s==='[data-tab="'+t.dataset.tab+'"]'),querySelectorAll:s=>s==='[data-group]'?groups:s==='[data-tab]'?tabs:views};
+let chosen=null,rendered=[];const wrapped={...api,setSelection(id){api.setSelection(id);chosen=id}};
+const env={document:doc,history,window:{AQWCClassIndex:wrapped,addEventListener(type,fn){if(type==='popstate')pop=fn}},$:id=>{if(!ids.has(id))ids.set(id,element());return ids.get(id)},renderClassIndex(){rendered.push(chosen)},renderPlanner(){},renderBoostFinder(){},renderCollections(){}};
+const defaults=html.match(/const groupDefaults=\{[^\n]+\};\nlet lastTabByGroup=\{\};/)[0];
+const nav=html.slice(html.indexOf('function activateTab('),html.indexOf("$('opencommunityadvanced').onclick="));
+vm.runInNewContext(defaults+'\n'+nav,env);
+const group=name=>groups.find(x=>x.dataset.group===name),tab=name=>tabs.find(x=>x.dataset.tab===name);
+assert.equal(history.state.external,'preserve');assert.equal(history.state.aqwcNavigation.tab,'overview');
+group('builds').click();assert.equal(indexMode.value,'index');assert.equal(rendered.at(-1),null);assert.equal(history.state.aqwcNavigation.tab,'class-index');
+const exact=r.find(x=>x.name==='A (AC)').id;vm.runInNewContext('activateTab("class-index",{classId:'+JSON.stringify(exact)+'})',env);assert.equal(rendered.at(-1),exact);
+const depth=historyEntries.length;history.back();assert.equal(rendered.at(-1),null);history.forward();assert.equal(rendered.at(-1),exact);assert.equal(historyEntries.length,depth,'popstate must not push entries');
+group('builds').click();assert.equal(rendered.at(-1),null);history.back();assert.equal(rendered.at(-1),exact);
+tab('forge').click();assert.ok(views.find(x=>x.id==='forge').classList.contains('active'));group('builds').click();assert.equal(rendered.at(-1),null);
+vm.runInNewContext('activateTab("class-index",{classId:'+JSON.stringify(exact)+'})',env);indexMode.value='tier';tab('class-index').click();assert.equal(indexMode.value,'index');assert.equal(rendered.at(-1),null);const before=historyEntries.length;tab('class-index').click();assert.equal(historyEntries.length,before,'repeated index click must not duplicate history');
+assert.equal(api.readRoute({aqwcNavigation:{tab:'forge',classId:exact}}).classId,null);assert.equal(api.readRoute({aqwcNavigation:{tab:'bad selector'}}),null);
+console.log('Class Index history / navigation integration passed');
