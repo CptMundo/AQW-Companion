@@ -32,3 +32,11 @@ tab('forge').click();assert.ok(views.find(x=>x.id==='forge').classList.contains(
 vm.runInNewContext('activateTab("class-index",{classId:'+JSON.stringify(exact)+'})',env);indexMode.value='tier';tab('class-index').click();assert.equal(indexMode.value,'index');assert.equal(rendered.at(-1),null);const before=historyEntries.length;tab('class-index').click();assert.equal(historyEntries.length,before,'repeated index click must not duplicate history');
 assert.equal(api.readRoute({aqwcNavigation:{tab:'forge',classId:exact}}).classId,null);assert.equal(api.readRoute({aqwcNavigation:{tab:'bad selector'}}),null);
 console.log('Class Index history / navigation integration passed');
+
+// Documentary pilot: preserve exact ownership even across equivalent skill families.
+const pilot=api.build(new Map(),new Map(),[{Name:'CardClasher',Type:'Class',Count:1},{Name:'Alpha Omega (Legend)',Type:'Class',Count:1}],true,[]);
+const cc=pilot.find(x=>x.name==='CardClasher (Class)');assert.equal(cc.source,url('cardclasher-class'));assert.equal(cc.ownership,'Owned');assert.equal(api.skills(cc,{}).length,8);assert.ok(cc.art);
+const alpha=api.groupClasses(pilot).find(g=>g.label==='Alpha Omega');assert.equal(alpha.variants.length,3);assert.equal(alpha.variants.filter(v=>v.ownership==='Owned').length,1);assert.equal(alpha.primary.name,'Alpha Omega (Legend)');assert.ok(alpha.variants.every(v=>api.skills(v,{}).length===8));
+assert.equal(api.skills({name:'Alpha DOOMmega',source:url('wrong')},{}).length,0);assert.equal(api.skills({name:'CardClasher (Armor)',source:url('cardclasher-class')},{}).length,0);assert.equal(api.skills(pilot.find(x=>x.name==='Arcana Invoker'),{}).length,8);
+assert.equal(api.build(new Map(),new Map(),[{Name:'CardClasher',Type:'Armor',Count:1}],true,[]).find(x=>x.name==='CardClasher (Class)').ownership,'Not in snapshot');
+const audit=api.coverage(all,existing);assert.equal(audit.entries,all.length);assert.ok(audit.groups<=audit.entries);assert.ok(audit.skillProfiles>=11);assert.ok(audit.unresolved.every(x=>x.missing.length));console.log('CLASS_COVERAGE '+JSON.stringify({...audit,unresolved:audit.unresolved.length}));
