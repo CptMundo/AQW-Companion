@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/repair_engine_phase_b.cjs'
       - 'scripts/repair_engine_v2.cjs'
+      - 'scripts/repair_engine_phase_c3.cjs'
+      - 'scripts/repair_engine_phase_c.cjs'
+      - 'scripts/autonomous_catalog_audit.cjs'
       - '.github/workflows/repair-engine-phase-b.yml'
       - 'data/companion_database.json'
       - 'js/wishlist-routes.js'
@@ -31,9 +34,11 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/repair_engine_phase_b.cjs --test
+      - run: node scripts/repair_engine_phase_c3.cjs --test
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --state review_output/repair-b-audit --budget 1000000
       - run: node scripts/repair_engine_v2.cjs review_output/repair-b-audit review_output/repair-b-ledger.json
       - run: node scripts/repair_engine_phase_b.cjs review_output/repair-b-audit review_output/repair-b-ledger.json review_output/repair-b-candidate
+      - run: node scripts/repair_engine_phase_c3.cjs review_output/repair-b-audit review_output/repair-b-ledger.json review_output/repair-b-candidate/candidate-report.json review_output/repair-b-candidate/queue-reconciliation.json
       - name: Check candidate report
         id: report
         run: |
@@ -76,6 +81,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/download-artifact@v4
         with:
           name: repair-phase-b-candidate
@@ -88,6 +96,7 @@ jobs:
           test "$base" = "$GITHUB_SHA"
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
           node -e 'const a=require("node:assert/strict"),r=require("./review_output/publish/candidate-report.json"); a.equal(r.baseSha,process.env.GITHUB_SHA); a.equal(r.rollbackVerified,true); a.equal(r.productionApplied,0); a.ok(Number.isInteger(r.candidateChanges)&&r.candidateChanges>0&&r.candidateChanges<=100); a.equal(r.undo.length,r.candidateChanges); a.match(r.afterCatalogHash,/^[a-f0-9]{64}$/)'
+          node -e 'const a=require("node:assert/strict"),crypto=require("node:crypto"),r=require("./review_output/publish/candidate-report.json"),{triage:t,reconciliation:q}=require("./review_output/publish/queue-reconciliation.json"),h=x=>crypto.createHash("sha256").update(JSON.stringify(x)).digest("hex");a.equal(q.candidateHash,h(r));a.equal(q.triageHash,h(t));a.equal(q.baseSha,process.env.GITHUB_SHA);a.equal(q.auditSignature,r.auditSignature);a.equal(q.candidateChanges,r.candidateChanges);a.equal(q.afterCatalogHash,r.afterCatalogHash);a.equal(q.productionApplied,0)'
           hash="$(node -p 'require("./review_output/publish/candidate-report.json").afterCatalogHash')"
           branch="repair-candidate/${base}-${hash}"
           files=(data/build_report.json data/companion_database.json data/recipe_release_checkpoint.json)
@@ -95,6 +104,7 @@ jobs:
           git diff --name-only | sort > /tmp/publish-actual
           printf '%s\n' "${files[@]}" | sort > /tmp/publish-expected
           diff /tmp/publish-expected /tmp/publish-actual
+          node scripts/audit_wishlist_resolver.cjs
           node scripts/verify_recipe_release.cjs
           git add -- "${files[@]}"
           tree="$(git write-tree)"
