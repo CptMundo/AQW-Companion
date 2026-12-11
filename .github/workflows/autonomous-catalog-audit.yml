@@ -44,10 +44,15 @@ jobs:
       - run: node scripts/test_autonomous_catalog_audit.cjs
       - run: node scripts/repair_engine_phase_c.cjs
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 1000
-      - run: node scripts/autonomous_catalog_audit.cjs --mode resume --budget 500000
+      - name: Resume using verified task partitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/autonomous_catalog_audit.cjs --mode resume --budget 500000 | tee "$RUNNER_TEMP/repair-resume.log"
+          grep -F 'REPAIR_PARTITIONS {"catalogReused":true,"auxiliaryReused":true}' "$RUNNER_TEMP/repair-resume.log"
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 500000
       - run: node -e "const s=require('./review_output/catalog-audit/summary.json');if(!s.complete||s.independentLiveChecks!==0)process.exit(1)"
-      - run: node -e 'const a=require("node:assert/strict"),s=require("./review_output/catalog-audit/summary.json"),r=require("./review_output/catalog-audit/repair-v2/records.json"),d=require("./review_output/catalog-audit/repair-v2/delta.json");require("./scripts/repair_engine_phase_c.cjs").validate(r);a.equal(r.count,s.total);a.equal(r.signature,s.signature);a.equal(d.recordsHash,r.recordsHash);a.equal(d.counts.added,s.total)'
+      - run: node -e 'const a=require("node:assert/strict"),s=require("./review_output/catalog-audit/summary.json"),r=require("./review_output/catalog-audit/repair-v2/records.json"),d=require("./review_output/catalog-audit/repair-v2/delta.json");require("./scripts/repair_engine_phase_c.cjs").validate(r);a.equal(r.count,s.total);a.equal(r.signature,s.signature);a.equal(d.recordsHash,r.recordsHash);a.equal(d.counts.added,s.total);const api=require("./scripts/repair_engine_phase_c.cjs"),q=require("./review_output/catalog-audit/repair-v2/queue.json");api.validateQueue(q);a.ok(api.validateCheckpoint("./review_output/catalog-audit",s.signature));a.equal(q.counts.open,d.changedFlagged);a.equal(q.counts.proposal,s.categoryCandidates)'
       - uses: actions/upload-artifact@v4
         with:
           name: autonomous-audit-pilot
