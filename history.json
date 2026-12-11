@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "runId": "48772697041",
+      "at": "2026-12-11T11:24:51.000Z",
+      "baseSha": "81962879d5d2416ab222a5f0e8d6be11abfbd0ed",
+      "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
+      "metrics": {
+        "checks": 237998,
+        "totalChecks": 237998,
+        "requests": 3012,
+        "routed": 2898,
+        "unrouted": 114,
+        "missingArt": 42097,
+        "identityReview": 5903,
+        "seasonalUnassigned": 6091,
+        "externalCalls": 0,
+        "productionApplied": 0
+      }
+    }
+  ]
+}
