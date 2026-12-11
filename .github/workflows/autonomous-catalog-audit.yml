@@ -7,6 +7,7 @@ on:
       - 'scripts/repair_engine_phase_c3.cjs'
       - 'scripts/repair_engine_decisions.cjs'
       - 'scripts/repair_engine_v2.cjs'
+      - 'scripts/repair_engine_e*.cjs'
       - 'scripts/test_autonomous_catalog_audit.cjs'
       - '.github/workflows/autonomous-catalog-audit.yml'
       - 'data/**'
@@ -47,6 +48,7 @@ jobs:
       - run: node scripts/test_autonomous_catalog_audit.cjs
       - run: node scripts/repair_engine_phase_c.cjs
       - run: node scripts/repair_engine_decisions.cjs --test
+      - run: node scripts/repair_engine_e5.cjs --test
       - run: node scripts/autonomous_catalog_audit.cjs --mode start --budget 1000
       - name: Resume using verified task partitions
         shell: bash
@@ -64,6 +66,12 @@ jobs:
           sha256sum review_output/catalog-audit/repair-v2/decisions.json > "$RUNNER_TEMP/decisions.sha"
           node scripts/repair_engine_decisions.cjs review_output/catalog-audit
           sha256sum --check "$RUNNER_TEMP/decisions.sha"
+      - name: Verify E5 offline orchestration and idempotence
+        run: |
+          node scripts/repair_engine_e5.cjs review_output/catalog-audit
+          sha256sum review_output/catalog-audit/repair-v2/evidence/*.json > "$RUNNER_TEMP/e5.sha"
+          node scripts/repair_engine_e5.cjs review_output/catalog-audit
+          sha256sum --check "$RUNNER_TEMP/e5.sha"
       - uses: actions/upload-artifact@v4
         with:
           name: autonomous-audit-pilot
@@ -119,7 +127,14 @@ jobs:
           fi
           node scripts/autonomous_catalog_audit.cjs --state "$STATE" --mode "$MODE" --budget "$BUDGET"
           if [ "$MODE" != cancel ] && [ -f "$STATE/summary.json" ]; then node scripts/repair_engine_decisions.cjs "$STATE"; fi
+          if [ "$MODE" != cancel ] && [ -f "$STATE/summary.json" ]; then node scripts/repair_engine_e5.cjs "$STATE"; fi
           if [ -f "$STATE/summary.md" ]; then cat "$STATE/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('review_output/e5-candidate/report.json') != ''
+        with:
+          name: reviewed-evidence-isolated-candidate
+          path: review_output/e5-candidate/
+          if-no-files-found: error
       - name: Persist state only
         env:
           STATE: ${{ steps.state.outputs.dir }}
