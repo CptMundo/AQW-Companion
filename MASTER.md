@@ -20,5 +20,7 @@ Owner explicitly authorized D1–D6 implementation and each phase merge after gr
 2. Beyond D: permitted independent evidence intake and finer record invalidation, targeted review of blocked recipe/artwork/join/category signals; no automatic fabrication, no unofficial crawling. D6 strict full resolver equivalence may block legitimate recipe changes pending explicit rule-specific regression review. Persistent decisions currently cover original category rule, D6 emits separate review artifacts, not unified durable decision history.
 3. Audit schedule 23 */6 * * * UTC; real scheduled and cancel/resume main execution not independently verified. PR405 upstream hash pilot same-source provenance, not independent correctness. Need permitted API/export or maintainer permission; 49589 original existing URLs not fetched.
 4. Real account/Pages/extension checks, seasonal catalog and manual guides per ROADMAP. Historical extension 0.13.20 Beta; current store/ZIP unverified. Unrelated PR350/356/363 untouched.
+## Response recovery
+Reconfirmed PR420 merge and both successful main push workflows after the chat response was removed; no additional product changes.
 ## Handoff
 Update compact MASTER and dated log each project reply; verified downloadable checkpoint. Keep project-context separate from production; no private exports/credentials.
