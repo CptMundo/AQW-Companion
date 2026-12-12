@@ -203,7 +203,7 @@ for(const r of all){
  if(complete)completeKits++;
 }
 assert.deepEqual([...copies].sort(),fs.readdirSync('assets/class-skills').filter(x=>x.endsWith('.png')).map(x=>'assets/class-skills/'+x).sort());
-assert.ok(localUses>=1834&&completeKits>=134&&sources.size>=123);
+assert.ok(localUses>=1949&&completeKits>=158&&sources.size>=166);
 assert.ok(results('Cutlass Combo').every(g=>g.primary.art&&api.skillIcon(g.primary,g.skill).startsWith('assets/')));
 for(const r of results('VHL').map(g=>g.primary))assert.ok(api.skills(r,existing).every(s=>api.skillIcon(r,s).startsWith('assets/')));
 console.log('LOCAL_SKILL_ICONS',{localUses,completeKits,distinct:sources.size});
@@ -275,5 +275,13 @@ console.log('LOCAL_SKILL_ICONS',{localUses,completeKits,distinct:sources.size});
   api.setSelection(null);
   if(oldDocument===undefined)delete globalThis.document;
   else globalThis.document=oldDocument;
+ }
+}
+
+for(const name of ['ArchFiend (AC)','ArchFiend (0 AC)','Arcana Invoker','ArchMage (Class)','Frostval Barbarian (AC)','Frostval Barbarian (0 AC)','Legion DoomKnight (Class) (Merge) (2)']){
+ const row=all.find(v=>v.name===name);
+ assert.ok(row&&api.skills(row,existing).length,name);
+ for(const skill of api.skills(row,existing)){
+  assert.ok(!api.skillIcon(row,skill,globalThis.AQW_DRAKATH_SKILL_ICONS).startsWith('https:'),name+' · '+skill[1]);
  }
 }

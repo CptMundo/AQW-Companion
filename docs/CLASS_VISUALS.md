@@ -44,4 +44,10 @@ On 2026-12-12 the index groups 157 exact records into 74 cards and keeps 218 sta
 
 Filtering happens before grouping. The grid lists matching types and prefers a matching owned entry when search relevance is tied. Inside a profile the selector always lists all documented variants with their individual snapshot states. A generic or unrecognized inventory item stays separate.
 
-The ordinary grid now shows up to five active slots, sorted numerically. On the unfiltered empty-account grid 730 of 1,428 active slots have local images across 215 cards. The rest show slot numbers with the skill name on hover. The historical CTR Aegis entry has no fixed bar. No new image files or remote requests are needed for these strips. Skill matches and profiles keep the existing exact icon resolver. Run node tests/class-index.test.cjs to check the catalog, search, routing and selector.
+The ordinary grid now shows up to five active slots, sorted numerically. On the unfiltered empty-account grid 781 of 1,428 active slots have local images across 222 cards. The rest show slot numbers with the skill name on hover. The historical CTR Aegis entry has no fixed bar. Rendering these strips makes no third-party requests. Skill matches and profiles keep the existing exact icon resolver. Run node tests/class-index.test.cjs to check the catalog, search, routing and selector.
+
+### Variant artwork follow-up
+
+On 2026-12-12, 43 original skill PNGs were verified in selected rendered Companion profiles. Each retains the filename under https://aqwwiki.wdfiles.com/local--files/classes-skills/ already recorded for that slot. They cover Abyssal Angel, Arachnomancer, ArchFiend, Arcana Invoker, ArchMage, Blaze Binder, Legion DoomKnight, DeathKnight, DeathKnight Lord and Frostval Barbarian, plus entries with the same documented asset URL. No icon was inferred from the family label. Contributor and game-art attribution above applies.
+
+Local profile coverage is 1,949 of 2,901 placements, 166 distinct local icons including 24 embedded, and 158 complete kits. 952 placements still depend on 370 external references. The unfiltered card previews gained 51 local placements. The previous intermediate release had 730 local placements across 215 cards.
