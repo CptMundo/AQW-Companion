@@ -51,3 +51,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: Hub context loaded (34,008 characters), 3 requests attempted; Gemma 429, two pending. No completed model response or new code confirmed.
 
 - 2026-12-12: first Hub roundtable 1/3 useful, 20k total reported tokens, $0; one stale PR recommendation, one length failure, one 429. V0.2 improvements proposed only.
+
+- 2026-12-12: local Hub V0.2 delivered; six mock unit tests and syntax green, browser loopback test blocked, live validation pending. No product edits or spending.
