@@ -27,3 +27,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: Claude pricing and independent quotas verified; proposed free review then optional Pro and GitHub handoffs. No implementation or spending authorized.
 
 - 2026-12-12: optional Gemini/Grok and multi-model chat/coordinator discussed; no implementation or billing authorized. See MASTER.
+
+- 2026-12-12: Development Hub architecture proposed: local private read-only MVP, optional paid API routing with budget controls, later isolated PR workflow. No implementation or spending authorized.
