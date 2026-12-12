@@ -2,7 +2,7 @@
 Update when owner changes priorities; don't assume every historical idea is approved. Technical status must be refreshed from main/PRs, not this roadmap.
 ## P0 active
 
-- 2026-12-13 owner rejected the account-wide Your next adventure panel. PR481 restores compact goal-first Home Wishlist while retaining PR480 underlying improvements; exact-head CI and explicit merge approval pending. Do not reintroduce this panel without approval.
+- 2026-12-13 owner rejected the account-wide Your next adventure panel. PR481 restores compact goal-first Home Wishlist while retaining PR480 underlying improvements; merged after 25/25 exact-head workflows and explicit approval; post-merge checks and Pages pending. Do not reintroduce this panel without approval.
 
 - 2026-12-12 owner approved implementation of points 1, 2 and 4 (Smart Progression V2, Personal Farming V2, performance). PR480 first integration merged after 26/26 exact-head checks with owner authorization; see MASTER for post-merge status. Account Intelligence not approved. Continue deeper evidence-aware planning and measured optimization. Class icon acquisition remains paused.
 
