@@ -43,3 +43,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: repeated PowerShell secure-input control character error; clipboard diagnostic supplied, authentication not confirmed. No credential recorded.
 
 - 2026-12-12: local OpenRouter authentication confirmed by screenshot; inference pending, rotate exposed credential locally. No secret recorded.
+
+- 2026-12-12: free router HTTP success but no visible response; local Hub v0.1 ZIP delivered, four offline tests green, live validation pending. No credential recorded or product merge.
