@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),api=require('../js/class-index.js'),db=require('../data/companion_database.json');
 const url=s=>'https://aqwwiki.wikidot.com/'+s,meta=new Map([['a',{name:'A',type:'Class',slug:url('a')}],['b',{name:'A (AC)',type:'Class',slug:url('b')}],['s',{name:'Sword',type:'Sword',slug:url('s')}]]),acq=new Map([['a',{name:'A',type:'Class',wiki:url('a')}],['c',{name:'C',type:'Class',wiki:url('c')}]]);
 const r=api.build(meta,acq,[{Name:'A',Type:'Class',Count:1}],true,[{name:'A',type:'Class',source:url('a'),image:'https://example.com/a.png',credit:'fixture'}]);
-assert.equal(r.filter(x=>['A','A (AC)','C'].includes(x.name)).length,3);assert.equal(r.find(x=>x.name==='A').ownership,'Owned');assert.equal(r.find(x=>x.name==='A (AC)').ownership,'Not in snapshot');assert.equal(r.find(x=>x.name==='A (AC)').art,null);assert.ok(r.find(x=>x.name==='A').art);assert.equal(api.filter(r,'A','all','Owned').length,1);
+assert.equal(r.filter(x=>['A','A (AC)','C'].includes(x.name)).length,3);assert.equal(r.find(x=>x.name==='A').ownership,'Owned');assert.equal(r.find(x=>x.name==='A (AC)').ownership,'Not owned');assert.equal(r.find(x=>x.name==='A (AC)').art,null);assert.ok(r.find(x=>x.name==='A').art);assert.equal(api.filter(r,'A','all','Owned').length,1);
 assert.ok(api.build(meta,acq,[],false,[]).every(x=>x.ownership==='Unknown'));assert.equal(api.skills({name:'ShadowScythe General (Class) (Merge)',source:url('shadowscythe-general-class-merge')},{}).length,8);assert.equal(api.skills({name:'ShadowScythe General (Class) (Merge)',source:url('wrong')},{}).length,0);
 const html=fs.readFileSync('index.html','utf8'),art=JSON.parse(html.match(/const WISHLIST_ART=Object\.freeze\((\[.*?\])\);/)[1]),existing=JSON.parse(html.match(/const workbookSkillDetails=(.*?);\n/)[1]);
 const all=api.build(new Map(db.items),new Map(db.acquisition),[],false,art);assert.ok(all.length>=200);assert.ok(all.filter(x=>api.skills(x,existing).length).length>=6);assert.ok(all.some(x=>x.name==='Legion Revenant (Class)'&&api.skills(x,existing).length===8));assert.ok(html.includes("if(tab==='class-index')renderClassIndex()"));assert.ok(html.includes('data-ci-detail'));console.log('CLASS_INDEX '+JSON.stringify({catalogVariants:all.length,exactArt:all.filter(x=>x.art).length,skills:all.filter(x=>api.skills(x,existing).length).length,roleLabels:all.filter(x=>x.roles.length).length}));
@@ -38,7 +38,7 @@ const pilot=api.build(new Map(),new Map(),[{Name:'CardClasher',Type:'Class',Coun
 const cc=pilot.find(x=>x.name==='CardClasher (Class)');assert.equal(cc.source,url('cardclasher-class'));assert.equal(cc.ownership,'Owned');assert.equal(api.skills(cc,{}).length,8);assert.ok(cc.art);
 const alpha=api.groupClasses(pilot).find(g=>g.label==='Alpha Omega');assert.equal(alpha.variants.length,3);assert.equal(alpha.variants.filter(v=>v.ownership==='Owned').length,1);assert.equal(alpha.primary.name,'Alpha Omega (Legend)');assert.ok(alpha.variants.every(v=>api.skills(v,{}).length===8));
 assert.equal(api.skills({name:'Alpha DOOMmega',source:url('wrong')},{}).length,0);assert.equal(api.skills({name:'CardClasher (Armor)',source:url('cardclasher-class')},{}).length,0);assert.equal(api.skills(pilot.find(x=>x.name==='Arcana Invoker'),{}).length,8);
-assert.equal(api.build(new Map(),new Map(),[{Name:'CardClasher',Type:'Armor',Count:1}],true,[]).find(x=>x.name==='CardClasher (Class)').ownership,'Not in snapshot');
+assert.equal(api.build(new Map(),new Map(),[{Name:'CardClasher',Type:'Armor',Count:1}],true,[]).find(x=>x.name==='CardClasher (Class)').ownership,'Not owned');
 const audit=api.coverage(all,existing);assert.equal(audit.entries,all.length);assert.ok(audit.groups<=audit.entries);assert.ok(audit.skillProfiles>=11);assert.ok(audit.unresolved.every(x=>x.missing.length));console.log('CLASS_COVERAGE '+JSON.stringify({...audit,unresolved:audit.unresolved.length}));
 
 // Pin reviewed name + URL pairs without collapsing ownership, inventory or other feeds.
@@ -50,10 +50,10 @@ const ownedVariants=api.build(new Map(db.items),new Map(db.acquisition),[
 const variant=name=>ownedVariants.find(x=>x.name===name);
 assert.equal(variant('ArchFiend (0 AC)').source,url('archfiend-0-ac'));
 assert.equal(variant('ArchFiend (0 AC)').ownership,'Owned');
-assert.equal(variant('ArchFiend (AC)').ownership,'Not in snapshot');
-assert.equal(variant('Yami no Ronin (Class)').ownership,'Not in snapshot');
+assert.equal(variant('ArchFiend (AC)').ownership,'Not owned');
+assert.equal(variant('Yami no Ronin (Class)').ownership,'Not owned');
 assert.equal(variant('BladeMaster').source,null);
-assert.equal(variant('BladeMaster (Class) (0 AC)').ownership,'Not in snapshot');
+assert.equal(variant('BladeMaster (Class) (0 AC)').ownership,'Not owned');
 assert.equal(variant('Bard (Class)').source,url('bard'));
 assert.equal(variant('Drakel Warlord (Legend)').source,url('drakel-warlord-legend'));
 assert.equal(variant('ArchPaladin (Class) (AC)').canonical,'ArchPaladin');
@@ -222,7 +222,7 @@ console.log('LOCAL_SKILL_ICONS',{localUses,completeKits,distinct:sources.size});
  assert.equal(family('ArchPaladin').variants.length,2);
  assert.equal(results('ArchPaladin (Class) (AC)')[0].primary.source,url('archpaladin-ac'));
  assert.equal(results('ArchFiend',ownedVariants)[0].primary.ownership,'Owned');
- assert.deepEqual(results('ArchFiend',ownedVariants,'all','Not in snapshot')[0].variants.map(v=>v.name),['ArchFiend (AC)']);
+ assert.deepEqual(results('ArchFiend',ownedVariants,'all','Not owned')[0].variants.map(v=>v.name),['ArchFiend (AC)']);
  const pair=family('ArchFiend').variants;
  for(const patch of [{source:null},{source:url('archfiend-wrong')},{name:'Other (AC)'}]){
   assert.equal(api.groupClasses([pair[0],{...pair[1],...patch}]).length,2);
