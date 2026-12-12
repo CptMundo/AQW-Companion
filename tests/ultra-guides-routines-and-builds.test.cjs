@@ -1067,7 +1067,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(home.includes('steps complete'));assert.ok(home.includes("document.createElement('progress')"));
  assert.ok(home.includes('Quests that help your Wishlist'));assert.ok(home.includes('section.open=expanded'));
  assert.ok(!home.includes('home-next-metric'));assert.ok(!home.includes('Materials / gates'));
- assert.ok(home.includes('projectStock(read,p)>0'));assert.ok(home.includes('b.stats.trackedPct-a.stats.trackedPct'));
+ assert.ok(home.includes('projectStock(read,p)>0'));assert.ok(home.includes('api.progressionOrder(rows)'));assert.ok(home.includes('reviewed actions first, checklist progress second'));
  console.log('Home Wishlist: compact checklist, plain next actions and optional quest recommendations passed.');}
 
  // Audit 1: critical shared mechanics and roster preservation.
