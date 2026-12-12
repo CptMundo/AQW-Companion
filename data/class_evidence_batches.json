@@ -357,1595 +357,1596 @@
           "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
         }
       ]
+    },
+    {
+      "schema": 1,
+      "id": "class-variants-20261212",
+      "expectedCandidates": 26,
+      "submissions": [
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/acolyte",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Acolyte; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "66b0cefccb5c37f70e1126d590de18c8bbc7d9151c3085e137157a88b235e511",
+          "fingerprint": "931271683e271982b9671fe3ff3af9a799dc92edbb550d2520b91955f1f26884",
+          "claim": {
+            "name": "Acolyte",
+            "source": "https://aqwwiki.wikidot.com/acolyte",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                2,
+                "Physical",
+                "Single-target weapon hit."
+              ],
+              [
+                "2",
+                "Heartbeat",
+                null,
+                15,
+                2,
+                "Magical",
+                "Magic damage plus 15% of your current HP."
+              ],
+              [
+                "3",
+                "Healing Word",
+                null,
+                20,
+                8,
+                "Magical",
+                "Strong heal and 16s of Radiance healing on the primary ally or yourself. Smaller heal on up to six others."
+              ],
+              [
+                "4",
+                "Energy Flow",
+                null,
+                5,
+                12,
+                "Magical",
+                "Gain mana when the target takes damage for 12s. Reduces its damage output by 30% for 8s."
+              ],
+              [
+                "P4",
+                "Pure Hearted",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% healing power and hit chance."
+              ],
+              [
+                "P4",
+                "Resolute",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% damage resistance."
+              ],
+              [
+                "5",
+                "Holy",
+                null,
+                20,
+                8,
+                "Magical",
+                "350% damage. Undead take bonus damage."
+              ],
+              [
+                "P10",
+                "Legendary",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% STR, INT, END and Luck."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/acolyte",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Healing Word restores group HP.",
+          "provenance": "AQW Wiki Acolyte; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "fd3b4d1e6925e135bfca02fd2c60e4d2102880d7ba53ef256c17161661c424dc",
+          "fingerprint": "239cc515fd9cddb28147cf0a103885b71c00ecda00753af5c32e769bde26afa8",
+          "claim": {
+            "name": "Acolyte",
+            "source": "https://aqwwiki.wikidot.com/acolyte",
+            "family": "class-roles",
+            "value": [
+              "Healer"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/healer-rare",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Healer (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "68cf37c8cc6f9ae7b46fa6895c134001605e0f545132a3ddb09ccff43fe0f493",
+          "fingerprint": "1092f07ebf6e4ef5cfd7ca20620c95ecf6e60202f984ecff4c1f218605aa52ad",
+          "claim": {
+            "name": "Healer (Rare)",
+            "source": "https://aqwwiki.wikidot.com/healer-rare",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                2,
+                "Physical",
+                "Single-target weapon hit."
+              ],
+              [
+                "2",
+                "Heart Beat",
+                null,
+                15,
+                2,
+                "Magical",
+                "Magic damage plus 15% of your current HP."
+              ],
+              [
+                "3",
+                "Healing Word",
+                null,
+                20,
+                8,
+                "Magical",
+                "Strong heal and 16s of Radiance healing on the primary ally or yourself. Smaller heal on up to six others."
+              ],
+              [
+                "4",
+                "Energy Flow",
+                null,
+                5,
+                12,
+                "Magical",
+                "Gain mana when the target takes damage for 12s. Reduces its damage output by 30% for 8s."
+              ],
+              [
+                "P4",
+                "Pure Hearted",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% healing power and hit chance."
+              ],
+              [
+                "P4",
+                "Resolute",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% damage resistance."
+              ],
+              [
+                "5",
+                "Holy",
+                null,
+                20,
+                8,
+                "Magical",
+                "350% damage. Undead take bonus damage."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/healer-rare",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Healing Word restores group HP.",
+          "provenance": "AQW Wiki Healer (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "34cfbeaf41338633002477f82e4f4f1ae2981f31abaa5f4506e310d49458d50a",
+          "fingerprint": "a2488efa46d261ee367b2585508a66cd5fc19d9d3ac824ff4e86821f5eb5a51f",
+          "claim": {
+            "name": "Healer (Rare)",
+            "source": "https://aqwwiki.wikidot.com/healer-rare",
+            "family": "class-roles",
+            "value": [
+              "Healer"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/sorcerer",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Sorcerer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "fcb01e5b43cfd4a65ed287e31f6fcbdf8f7ec0a740b744f4bda454d1eff9a4b9",
+          "fingerprint": "b17de326d6ff6cb97ac3ac44636e59f52e5dae630cbe63a5ab97f0bfd33232ee",
+          "claim": {
+            "name": "Sorcerer",
+            "source": "https://aqwwiki.wikidot.com/sorcerer",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                2,
+                "Physical",
+                "Single-target weapon hit."
+              ],
+              [
+                "2",
+                "Fireball",
+                null,
+                20,
+                6,
+                "Magical",
+                "Applies Scorched damage over time. Consumes Frozen Blood for double damage."
+              ],
+              [
+                "3",
+                "Ice Shard",
+                null,
+                15,
+                6,
+                "Magical",
+                "Unless Scorched is present, Frozen Blood cuts haste and damage dealt by 20% for 10s."
+              ],
+              [
+                "4",
+                "Explosion",
+                null,
+                10,
+                3,
+                "Magical",
+                "Hits one enemy plus up to three others. Consumes Scorched for a detonation 1s later."
+              ],
+              [
+                "P4",
+                "Hot Headed",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% magic damage and hit chance."
+              ],
+              [
+                "P4",
+                "Chilled Out",
+                null,
+                null,
+                null,
+                "Passive",
+                "Take 10% less damage."
+              ],
+              [
+                "5",
+                "Arcane Shield",
+                null,
+                0,
+                20,
+                "Magical",
+                "For 10s, mana absorbs part of incoming damage. Scales with spell power."
+              ],
+              [
+                "P10",
+                "Legendary",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% STR, INT, END and Luck."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/sorcerer",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Explosion hits up to four enemies.",
+          "provenance": "AQW Wiki Sorcerer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "91003dc2aa2ee421abd77b834d021fdb7081e2dafc1d3900c2eb9b8d2ee35903",
+          "fingerprint": "dc672227588b926b1028070adb1f6e09f91013aff21c6ffce7edf20be549625c",
+          "claim": {
+            "name": "Sorcerer",
+            "source": "https://aqwwiki.wikidot.com/sorcerer",
+            "family": "class-roles",
+            "value": [
+              "AoE DPS"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/warlord",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Warlord; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "df89955478c56445e2bed0e4a492979be9e9ba0e45a4548a1b98d56c143e7bd6",
+          "fingerprint": "5b87de6f2b9a49521b86b012f700dcb475717074e62feab4129da9382b96d022",
+          "claim": {
+            "name": "Warlord",
+            "source": "https://aqwwiki.wikidot.com/warlord",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                2,
+                "Physical",
+                "Weapon-based single-target hit."
+              ],
+              [
+                "2",
+                "Decisive Strike",
+                null,
+                5,
+                2,
+                "Physical",
+                "130% weapon damage; target loses 10% damage resistance for 5s."
+              ],
+              [
+                "3",
+                "Imbalancing Strike",
+                null,
+                20,
+                10,
+                "Physical",
+                "240% weapon damage and 3s stun."
+              ],
+              [
+                "4",
+                "Prepared Strike",
+                null,
+                10,
+                12,
+                "Physical",
+                "Next two basic attacks always hit and crit; double damage if On Guard was active when cast."
+              ],
+              [
+                "P4",
+                "Aggression",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% hit chance and physical damage."
+              ],
+              [
+                "P4",
+                "Resolute",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% damage resistance."
+              ],
+              [
+                "5",
+                "On Guard",
+                null,
+                15,
+                10,
+                "Physical",
+                "+50% damage resistance for 5s."
+              ],
+              [
+                "P10",
+                "Legendary",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% STR, INT, END and Luck."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/warlord",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: On Guard and Resolute improve damage resistance.",
+          "provenance": "AQW Wiki Warlord; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "8d2284901472281d810b188663913a13dd4967a021871b0bdcf1b056e92f1324",
+          "fingerprint": "65f7759afa60f2cca6d3498d8f5dc680358d46ac4f4167023cb6a08921c00984",
+          "claim": {
+            "name": "Warlord",
+            "source": "https://aqwwiki.wikidot.com/warlord",
+            "family": "class-roles",
+            "value": [
+              "Tank"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/warrior-rare",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Warrior (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "ead5c1e0558e20ab1ec6c3d8de8835a1bcad93a7691529ed92d75e295601630e",
+          "fingerprint": "6a0fcc2ac54734e84ae281a40e099ad66bc5fc96693e5e4040813b113478e54c",
+          "claim": {
+            "name": "Warrior (Rare)",
+            "source": "https://aqwwiki.wikidot.com/warrior-rare",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                2,
+                "Physical",
+                "Weapon-based single-target hit."
+              ],
+              [
+                "2",
+                "Decisive Strike",
+                null,
+                5,
+                2,
+                "Physical",
+                "130% weapon damage; target loses 10% damage resistance for 5s."
+              ],
+              [
+                "3",
+                "Imbalancing Strike",
+                null,
+                20,
+                10,
+                "Physical",
+                "240% weapon damage and 3s stun."
+              ],
+              [
+                "4",
+                "Prepared Strike",
+                null,
+                10,
+                12,
+                "Physical",
+                "Next two basic attacks always hit and crit; double damage if On Guard was active when cast."
+              ],
+              [
+                "P4",
+                "Aggression",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% hit chance and physical damage."
+              ],
+              [
+                "P4",
+                "Resolute",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% damage resistance."
+              ],
+              [
+                "5",
+                "On Guard",
+                null,
+                15,
+                10,
+                "Physical",
+                "+50% damage resistance for 5s."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/warrior-rare",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: On Guard and Resolute improve damage resistance.",
+          "provenance": "AQW Wiki Warrior (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "449f544ee5839fef507563d51fb385bd09995f5195ad5e5cb3f32757b05a2f76",
+          "fingerprint": "e1597f3d3be65b23aac8964a0b122720bebdee8f8b8a22b96011d464cbcff7b3",
+          "claim": {
+            "name": "Warrior (Rare)",
+            "source": "https://aqwwiki.wikidot.com/warrior-rare",
+            "family": "class-roles",
+            "value": [
+              "Tank"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/rogue-rare",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. Concealed Blade duration excluded: description says 7s, note says 12s.",
+          "provenance": "AQW Wiki Rogue (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "4c43c379f7ed7e6efd9f30a9994d52d3db4eaf30c3a7c47626af025310b2487d",
+          "fingerprint": "386f6b3e8c465510029b6a65ae328ce550f3024b37e5a1abb7e786690398a9e7",
+          "claim": {
+            "name": "Rogue (Rare)",
+            "source": "https://aqwwiki.wikidot.com/rogue-rare",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                1.5,
+                "Physical",
+                "Damage scales with attack power instead of weapon damage."
+              ],
+              [
+                "2",
+                "Viper's Kiss",
+                null,
+                10,
+                3,
+                "Physical",
+                "Weapon hit followed by 7s of poison."
+              ],
+              [
+                "3",
+                "Footwork",
+                null,
+                20,
+                16,
+                "Physical",
+                "Gain 30% haste and dodge for 7s."
+              ],
+              [
+                "4",
+                "Stiletto",
+                null,
+                20,
+                20,
+                "Physical",
+                "Concealed Blade boosts attacks against enemies below 40% HP. The bonus grows as HP falls. Duration disputed."
+              ],
+              [
+                "P4",
+                "Elusive",
+                null,
+                null,
+                null,
+                "Passive",
+                "+15% dodge."
+              ],
+              [
+                "P4",
+                "Incisive",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% hit chance and +15% critical chance."
+              ],
+              [
+                "5",
+                "Opportunity's Strike",
+                null,
+                10,
+                4,
+                "Physical",
+                "Stronger as Viper's Kiss approaches expiry."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/rogue-rare",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Single-target poison and finisher with dodge.",
+          "provenance": "AQW Wiki Rogue (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "f67b094af5afc53d87a4057d3ee08eeec92b283db60d6c0ee63e07c097ae28b0",
+          "fingerprint": "90cf53673bd45512c4aba01e61844c7235507c84582375a6f7442e05be4a6c07",
+          "claim": {
+            "name": "Rogue (Rare)",
+            "source": "https://aqwwiki.wikidot.com/rogue-rare",
+            "family": "class-roles",
+            "value": [
+              "Solo DPS"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/ninja-class",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. Rapid Bleed cap excluded: description says 8, note says 5.",
+          "provenance": "AQW Wiki Ninja (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "7cf1bff8cb8c8a108d4787a755f549316d94ab78ae789eff696a4d567f55a6aa",
+          "fingerprint": "911aff26e6e4facf20233b77fee1ef6599d8c685a84cd744f3313bcb72f87319",
+          "claim": {
+            "name": "Ninja (Class)",
+            "source": "https://aqwwiki.wikidot.com/ninja-class",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                1.5,
+                "Physical",
+                "Single-target weapon hit."
+              ],
+              [
+                "2",
+                "Shuriken",
+                null,
+                8,
+                1.5,
+                "Physical",
+                "Bleed for 5s. Stack limit disputed."
+              ],
+              [
+                "3",
+                "Shadowblade",
+                null,
+                15,
+                6,
+                "Physical",
+                "Gain 10% critical chance and 25% critical damage for 10s."
+              ],
+              [
+                "4",
+                "Smoke Bomb",
+                null,
+                20,
+                10,
+                "Physical",
+                "Cuts hit chance and dodge by 15%. Consumes Vanish for a further 35% hit penalty. Hit penalties last 6s."
+              ],
+              [
+                "P4",
+                "Elusive",
+                null,
+                null,
+                null,
+                "Passive",
+                "+15% dodge."
+              ],
+              [
+                "P4",
+                "Incisive",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% hit chance and +15% critical chance."
+              ],
+              [
+                "5",
+                "Thin Air",
+                null,
+                0,
+                15,
+                "Physical",
+                "Recover 20 mana. For 5s, gain 100% haste and dodge and deal increasing bonus damage below 25% enemy HP."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/ninja-class",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Bleed, personal critical buffs and dodge.",
+          "provenance": "AQW Wiki Ninja (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "16dde472a13f53cd1954a2be19168d855c4fd68b3f7e32106718eb0afceee8d9",
+          "fingerprint": "cf2511e68459797ef028fe443cf1be98219001032d49fe4561bd5b426e781f12",
+          "claim": {
+            "name": "Ninja (Class)",
+            "source": "https://aqwwiki.wikidot.com/ninja-class",
+            "family": "class-roles",
+            "value": [
+              "Solo DPS"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/ninja-warrior-class",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. Rapid Bleed cap excluded: description says 8, note says 5.",
+          "provenance": "AQW Wiki Ninja Warrior (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "f6b285fc432352bad83c252062288a889a2b5db304fea8fe1fee5372338d2774",
+          "fingerprint": "fb7a92c89995559b518e082a37cbd3422e05cca12167e4706f776038fb530420",
+          "claim": {
+            "name": "Ninja Warrior (Class)",
+            "source": "https://aqwwiki.wikidot.com/ninja-warrior-class",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                1.5,
+                "Physical",
+                "Single-target weapon hit."
+              ],
+              [
+                "2",
+                "Shuriken",
+                null,
+                8,
+                1.5,
+                "Physical",
+                "Bleed for 5s. Stack limit disputed."
+              ],
+              [
+                "3",
+                "Shadowblade",
+                null,
+                15,
+                6,
+                "Physical",
+                "Gain 10% critical chance and 25% critical damage for 10s."
+              ],
+              [
+                "4",
+                "Smoke Bomb",
+                null,
+                20,
+                10,
+                "Physical",
+                "Cuts hit chance and dodge by 15%. Consumes Vanish for a further 35% hit penalty. Hit penalties last 6s."
+              ],
+              [
+                "P4",
+                "Elusive",
+                null,
+                null,
+                null,
+                "Passive",
+                "+15% dodge."
+              ],
+              [
+                "P4",
+                "Incisive",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% hit chance and +15% critical chance."
+              ],
+              [
+                "5",
+                "Thin Air",
+                null,
+                0,
+                15,
+                "Physical",
+                "Recover 20 mana. For 5s, gain 100% haste and dodge and deal increasing bonus damage below 25% enemy HP."
+              ],
+              [
+                "P10",
+                "Legendary",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% STR, INT, END and Luck."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/ninja-warrior-class",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Bleed, personal critical buffs and dodge.",
+          "provenance": "AQW Wiki Ninja Warrior (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "f123ec96581709cd1e30bb6290b291907b8fb158df8cd89dd1ee92166a0efa94",
+          "fingerprint": "07969fcac0ca188a49f838f4e091f51d37a33dcc73b92ec48b10fb921c018d08",
+          "claim": {
+            "name": "Ninja Warrior (Class)",
+            "source": "https://aqwwiki.wikidot.com/ninja-warrior-class",
+            "family": "class-roles",
+            "value": [
+              "Solo DPS"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/berserker",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Berserker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "54ac10466a647a3fdf39098cb8e31d07501ad23f91e5465753b23bb13ec78a1d",
+          "fingerprint": "905cacc0f5a8a750139a1f39099849a7ae0e5448204af2af8ec9645d807b23ea",
+          "claim": {
+            "name": "Berserker",
+            "source": "https://aqwwiki.wikidot.com/berserker",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Savage Swings",
+                null,
+                0,
+                3,
+                "Physical",
+                "Spends 2% max HP per Berserk stack."
+              ],
+              [
+                "2",
+                "Breaker",
+                null,
+                0,
+                3,
+                "Physical",
+                "Hits harder at low HP and heals you. Enemy damage drops 33% and critical chance drops 15% for 8s."
+              ],
+              [
+                "3",
+                "Broadside",
+                null,
+                0,
+                3,
+                "Physical",
+                "Guaranteed critical hit costing 30% max HP."
+              ],
+              [
+                "4",
+                "Blood For Blood",
+                null,
+                0,
+                9,
+                "Physical",
+                "Damage rises as your HP falls."
+              ],
+              [
+                "P4",
+                "Furious",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% physical damage and hit chance."
+              ],
+              [
+                "P4",
+                "Fighting Spirit",
+                null,
+                null,
+                null,
+                "Passive",
+                "+100% endurance and +10% damage resistance."
+              ],
+              [
+                "5",
+                "Forgone Conclusion",
+                null,
+                20,
+                30,
+                "Physical",
+                "Savage Swings builds up to 10 stacks, each adding 10% damage and a 2% max HP cost. Recast to end, heal based on damage and lock Berserk for 5s."
+              ],
+              [
+                "P10",
+                "Frenzy",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% critical chance."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/berserker",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Low-HP attack scaling and self-healing.",
+          "provenance": "AQW Wiki Berserker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "a29ed6aad73340d8beee78d7ebb2bc522e9eb9a5669c0776eb9a89770fd3373b",
+          "fingerprint": "661d92f4d5f94a2e52e7e3ccbf118ae390fd7835a8d388748ccd5b81e51487a2",
+          "claim": {
+            "name": "Berserker",
+            "source": "https://aqwwiki.wikidot.com/berserker",
+            "family": "class-roles",
+            "value": [
+              "Solo DPS"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/beta-berserker",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Beta Berserker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "cd0c3dc1291cca5fdecc1684909318fa56b1889fbb860fc5dd5f4987d650dea0",
+          "fingerprint": "b76dc26fd28799c579bfa1b03698af6dd02a03ff39b8c6f1d679365f0643dad4",
+          "claim": {
+            "name": "Beta Berserker",
+            "source": "https://aqwwiki.wikidot.com/beta-berserker",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Savage Swings",
+                null,
+                0,
+                3,
+                "Physical",
+                "Spends 2% max HP per Berserk stack."
+              ],
+              [
+                "2",
+                "Breaker",
+                null,
+                0,
+                3,
+                "Physical",
+                "Hits harder at low HP and heals you. Enemy damage drops 33% and critical chance drops 15% for 8s."
+              ],
+              [
+                "3",
+                "Broadside",
+                null,
+                0,
+                3,
+                "Physical",
+                "Guaranteed critical hit costing 30% max HP."
+              ],
+              [
+                "4",
+                "Blood For Blood",
+                null,
+                0,
+                9,
+                "Physical",
+                "Damage rises as your HP falls."
+              ],
+              [
+                "P4",
+                "Furious",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% physical damage and hit chance."
+              ],
+              [
+                "P4",
+                "Fighting Spirit",
+                null,
+                null,
+                null,
+                "Passive",
+                "+100% endurance and +10% damage resistance."
+              ],
+              [
+                "5",
+                "Forgone Conclusion",
+                null,
+                20,
+                30,
+                "Physical",
+                "Savage Swings builds up to 10 stacks, each adding 10% damage and a 2% max HP cost. Recast to end, heal based on damage and lock Berserk for 5s."
+              ],
+              [
+                "P10",
+                "Frenzy",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% critical chance."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/beta-berserker",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Low-HP attack scaling and self-healing.",
+          "provenance": "AQW Wiki Beta Berserker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "d53bb7933680022bf0c509159e36ede059a370234b30885e9fcdc0fec2d0d5f2",
+          "fingerprint": "3c5121fbd7a76017907df0f86da59596c4f268aa7b80d2aa1e0d36d8c32af7e2",
+          "claim": {
+            "name": "Beta Berserker",
+            "source": "https://aqwwiki.wikidot.com/beta-berserker",
+            "family": "class-roles",
+            "value": [
+              "Solo DPS"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/battle-healer",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Battle Healer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "27fb01c1fa25f3c2dd74ca2f8b13c3d78742b6c4c4a2c339efd6f648c3ca0a1f",
+          "fingerprint": "aa3e3860888fc84087c040e991527a03a53beafc401b2f3e3e1cc05e0d5cf949",
+          "claim": {
+            "name": "Battle Healer",
+            "source": "https://aqwwiki.wikidot.com/battle-healer",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto attack",
+                null,
+                0,
+                2,
+                "Physical",
+                "Single-target weapon hit."
+              ],
+              [
+                "2",
+                "Heart Beat",
+                null,
+                20,
+                2,
+                "Magical",
+                "Fixed damage. Always hits and cannot crit."
+              ],
+              [
+                "3",
+                "Healing Word",
+                null,
+                20,
+                8,
+                "Magical",
+                "Primary ally receives a large heal plus 16s of healing. Up to three others receive smaller heals."
+              ],
+              [
+                "4",
+                "Energy Flow",
+                null,
+                5,
+                12,
+                "Magical",
+                "Gain mana when the target takes damage for 12s. Reduces its damage output by 30% for 8s."
+              ],
+              [
+                "P4",
+                "Pure Hearted",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% healing."
+              ],
+              [
+                "P4",
+                "Resolute",
+                null,
+                null,
+                null,
+                "Passive",
+                "Take 10% less damage."
+              ],
+              [
+                "5",
+                "Clear Mind",
+                null,
+                20,
+                20,
+                "Magical",
+                "Halve an ally’s mana costs for 10s."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/battle-healer",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Healing Word and Clear Mind support allies.",
+          "provenance": "AQW Wiki Battle Healer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "2caf9c31fe4b839cabece4e6e359c814a69bb44bcd9b4c128a4cc2e8a00205a8",
+          "fingerprint": "853d2a642592ccd6811828d04d58fc565255988bf4bfbfbce59631a22a2f67f8",
+          "claim": {
+            "name": "Battle Healer",
+            "source": "https://aqwwiki.wikidot.com/battle-healer",
+            "family": "class-roles",
+            "value": [
+              "Healer"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/barber",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Barber; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "9104a625f59f68bdb2d86c3e9105776b3be3abf32399ee95d65a70d0d8c96b0f",
+          "fingerprint": "d80aa0c171669d278f5aeb21b6bbe60db604f592f8506c089d47257fba9fcded",
+          "claim": {
+            "name": "Barber",
+            "source": "https://aqwwiki.wikidot.com/barber",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                1.5,
+                "Physical",
+                "Single-target weapon hit."
+              ],
+              [
+                "2",
+                "Snip Snip",
+                null,
+                5,
+                3,
+                "Magical",
+                "Two damage-over-time effects, each lasting 6s and stacking four times."
+              ],
+              [
+                "3",
+                "Good looks",
+                null,
+                10,
+                5,
+                "Magical",
+                "For 10s, grant yourself and up to two allies 10% haste and a stacking 5% critical chance bonus (five stacks max)."
+              ],
+              [
+                "4",
+                "Barbicide Spillage",
+                null,
+                10,
+                6,
+                "Magical",
+                "Cuts hit chance by 30% and haste by 20%. If both effects are present, also cut dodge by 20%. Effects last 10s without refreshing."
+              ],
+              [
+                "P4",
+                "Pristine",
+                null,
+                null,
+                null,
+                "Passive",
+                "+15% endurance."
+              ],
+              [
+                "P4",
+                "Precision",
+                null,
+                null,
+                null,
+                "Passive",
+                "Take 15% less damage."
+              ],
+              [
+                "5",
+                "Always Open!",
+                null,
+                40,
+                5,
+                "Magical",
+                "Attack with 40% increased critical chance."
+              ],
+              [
+                "P10",
+                "Smooth Triminal",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% dodge."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/barber",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Group haste and critical chance buffs.",
+          "provenance": "AQW Wiki Barber; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "47f921a5f558606de89841db97555f238f19c02e998ed87c6e6ad7ba3a07b663",
+          "fingerprint": "2d4d35e85f48846df5ce015952497f963fbe3efb58d47bed1db21a9bd146d4a8",
+          "claim": {
+            "name": "Barber",
+            "source": "https://aqwwiki.wikidot.com/barber",
+            "family": "class-roles",
+            "value": [
+              "Offensive Support"
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/dragonslayer-class",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
+          "provenance": "AQW Wiki Dragonslayer (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "a86dedae3832e78ccf1e2799567778cb785fa9795230bb39ba2814b1831c2cc6",
+          "fingerprint": "6e71c7e6c90bde2ed1124c3c76e8bf7e776089715a8f442ff8154eb05e2a7690",
+          "claim": {
+            "name": "Dragonslayer (Class)",
+            "source": "https://aqwwiki.wikidot.com/dragonslayer-class",
+            "family": "class-skills",
+            "value": [
+              [
+                "1",
+                "Auto Attack",
+                null,
+                0,
+                2,
+                "Physical",
+                "Single-target weapon hit."
+              ],
+              [
+                "2",
+                "Scorched Steel",
+                null,
+                0,
+                4,
+                "Physical",
+                "100% damage, recover 5 mana on hit. Cut resistance by 15% for 15s, plus another 15% with Dragonbane."
+              ],
+              [
+                "3",
+                "Impale",
+                null,
+                0,
+                10,
+                "Physical",
+                "160% damage, bleed and self-healing. Dragonbane adds a stronger wound granting 15% haste and critical chance. Effects last 15s."
+              ],
+              [
+                "4",
+                "Incapacitate",
+                null,
+                0,
+                12,
+                "Physical",
+                "200% damage and 15% less enemy damage for 15s. Dragonbane adds another 15% reduction and a 3s stun."
+              ],
+              [
+                "P4",
+                "Aggression",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% hit chance and physical damage."
+              ],
+              [
+                "P4",
+                "Resolute",
+                null,
+                null,
+                null,
+                "Passive",
+                "+10% damage resistance."
+              ],
+              [
+                "5",
+                "Dragon's Bane",
+                null,
+                50,
+                2,
+                "Physical",
+                "Guaranteed 120% hit. Marks Dragonkin for 10s to empower the next eligible skill."
+              ],
+              [
+                "P10",
+                "Veteran Slayer",
+                null,
+                null,
+                null,
+                "Passive",
+                "From rank 1, non-basic attacks gain damage against Dragonkin. Rank 10 adds 10% endurance."
+              ]
+            ]
+          }
+        },
+        {
+          "sourceId": "aqw-wiki",
+          "sourceUrl": "https://aqwwiki.wikidot.com/dragonslayer-class",
+          "method": "manual-source-review",
+          "observedOn": "2026-12-12",
+          "observation": "Editorial capability: Single-target Dragonkin bonuses and self-sustain.",
+          "provenance": "AQW Wiki Dragonslayer (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+          "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+          "requestId": "5a408014617ef7f0aa0c6df7197047e1ba052906a4597e6ea46d3f090dc6e245",
+          "fingerprint": "740b0c9b3239e79f9d5fa65560d7170d7524f2c3c6ad2b07e800d30d218f76c7",
+          "claim": {
+            "name": "Dragonslayer (Class)",
+            "source": "https://aqwwiki.wikidot.com/dragonslayer-class",
+            "family": "class-roles",
+            "value": [
+              "Solo DPS"
+            ]
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "requestId": "66b0cefccb5c37f70e1126d590de18c8bbc7d9151c3085e137157a88b235e511",
+          "fingerprint": "931271683e271982b9671fe3ff3af9a799dc92edbb550d2520b91955f1f26884",
+          "observationId": "3961462805c36a9abe75ba838b88b1f56019afa53a8ae8a2865d915522765377",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "fd3b4d1e6925e135bfca02fd2c60e4d2102880d7ba53ef256c17161661c424dc",
+          "fingerprint": "239cc515fd9cddb28147cf0a103885b71c00ecda00753af5c32e769bde26afa8",
+          "observationId": "01d67c014e9fa18e338a3fd707744fdc3327431c9b2472e408cd14eb0e9f3ead",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "68cf37c8cc6f9ae7b46fa6895c134001605e0f545132a3ddb09ccff43fe0f493",
+          "fingerprint": "1092f07ebf6e4ef5cfd7ca20620c95ecf6e60202f984ecff4c1f218605aa52ad",
+          "observationId": "4f8f5163d9ca3c9598934b83105c10e2c466082770f6820e9eb729c37600418c",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "34cfbeaf41338633002477f82e4f4f1ae2981f31abaa5f4506e310d49458d50a",
+          "fingerprint": "a2488efa46d261ee367b2585508a66cd5fc19d9d3ac824ff4e86821f5eb5a51f",
+          "observationId": "85f6ff7021a4cfa4f03d66b03722b39b5eb7d5e5b0db9030970ea4147d5b784e",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "fcb01e5b43cfd4a65ed287e31f6fcbdf8f7ec0a740b744f4bda454d1eff9a4b9",
+          "fingerprint": "b17de326d6ff6cb97ac3ac44636e59f52e5dae630cbe63a5ab97f0bfd33232ee",
+          "observationId": "d1ec870f357ae26f7f0103a1019924a44ca6d075e20e651274a788e812aa0c32",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "91003dc2aa2ee421abd77b834d021fdb7081e2dafc1d3900c2eb9b8d2ee35903",
+          "fingerprint": "dc672227588b926b1028070adb1f6e09f91013aff21c6ffce7edf20be549625c",
+          "observationId": "625827547d70e8173221c3c63f66bf797e3e88c340ea85cd14f4d5957b621e9c",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "df89955478c56445e2bed0e4a492979be9e9ba0e45a4548a1b98d56c143e7bd6",
+          "fingerprint": "5b87de6f2b9a49521b86b012f700dcb475717074e62feab4129da9382b96d022",
+          "observationId": "b87658800cf15e31928b70847369c4fab71febaf544998ffd05a83ee5fd40840",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "8d2284901472281d810b188663913a13dd4967a021871b0bdcf1b056e92f1324",
+          "fingerprint": "65f7759afa60f2cca6d3498d8f5dc680358d46ac4f4167023cb6a08921c00984",
+          "observationId": "645cb2cd70784efa6721ac56281cdc2f1dcd276b8dd3cc36d7ab297c9651eca5",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "ead5c1e0558e20ab1ec6c3d8de8835a1bcad93a7691529ed92d75e295601630e",
+          "fingerprint": "6a0fcc2ac54734e84ae281a40e099ad66bc5fc96693e5e4040813b113478e54c",
+          "observationId": "7b60bfdf5f61a64060eb7e973f6e75a40d3d7bf252ad51e2b029f0d109542046",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "449f544ee5839fef507563d51fb385bd09995f5195ad5e5cb3f32757b05a2f76",
+          "fingerprint": "e1597f3d3be65b23aac8964a0b122720bebdee8f8b8a22b96011d464cbcff7b3",
+          "observationId": "62c68e450535c0d8a7edd9dc2cf025aaf52be8023c8c46a0703f822fdf2e8290",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "4c43c379f7ed7e6efd9f30a9994d52d3db4eaf30c3a7c47626af025310b2487d",
+          "fingerprint": "386f6b3e8c465510029b6a65ae328ce550f3024b37e5a1abb7e786690398a9e7",
+          "observationId": "2df5890e47267298d0718739da9bd4fef2c9b727e553b37e66dba2b080ba0e63",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "f67b094af5afc53d87a4057d3ee08eeec92b283db60d6c0ee63e07c097ae28b0",
+          "fingerprint": "90cf53673bd45512c4aba01e61844c7235507c84582375a6f7442e05be4a6c07",
+          "observationId": "e3a17e74b9b72b148ffbce9b518014c713d352deeecf44c487942fe9fe836d36",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "7cf1bff8cb8c8a108d4787a755f549316d94ab78ae789eff696a4d567f55a6aa",
+          "fingerprint": "911aff26e6e4facf20233b77fee1ef6599d8c685a84cd744f3313bcb72f87319",
+          "observationId": "53ab4c7dffd9003fc07c35d57a39051d6273c5719aa210f9be17ac40e2a29f09",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "16dde472a13f53cd1954a2be19168d855c4fd68b3f7e32106718eb0afceee8d9",
+          "fingerprint": "cf2511e68459797ef028fe443cf1be98219001032d49fe4561bd5b426e781f12",
+          "observationId": "7950e41304aa0013425ff4d647b63cc63b9dd6bd509e0a1a781b2b330cdd8dbf",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "f6b285fc432352bad83c252062288a889a2b5db304fea8fe1fee5372338d2774",
+          "fingerprint": "fb7a92c89995559b518e082a37cbd3422e05cca12167e4706f776038fb530420",
+          "observationId": "88cfc89ae364539fe56d46cff2553878abb63a0f4fb9d999ebfa0da47767f794",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "f123ec96581709cd1e30bb6290b291907b8fb158df8cd89dd1ee92166a0efa94",
+          "fingerprint": "07969fcac0ca188a49f838f4e091f51d37a33dcc73b92ec48b10fb921c018d08",
+          "observationId": "f189381a8053922d10ac07ff1fef8ef1fa688d93cb26a54efbf96d1522f48670",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "54ac10466a647a3fdf39098cb8e31d07501ad23f91e5465753b23bb13ec78a1d",
+          "fingerprint": "905cacc0f5a8a750139a1f39099849a7ae0e5448204af2af8ec9645d807b23ea",
+          "observationId": "c088dad10ff159c480ab65f2f9d61758ca3c17e6ae52d4d89aabf5ab53ac5616",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "a29ed6aad73340d8beee78d7ebb2bc522e9eb9a5669c0776eb9a89770fd3373b",
+          "fingerprint": "661d92f4d5f94a2e52e7e3ccbf118ae390fd7835a8d388748ccd5b81e51487a2",
+          "observationId": "6da4cb677745f2217f167f07c118977791153b10984bde05e29122acffa05ae5",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "cd0c3dc1291cca5fdecc1684909318fa56b1889fbb860fc5dd5f4987d650dea0",
+          "fingerprint": "b76dc26fd28799c579bfa1b03698af6dd02a03ff39b8c6f1d679365f0643dad4",
+          "observationId": "44d2b31361ac01dd1830778b5d50223fbfb1ad90686083d31e2e9f7916651832",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "d53bb7933680022bf0c509159e36ede059a370234b30885e9fcdc0fec2d0d5f2",
+          "fingerprint": "3c5121fbd7a76017907df0f86da59596c4f268aa7b80d2aa1e0d36d8c32af7e2",
+          "observationId": "8327935e3ee5e136fd8b81e8587e782d94b7f85ecd59782f497657e448631dc4",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "27fb01c1fa25f3c2dd74ca2f8b13c3d78742b6c4c4a2c339efd6f648c3ca0a1f",
+          "fingerprint": "aa3e3860888fc84087c040e991527a03a53beafc401b2f3e3e1cc05e0d5cf949",
+          "observationId": "b392838db45c1f12874ab925abe3dcb4f328b956867c23938f41ef8a36b38844",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "2caf9c31fe4b839cabece4e6e359c814a69bb44bcd9b4c128a4cc2e8a00205a8",
+          "fingerprint": "853d2a642592ccd6811828d04d58fc565255988bf4bfbfbce59631a22a2f67f8",
+          "observationId": "096ba59a967e30520a9f5c832af11708a59869d676e93e4ed84fe29e7ed50250",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "9104a625f59f68bdb2d86c3e9105776b3be3abf32399ee95d65a70d0d8c96b0f",
+          "fingerprint": "d80aa0c171669d278f5aeb21b6bbe60db604f592f8506c089d47257fba9fcded",
+          "observationId": "3a4b70120a659f737fa736956c8418ccce635334469ec9b21cac798eeb4e051b",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "47f921a5f558606de89841db97555f238f19c02e998ed87c6e6ad7ba3a07b663",
+          "fingerprint": "2d4d35e85f48846df5ce015952497f963fbe3efb58d47bed1db21a9bd146d4a8",
+          "observationId": "5bbf7deb99cd9ab0ae2a269709873b07781c2d5bf9f673e9f2fd70744be0911b",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "a86dedae3832e78ccf1e2799567778cb785fa9795230bb39ba2814b1831c2cc6",
+          "fingerprint": "6e71c7e6c90bde2ed1124c3c76e8bf7e776089715a8f442ff8154eb05e2a7690",
+          "observationId": "cd0a7ac90425a760db476b2de684d043ceec54b79eafade0d02610cb466262f8",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        },
+        {
+          "requestId": "5a408014617ef7f0aa0c6df7197047e1ba052906a4597e6ea46d3f090dc6e245",
+          "fingerprint": "740b0c9b3239e79f9d5fa65560d7170d7524f2c3c6ad2b07e800d30d218f76c7",
+          "observationId": "e2b6e877b90554c6775002b6f263e3bfe33c02f9fada0c21dd8cd1c7a00deb2b",
+          "decision": "approved-for-isolated-validation",
+          "reviewer": "Assistant documentary review",
+          "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+        }
+      ]
     }
   ],
-  "pending": {
-    "schema": 1,
-    "id": "class-variants-20261212",
-    "expectedCandidates": 26,
-    "submissions": [
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/acolyte",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Acolyte; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "66b0cefccb5c37f70e1126d590de18c8bbc7d9151c3085e137157a88b235e511",
-        "fingerprint": "931271683e271982b9671fe3ff3af9a799dc92edbb550d2520b91955f1f26884",
-        "claim": {
-          "name": "Acolyte",
-          "source": "https://aqwwiki.wikidot.com/acolyte",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              2,
-              "Physical",
-              "Single-target weapon hit."
-            ],
-            [
-              "2",
-              "Heartbeat",
-              null,
-              15,
-              2,
-              "Magical",
-              "Magic damage plus 15% of your current HP."
-            ],
-            [
-              "3",
-              "Healing Word",
-              null,
-              20,
-              8,
-              "Magical",
-              "Strong heal and 16s of Radiance healing on the primary ally or yourself. Smaller heal on up to six others."
-            ],
-            [
-              "4",
-              "Energy Flow",
-              null,
-              5,
-              12,
-              "Magical",
-              "Gain mana when the target takes damage for 12s. Reduces its damage output by 30% for 8s."
-            ],
-            [
-              "P4",
-              "Pure Hearted",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% healing power and hit chance."
-            ],
-            [
-              "P4",
-              "Resolute",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% damage resistance."
-            ],
-            [
-              "5",
-              "Holy",
-              null,
-              20,
-              8,
-              "Magical",
-              "350% damage. Undead take bonus damage."
-            ],
-            [
-              "P10",
-              "Legendary",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% STR, INT, END and Luck."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/acolyte",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Healing Word restores group HP.",
-        "provenance": "AQW Wiki Acolyte; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "fd3b4d1e6925e135bfca02fd2c60e4d2102880d7ba53ef256c17161661c424dc",
-        "fingerprint": "239cc515fd9cddb28147cf0a103885b71c00ecda00753af5c32e769bde26afa8",
-        "claim": {
-          "name": "Acolyte",
-          "source": "https://aqwwiki.wikidot.com/acolyte",
-          "family": "class-roles",
-          "value": [
-            "Healer"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/healer-rare",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Healer (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "68cf37c8cc6f9ae7b46fa6895c134001605e0f545132a3ddb09ccff43fe0f493",
-        "fingerprint": "1092f07ebf6e4ef5cfd7ca20620c95ecf6e60202f984ecff4c1f218605aa52ad",
-        "claim": {
-          "name": "Healer (Rare)",
-          "source": "https://aqwwiki.wikidot.com/healer-rare",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              2,
-              "Physical",
-              "Single-target weapon hit."
-            ],
-            [
-              "2",
-              "Heart Beat",
-              null,
-              15,
-              2,
-              "Magical",
-              "Magic damage plus 15% of your current HP."
-            ],
-            [
-              "3",
-              "Healing Word",
-              null,
-              20,
-              8,
-              "Magical",
-              "Strong heal and 16s of Radiance healing on the primary ally or yourself. Smaller heal on up to six others."
-            ],
-            [
-              "4",
-              "Energy Flow",
-              null,
-              5,
-              12,
-              "Magical",
-              "Gain mana when the target takes damage for 12s. Reduces its damage output by 30% for 8s."
-            ],
-            [
-              "P4",
-              "Pure Hearted",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% healing power and hit chance."
-            ],
-            [
-              "P4",
-              "Resolute",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% damage resistance."
-            ],
-            [
-              "5",
-              "Holy",
-              null,
-              20,
-              8,
-              "Magical",
-              "350% damage. Undead take bonus damage."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/healer-rare",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Healing Word restores group HP.",
-        "provenance": "AQW Wiki Healer (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "34cfbeaf41338633002477f82e4f4f1ae2981f31abaa5f4506e310d49458d50a",
-        "fingerprint": "a2488efa46d261ee367b2585508a66cd5fc19d9d3ac824ff4e86821f5eb5a51f",
-        "claim": {
-          "name": "Healer (Rare)",
-          "source": "https://aqwwiki.wikidot.com/healer-rare",
-          "family": "class-roles",
-          "value": [
-            "Healer"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/sorcerer",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Sorcerer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "fcb01e5b43cfd4a65ed287e31f6fcbdf8f7ec0a740b744f4bda454d1eff9a4b9",
-        "fingerprint": "b17de326d6ff6cb97ac3ac44636e59f52e5dae630cbe63a5ab97f0bfd33232ee",
-        "claim": {
-          "name": "Sorcerer",
-          "source": "https://aqwwiki.wikidot.com/sorcerer",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              2,
-              "Physical",
-              "Single-target weapon hit."
-            ],
-            [
-              "2",
-              "Fireball",
-              null,
-              20,
-              6,
-              "Magical",
-              "Applies Scorched damage over time. Consumes Frozen Blood for double damage."
-            ],
-            [
-              "3",
-              "Ice Shard",
-              null,
-              15,
-              6,
-              "Magical",
-              "Unless Scorched is present, Frozen Blood cuts haste and damage dealt by 20% for 10s."
-            ],
-            [
-              "4",
-              "Explosion",
-              null,
-              10,
-              3,
-              "Magical",
-              "Hits one enemy plus up to three others. Consumes Scorched for a detonation 1s later."
-            ],
-            [
-              "P4",
-              "Hot Headed",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% magic damage and hit chance."
-            ],
-            [
-              "P4",
-              "Chilled Out",
-              null,
-              null,
-              null,
-              "Passive",
-              "Take 10% less damage."
-            ],
-            [
-              "5",
-              "Arcane Shield",
-              null,
-              0,
-              20,
-              "Magical",
-              "For 10s, mana absorbs part of incoming damage. Scales with spell power."
-            ],
-            [
-              "P10",
-              "Legendary",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% STR, INT, END and Luck."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/sorcerer",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Explosion hits up to four enemies.",
-        "provenance": "AQW Wiki Sorcerer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "91003dc2aa2ee421abd77b834d021fdb7081e2dafc1d3900c2eb9b8d2ee35903",
-        "fingerprint": "dc672227588b926b1028070adb1f6e09f91013aff21c6ffce7edf20be549625c",
-        "claim": {
-          "name": "Sorcerer",
-          "source": "https://aqwwiki.wikidot.com/sorcerer",
-          "family": "class-roles",
-          "value": [
-            "AoE DPS"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/warlord",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Warlord; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "df89955478c56445e2bed0e4a492979be9e9ba0e45a4548a1b98d56c143e7bd6",
-        "fingerprint": "5b87de6f2b9a49521b86b012f700dcb475717074e62feab4129da9382b96d022",
-        "claim": {
-          "name": "Warlord",
-          "source": "https://aqwwiki.wikidot.com/warlord",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              2,
-              "Physical",
-              "Weapon-based single-target hit."
-            ],
-            [
-              "2",
-              "Decisive Strike",
-              null,
-              5,
-              2,
-              "Physical",
-              "130% weapon damage; target loses 10% damage resistance for 5s."
-            ],
-            [
-              "3",
-              "Imbalancing Strike",
-              null,
-              20,
-              10,
-              "Physical",
-              "240% weapon damage and 3s stun."
-            ],
-            [
-              "4",
-              "Prepared Strike",
-              null,
-              10,
-              12,
-              "Physical",
-              "Next two basic attacks always hit and crit; double damage if On Guard was active when cast."
-            ],
-            [
-              "P4",
-              "Aggression",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% hit chance and physical damage."
-            ],
-            [
-              "P4",
-              "Resolute",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% damage resistance."
-            ],
-            [
-              "5",
-              "On Guard",
-              null,
-              15,
-              10,
-              "Physical",
-              "+50% damage resistance for 5s."
-            ],
-            [
-              "P10",
-              "Legendary",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% STR, INT, END and Luck."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/warlord",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: On Guard and Resolute improve damage resistance.",
-        "provenance": "AQW Wiki Warlord; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "8d2284901472281d810b188663913a13dd4967a021871b0bdcf1b056e92f1324",
-        "fingerprint": "65f7759afa60f2cca6d3498d8f5dc680358d46ac4f4167023cb6a08921c00984",
-        "claim": {
-          "name": "Warlord",
-          "source": "https://aqwwiki.wikidot.com/warlord",
-          "family": "class-roles",
-          "value": [
-            "Tank"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/warrior-rare",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Warrior (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "ead5c1e0558e20ab1ec6c3d8de8835a1bcad93a7691529ed92d75e295601630e",
-        "fingerprint": "6a0fcc2ac54734e84ae281a40e099ad66bc5fc96693e5e4040813b113478e54c",
-        "claim": {
-          "name": "Warrior (Rare)",
-          "source": "https://aqwwiki.wikidot.com/warrior-rare",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              2,
-              "Physical",
-              "Weapon-based single-target hit."
-            ],
-            [
-              "2",
-              "Decisive Strike",
-              null,
-              5,
-              2,
-              "Physical",
-              "130% weapon damage; target loses 10% damage resistance for 5s."
-            ],
-            [
-              "3",
-              "Imbalancing Strike",
-              null,
-              20,
-              10,
-              "Physical",
-              "240% weapon damage and 3s stun."
-            ],
-            [
-              "4",
-              "Prepared Strike",
-              null,
-              10,
-              12,
-              "Physical",
-              "Next two basic attacks always hit and crit; double damage if On Guard was active when cast."
-            ],
-            [
-              "P4",
-              "Aggression",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% hit chance and physical damage."
-            ],
-            [
-              "P4",
-              "Resolute",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% damage resistance."
-            ],
-            [
-              "5",
-              "On Guard",
-              null,
-              15,
-              10,
-              "Physical",
-              "+50% damage resistance for 5s."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/warrior-rare",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: On Guard and Resolute improve damage resistance.",
-        "provenance": "AQW Wiki Warrior (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "449f544ee5839fef507563d51fb385bd09995f5195ad5e5cb3f32757b05a2f76",
-        "fingerprint": "e1597f3d3be65b23aac8964a0b122720bebdee8f8b8a22b96011d464cbcff7b3",
-        "claim": {
-          "name": "Warrior (Rare)",
-          "source": "https://aqwwiki.wikidot.com/warrior-rare",
-          "family": "class-roles",
-          "value": [
-            "Tank"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/rogue-rare",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. Concealed Blade duration excluded: description says 7s, note says 12s.",
-        "provenance": "AQW Wiki Rogue (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "4c43c379f7ed7e6efd9f30a9994d52d3db4eaf30c3a7c47626af025310b2487d",
-        "fingerprint": "386f6b3e8c465510029b6a65ae328ce550f3024b37e5a1abb7e786690398a9e7",
-        "claim": {
-          "name": "Rogue (Rare)",
-          "source": "https://aqwwiki.wikidot.com/rogue-rare",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              1.5,
-              "Physical",
-              "Damage scales with attack power instead of weapon damage."
-            ],
-            [
-              "2",
-              "Viper's Kiss",
-              null,
-              10,
-              3,
-              "Physical",
-              "Weapon hit followed by 7s of poison."
-            ],
-            [
-              "3",
-              "Footwork",
-              null,
-              20,
-              16,
-              "Physical",
-              "Gain 30% haste and dodge for 7s."
-            ],
-            [
-              "4",
-              "Stiletto",
-              null,
-              20,
-              20,
-              "Physical",
-              "Concealed Blade boosts attacks against enemies below 40% HP. The bonus grows as HP falls. Duration disputed."
-            ],
-            [
-              "P4",
-              "Elusive",
-              null,
-              null,
-              null,
-              "Passive",
-              "+15% dodge."
-            ],
-            [
-              "P4",
-              "Incisive",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% hit chance and +15% critical chance."
-            ],
-            [
-              "5",
-              "Opportunity's Strike",
-              null,
-              10,
-              4,
-              "Physical",
-              "Stronger as Viper's Kiss approaches expiry."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/rogue-rare",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Single-target poison and finisher with dodge.",
-        "provenance": "AQW Wiki Rogue (Rare); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "f67b094af5afc53d87a4057d3ee08eeec92b283db60d6c0ee63e07c097ae28b0",
-        "fingerprint": "90cf53673bd45512c4aba01e61844c7235507c84582375a6f7442e05be4a6c07",
-        "claim": {
-          "name": "Rogue (Rare)",
-          "source": "https://aqwwiki.wikidot.com/rogue-rare",
-          "family": "class-roles",
-          "value": [
-            "Solo DPS"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/ninja-class",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. Rapid Bleed cap excluded: description says 8, note says 5.",
-        "provenance": "AQW Wiki Ninja (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "7cf1bff8cb8c8a108d4787a755f549316d94ab78ae789eff696a4d567f55a6aa",
-        "fingerprint": "911aff26e6e4facf20233b77fee1ef6599d8c685a84cd744f3313bcb72f87319",
-        "claim": {
-          "name": "Ninja (Class)",
-          "source": "https://aqwwiki.wikidot.com/ninja-class",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              1.5,
-              "Physical",
-              "Single-target weapon hit."
-            ],
-            [
-              "2",
-              "Shuriken",
-              null,
-              8,
-              1.5,
-              "Physical",
-              "Bleed for 5s. Stack limit disputed."
-            ],
-            [
-              "3",
-              "Shadowblade",
-              null,
-              15,
-              6,
-              "Physical",
-              "Gain 10% critical chance and 25% critical damage for 10s."
-            ],
-            [
-              "4",
-              "Smoke Bomb",
-              null,
-              20,
-              10,
-              "Physical",
-              "Cuts hit chance and dodge by 15%. Consumes Vanish for a further 35% hit penalty. Hit penalties last 6s."
-            ],
-            [
-              "P4",
-              "Elusive",
-              null,
-              null,
-              null,
-              "Passive",
-              "+15% dodge."
-            ],
-            [
-              "P4",
-              "Incisive",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% hit chance and +15% critical chance."
-            ],
-            [
-              "5",
-              "Thin Air",
-              null,
-              0,
-              15,
-              "Physical",
-              "Recover 20 mana. For 5s, gain 100% haste and dodge and deal increasing bonus damage below 25% enemy HP."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/ninja-class",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Bleed, personal critical buffs and dodge.",
-        "provenance": "AQW Wiki Ninja (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "16dde472a13f53cd1954a2be19168d855c4fd68b3f7e32106718eb0afceee8d9",
-        "fingerprint": "cf2511e68459797ef028fe443cf1be98219001032d49fe4561bd5b426e781f12",
-        "claim": {
-          "name": "Ninja (Class)",
-          "source": "https://aqwwiki.wikidot.com/ninja-class",
-          "family": "class-roles",
-          "value": [
-            "Solo DPS"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/ninja-warrior-class",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. Rapid Bleed cap excluded: description says 8, note says 5.",
-        "provenance": "AQW Wiki Ninja Warrior (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "f6b285fc432352bad83c252062288a889a2b5db304fea8fe1fee5372338d2774",
-        "fingerprint": "fb7a92c89995559b518e082a37cbd3422e05cca12167e4706f776038fb530420",
-        "claim": {
-          "name": "Ninja Warrior (Class)",
-          "source": "https://aqwwiki.wikidot.com/ninja-warrior-class",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              1.5,
-              "Physical",
-              "Single-target weapon hit."
-            ],
-            [
-              "2",
-              "Shuriken",
-              null,
-              8,
-              1.5,
-              "Physical",
-              "Bleed for 5s. Stack limit disputed."
-            ],
-            [
-              "3",
-              "Shadowblade",
-              null,
-              15,
-              6,
-              "Physical",
-              "Gain 10% critical chance and 25% critical damage for 10s."
-            ],
-            [
-              "4",
-              "Smoke Bomb",
-              null,
-              20,
-              10,
-              "Physical",
-              "Cuts hit chance and dodge by 15%. Consumes Vanish for a further 35% hit penalty. Hit penalties last 6s."
-            ],
-            [
-              "P4",
-              "Elusive",
-              null,
-              null,
-              null,
-              "Passive",
-              "+15% dodge."
-            ],
-            [
-              "P4",
-              "Incisive",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% hit chance and +15% critical chance."
-            ],
-            [
-              "5",
-              "Thin Air",
-              null,
-              0,
-              15,
-              "Physical",
-              "Recover 20 mana. For 5s, gain 100% haste and dodge and deal increasing bonus damage below 25% enemy HP."
-            ],
-            [
-              "P10",
-              "Legendary",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% STR, INT, END and Luck."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/ninja-warrior-class",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Bleed, personal critical buffs and dodge.",
-        "provenance": "AQW Wiki Ninja Warrior (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "f123ec96581709cd1e30bb6290b291907b8fb158df8cd89dd1ee92166a0efa94",
-        "fingerprint": "07969fcac0ca188a49f838f4e091f51d37a33dcc73b92ec48b10fb921c018d08",
-        "claim": {
-          "name": "Ninja Warrior (Class)",
-          "source": "https://aqwwiki.wikidot.com/ninja-warrior-class",
-          "family": "class-roles",
-          "value": [
-            "Solo DPS"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/berserker",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Berserker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "54ac10466a647a3fdf39098cb8e31d07501ad23f91e5465753b23bb13ec78a1d",
-        "fingerprint": "905cacc0f5a8a750139a1f39099849a7ae0e5448204af2af8ec9645d807b23ea",
-        "claim": {
-          "name": "Berserker",
-          "source": "https://aqwwiki.wikidot.com/berserker",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Savage Swings",
-              null,
-              0,
-              3,
-              "Physical",
-              "Spends 2% max HP per Berserk stack."
-            ],
-            [
-              "2",
-              "Breaker",
-              null,
-              0,
-              3,
-              "Physical",
-              "Hits harder at low HP and heals you. Enemy damage drops 33% and critical chance drops 15% for 8s."
-            ],
-            [
-              "3",
-              "Broadside",
-              null,
-              0,
-              3,
-              "Physical",
-              "Guaranteed critical hit costing 30% max HP."
-            ],
-            [
-              "4",
-              "Blood For Blood",
-              null,
-              0,
-              9,
-              "Physical",
-              "Damage rises as your HP falls."
-            ],
-            [
-              "P4",
-              "Furious",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% physical damage and hit chance."
-            ],
-            [
-              "P4",
-              "Fighting Spirit",
-              null,
-              null,
-              null,
-              "Passive",
-              "+100% endurance and +10% damage resistance."
-            ],
-            [
-              "5",
-              "Forgone Conclusion",
-              null,
-              20,
-              30,
-              "Physical",
-              "Savage Swings builds up to 10 stacks, each adding 10% damage and a 2% max HP cost. Recast to end, heal based on damage and lock Berserk for 5s."
-            ],
-            [
-              "P10",
-              "Frenzy",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% critical chance."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/berserker",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Low-HP attack scaling and self-healing.",
-        "provenance": "AQW Wiki Berserker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "a29ed6aad73340d8beee78d7ebb2bc522e9eb9a5669c0776eb9a89770fd3373b",
-        "fingerprint": "661d92f4d5f94a2e52e7e3ccbf118ae390fd7835a8d388748ccd5b81e51487a2",
-        "claim": {
-          "name": "Berserker",
-          "source": "https://aqwwiki.wikidot.com/berserker",
-          "family": "class-roles",
-          "value": [
-            "Solo DPS"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/beta-berserker",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Beta Berserker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "cd0c3dc1291cca5fdecc1684909318fa56b1889fbb860fc5dd5f4987d650dea0",
-        "fingerprint": "b76dc26fd28799c579bfa1b03698af6dd02a03ff39b8c6f1d679365f0643dad4",
-        "claim": {
-          "name": "Beta Berserker",
-          "source": "https://aqwwiki.wikidot.com/beta-berserker",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Savage Swings",
-              null,
-              0,
-              3,
-              "Physical",
-              "Spends 2% max HP per Berserk stack."
-            ],
-            [
-              "2",
-              "Breaker",
-              null,
-              0,
-              3,
-              "Physical",
-              "Hits harder at low HP and heals you. Enemy damage drops 33% and critical chance drops 15% for 8s."
-            ],
-            [
-              "3",
-              "Broadside",
-              null,
-              0,
-              3,
-              "Physical",
-              "Guaranteed critical hit costing 30% max HP."
-            ],
-            [
-              "4",
-              "Blood For Blood",
-              null,
-              0,
-              9,
-              "Physical",
-              "Damage rises as your HP falls."
-            ],
-            [
-              "P4",
-              "Furious",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% physical damage and hit chance."
-            ],
-            [
-              "P4",
-              "Fighting Spirit",
-              null,
-              null,
-              null,
-              "Passive",
-              "+100% endurance and +10% damage resistance."
-            ],
-            [
-              "5",
-              "Forgone Conclusion",
-              null,
-              20,
-              30,
-              "Physical",
-              "Savage Swings builds up to 10 stacks, each adding 10% damage and a 2% max HP cost. Recast to end, heal based on damage and lock Berserk for 5s."
-            ],
-            [
-              "P10",
-              "Frenzy",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% critical chance."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/beta-berserker",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Low-HP attack scaling and self-healing.",
-        "provenance": "AQW Wiki Beta Berserker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "d53bb7933680022bf0c509159e36ede059a370234b30885e9fcdc0fec2d0d5f2",
-        "fingerprint": "3c5121fbd7a76017907df0f86da59596c4f268aa7b80d2aa1e0d36d8c32af7e2",
-        "claim": {
-          "name": "Beta Berserker",
-          "source": "https://aqwwiki.wikidot.com/beta-berserker",
-          "family": "class-roles",
-          "value": [
-            "Solo DPS"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/battle-healer",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Battle Healer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "27fb01c1fa25f3c2dd74ca2f8b13c3d78742b6c4c4a2c339efd6f648c3ca0a1f",
-        "fingerprint": "aa3e3860888fc84087c040e991527a03a53beafc401b2f3e3e1cc05e0d5cf949",
-        "claim": {
-          "name": "Battle Healer",
-          "source": "https://aqwwiki.wikidot.com/battle-healer",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto attack",
-              null,
-              0,
-              2,
-              "Physical",
-              "Single-target weapon hit."
-            ],
-            [
-              "2",
-              "Heart Beat",
-              null,
-              20,
-              2,
-              "Magical",
-              "Fixed damage. Always hits and cannot crit."
-            ],
-            [
-              "3",
-              "Healing Word",
-              null,
-              20,
-              8,
-              "Magical",
-              "Primary ally receives a large heal plus 16s of healing. Up to three others receive smaller heals."
-            ],
-            [
-              "4",
-              "Energy Flow",
-              null,
-              5,
-              12,
-              "Magical",
-              "Gain mana when the target takes damage for 12s. Reduces its damage output by 30% for 8s."
-            ],
-            [
-              "P4",
-              "Pure Hearted",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% healing."
-            ],
-            [
-              "P4",
-              "Resolute",
-              null,
-              null,
-              null,
-              "Passive",
-              "Take 10% less damage."
-            ],
-            [
-              "5",
-              "Clear Mind",
-              null,
-              20,
-              20,
-              "Magical",
-              "Halve an ally’s mana costs for 10s."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/battle-healer",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Healing Word and Clear Mind support allies.",
-        "provenance": "AQW Wiki Battle Healer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "2caf9c31fe4b839cabece4e6e359c814a69bb44bcd9b4c128a4cc2e8a00205a8",
-        "fingerprint": "853d2a642592ccd6811828d04d58fc565255988bf4bfbfbce59631a22a2f67f8",
-        "claim": {
-          "name": "Battle Healer",
-          "source": "https://aqwwiki.wikidot.com/battle-healer",
-          "family": "class-roles",
-          "value": [
-            "Healer"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/barber",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Barber; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "9104a625f59f68bdb2d86c3e9105776b3be3abf32399ee95d65a70d0d8c96b0f",
-        "fingerprint": "d80aa0c171669d278f5aeb21b6bbe60db604f592f8506c089d47257fba9fcded",
-        "claim": {
-          "name": "Barber",
-          "source": "https://aqwwiki.wikidot.com/barber",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              1.5,
-              "Physical",
-              "Single-target weapon hit."
-            ],
-            [
-              "2",
-              "Snip Snip",
-              null,
-              5,
-              3,
-              "Magical",
-              "Two damage-over-time effects, each lasting 6s and stacking four times."
-            ],
-            [
-              "3",
-              "Good looks",
-              null,
-              10,
-              5,
-              "Magical",
-              "For 10s, grant yourself and up to two allies 10% haste and a stacking 5% critical chance bonus (five stacks max)."
-            ],
-            [
-              "4",
-              "Barbicide Spillage",
-              null,
-              10,
-              6,
-              "Magical",
-              "Cuts hit chance by 30% and haste by 20%. If both effects are present, also cut dodge by 20%. Effects last 10s without refreshing."
-            ],
-            [
-              "P4",
-              "Pristine",
-              null,
-              null,
-              null,
-              "Passive",
-              "+15% endurance."
-            ],
-            [
-              "P4",
-              "Precision",
-              null,
-              null,
-              null,
-              "Passive",
-              "Take 15% less damage."
-            ],
-            [
-              "5",
-              "Always Open!",
-              null,
-              40,
-              5,
-              "Magical",
-              "Attack with 40% increased critical chance."
-            ],
-            [
-              "P10",
-              "Smooth Triminal",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% dodge."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/barber",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Group haste and critical chance buffs.",
-        "provenance": "AQW Wiki Barber; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "47f921a5f558606de89841db97555f238f19c02e998ed87c6e6ad7ba3a07b663",
-        "fingerprint": "2d4d35e85f48846df5ce015952497f963fbe3efb58d47bed1db21a9bd146d4a8",
-        "claim": {
-          "name": "Barber",
-          "source": "https://aqwwiki.wikidot.com/barber",
-          "family": "class-roles",
-          "value": [
-            "Offensive Support"
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/dragonslayer-class",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Exact page reviewed for names, costs, timing, passives and effects. No icon reuse.",
-        "provenance": "AQW Wiki Dragonslayer (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "a86dedae3832e78ccf1e2799567778cb785fa9795230bb39ba2814b1831c2cc6",
-        "fingerprint": "6e71c7e6c90bde2ed1124c3c76e8bf7e776089715a8f442ff8154eb05e2a7690",
-        "claim": {
-          "name": "Dragonslayer (Class)",
-          "source": "https://aqwwiki.wikidot.com/dragonslayer-class",
-          "family": "class-skills",
-          "value": [
-            [
-              "1",
-              "Auto Attack",
-              null,
-              0,
-              2,
-              "Physical",
-              "Single-target weapon hit."
-            ],
-            [
-              "2",
-              "Scorched Steel",
-              null,
-              0,
-              4,
-              "Physical",
-              "100% damage, recover 5 mana on hit. Cut resistance by 15% for 15s, plus another 15% with Dragonbane."
-            ],
-            [
-              "3",
-              "Impale",
-              null,
-              0,
-              10,
-              "Physical",
-              "160% damage, bleed and self-healing. Dragonbane adds a stronger wound granting 15% haste and critical chance. Effects last 15s."
-            ],
-            [
-              "4",
-              "Incapacitate",
-              null,
-              0,
-              12,
-              "Physical",
-              "200% damage and 15% less enemy damage for 15s. Dragonbane adds another 15% reduction and a 3s stun."
-            ],
-            [
-              "P4",
-              "Aggression",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% hit chance and physical damage."
-            ],
-            [
-              "P4",
-              "Resolute",
-              null,
-              null,
-              null,
-              "Passive",
-              "+10% damage resistance."
-            ],
-            [
-              "5",
-              "Dragon's Bane",
-              null,
-              50,
-              2,
-              "Physical",
-              "Guaranteed 120% hit. Marks Dragonkin for 10s to empower the next eligible skill."
-            ],
-            [
-              "P10",
-              "Veteran Slayer",
-              null,
-              null,
-              null,
-              "Passive",
-              "From rank 1, non-basic attacks gain damage against Dragonkin. Rank 10 adds 10% endurance."
-            ]
-          ]
-        }
-      },
-      {
-        "sourceId": "aqw-wiki",
-        "sourceUrl": "https://aqwwiki.wikidot.com/dragonslayer-class",
-        "method": "manual-source-review",
-        "observedOn": "2026-12-12",
-        "observation": "Editorial capability: Single-target Dragonkin bonuses and self-sustain.",
-        "provenance": "AQW Wiki Dragonslayer (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
-        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
-        "requestId": "5a408014617ef7f0aa0c6df7197047e1ba052906a4597e6ea46d3f090dc6e245",
-        "fingerprint": "740b0c9b3239e79f9d5fa65560d7170d7524f2c3c6ad2b07e800d30d218f76c7",
-        "claim": {
-          "name": "Dragonslayer (Class)",
-          "source": "https://aqwwiki.wikidot.com/dragonslayer-class",
-          "family": "class-roles",
-          "value": [
-            "Solo DPS"
-          ]
-        }
-      }
-    ],
-    "reviews": [
-      {
-        "requestId": "66b0cefccb5c37f70e1126d590de18c8bbc7d9151c3085e137157a88b235e511",
-        "fingerprint": "931271683e271982b9671fe3ff3af9a799dc92edbb550d2520b91955f1f26884",
-        "observationId": "3961462805c36a9abe75ba838b88b1f56019afa53a8ae8a2865d915522765377",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "fd3b4d1e6925e135bfca02fd2c60e4d2102880d7ba53ef256c17161661c424dc",
-        "fingerprint": "239cc515fd9cddb28147cf0a103885b71c00ecda00753af5c32e769bde26afa8",
-        "observationId": "01d67c014e9fa18e338a3fd707744fdc3327431c9b2472e408cd14eb0e9f3ead",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "68cf37c8cc6f9ae7b46fa6895c134001605e0f545132a3ddb09ccff43fe0f493",
-        "fingerprint": "1092f07ebf6e4ef5cfd7ca20620c95ecf6e60202f984ecff4c1f218605aa52ad",
-        "observationId": "4f8f5163d9ca3c9598934b83105c10e2c466082770f6820e9eb729c37600418c",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "34cfbeaf41338633002477f82e4f4f1ae2981f31abaa5f4506e310d49458d50a",
-        "fingerprint": "a2488efa46d261ee367b2585508a66cd5fc19d9d3ac824ff4e86821f5eb5a51f",
-        "observationId": "85f6ff7021a4cfa4f03d66b03722b39b5eb7d5e5b0db9030970ea4147d5b784e",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "fcb01e5b43cfd4a65ed287e31f6fcbdf8f7ec0a740b744f4bda454d1eff9a4b9",
-        "fingerprint": "b17de326d6ff6cb97ac3ac44636e59f52e5dae630cbe63a5ab97f0bfd33232ee",
-        "observationId": "d1ec870f357ae26f7f0103a1019924a44ca6d075e20e651274a788e812aa0c32",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "91003dc2aa2ee421abd77b834d021fdb7081e2dafc1d3900c2eb9b8d2ee35903",
-        "fingerprint": "dc672227588b926b1028070adb1f6e09f91013aff21c6ffce7edf20be549625c",
-        "observationId": "625827547d70e8173221c3c63f66bf797e3e88c340ea85cd14f4d5957b621e9c",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "df89955478c56445e2bed0e4a492979be9e9ba0e45a4548a1b98d56c143e7bd6",
-        "fingerprint": "5b87de6f2b9a49521b86b012f700dcb475717074e62feab4129da9382b96d022",
-        "observationId": "b87658800cf15e31928b70847369c4fab71febaf544998ffd05a83ee5fd40840",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "8d2284901472281d810b188663913a13dd4967a021871b0bdcf1b056e92f1324",
-        "fingerprint": "65f7759afa60f2cca6d3498d8f5dc680358d46ac4f4167023cb6a08921c00984",
-        "observationId": "645cb2cd70784efa6721ac56281cdc2f1dcd276b8dd3cc36d7ab297c9651eca5",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "ead5c1e0558e20ab1ec6c3d8de8835a1bcad93a7691529ed92d75e295601630e",
-        "fingerprint": "6a0fcc2ac54734e84ae281a40e099ad66bc5fc96693e5e4040813b113478e54c",
-        "observationId": "7b60bfdf5f61a64060eb7e973f6e75a40d3d7bf252ad51e2b029f0d109542046",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "449f544ee5839fef507563d51fb385bd09995f5195ad5e5cb3f32757b05a2f76",
-        "fingerprint": "e1597f3d3be65b23aac8964a0b122720bebdee8f8b8a22b96011d464cbcff7b3",
-        "observationId": "62c68e450535c0d8a7edd9dc2cf025aaf52be8023c8c46a0703f822fdf2e8290",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "4c43c379f7ed7e6efd9f30a9994d52d3db4eaf30c3a7c47626af025310b2487d",
-        "fingerprint": "386f6b3e8c465510029b6a65ae328ce550f3024b37e5a1abb7e786690398a9e7",
-        "observationId": "2df5890e47267298d0718739da9bd4fef2c9b727e553b37e66dba2b080ba0e63",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "f67b094af5afc53d87a4057d3ee08eeec92b283db60d6c0ee63e07c097ae28b0",
-        "fingerprint": "90cf53673bd45512c4aba01e61844c7235507c84582375a6f7442e05be4a6c07",
-        "observationId": "e3a17e74b9b72b148ffbce9b518014c713d352deeecf44c487942fe9fe836d36",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "7cf1bff8cb8c8a108d4787a755f549316d94ab78ae789eff696a4d567f55a6aa",
-        "fingerprint": "911aff26e6e4facf20233b77fee1ef6599d8c685a84cd744f3313bcb72f87319",
-        "observationId": "53ab4c7dffd9003fc07c35d57a39051d6273c5719aa210f9be17ac40e2a29f09",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "16dde472a13f53cd1954a2be19168d855c4fd68b3f7e32106718eb0afceee8d9",
-        "fingerprint": "cf2511e68459797ef028fe443cf1be98219001032d49fe4561bd5b426e781f12",
-        "observationId": "7950e41304aa0013425ff4d647b63cc63b9dd6bd509e0a1a781b2b330cdd8dbf",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "f6b285fc432352bad83c252062288a889a2b5db304fea8fe1fee5372338d2774",
-        "fingerprint": "fb7a92c89995559b518e082a37cbd3422e05cca12167e4706f776038fb530420",
-        "observationId": "88cfc89ae364539fe56d46cff2553878abb63a0f4fb9d999ebfa0da47767f794",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "f123ec96581709cd1e30bb6290b291907b8fb158df8cd89dd1ee92166a0efa94",
-        "fingerprint": "07969fcac0ca188a49f838f4e091f51d37a33dcc73b92ec48b10fb921c018d08",
-        "observationId": "f189381a8053922d10ac07ff1fef8ef1fa688d93cb26a54efbf96d1522f48670",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "54ac10466a647a3fdf39098cb8e31d07501ad23f91e5465753b23bb13ec78a1d",
-        "fingerprint": "905cacc0f5a8a750139a1f39099849a7ae0e5448204af2af8ec9645d807b23ea",
-        "observationId": "c088dad10ff159c480ab65f2f9d61758ca3c17e6ae52d4d89aabf5ab53ac5616",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "a29ed6aad73340d8beee78d7ebb2bc522e9eb9a5669c0776eb9a89770fd3373b",
-        "fingerprint": "661d92f4d5f94a2e52e7e3ccbf118ae390fd7835a8d388748ccd5b81e51487a2",
-        "observationId": "6da4cb677745f2217f167f07c118977791153b10984bde05e29122acffa05ae5",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "cd0c3dc1291cca5fdecc1684909318fa56b1889fbb860fc5dd5f4987d650dea0",
-        "fingerprint": "b76dc26fd28799c579bfa1b03698af6dd02a03ff39b8c6f1d679365f0643dad4",
-        "observationId": "44d2b31361ac01dd1830778b5d50223fbfb1ad90686083d31e2e9f7916651832",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "d53bb7933680022bf0c509159e36ede059a370234b30885e9fcdc0fec2d0d5f2",
-        "fingerprint": "3c5121fbd7a76017907df0f86da59596c4f268aa7b80d2aa1e0d36d8c32af7e2",
-        "observationId": "8327935e3ee5e136fd8b81e8587e782d94b7f85ecd59782f497657e448631dc4",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "27fb01c1fa25f3c2dd74ca2f8b13c3d78742b6c4c4a2c339efd6f648c3ca0a1f",
-        "fingerprint": "aa3e3860888fc84087c040e991527a03a53beafc401b2f3e3e1cc05e0d5cf949",
-        "observationId": "b392838db45c1f12874ab925abe3dcb4f328b956867c23938f41ef8a36b38844",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "2caf9c31fe4b839cabece4e6e359c814a69bb44bcd9b4c128a4cc2e8a00205a8",
-        "fingerprint": "853d2a642592ccd6811828d04d58fc565255988bf4bfbfbce59631a22a2f67f8",
-        "observationId": "096ba59a967e30520a9f5c832af11708a59869d676e93e4ed84fe29e7ed50250",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "9104a625f59f68bdb2d86c3e9105776b3be3abf32399ee95d65a70d0d8c96b0f",
-        "fingerprint": "d80aa0c171669d278f5aeb21b6bbe60db604f592f8506c089d47257fba9fcded",
-        "observationId": "3a4b70120a659f737fa736956c8418ccce635334469ec9b21cac798eeb4e051b",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "47f921a5f558606de89841db97555f238f19c02e998ed87c6e6ad7ba3a07b663",
-        "fingerprint": "2d4d35e85f48846df5ce015952497f963fbe3efb58d47bed1db21a9bd146d4a8",
-        "observationId": "5bbf7deb99cd9ab0ae2a269709873b07781c2d5bf9f673e9f2fd70744be0911b",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "a86dedae3832e78ccf1e2799567778cb785fa9795230bb39ba2814b1831c2cc6",
-        "fingerprint": "6e71c7e6c90bde2ed1124c3c76e8bf7e776089715a8f442ff8154eb05e2a7690",
-        "observationId": "cd0a7ac90425a760db476b2de684d043ceec54b79eafade0d02610cb466262f8",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      },
-      {
-        "requestId": "5a408014617ef7f0aa0c6df7197047e1ba052906a4597e6ea46d3f090dc6e245",
-        "fingerprint": "740b0c9b3239e79f9d5fa65560d7170d7524f2c3c6ad2b07e800d30d218f76c7",
-        "observationId": "e2b6e877b90554c6775002b6f263e3bfe33c02f9fada0c21dd8cd1c7a00deb2b",
-        "decision": "approved-for-isolated-validation",
-        "reviewer": "Assistant documentary review",
-        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
-      }
-    ]
-  }
+  "pending": null
 }
