@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/quality_center.cjs'
       - 'scripts/quality_history.cjs'
+      - 'scripts/unified_evidence_queue.cjs'
       - 'scripts/engine_change_journal.cjs'
       - 'quality-center.html'
       - 'js/quality-center-live.js'
@@ -21,6 +22,7 @@ on:
     paths:
       - 'scripts/quality_center.cjs'
       - 'scripts/quality_history.cjs'
+      - 'scripts/unified_evidence_queue.cjs'
       - 'scripts/engine_change_journal.cjs'
       - 'quality-center.html'
       - 'js/quality-center-live.js'
@@ -50,6 +52,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/unified_evidence_queue.cjs --test
       - run: node scripts/quality_history.cjs --test
       - run: node scripts/engine_change_journal.cjs --test
       - run: node --check js/quality-center-live.js
@@ -60,7 +63,9 @@ jobs:
       - run: node scripts/repair_engine_e1.cjs review_output/quality-audit review_output/quality-evidence
       - run: node scripts/adaptive_audit_engine.cjs review_output/quality-evidence/requests.json review_output/quality-plan
       - run: node scripts/adaptive_audit_v4.cjs review_output/quality-evidence/requests.json review_output/quality-plan/plan.json review_output/quality-evidence/summary.json review_output/quality-adaptive
-      - run: node scripts/quality_center.cjs review_output/quality-audit/summary.json review_output/quality-evidence/summary.json review_output/quality-center review_output/quality-adaptive/summary.json
+      - run: node scripts/unified_evidence_queue.cjs review_output/quality-evidence/requests.json review_output/quality-evidence/summary.json review_output/quality-unified
+      - run: node scripts/quality_center.cjs review_output/quality-audit/summary.json review_output/quality-evidence/summary.json review_output/quality-center review_output/quality-adaptive/summary.json review_output/quality-unified/summary.json
+      - run: grep -F 'Unified Evidence Queue' review_output/quality-center/index.html && test -f review_output/quality-center/unified-summary.json
       - run: grep -F 'Adaptive Audit Engine' review_output/quality-center/index.html && grep -F 'Class Data Engine' review_output/quality-center/index.html && test -f review_output/quality-center/adaptive-summary.json && test -f review_output/quality-center/class-evidence.json
       - run: cp review_output/artwork-lookup-benchmark.json review_output/quality-center/
       - run: node scripts/engine_change_journal.cjs "$GITHUB_SHA" review_output/quality-center/changes.json
