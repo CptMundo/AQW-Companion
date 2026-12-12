@@ -14,11 +14,19 @@ const shortKits=new Map([
  ['Obsidian No Class',['obsidian-no-class','Auto Attack']],
  ['Simple Class',['simple-class','Auto Attack']],
  ['No Class',['no-class','Simple Strike']],
+ ['Hollowborn No-Class',['hollowborn-no-class','Simple Strike']],
+ ['Infinity Hero',['infinity-hero','Auto Attack']],
+ ['Umbra (Infinity Demo Class)',['umbra-infinity-demo-class','Auto Attack']],
  ['Giftbox (Class)',['giftbox-class','Simple Strike']]
 ]);
 const unknownMana=new Map([
  ['The Collector (Class) (Merge)',['the-collector-class-merge','1','Auto Attack']],
  ['Vindicator Of They (Merge)',['vindicator-of-they-merge','1','Auto Attack']],
+ ['The Collector (Class) (0 AC)',['the-collector-class-0-ac','1','Auto Attack']],
+ ['The Collector (Class) (AC)',['the-collector-class-ac','1','Auto Attack']],
+ ['Vindicator Of They (AC)',['vindicator-of-they-ac','1','Auto Attack']],
+ ['Cryomancer Mini Pet Coming Soon',['cryomancer-mini-pet-coming-soon','2','Decisive Strike']],
+ ['PALADINSLAYER',['paladinslayer-2','1','BLADE OF MASSIVE DESTRUCTION']],
  ['PaladinSlayer',['paladinslayer-1','1','BLADE OF MASSIVE DESTRUCTION']],
  ['Eternal Inversionist (Class) (AC)',['eternal-inversionist-class-ac','3','Ancient Wrap']]
 ]);
@@ -37,14 +45,19 @@ function validSkills(rows,identity={}){
    if(!/^[1-5]$/.test(slot)||slots.has(slot)||!Number.isFinite(cd)||cd<=0||cd>1000)return false;
    const unconfirmed=missing&&exact(missing[0])&&slot===missing[1]&&name===missing[2];
    if(unconfirmed?mana!==null:!Number.isFinite(mana)||mana< -1000||mana>1000)return false;
-   const dual=identity.name==='PvP Test - Bard'&&exact('pvp-test-bard')&&slot==='5'&&name==='Dissonance'&&type==='Physical / Magical';
+   const dual=slot==='5'&&type==='Physical / Magical'&&(
+    (identity.name==='PvP Test - Bard'&&exact('pvp-test-bard')&&name==='Dissonance')||
+    (identity.name==='Artifact Hunter (Class) (AC)'&&exact('artifact-hunter-class-ac')&&name==='Destiny or Doom')
+   );
    if(!dual&&!['Physical','Magical','Hybrid','True Damage'].includes(type))return false;
    slots.add(slot);
   }
  }
  if(short&&exact(short[0])){
   const expected=[['1',short[1]]];
-  if(identity.name!=='Giftbox (Class)')expected.push(['2','Uprising'],['P4','Aggression'],['P4','Resolute']);
+  if(identity.name==='Infinity Hero')expected.push(['P4','Elusive'],['P4','Incisive']);
+  else if(identity.name==='Umbra (Infinity Demo Class)')expected.push(['P4','Passive One'],['P4','Passive Two']);
+  else if(identity.name!=='Giftbox (Class)')expected.push(['2','Uprising'],['P4','Aggression'],['P4','Resolute']);
   return rows.length===expected.length&&expected.every(([slot,name],i)=>rows[i][0]===slot&&rows[i][1]===name);
  }
  return slots.size===5;
