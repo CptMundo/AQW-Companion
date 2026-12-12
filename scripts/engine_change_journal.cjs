@@ -16,11 +16,11 @@ function parseDataLiteral(raw){
   const t=m[0];pos=token.lastIndex;
   if(t[0]==="'"){
    const inner=t.slice(1,-1);
-   if(/\\(?!['"\\/bfnrtu])/.test(inner))throw Error('Unsupported string escape');
    let value='';for(let i=0;i<inner.length;i++){
     if(inner[i]!=='\\'){value+=inner[i];continue}
     const ch=inner[++i];if(ch==="'"){value+="'";continue}
     if(ch==='u'){const hex=inner.slice(i+1,i+5);if(!/^[0-9a-f]{4}$/i.test(hex))throw Error('Invalid Unicode escape');value+=String.fromCharCode(parseInt(hex,16));i+=4;continue}
+    if(!['"','\\','/','b','f','n','r','t'].includes(ch))throw Error('Unsupported string escape');
     value+=JSON.parse('"\\'+ch+'"');
    }
    out+=JSON.stringify(value);
@@ -94,6 +94,7 @@ function test(){
  const mixed=collect('index.html', "const extraReviewedTasks=[{\"id\":\"a\",\"name\":\"First\"},{id:'b',name:'Second',freq:'daily',rewards:['Token ×2']}];");assert.equal(mixed.rows.size,2);
  assert.throws(()=>parseDataLiteral("[{id:danger()}]"));
  assert.throws(()=>parseDataLiteral("[{id:undefined}]"));
+ const current=fs.readFileSync('index.html','utf8');assert.ok([...collect('index.html',current).rows.values()].some(r=>r.kind==='quest'&&r.name==='Trial of the Vessel (Weekly Quest)'));
  assert.ok(compact('x'.repeat(2000)).truncated);console.log('Engine change journal fixtures passed');
 }
 if(require.main===module){if(process.argv[2]==='--test')test();else{const [base,out]=process.argv.slice(2);const report=summarize(base);fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ENGINE_CHANGE_JOURNAL '+JSON.stringify({commits:report.commitsCompared,total:report.total,retained:report.retained,counts:report.counts,warnings:report.warnings.length}));}}
