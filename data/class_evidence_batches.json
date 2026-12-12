@@ -1948,5 +1948,3637 @@
       ]
     }
   ],
-  "pending": null
+  "pending": {
+    "schema": 1,
+    "id": "endgame-20261212",
+    "expectedCandidates": 56,
+    "submissions": [
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/void-highlord-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Void Highlord (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "fed1317a6dd30d0a0aeda3456e05fdf16a0299cc1e73e2fb3f97b6950af6a521",
+        "fingerprint": "c1ee25286c6808d2decf9868c31951d69b9ea6f15c5826c798d93e82fa1dab10",
+        "claim": {
+          "name": "Void Highlord (Class)",
+          "source": "https://aqwwiki.wikidot.com/void-highlord-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Contract",
+              null,
+              0,
+              2.3,
+              "Physical",
+              "Shackled grants healing over time, Unshackled inflicts damage over time. Both last 5s and stack five times."
+            ],
+            [
+              "2",
+              "Shackle",
+              null,
+              0,
+              4,
+              "Physical",
+              "Spend 20% max HP for a guaranteed crit. Replaces Unshackled, halves damage taken for 15s and boosts haste, HoT and DoT power by 30% for 12s."
+            ],
+            [
+              "3",
+              "Highlord's Gaze",
+              null,
+              20,
+              5,
+              "Physical",
+              "Heal on hit. Reduce enemy hit, haste and dodge by 20% for 6s, with a 30% stun chance."
+            ],
+            [
+              "4",
+              "Unshackle",
+              null,
+              0,
+              4,
+              "Physical",
+              "Spend 20% max HP for a guaranteed crit. Replaces Shackled, adds 50% damage for 15s and boosts haste, HoT and DoT power by 30% for 12s."
+            ],
+            [
+              "P4",
+              "Relentless Onslaught",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% hit and critical chance."
+            ],
+            [
+              "P4",
+              "Tremble in Fear",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 20% less damage."
+            ],
+            [
+              "5",
+              "Armageddon",
+              null,
+              50,
+              15,
+              "Physical",
+              "420% weapon hit. Gain 75% crit damage, 50% more damage dealt and 50% less taken for 12s. Rank 10 adds stacking vulnerability."
+            ],
+            [
+              "P10",
+              "Undying Highlord",
+              null,
+              null,
+              null,
+              "Passive",
+              "From rank 1, non-basic skills can briefly raise endurance and heal. Rank 10 grants 50% endurance and Armageddon adds 5% vulnerability for 20s, up to ten stacks."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/lord-of-order-quest",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Axiom haste magnitude excluded due to variant discrepancy.",
+        "provenance": "AQW Wiki Lord Of Order (Quest); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "1803e9872b249a26c0ac4fcb24825da72749744d37f2e05e3da06ca03145faaf",
+        "fingerprint": "43be3faeac54ed21c03f984c30f98acf5b4b1af7c8719c2ef6b3e6008ecd874f",
+        "claim": {
+          "name": "Lord Of Order (Quest)",
+          "source": "https://aqwwiki.wikidot.com/lord-of-order-quest",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Strike of Order",
+              null,
+              0,
+              2,
+              "Physical",
+              "Uses both attack and spell power."
+            ],
+            [
+              "2",
+              "Harmony",
+              null,
+              20,
+              8,
+              "Hybrid",
+              "Boost all six primary stats by 20% for 10s for yourself and up to six allies."
+            ],
+            [
+              "3",
+              "Ordinance",
+              null,
+              20,
+              16,
+              "Magical",
+              "Group heal with 30% more damage dealt for 25s."
+            ],
+            [
+              "4",
+              "Axiom",
+              null,
+              20,
+              8,
+              "Magical",
+              "For 8s, increase group haste, hit chance and critical damage. Hit and critical damage gain 40%. Haste value disputed."
+            ],
+            [
+              "P4",
+              "Servitude",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% haste."
+            ],
+            [
+              "P4",
+              "Resilience",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% damage resistance."
+            ],
+            [
+              "5",
+              "Blessing of Order",
+              null,
+              30,
+              8,
+              "Magical",
+              "Reduce physical and magic output by 105% for 4s. Stability blocks repeat Quixotic for 25s. Order lowers damage by 4% for 15s, up to five stacks."
+            ],
+            [
+              "P10",
+              "Unwavering Consistency",
+              null,
+              null,
+              null,
+              "Passive",
+              "From rank 1, attacks always land and crit."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/lord-of-order-quest",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Offensive Support. Not a ranking.",
+        "provenance": "AQW Wiki Lord Of Order (Quest); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "d78c5049a36d59495b7b1db65cb46c243f0cb3fdef2d92594f4e18884384e468",
+        "fingerprint": "83a6e81199c323e6940588c2b6ec7b32115e4310230f91caea53e792b2c183b3",
+        "claim": {
+          "name": "Lord Of Order (Quest)",
+          "source": "https://aqwwiki.wikidot.com/lord-of-order-quest",
+          "family": "class-roles",
+          "value": [
+            "Offensive Support"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/lord-of-order-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Axiom haste magnitude excluded due to variant discrepancy.",
+        "provenance": "AQW Wiki Lord Of Order (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "da55d2673efb3f209289bea96e40e32caa7a193649bf03a8fa8816813925c979",
+        "fingerprint": "d8497c3056b66ab90f94650d474ecb63c374d17bf0f824aacb62065ce93b4610",
+        "claim": {
+          "name": "Lord Of Order (AC)",
+          "source": "https://aqwwiki.wikidot.com/lord-of-order-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Strike of Order",
+              null,
+              0,
+              2,
+              "Physical",
+              "Uses both attack and spell power."
+            ],
+            [
+              "2",
+              "Harmony",
+              null,
+              20,
+              8,
+              "Hybrid",
+              "Boost all six primary stats by 20% for 10s for yourself and up to six allies."
+            ],
+            [
+              "3",
+              "Ordinance",
+              null,
+              20,
+              16,
+              "Magical",
+              "Group heal with 30% more damage dealt for 25s."
+            ],
+            [
+              "4",
+              "Axiom",
+              null,
+              20,
+              8,
+              "Magical",
+              "For 8s, increase group haste, hit chance and critical damage. Hit and critical damage gain 40%. Haste value disputed."
+            ],
+            [
+              "P4",
+              "Servitude",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% haste."
+            ],
+            [
+              "P4",
+              "Resilience",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% damage resistance."
+            ],
+            [
+              "5",
+              "Blessing of Order",
+              null,
+              30,
+              8,
+              "Magical",
+              "Reduce physical and magic output by 105% for 4s. Stability blocks repeat Quixotic for 25s. Order lowers damage by 4% for 15s, up to five stacks."
+            ],
+            [
+              "P10",
+              "Unwavering Consistency",
+              null,
+              null,
+              null,
+              "Passive",
+              "From rank 1, attacks always land and crit."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/lord-of-order-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Offensive Support. Not a ranking.",
+        "provenance": "AQW Wiki Lord Of Order (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "01aec49cf0639b5def8c488bbdf0b560ef7474e6f55e75ee79ebdd4f46cd57e6",
+        "fingerprint": "cfc3dbdd377a424237aa6b765fcf7b57a7b636c5ea89e74aabef6f4c95aa7ca7",
+        "claim": {
+          "name": "Lord Of Order (AC)",
+          "source": "https://aqwwiki.wikidot.com/lord-of-order-ac",
+          "family": "class-roles",
+          "value": [
+            "Offensive Support"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/stonecrusher-merge",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki StoneCrusher (Merge); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "053044ad243913d681e228b4aa70f6dad9f7bff25124391941ac4535889a46f1",
+        "fingerprint": "96e16fe2b915e27ff1b3d1e8b0cd0ea5bb90b373aad7331cc18328a2ce917212",
+        "claim": {
+          "name": "StoneCrusher (Merge)",
+          "source": "https://aqwwiki.wikidot.com/stonecrusher-merge",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Stalagmite",
+              null,
+              15,
+              6,
+              "Magical",
+              "Increase damage taken by 8% for 8s, up to five stacks. A magic boost with a 25% activation chance can also stun for 4s."
+            ],
+            [
+              "3",
+              "Echoing Earth",
+              null,
+              25,
+              18,
+              "Hybrid",
+              "Improve group mana recovery and add 30% haste and crit chance for 10s. A proc can reduce mana costs."
+            ],
+            [
+              "4",
+              "Land's Embrace",
+              null,
+              25,
+              12,
+              "Hybrid",
+              "Grant the group 50% resistance and healing over 4s. A proc improves protection and healing."
+            ],
+            [
+              "P4",
+              "Gaia Knowledge",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% haste."
+            ],
+            [
+              "P4",
+              "Shifting Plates",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% endurance."
+            ],
+            [
+              "5",
+              "Endless Fissure",
+              null,
+              35,
+              30,
+              "Magical",
+              "Apply a 30s damage effect that grows with hits. A proc can cut enemy haste and critical chance by 40% for 8s."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/infinity-titan-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Infinity Titan (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "e8af40ade9054b25325b69c3cb9ca76b2b5973368e533249095f4ae324c6b8ae",
+        "fingerprint": "88f65a4b24dde42dd8fd7910285f934be9ec36bb94d1770a3f947f1fffd99c17",
+        "claim": {
+          "name": "Infinity Titan (Class)",
+          "source": "https://aqwwiki.wikidot.com/infinity-titan-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Gauntlet Bash",
+              null,
+              0,
+              2,
+              "Physical",
+              "Gauntlet strike."
+            ],
+            [
+              "2",
+              "Temporal Transpierce",
+              null,
+              15,
+              6,
+              "Magical",
+              "Increase damage taken by 8% for 8s, up to five stacks. A magic boost with a 25% activation chance can also stun for 4s."
+            ],
+            [
+              "3",
+              "Spacial Power",
+              null,
+              25,
+              18,
+              "Hybrid",
+              "Improve group mana recovery and add 30% haste and crit chance for 10s. A proc can reduce mana costs."
+            ],
+            [
+              "4",
+              "Extrasensory Perception",
+              null,
+              25,
+              12,
+              "Hybrid",
+              "Grant the group 50% resistance and healing over 4s. A proc improves protection and healing."
+            ],
+            [
+              "P4",
+              "Titan’s Impulse",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% haste."
+            ],
+            [
+              "P4",
+              "Infinity Armor",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% endurance."
+            ],
+            [
+              "5",
+              "Matter Distortion",
+              null,
+              35,
+              30,
+              "Magical",
+              "Apply a 30s damage effect that grows with hits. A proc can cut enemy haste and critical chance by 40% for 8s."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/infinity-titan-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Defensive Support. Not a ranking.",
+        "provenance": "AQW Wiki Infinity Titan (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "3a9ad4dc8cb8fbfd4b26f7412b0e4c057837accc274c498127ba6ba78b4ec7be",
+        "fingerprint": "252110543abcea96c5c694996608c3e61f89e4676b500a24f202c449cca9b737",
+        "claim": {
+          "name": "Infinity Titan (Class)",
+          "source": "https://aqwwiki.wikidot.com/infinity-titan-class",
+          "family": "class-roles",
+          "value": [
+            "Defensive Support"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chaos-avenger",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Chaos Avenger; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "5290223fd478f556bacbadc2e8addf0699c6d3a2cf6dbe604b908b5379cf8be2",
+        "fingerprint": "bf3d8580f920f7b26b35ec88e789b47f5731f9c0dc0f453e17fac9480d74a74b",
+        "claim": {
+          "name": "Chaos Avenger",
+          "source": "https://aqwwiki.wikidot.com/chaos-avenger",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Chaos Greatsword",
+              null,
+              0,
+              3,
+              "Physical",
+              "Each hit stacks 15% critical chance and critical damage for 12s, up to four. Double damage against Branded enemies."
+            ],
+            [
+              "2",
+              "Chaos Siphon",
+              null,
+              50,
+              6,
+              "Physical",
+              "Drain HP and increase damage taken by 10% for 15s, up to four stacks."
+            ],
+            [
+              "3",
+              "Flux",
+              null,
+              50,
+              15,
+              "Physical",
+              "Randomly debuff enemy combat stats by 30% for 20s and force focus for 4s."
+            ],
+            [
+              "4",
+              "Chaos Bulwark",
+              null,
+              50,
+              6,
+              "Physical",
+              "Heal over time and gain 60% defense for 15s."
+            ],
+            [
+              "P4",
+              "Brand of Chaos",
+              null,
+              null,
+              null,
+              "Passive",
+              "From rank 1, non-basic skills Brand enemies. The basic attack consumes Brand for double damage and builds Ravaged, up to eight stacks."
+            ],
+            [
+              "P4",
+              "Unending Rage",
+              null,
+              null,
+              null,
+              "Passive",
+              "+50% strength and +10% critical chance."
+            ],
+            [
+              "5",
+              "Fury Unleashed",
+              null,
+              50,
+              35,
+              "Physical",
+              "Gain 25% haste for 35s. Against Ravaged enemies also gain 50% damage for 10s."
+            ],
+            [
+              "P10",
+              "Death Defiant",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 35% less physical damage and gain 200% endurance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/arachnomancer-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Arachnomancer (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "de2a943434043310a6f74182576a2124a602984faa113f605d55d0be5254b957",
+        "fingerprint": "3b7a408c13c5b84f6bb2b81744ae1ef87232a9a56e5d3ce6ccdf349dee4e05e4",
+        "claim": {
+          "name": "Arachnomancer (AC)",
+          "source": "https://aqwwiki.wikidot.com/arachnomancer-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Spider Bite",
+              null,
+              0,
+              1.5,
+              "Physical",
+              "Drain life from poisoned foes affected by Venom Fangs."
+            ],
+            [
+              "2",
+              "Venom Fangs",
+              null,
+              6,
+              6,
+              "Physical",
+              "Poison for 4s and gain 70% dodge for 1s."
+            ],
+            [
+              "3",
+              "Slingshot Web",
+              null,
+              6,
+              6,
+              "Physical",
+              "Inflict 10s of damage that scales with missing HP and gain 70% dodge for 1s."
+            ],
+            [
+              "4",
+              "Leaping Arachnid",
+              null,
+              15,
+              6,
+              "Physical",
+              "Spend 10% max HP to double enemy DoT damage taken for 12s."
+            ],
+            [
+              "P4",
+              "Virulent Toxin",
+              null,
+              null,
+              null,
+              "Passive",
+              "+18% DoT damage."
+            ],
+            [
+              "P4",
+              "Attack-Your-Foe-Bia",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance."
+            ],
+            [
+              "5",
+              "Toxic Adrenaline",
+              null,
+              21,
+              6,
+              "Physical",
+              "Spend 20% max HP to double damage taken by the target for 12s."
+            ],
+            [
+              "P10",
+              "Arachne's Favor",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% haste."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/arachnomancer-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Offensive Support. Not a ranking.",
+        "provenance": "AQW Wiki Arachnomancer (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "774991be5ee198a2238ff7b58f497946dc85eed75586ba2bed831ca4c4c5801a",
+        "fingerprint": "33722716654552140a5a3e3b9e8fc1684ddb94bbd3676dfc529d0fa802df7016",
+        "claim": {
+          "name": "Arachnomancer (AC)",
+          "source": "https://aqwwiki.wikidot.com/arachnomancer-ac",
+          "family": "class-roles",
+          "value": [
+            "Offensive Support"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/glacial-berserker-class-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Glacial Berserker (Class) (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "ce273865c8e42edc92ab39a1cf147e07adca332619e10314ee54d9b29e52446f",
+        "fingerprint": "60c7fb1464760428dc8edba2f619c4875a2a8fa34f5311ff9474ac6361133e96",
+        "claim": {
+          "name": "Glacial Berserker (Class) (AC)",
+          "source": "https://aqwwiki.wikidot.com/glacial-berserker-class-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Ancestral Rage",
+              null,
+              0,
+              3.8,
+              "Physical",
+              "Stack 10% haste for 8s up to five times. The curse lowers your hit chance by 5% for 4s."
+            ],
+            [
+              "2",
+              "Fists of Frost",
+              null,
+              15,
+              8,
+              "Physical",
+              "Gain 10% critical chance for 10s. While cursed, also lower enemy haste by 10%. Both stack to 30%."
+            ],
+            [
+              "3",
+              "Shout of the Ancients",
+              null,
+              25,
+              20,
+              "Physical",
+              "Heavy strike. Chilled enemies lose 30% hit chance for 10s."
+            ],
+            [
+              "4",
+              "Calm Before the Storm",
+              null,
+              35,
+              22,
+              "Physical",
+              "Heal over 6s and block the curse. Chilled enemies take 60% more damage for 10s."
+            ],
+            [
+              "P4",
+              "Ancestral Strength",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% strength."
+            ],
+            [
+              "P4",
+              "Frozen Skin",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% endurance and damage resistance."
+            ],
+            [
+              "5",
+              "Glacial Storm",
+              null,
+              45,
+              30,
+              "Physical",
+              "Boost critical damage by 50% for 10s and cut enemy accuracy. May increase haste. Ancestral Cold enables an 80% damage penalty for 10s."
+            ],
+            [
+              "P10",
+              "Berserker's Hatred",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance and critical damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/glacial-berserker-class-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Glacial Berserker (Class) (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "3eebc4ebfa870fc6460ee4a90b487bd5237f5f6464931d1437be815f4392d32d",
+        "fingerprint": "9ea4b2a20269145b3d9edd33a31ceb3f38b15f6e52d767b7e3376aacd2ce5788",
+        "claim": {
+          "name": "Glacial Berserker (Class) (AC)",
+          "source": "https://aqwwiki.wikidot.com/glacial-berserker-class-ac",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chaos-slayer-berserker-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Chaos Slayer Berserker (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "55b1db7fa94cad99937c0039b9a649eb97a36313749e47ffa3123c1b8dd56110",
+        "fingerprint": "39a79148ada3ffa38c1aef41c3e6b4bd891e3bae8a95ec9de96528db4c68d7d0",
+        "claim": {
+          "name": "Chaos Slayer Berserker (AC)",
+          "source": "https://aqwwiki.wikidot.com/chaos-slayer-berserker-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Chaos Blade",
+              null,
+              0,
+              2.3,
+              "Physical",
+              "Gain 1% damage per stack up to 30, or 6% up to 15 while Chaorrupted. Both last 12s."
+            ],
+            [
+              "2",
+              "Chaorruption",
+              null,
+              15,
+              5,
+              "Hybrid",
+              "Switch to single-target skills for 15s and gain 10% hit and critical chance."
+            ],
+            [
+              "3",
+              "Enigma",
+              null,
+              13,
+              4,
+              "Magical",
+              "No direct damage. Roll up to four effects, including potentially harmful Courageous."
+            ],
+            [
+              "4",
+              "Surge",
+              null,
+              24,
+              15,
+              "Hybrid",
+              "Heal over 6s with a 50% chance to take 65% less damage for 8s."
+            ],
+            [
+              "P4",
+              "Enmity",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% endurance."
+            ],
+            [
+              "P4",
+              "Ultimate Power",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage."
+            ],
+            [
+              "5",
+              "Pandemonium",
+              null,
+              30,
+              15,
+              "Hybrid",
+              "Detonate active Enigma effects. Beware of converting Courageous into Paragon, which severely reduces your resistance."
+            ],
+            [
+              "P10",
+              "Absolute Chaos",
+              null,
+              null,
+              null,
+              "Passive",
+              "+35% magic resistance. Against Chaos, Enigma grants 13% to all stats, blocks Courageous and guarantees other rolls."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chaos-slayer-berserker-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: AoE DPS. Not a ranking.",
+        "provenance": "AQW Wiki Chaos Slayer Berserker (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "d9fcc61db257c78a6999c28c76bf819e2dd3b21dd598e16ca308788b967bfd6a",
+        "fingerprint": "a061c5faa47a0e0824ce19ef28d39d2b6c014bd7c153c11f55006dd7287bfbf9",
+        "claim": {
+          "name": "Chaos Slayer Berserker (AC)",
+          "source": "https://aqwwiki.wikidot.com/chaos-slayer-berserker-ac",
+          "family": "class-roles",
+          "value": [
+            "AoE DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chaos-slayer-cleric-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Chaos Slayer Cleric (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "faa93b791392ad811753ad12b53940e2f5c2aec2eb6c44ebc3e62031ed4790c7",
+        "fingerprint": "a66500c3d4e7f099b27684c3b8619e961763ef59d4674fe7376d80e6efee9ebb",
+        "claim": {
+          "name": "Chaos Slayer Cleric (AC)",
+          "source": "https://aqwwiki.wikidot.com/chaos-slayer-cleric-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Chaos Blade",
+              null,
+              0,
+              2.3,
+              "Physical",
+              "Gain 1% damage per stack up to 30, or 6% up to 15 while Chaorrupted. Both last 12s."
+            ],
+            [
+              "2",
+              "Chaorruption",
+              null,
+              15,
+              5,
+              "Hybrid",
+              "Switch to single-target skills for 15s and gain 10% hit and critical chance."
+            ],
+            [
+              "3",
+              "Enigma",
+              null,
+              13,
+              4,
+              "Magical",
+              "No direct damage. Roll up to four effects, including potentially harmful Courageous."
+            ],
+            [
+              "4",
+              "Surge",
+              null,
+              24,
+              15,
+              "Hybrid",
+              "Heal over 6s with a 50% chance to take 65% less damage for 8s."
+            ],
+            [
+              "P4",
+              "Enmity",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% endurance."
+            ],
+            [
+              "P4",
+              "Ultimate Power",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage."
+            ],
+            [
+              "5",
+              "Pandemonium",
+              null,
+              30,
+              15,
+              "Hybrid",
+              "Detonate active Enigma effects. Beware of converting Courageous into Paragon, which severely reduces your resistance."
+            ],
+            [
+              "P10",
+              "Absolute Chaos",
+              null,
+              null,
+              null,
+              "Passive",
+              "+35% magic resistance. Against Chaos, Enigma grants 13% to all stats, blocks Courageous and guarantees other rolls."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chaos-slayer-cleric-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: AoE DPS. Not a ranking.",
+        "provenance": "AQW Wiki Chaos Slayer Cleric (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "5783b8b6317aa00225a06f785829bb137dd51ba5d6432e098a372e1ea736e1a3",
+        "fingerprint": "1c4e1eb3d448fbfe6606d85a43a84530284e347e6e75ac907f57e36375f7b923",
+        "claim": {
+          "name": "Chaos Slayer Cleric (AC)",
+          "source": "https://aqwwiki.wikidot.com/chaos-slayer-cleric-ac",
+          "family": "class-roles",
+          "value": [
+            "AoE DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chaos-slayer-mystic-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Chaos Slayer Mystic (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "027ea3570a227069c1de25200389c844962217bb07837c4c2e0c1c6fff22f4b8",
+        "fingerprint": "5fb45a14e5a6bfcc21866bab693bc2b856e013224b33db004f98ec83f84e4b43",
+        "claim": {
+          "name": "Chaos Slayer Mystic (AC)",
+          "source": "https://aqwwiki.wikidot.com/chaos-slayer-mystic-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Chaos Blade",
+              null,
+              0,
+              2.3,
+              "Physical",
+              "Gain 1% damage per stack up to 30, or 6% up to 15 while Chaorrupted. Both last 12s."
+            ],
+            [
+              "2",
+              "Chaorruption",
+              null,
+              15,
+              5,
+              "Hybrid",
+              "Switch to single-target skills for 15s and gain 10% hit and critical chance."
+            ],
+            [
+              "3",
+              "Enigma",
+              null,
+              13,
+              4,
+              "Magical",
+              "No direct damage. Roll up to four effects, including potentially harmful Courageous."
+            ],
+            [
+              "4",
+              "Surge",
+              null,
+              24,
+              15,
+              "Hybrid",
+              "Heal over 6s with a 50% chance to take 65% less damage for 8s."
+            ],
+            [
+              "P4",
+              "Enmity",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% endurance."
+            ],
+            [
+              "P4",
+              "Ultimate Power",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage."
+            ],
+            [
+              "5",
+              "Pandemonium",
+              null,
+              30,
+              15,
+              "Hybrid",
+              "Detonate active Enigma effects. Beware of converting Courageous into Paragon, which severely reduces your resistance."
+            ],
+            [
+              "P10",
+              "Absolute Chaos",
+              null,
+              null,
+              null,
+              "Passive",
+              "+35% magic resistance. Against Chaos, Enigma grants 13% to all stats, blocks Courageous and guarantees other rolls."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chaos-slayer-mystic-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: AoE DPS. Not a ranking.",
+        "provenance": "AQW Wiki Chaos Slayer Mystic (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "b056ee32ead219a76b9409f74dc14441bd8cdcd3ab770483302ba4ae1c9d6a83",
+        "fingerprint": "2f4d1b938db564bf7cce39a771781b48b873669c91bb92264744ee3821c25c9e",
+        "claim": {
+          "name": "Chaos Slayer Mystic (AC)",
+          "source": "https://aqwwiki.wikidot.com/chaos-slayer-mystic-ac",
+          "family": "class-roles",
+          "value": [
+            "AoE DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chaos-slayer-thief-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Chaos Slayer Thief (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "fbb04399270aaedf9fd5017619d00cb90e1f9a66b4805b5580b24d9bdac04fe3",
+        "fingerprint": "b55f551a4214fecce051057e4a13b0cff16606da299128cd83e26d6a0963e543",
+        "claim": {
+          "name": "Chaos Slayer Thief (AC)",
+          "source": "https://aqwwiki.wikidot.com/chaos-slayer-thief-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Chaos Blade",
+              null,
+              0,
+              2.3,
+              "Physical",
+              "Gain 1% damage per stack up to 30, or 6% up to 15 while Chaorrupted. Both last 12s."
+            ],
+            [
+              "2",
+              "Chaorruption",
+              null,
+              15,
+              5,
+              "Hybrid",
+              "Switch to single-target skills for 15s and gain 10% hit and critical chance."
+            ],
+            [
+              "3",
+              "Enigma",
+              null,
+              13,
+              4,
+              "Magical",
+              "No direct damage. Roll up to four effects, including potentially harmful Courageous."
+            ],
+            [
+              "4",
+              "Surge",
+              null,
+              24,
+              15,
+              "Hybrid",
+              "Heal over 6s with a 50% chance to take 65% less damage for 8s."
+            ],
+            [
+              "P4",
+              "Enmity",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% endurance."
+            ],
+            [
+              "P4",
+              "Ultimate Power",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage."
+            ],
+            [
+              "5",
+              "Pandemonium",
+              null,
+              30,
+              15,
+              "Hybrid",
+              "Detonate active Enigma effects. Beware of converting Courageous into Paragon, which severely reduces your resistance."
+            ],
+            [
+              "P10",
+              "Absolute Chaos",
+              null,
+              null,
+              null,
+              "Passive",
+              "+35% magic resistance. Against Chaos, Enigma grants 13% to all stats, blocks Courageous and guarantees other rolls."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chaos-slayer-thief-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: AoE DPS. Not a ranking.",
+        "provenance": "AQW Wiki Chaos Slayer Thief (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "8b496b17e70a28062062123abcd5e859f53adc3424c9bbdee8ddc0a003511ad0",
+        "fingerprint": "cce44d8e3c98f1be771b902042558070b92f9039170a5464aec71bdcfdd9fe25",
+        "claim": {
+          "name": "Chaos Slayer Thief (AC)",
+          "source": "https://aqwwiki.wikidot.com/chaos-slayer-thief-ac",
+          "family": "class-roles",
+          "value": [
+            "AoE DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/cryomancer-merge",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Cryomancer (Merge); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "a47884ab63803e76e0288779d42f6e36007bf5e49fb3c638f75224aa4441e266",
+        "fingerprint": "775067807292a42f69fe101259013caa5341248f2169e340124bc026258275c3",
+        "claim": {
+          "name": "Cryomancer (Merge)",
+          "source": "https://aqwwiki.wikidot.com/cryomancer-merge",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Physical hit scaling with spell power."
+            ],
+            [
+              "2",
+              "Freeze",
+              null,
+              10,
+              4,
+              "Magical",
+              "Lower haste and dodge by 15% for 4s."
+            ],
+            [
+              "3",
+              "Shatter",
+              null,
+              20,
+              8,
+              "Magical",
+              "Double damage against Frozen targets. Spend Polar Vortex for 20% critical chance over 16s."
+            ],
+            [
+              "4",
+              "Frozen Tears",
+              null,
+              20,
+              8,
+              "Magical",
+              "Heal over 14s. Spend Polar Vortex to take 30% less damage and double healing power for 16s."
+            ],
+            [
+              "P4",
+              "Sharpened Icicles",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit and critical chance."
+            ],
+            [
+              "P4",
+              "Cool and collected",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% intellect and haste."
+            ],
+            [
+              "5",
+              "Flash Freeze",
+              null,
+              25,
+              24,
+              "Magical",
+              "Stun for 3s and gain Polar Vortex for 8s."
+            ],
+            [
+              "P10",
+              "Ice Wall",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 15% less damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/cryomancer-merge",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Cryomancer (Merge); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "85180846ddafd7a440409074bfcf01b57ffbe9eadec558cd68f59fe96b0f6bd8",
+        "fingerprint": "5ab0e5555c331a9dc4aa4a7bad34804e68cb6d9d7528a5072e180fa1b3b21bec",
+        "claim": {
+          "name": "Cryomancer (Merge)",
+          "source": "https://aqwwiki.wikidot.com/cryomancer-merge",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/dark-cryomancer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Ambiguous second stat omitted.",
+        "provenance": "AQW Wiki Dark Cryomancer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "c042f081c45723a8415cadb4bce72c69d27bee63f2423bf7082c88ba21286b4b",
+        "fingerprint": "098f3f0f22956cec3d84d34835749f3a26624c27c9b2cc00338c4d471fae4ed4",
+        "claim": {
+          "name": "Dark Cryomancer",
+          "source": "https://aqwwiki.wikidot.com/dark-cryomancer",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Freeze",
+              null,
+              10,
+              4,
+              "Magical",
+              "Lower haste and dodge by 15% for 4s."
+            ],
+            [
+              "3",
+              "Shatter",
+              null,
+              20,
+              8,
+              "Magical",
+              "Double damage against Frozen targets. Spend Polar Vortex for 20% critical chance over 16s."
+            ],
+            [
+              "4",
+              "Frozen Tears",
+              null,
+              20,
+              8,
+              "Magical",
+              "Heal over 14s. Spend Polar Vortex to take 30% less damage and double healing power for 16s."
+            ],
+            [
+              "P4",
+              "Sharpened Icicles",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit and critical chance."
+            ],
+            [
+              "P4",
+              "Cool and collected",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% intellect. Second stat unclear in the source."
+            ],
+            [
+              "5",
+              "Flash Freeze",
+              null,
+              25,
+              24,
+              "Magical",
+              "Stun for 3s and gain Polar Vortex for 8s."
+            ],
+            [
+              "P10",
+              "Ice Wall",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 15% less damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/dark-cryomancer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Dark Cryomancer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "fcaef1c01b9910ea1cb30cf96085db9ac1ef5d1297ed10666dd9e29c3c2e7e42",
+        "fingerprint": "2504ee8bfcf15d6c25bd7b820492c568a9822ead4e7ec13dded42910e8db9d3c",
+        "claim": {
+          "name": "Dark Cryomancer",
+          "source": "https://aqwwiki.wikidot.com/dark-cryomancer",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/sakura-cryomancer-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Ambiguous second stat omitted.",
+        "provenance": "AQW Wiki Sakura Cryomancer (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "396806631f84316a49e4f7ea98c26b79082e2d09e71e9db7c92f7d349431d08f",
+        "fingerprint": "8a609f61011000eea8922d769bdaa79df9afaee0a9e3a25135ae8a1b8ecce9fc",
+        "claim": {
+          "name": "Sakura Cryomancer (Class)",
+          "source": "https://aqwwiki.wikidot.com/sakura-cryomancer-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Freeze",
+              null,
+              10,
+              4,
+              "Magical",
+              "Lower haste and dodge by 15% for 4s."
+            ],
+            [
+              "3",
+              "Shatter",
+              null,
+              20,
+              8,
+              "Magical",
+              "Double damage against Frozen targets. Spend Polar Vortex for 20% critical chance over 16s."
+            ],
+            [
+              "4",
+              "Frozen Tears",
+              null,
+              20,
+              8,
+              "Magical",
+              "Heal over 14s. Spend Polar Vortex to take 30% less damage and double healing power for 16s."
+            ],
+            [
+              "P4",
+              "Sharpened Icicles",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit and critical chance."
+            ],
+            [
+              "P4",
+              "Cool and collected",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% intellect. Second stat unclear in the source."
+            ],
+            [
+              "5",
+              "Flash Freeze",
+              null,
+              25,
+              24,
+              "Magical",
+              "Stun for 3s and gain Polar Vortex for 8s."
+            ],
+            [
+              "P10",
+              "Ice Wall",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 15% less damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/sakura-cryomancer-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Sakura Cryomancer (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "3b60ea085ad71bafbba4044342ea9d382ef1b8fc75b3fa7411fcf472861ab21c",
+        "fingerprint": "817e6a2849591653d62a0b5e327d5c5b7698522aca1cc5c0e8affd5db369db41",
+        "claim": {
+          "name": "Sakura Cryomancer (Class)",
+          "source": "https://aqwwiki.wikidot.com/sakura-cryomancer-class",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/legion-doomknight-class-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Legion DoomKnight (Class) (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "d0013b7d11139c10af8cc46f6e6c36e6f94dc455eef4530d100c4397612377e1",
+        "fingerprint": "4c31f76066d3c7aa65baff915ddc9120527ae05560ea0debd5cf9cc4d8cefe47",
+        "claim": {
+          "name": "Legion DoomKnight (Class) (AC)",
+          "source": "https://aqwwiki.wikidot.com/legion-doomknight-class-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Touch of Doom",
+              null,
+              10,
+              4,
+              "Physical",
+              "For 8s, cut enemy resistance and damage by 3% and raise your damage by 5%. Stacks 15 times."
+            ],
+            [
+              "3",
+              "Soul Siphon",
+              null,
+              20,
+              5,
+              "Magical",
+              "Drain health from the target."
+            ],
+            [
+              "4",
+              "Legion Dark Blast",
+              null,
+              15,
+              6,
+              "Magical",
+              "Lower enemy hit and haste by 10% for 5s, with an additional 15% penalty from Shadow Step."
+            ],
+            [
+              "P4",
+              "Dages' Favor",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% haste and damage."
+            ],
+            [
+              "P4",
+              "Stength of the Legion",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance and +5% hit chance."
+            ],
+            [
+              "5",
+              "Imminent Doom",
+              null,
+              30,
+              16,
+              "Physical",
+              "Deal damage over 15s, prevent healing for 10s and gain 15% hit chance for 8s."
+            ],
+            [
+              "P10",
+              "Doom Armor",
+              null,
+              null,
+              null,
+              "Passive",
+              "+8% resistance and endurance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/legion-doomknight-class-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Legion DoomKnight (Class) (AC); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "aa223b7fd618aa7715362ece892f211d17c010ed5b0d9c5f0b9502bb48ce9748",
+        "fingerprint": "0f99659a91623f4abbc7bfab54868a1e5fb83416cf446d879da0394905df4da2",
+        "claim": {
+          "name": "Legion DoomKnight (Class) (AC)",
+          "source": "https://aqwwiki.wikidot.com/legion-doomknight-class-ac",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Legion DoomKnight (Class) (Merge) (1); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "dc916d90b182a05be9f4abf2441c89f41dcae309ed9a589b162cea088e9d1e4c",
+        "fingerprint": "5f489ab8300771825f0ad926d1ba4cd23217c884d35932d32aeaf24e3b7d180e",
+        "claim": {
+          "name": "Legion DoomKnight (Class) (Merge) (1)",
+          "source": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Touch of Doom",
+              null,
+              10,
+              4,
+              "Physical",
+              "For 8s, cut enemy resistance and damage by 3% and raise your damage by 5%. Stacks 15 times."
+            ],
+            [
+              "3",
+              "Soul Siphon",
+              null,
+              20,
+              5,
+              "Magical",
+              "Drain health from the target."
+            ],
+            [
+              "4",
+              "Legion Dark Blast",
+              null,
+              15,
+              6,
+              "Magical",
+              "Lower enemy hit and haste by 10% for 5s, with an additional 15% penalty from Shadow Step."
+            ],
+            [
+              "P4",
+              "Dages' Favor",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% haste and damage."
+            ],
+            [
+              "P4",
+              "Stength of the Legion",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance and +5% hit chance."
+            ],
+            [
+              "5",
+              "Imminent Doom",
+              null,
+              30,
+              16,
+              "Physical",
+              "Deal damage over 15s, prevent healing for 10s and gain 15% hit chance for 8s."
+            ],
+            [
+              "P10",
+              "Doom Armor",
+              null,
+              null,
+              null,
+              "Passive",
+              "+8% resistance and endurance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Legion DoomKnight (Class) (Merge) (1); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "92319725cd6bcf2adde4ac6bd2e31766e6c69bb5c82c62799b75e9eba5f14309",
+        "fingerprint": "69f35596b13682d50ad85638c41a02e1b6b08ceb6a3f71038fae66aaa152bff9",
+        "claim": {
+          "name": "Legion DoomKnight (Class) (Merge) (1)",
+          "source": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Legion DoomKnight (Class) (Merge) (2); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "525a4a5cb4c7e68ffdfebfbcf54e3f815073edd9810a0f42ad08df6a35c73d98",
+        "fingerprint": "32dcfb67cb8fc46fb42656ef92621273083983c272a5f075228e5b0ecde2f762",
+        "claim": {
+          "name": "Legion DoomKnight (Class) (Merge) (2)",
+          "source": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Touch of Doom",
+              null,
+              10,
+              4,
+              "Physical",
+              "For 8s, cut enemy resistance and damage by 3% and raise your damage by 5%. Stacks 15 times."
+            ],
+            [
+              "3",
+              "Soul Siphon",
+              null,
+              20,
+              5,
+              "Magical",
+              "Drain health from the target."
+            ],
+            [
+              "4",
+              "Legion Dark Blast",
+              null,
+              15,
+              6,
+              "Magical",
+              "Lower enemy hit and haste by 10% for 5s, with an additional 15% penalty from Shadow Step."
+            ],
+            [
+              "P4",
+              "Dages' Favor",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% haste and damage."
+            ],
+            [
+              "P4",
+              "Stength of the Legion",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance and +5% hit chance."
+            ],
+            [
+              "5",
+              "Imminent Doom",
+              null,
+              30,
+              16,
+              "Physical",
+              "Deal damage over 15s, prevent healing for 10s and gain 15% hit chance for 8s."
+            ],
+            [
+              "P10",
+              "Doom Armor",
+              null,
+              null,
+              null,
+              "Passive",
+              "+8% resistance and endurance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Legion DoomKnight (Class) (Merge) (2); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "131d76df30e1c8b1e29717439449943a742aec7b0e65f86caace54ae4fe6e8b4",
+        "fingerprint": "aab0e75d08ae693e5e03fdedc87cd41e2b6347e7cf2fcf54df8d84dcf755ee9d",
+        "claim": {
+          "name": "Legion DoomKnight (Class) (Merge) (2)",
+          "source": "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/blaze-binder-merge",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Blaze Binder (Merge); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "6cee34202c97917510144ef2d131e70014eb4ed4ae73504eaf085513bb8d0bf1",
+        "fingerprint": "d15f008ad1d0270239b01e4453220bcdc51f39a16f61101426b9de9c68d315ae",
+        "claim": {
+          "name": "Blaze Binder (Merge)",
+          "source": "https://aqwwiki.wikidot.com/blaze-binder-merge",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Fire Bolt",
+              null,
+              0,
+              2,
+              "Physical",
+              "Ranged bolt."
+            ],
+            [
+              "2",
+              "Combustion Blaze",
+              null,
+              10,
+              4,
+              "Magical",
+              "Hit three foes and burn them for 4s."
+            ],
+            [
+              "3",
+              "Choking Shadow Smoke",
+              null,
+              25,
+              8,
+              "Magical",
+              "Lower hit chance and inflict 8s of damage with a chance to stun for 3s."
+            ],
+            [
+              "4",
+              "Fire in Your Skin",
+              null,
+              30,
+              16,
+              "Magical",
+              "Take 40% less damage and retaliate for 6s. Gain 15% haste for 14s and heal over 8s."
+            ],
+            [
+              "P4",
+              "Sear Flesh",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% DoT damage."
+            ],
+            [
+              "P4",
+              "Sear Bone",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage."
+            ],
+            [
+              "5",
+              "Dark Fire",
+              null,
+              25,
+              12,
+              "Magical",
+              "Hit three foes and burn them for 8s. Can increase DoT vulnerability or lower damage output."
+            ],
+            [
+              "P10",
+              "Burn at Both Ends",
+              null,
+              null,
+              null,
+              "Passive",
+              "Occasionally gain a burst of haste and mana recovery."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/firelord-summoner-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki FireLord Summoner (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "10fcc84ef59eec6b0544a53cf872000c5c018baa58b22eb98ffd403eca0554e1",
+        "fingerprint": "cae1fa0fb8f9cb99989ab9c100f6219a62eac3dea1f22e4e798c0a3b2829f0bf",
+        "claim": {
+          "name": "FireLord Summoner (Class)",
+          "source": "https://aqwwiki.wikidot.com/firelord-summoner-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Fire Bolt",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Combustion Blaze",
+              null,
+              10,
+              4,
+              "Magical",
+              "Hit three foes and burn them for 4s."
+            ],
+            [
+              "3",
+              "Choking Shadow Smoke",
+              null,
+              25,
+              8,
+              "Magical",
+              "Lower hit chance and inflict 8s of damage with a chance to stun for 3s."
+            ],
+            [
+              "4",
+              "Fire in Your Skin",
+              null,
+              30,
+              16,
+              "Magical",
+              "Take 40% less damage and retaliate for 6s. Gain 15% haste for 14s and heal over 8s."
+            ],
+            [
+              "P4",
+              "Sear Flesh",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% DoT damage."
+            ],
+            [
+              "P4",
+              "Sear Bone",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage."
+            ],
+            [
+              "5",
+              "Dark Fire",
+              null,
+              25,
+              12,
+              "Magical",
+              "Hit three foes and burn them for 8s. Can increase DoT vulnerability or lower damage output."
+            ],
+            [
+              "P10",
+              "Burn at Both Ends",
+              null,
+              null,
+              null,
+              "Passive",
+              "Occasionally gain a burst of haste and mana recovery."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/firelord-summoner-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: AoE DPS. Not a ranking.",
+        "provenance": "AQW Wiki FireLord Summoner (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "911fa7873cdc1f25586bcb432c401bbb2b669d7f348def1bb38021bbcfdedc4e",
+        "fingerprint": "c27f6bdeb9883e01cd6d0b6c722ce6927f1c3c1ecf3a19c98ec49644332cba06",
+        "claim": {
+          "name": "FireLord Summoner (Class)",
+          "source": "https://aqwwiki.wikidot.com/firelord-summoner-class",
+          "family": "class-roles",
+          "value": [
+            "AoE DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/lightcaster-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki LightCaster (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "8311e08b63547bb403d3e663493850b386df2f76b62d833258d31b34056d9c45",
+        "fingerprint": "63589f18ddbd7d10ee03d6449578cdcc7c57633c5872dc043e553ab8e04a6c68",
+        "claim": {
+          "name": "LightCaster (Class)",
+          "source": "https://aqwwiki.wikidot.com/lightcaster-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Lingering Light",
+              null,
+              10,
+              4,
+              "Magical",
+              "Raise enemy damage taken by 3% for 10s, up to 50 stacks."
+            ],
+            [
+              "3",
+              "Light Blast",
+              null,
+              15,
+              4,
+              "Magical",
+              "Guaranteed non-critical hit. Lower enemy hit chance by 5% for 12s, up to five stacks."
+            ],
+            [
+              "4",
+              "Illuminate",
+              null,
+              20,
+              12,
+              "Magical",
+              "Heal yourself and up to six allies. Add 15% to damage, critical chance and damage, hit, dodge, haste and resistance for 12s."
+            ],
+            [
+              "P4",
+              "Mentally Bright",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% intellect."
+            ],
+            [
+              "P4",
+              "Speed of Light",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% haste."
+            ],
+            [
+              "5",
+              "Burned by Light",
+              null,
+              35,
+              15,
+              "Magical",
+              "Heavy hit followed by 700% damage over 10s."
+            ],
+            [
+              "P10",
+              "Power of the Sun",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/lightcaster-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Offensive Support. Not a ranking.",
+        "provenance": "AQW Wiki LightCaster (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "f5c9c51391c009af905ca604f876c4fdb1a9cb4977a934f5fe09256b2f3d02d1",
+        "fingerprint": "c397f9fa0bd206b595b04b453bf3b1f25b00d5f975271266755b8b26f146a14e",
+        "claim": {
+          "name": "LightCaster (Class)",
+          "source": "https://aqwwiki.wikidot.com/lightcaster-class",
+          "family": "class-roles",
+          "value": [
+            "Offensive Support"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/lightmage",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki LightMage; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "1e8fdfa28958bb1e822cd9bb520d5cf6e02fbf1be754e03b36bd8f9940a18901",
+        "fingerprint": "5e7e896cc98cb89e0d015c40a76bb15cdef61d22de88b24250f21bcece347abf",
+        "claim": {
+          "name": "LightMage",
+          "source": "https://aqwwiki.wikidot.com/lightmage",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Light Beacon",
+              null,
+              8,
+              4,
+              "Magical",
+              "Raise enemy damage taken by 2% for 10s, up to 50 stacks."
+            ],
+            [
+              "3",
+              "Light Beam",
+              null,
+              10,
+              4,
+              "Magical",
+              "Guaranteed non-critical hit. Lower enemy hit chance by 5% for 12s, up to two stacks."
+            ],
+            [
+              "4",
+              "Lumenator",
+              null,
+              20,
+              12,
+              "Magical",
+              "Heal yourself and up to six allies. Add 8% to damage, critical chance and damage, hit, dodge, haste and resistance for 12s."
+            ],
+            [
+              "P4",
+              "Bright Mind",
+              null,
+              null,
+              null,
+              "Passive",
+              "+8% intellect."
+            ],
+            [
+              "P4",
+              "Light Speed",
+              null,
+              null,
+              null,
+              "Passive",
+              "+8% haste."
+            ],
+            [
+              "5",
+              "Seared by the Light",
+              null,
+              35,
+              15,
+              "Magical",
+              "Heavy hit followed by 400% damage over 10s."
+            ],
+            [
+              "P10",
+              "Power of the Light",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/lightmage",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Offensive Support. Not a ranking.",
+        "provenance": "AQW Wiki LightMage; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "4f155f09043f7b91a31aca3ba7a8bd2d0f61fde1b178e386846de8955314ab98",
+        "fingerprint": "20e22135d513279525c9e71c8eea54629e52323d7e5466cc19f523f6bd81b71d",
+        "claim": {
+          "name": "LightMage",
+          "source": "https://aqwwiki.wikidot.com/lightmage",
+          "family": "class-roles",
+          "value": [
+            "Offensive Support"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/love-caster-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Love Caster (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "fc69eaac5c53416ab68f764faf89e55752cac1d307154e90a1b4330ece85a397",
+        "fingerprint": "b1dc271e60ebc37f2dd8206bc560bcd413cc5919ffa3dd77ea1db9b93ede8ca1",
+        "claim": {
+          "name": "Love Caster (Class)",
+          "source": "https://aqwwiki.wikidot.com/love-caster-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Love Hurts",
+              null,
+              0,
+              2,
+              "Physical",
+              "Basic strike."
+            ],
+            [
+              "2",
+              "Burned by Love",
+              null,
+              25,
+              5,
+              "Magical",
+              "Hit and burn the target over time."
+            ],
+            [
+              "3",
+              "Love's Torment",
+              null,
+              25,
+              5,
+              "Magical",
+              "Attack with a small stun chance."
+            ],
+            [
+              "4",
+              "Duradun's Scales",
+              null,
+              0,
+              12,
+              "Magical",
+              "Recover health, gain 75% resistance and restore mana for 6s."
+            ],
+            [
+              "P4",
+              "The Heart Knows",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% intellect."
+            ],
+            [
+              "P4",
+              "Falling Fast",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% wisdom."
+            ],
+            [
+              "5",
+              "Wings of Love",
+              null,
+              50,
+              15,
+              "Magical",
+              "Guaranteed non-critical attack. Double haste and halve mana costs for 8s."
+            ],
+            [
+              "P10",
+              "Power of Love",
+              null,
+              null,
+              null,
+              "Passive",
+              "Rarely makes all attacks critical for a short period."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/love-caster-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Love Caster (Class); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "f9330fdac1724d456cc13aeb8fa49a7644b1c7bda46b6da71ad43ff0e4908c5d",
+        "fingerprint": "d7e8396530d9f6b4539323aa2ac494e8100b51b39db57148e18eeaebeb096879",
+        "claim": {
+          "name": "Love Caster (Class)",
+          "source": "https://aqwwiki.wikidot.com/love-caster-class",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/pinkomancer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Pinkomancer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "dac2b9df23505cfa9493857eb0891a19e6c783f1afd7f158ce7eed03c4e12def",
+        "fingerprint": "6635e4e8bd2435bbf43ed009d6af37151c9852f08fb849ae05c3f7f5346c794c",
+        "claim": {
+          "name": "Pinkomancer",
+          "source": "https://aqwwiki.wikidot.com/pinkomancer",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Pink Power!",
+              null,
+              0,
+              2,
+              "Physical",
+              "Basic strike."
+            ],
+            [
+              "2",
+              "Pink Empowerment",
+              null,
+              20,
+              6,
+              "Magical",
+              "Command your companion to deliver a heavy hit."
+            ],
+            [
+              "3",
+              "Tickled Pink",
+              null,
+              15,
+              5,
+              "Magical",
+              "Drain health and reduce enemy damage by 40% for 6s."
+            ],
+            [
+              "4",
+              "Pinkalicious Rage",
+              null,
+              0,
+              3,
+              "Magical",
+              "Trade HP for 20 mana."
+            ],
+            [
+              "P4",
+              "Necrotic Resistance",
+              null,
+              null,
+              null,
+              "Passive",
+              "+30% magic resistance."
+            ],
+            [
+              "P4",
+              "Artix's Weakness",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% haste and +10% hit chance."
+            ],
+            [
+              "5",
+              "Summon BFF",
+              null,
+              45,
+              16,
+              "Magical",
+              "Summon a companion. Frenzy grants 150% extra damage but drains HP over time."
+            ],
+            [
+              "P10",
+              "Incurable Pink Eye",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/pinkomancer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Pinkomancer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "d728ecd36fa19f2a9d213ba72eb59637483d4d980ae8c19524a775e161088424",
+        "fingerprint": "cdc221f0d65d05ae229254a4ab8899e477b952bece1ddf7cd5eea71f6534f0ec",
+        "claim": {
+          "name": "Pinkomancer",
+          "source": "https://aqwwiki.wikidot.com/pinkomancer",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/heavy-metal-necro",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Heavy Metal Necro; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "1c8890bbaadc89fd3ff6e33be71ca8b7b599d79dbdd8e7b37e1ff3472cc8fefc",
+        "fingerprint": "2119229537a4e2847341cf725479a625328d20b64c880a760e80b26fb1c2a979",
+        "claim": {
+          "name": "Heavy Metal Necro",
+          "source": "https://aqwwiki.wikidot.com/heavy-metal-necro",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Twisted Slash",
+              null,
+              0,
+              2,
+              "Physical",
+              "Reduce target haste by 25% for 10s."
+            ],
+            [
+              "2",
+              "Rotting Riff",
+              null,
+              8,
+              5,
+              "Physical",
+              "Gain 25% damage for 3s and recover HP based on damage dealt during a 4s window."
+            ],
+            [
+              "3",
+              "Shattering Sanity",
+              null,
+              15,
+              5,
+              "Physical",
+              "Stronger at low HP. Cut enemy critical chance by 20% for 10s. Cursed Echo grants 30% critical chance for 40s."
+            ],
+            [
+              "4",
+              "Deathly Roar",
+              null,
+              18,
+              5,
+              "Physical",
+              "Cut enemy dodge by 30% and gain 30% haste for 14s."
+            ],
+            [
+              "P4",
+              "Undying Vitality",
+              null,
+              null,
+              null,
+              "Passive",
+              "+300% endurance."
+            ],
+            [
+              "P4",
+              "Malediction",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage and hit chance."
+            ],
+            [
+              "5",
+              "Sacrificial Pact",
+              null,
+              0,
+              3,
+              "Physical",
+              "Spend HP and take 33% more damage for 5s. With Reverberating, gain 33% damage for 8s. Both effects stack three times."
+            ],
+            [
+              "P10",
+              "Effigy of Death",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% critical chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/heavy-metal-necro",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Heavy Metal Necro; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "e255ed2fe8374c63c52b8ba7ea99047c0304875bb2e484a03347613761ab4924",
+        "fingerprint": "655d6b50ebbd5dcc8365dbdacf37df602e118ead5f2648cc7c3ee87ea83a9bae",
+        "claim": {
+          "name": "Heavy Metal Necro",
+          "source": "https://aqwwiki.wikidot.com/heavy-metal-necro",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/dark-metal-necro",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Dark Metal Necro; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "707612c369ce96868bb6359b55ecf328d0122fc7b7ff11c054fb48b1caacdca4",
+        "fingerprint": "9d2f9ccdf51ba71e63fee609d767db4ad244d93c9b5d57d9af7ab0a98dd8291c",
+        "claim": {
+          "name": "Dark Metal Necro",
+          "source": "https://aqwwiki.wikidot.com/dark-metal-necro",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Twisted Slash",
+              null,
+              0,
+              2,
+              "Physical",
+              "Reduce target haste by 25% for 10s."
+            ],
+            [
+              "2",
+              "Rotting Riff",
+              null,
+              8,
+              5,
+              "Physical",
+              "Gain 25% damage for 3s and recover HP based on damage dealt during a 4s window."
+            ],
+            [
+              "3",
+              "Shattering Sanity",
+              null,
+              15,
+              5,
+              "Physical",
+              "Stronger at low HP. Cut enemy critical chance by 20% for 10s. Cursed Echo grants 30% critical chance for 40s."
+            ],
+            [
+              "4",
+              "Deathly Roar",
+              null,
+              18,
+              5,
+              "Physical",
+              "Cut enemy dodge by 30% and gain 30% haste for 14s."
+            ],
+            [
+              "P4",
+              "Undying Vitality",
+              null,
+              null,
+              null,
+              "Passive",
+              "+300% endurance."
+            ],
+            [
+              "P4",
+              "Malediction",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage and hit chance."
+            ],
+            [
+              "5",
+              "Sacrificial Pact",
+              null,
+              0,
+              3,
+              "Physical",
+              "Spend HP and take 33% more damage for 5s. With Reverberating, gain 33% damage for 8s. Both effects stack three times."
+            ],
+            [
+              "P10",
+              "Effigy of Death",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% critical chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/dark-metal-necro",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Dark Metal Necro; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "3cf7774c43e6a1d1ff0cad4e3d3fa92381da8103fa5f4babd6b32d412323b6e3",
+        "fingerprint": "c4900a1c18609dc9889302f41ca6ca681f3893edeef6ebf91b43f26d43ef666f",
+        "claim": {
+          "name": "Dark Metal Necro",
+          "source": "https://aqwwiki.wikidot.com/dark-metal-necro",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/doom-metal-necro",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Doom Metal Necro; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "cb0a3d566681df8e09102d7765c035573242a2de1c6abe3a76acc26bb2bd6a6a",
+        "fingerprint": "cfefe1f4695ef44c2a3b21ccbfbf7737b926027cc5531375fe92e0f5299fddc3",
+        "claim": {
+          "name": "Doom Metal Necro",
+          "source": "https://aqwwiki.wikidot.com/doom-metal-necro",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Twisted Slash",
+              null,
+              0,
+              2,
+              "Physical",
+              "Reduce target haste by 25% for 10s."
+            ],
+            [
+              "2",
+              "Rotting Riff",
+              null,
+              8,
+              5,
+              "Physical",
+              "Gain 25% damage for 3s and recover HP based on damage dealt during a 4s window."
+            ],
+            [
+              "3",
+              "Shattering Sanity",
+              null,
+              15,
+              5,
+              "Physical",
+              "Stronger at low HP. Cut enemy critical chance by 20% for 10s. Cursed Echo grants 30% critical chance for 40s."
+            ],
+            [
+              "4",
+              "Deathly Roar",
+              null,
+              18,
+              5,
+              "Physical",
+              "Cut enemy dodge by 30% and gain 30% haste for 14s."
+            ],
+            [
+              "P4",
+              "Undying Vitality",
+              null,
+              null,
+              null,
+              "Passive",
+              "+300% endurance."
+            ],
+            [
+              "P4",
+              "Malediction",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage and hit chance."
+            ],
+            [
+              "5",
+              "Sacrificial Pact",
+              null,
+              0,
+              3,
+              "Physical",
+              "Spend HP and take 33% more damage for 5s. With Reverberating, gain 33% damage for 8s. Both effects stack three times."
+            ],
+            [
+              "P10",
+              "Effigy of Death",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% critical chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/doom-metal-necro",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Doom Metal Necro; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "bd5377485cac159fd39414a4bd5bd941fb5484c4b1551e19e0b7916bfa3163d4",
+        "fingerprint": "6445949797c8614b23f30d169479ad29380fd373e32d5c3084783c4c8d50116c",
+        "claim": {
+          "name": "Doom Metal Necro",
+          "source": "https://aqwwiki.wikidot.com/doom-metal-necro",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/nu-metal-necro-1",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Nu Metal Necro (1); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "83accf72ed6d8efcf80a92cfed7f2260ea7ccb2a97a5c70d034436b1894a51de",
+        "fingerprint": "4aa12087ef1b0cfad1e18555d5ef5cd8e8e09f1647f95492fa0f650e2e21fa59",
+        "claim": {
+          "name": "Nu Metal Necro (1)",
+          "source": "https://aqwwiki.wikidot.com/nu-metal-necro-1",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Shocking Soudwave",
+              null,
+              10,
+              6,
+              "Physical",
+              "Gain 15% damage and 10% haste for 8s."
+            ],
+            [
+              "3",
+              "Mental Breakdown",
+              null,
+              15,
+              8,
+              "Physical",
+              "Hits harder at low HP and grants 15% critical chance for 10s."
+            ],
+            [
+              "4",
+              "Subsuming Scream",
+              null,
+              10,
+              6,
+              "Physical",
+              "Drain health and cut enemy dodge by 30% for 8s."
+            ],
+            [
+              "P4",
+              "Wild Thrash",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% endurance."
+            ],
+            [
+              "P4",
+              "Mosh Instinct",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ],
+            [
+              "5",
+              "Enraging Pain",
+              null,
+              0,
+              3,
+              "Physical",
+              "Spend health for 20% extra damage for 10s."
+            ],
+            [
+              "P10",
+              "Rampage",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% hit chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/nu-metal-necro-1",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Nu Metal Necro (1); CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "e5e704476a736ce22877874faeb75ca0f993e72ba54c1617f0bf3530d1b3a10f",
+        "fingerprint": "913259fc35584ce7f0648d7c5a4bdfdcb3fa301c8777fb0646da9bd932472c1d",
+        "claim": {
+          "name": "Nu Metal Necro (1)",
+          "source": "https://aqwwiki.wikidot.com/nu-metal-necro-1",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/shadow-rocker",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Shadow Rocker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "bb156993ab6e266cd40a0d66fa446ef297d5ee175273122eaff9e7700c7f362e",
+        "fingerprint": "a67cea36b14d5757457b516d329d3dbd5686b9147d4c977fb639e2e8ef977262",
+        "claim": {
+          "name": "Shadow Rocker",
+          "source": "https://aqwwiki.wikidot.com/shadow-rocker",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Shocking Soudwave",
+              null,
+              10,
+              6,
+              "Physical",
+              "Gain 15% damage and 10% haste for 8s."
+            ],
+            [
+              "3",
+              "Mental Breakdown",
+              null,
+              15,
+              8,
+              "Physical",
+              "Hits harder at low HP and grants 15% critical chance for 10s."
+            ],
+            [
+              "4",
+              "Subsuming Scream",
+              null,
+              10,
+              6,
+              "Physical",
+              "Drain health and cut enemy dodge by 30% for 8s."
+            ],
+            [
+              "P4",
+              "Wild Thrash",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% endurance."
+            ],
+            [
+              "P4",
+              "Mosh Instinct",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ],
+            [
+              "5",
+              "Enraging Pain",
+              null,
+              0,
+              3,
+              "Physical",
+              "Spend health for 20% extra damage for 10s."
+            ],
+            [
+              "P10",
+              "Rampage",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% hit chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/shadow-rocker",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Shadow Rocker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "86cf7e5a459b2acdfde56b8253a5f6342c465774b61624c76213bc60fdbcdbb0",
+        "fingerprint": "353c7ffd6a0e717ad54a3c7f0b9a847018a4af852cea114ecc9f64054ff2f451",
+        "claim": {
+          "name": "Shadow Rocker",
+          "source": "https://aqwwiki.wikidot.com/shadow-rocker",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/unchained-rocker",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact source reviewed for skills, costs, timing and passives. Original summaries only.",
+        "provenance": "AQW Wiki Unchained Rocker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "bf8bce770dfb705ecedd1ddfc877fea72088be503330934ffa9d32aac4141519",
+        "fingerprint": "840b81f3dee0d82ec00024053e9b0556d11f4bd54afa186ebdc1d3d95c0d41f6",
+        "claim": {
+          "name": "Unchained Rocker",
+          "source": "https://aqwwiki.wikidot.com/unchained-rocker",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Shocking Soudwave",
+              null,
+              10,
+              6,
+              "Physical",
+              "Gain 15% damage and 10% haste for 8s."
+            ],
+            [
+              "3",
+              "Mental Breakdown",
+              null,
+              15,
+              8,
+              "Physical",
+              "Hits harder at low HP and grants 15% critical chance for 10s."
+            ],
+            [
+              "4",
+              "Subsuming Scream",
+              null,
+              10,
+              6,
+              "Physical",
+              "Drain health and cut enemy dodge by 30% for 8s."
+            ],
+            [
+              "P4",
+              "Wild Thrash",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% endurance."
+            ],
+            [
+              "P4",
+              "Mosh Instinct",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ],
+            [
+              "5",
+              "Enraging Pain",
+              null,
+              0,
+              3,
+              "Physical",
+              "Spend health for 20% extra damage for 10s."
+            ],
+            [
+              "P10",
+              "Rampage",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% hit chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/unchained-rocker",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on reviewed skill effects: Solo DPS. Not a ranking.",
+        "provenance": "AQW Wiki Unchained Rocker; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "c2bd1293111ac5bb9e072473b2937d8c1f57598aea9550446d58e43222a4028c",
+        "fingerprint": "f4d80bae0f4e1803f2eebed8974a6d45e53df0382cd9ca447eac36cc1239e2ab",
+        "claim": {
+          "name": "Unchained Rocker",
+          "source": "https://aqwwiki.wikidot.com/unchained-rocker",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "requestId": "fed1317a6dd30d0a0aeda3456e05fdf16a0299cc1e73e2fb3f97b6950af6a521",
+        "fingerprint": "c1ee25286c6808d2decf9868c31951d69b9ea6f15c5826c798d93e82fa1dab10",
+        "observationId": "7f21998b562a052c0bade1efb70b944b100196a67742327583dcccf82ebeeefe",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "1803e9872b249a26c0ac4fcb24825da72749744d37f2e05e3da06ca03145faaf",
+        "fingerprint": "43be3faeac54ed21c03f984c30f98acf5b4b1af7c8719c2ef6b3e6008ecd874f",
+        "observationId": "a4e006e44465b2ce89ff61b56b16e62edfb78b094e247440904fca79eb423b08",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "d78c5049a36d59495b7b1db65cb46c243f0cb3fdef2d92594f4e18884384e468",
+        "fingerprint": "83a6e81199c323e6940588c2b6ec7b32115e4310230f91caea53e792b2c183b3",
+        "observationId": "11666ef27a96f416852e8394ca6ccbe971383dd55f7f0283e6752ea8edc7634a",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "da55d2673efb3f209289bea96e40e32caa7a193649bf03a8fa8816813925c979",
+        "fingerprint": "d8497c3056b66ab90f94650d474ecb63c374d17bf0f824aacb62065ce93b4610",
+        "observationId": "b8c61da3a89155b2b118c58c1e8e3a4874647e21ba48b23d4f09e49e78903874",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "01aec49cf0639b5def8c488bbdf0b560ef7474e6f55e75ee79ebdd4f46cd57e6",
+        "fingerprint": "cfc3dbdd377a424237aa6b765fcf7b57a7b636c5ea89e74aabef6f4c95aa7ca7",
+        "observationId": "e0fb790783f5a482136f0b33d2ff497e3a92d495586c559440551527ee8c10a2",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "053044ad243913d681e228b4aa70f6dad9f7bff25124391941ac4535889a46f1",
+        "fingerprint": "96e16fe2b915e27ff1b3d1e8b0cd0ea5bb90b373aad7331cc18328a2ce917212",
+        "observationId": "ab1871e9b1c5692971572d27b33acde1ea0c6c40e122bfa7f2cef9fa85d93929",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "e8af40ade9054b25325b69c3cb9ca76b2b5973368e533249095f4ae324c6b8ae",
+        "fingerprint": "88f65a4b24dde42dd8fd7910285f934be9ec36bb94d1770a3f947f1fffd99c17",
+        "observationId": "9415cbbf0351519ef9cb9c52c1665b8f38ba4f5aed0fae9921483632f7c0e468",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "3a9ad4dc8cb8fbfd4b26f7412b0e4c057837accc274c498127ba6ba78b4ec7be",
+        "fingerprint": "252110543abcea96c5c694996608c3e61f89e4676b500a24f202c449cca9b737",
+        "observationId": "3300d0a97c3e7e0231152a74e7f372ae009807bb81e1f30af1545e4821e7b32b",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "5290223fd478f556bacbadc2e8addf0699c6d3a2cf6dbe604b908b5379cf8be2",
+        "fingerprint": "bf3d8580f920f7b26b35ec88e789b47f5731f9c0dc0f453e17fac9480d74a74b",
+        "observationId": "a9a5082d6a52e81c323dbb5ada422d6eb5a4bc8e0993a006a87d9d32b6ac4960",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "de2a943434043310a6f74182576a2124a602984faa113f605d55d0be5254b957",
+        "fingerprint": "3b7a408c13c5b84f6bb2b81744ae1ef87232a9a56e5d3ce6ccdf349dee4e05e4",
+        "observationId": "5a18e89d26ef34067b81020a57cc0dd5379fcb2d91ad162aaa5fb03e99ce5627",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "774991be5ee198a2238ff7b58f497946dc85eed75586ba2bed831ca4c4c5801a",
+        "fingerprint": "33722716654552140a5a3e3b9e8fc1684ddb94bbd3676dfc529d0fa802df7016",
+        "observationId": "f8959a436765c98f428d690048ac6a41293af8860e8d8c7068d285fdd0c85d26",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "ce273865c8e42edc92ab39a1cf147e07adca332619e10314ee54d9b29e52446f",
+        "fingerprint": "60c7fb1464760428dc8edba2f619c4875a2a8fa34f5311ff9474ac6361133e96",
+        "observationId": "55d45d07e2e1db95b15d011c42a6b624681f2eb9a6f7b626a720e92cb1d618ad",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "3eebc4ebfa870fc6460ee4a90b487bd5237f5f6464931d1437be815f4392d32d",
+        "fingerprint": "9ea4b2a20269145b3d9edd33a31ceb3f38b15f6e52d767b7e3376aacd2ce5788",
+        "observationId": "1e972e7154c6ec5e86f3cec598796eb386a0fd60758f26ef7564e032328018a7",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "55b1db7fa94cad99937c0039b9a649eb97a36313749e47ffa3123c1b8dd56110",
+        "fingerprint": "39a79148ada3ffa38c1aef41c3e6b4bd891e3bae8a95ec9de96528db4c68d7d0",
+        "observationId": "9fb294676d2d7199c243fbb125b4c8a94d8a5cee430c4f108dc7df583f0f733e",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "d9fcc61db257c78a6999c28c76bf819e2dd3b21dd598e16ca308788b967bfd6a",
+        "fingerprint": "a061c5faa47a0e0824ce19ef28d39d2b6c014bd7c153c11f55006dd7287bfbf9",
+        "observationId": "4d6f50d3c7b32cc0de77da0b65471f3697469498f6d682518dbef0ff86cf4732",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "faa93b791392ad811753ad12b53940e2f5c2aec2eb6c44ebc3e62031ed4790c7",
+        "fingerprint": "a66500c3d4e7f099b27684c3b8619e961763ef59d4674fe7376d80e6efee9ebb",
+        "observationId": "29f525caf49ca34771c10c396e21c65f997b8e4950b3cbd2071ad1a0442a93fc",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "5783b8b6317aa00225a06f785829bb137dd51ba5d6432e098a372e1ea736e1a3",
+        "fingerprint": "1c4e1eb3d448fbfe6606d85a43a84530284e347e6e75ac907f57e36375f7b923",
+        "observationId": "a79a88db1cfb2a1bc5639b7262972d5072c7ac3fbc3fae1473281aeb8046feec",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "027ea3570a227069c1de25200389c844962217bb07837c4c2e0c1c6fff22f4b8",
+        "fingerprint": "5fb45a14e5a6bfcc21866bab693bc2b856e013224b33db004f98ec83f84e4b43",
+        "observationId": "637106c9ce100f5da9aea5e37993f34b7a350250dfd2d0db424aca2a9da3d304",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "b056ee32ead219a76b9409f74dc14441bd8cdcd3ab770483302ba4ae1c9d6a83",
+        "fingerprint": "2f4d1b938db564bf7cce39a771781b48b873669c91bb92264744ee3821c25c9e",
+        "observationId": "aecf207087a7b36e4dc8ca2eda0a6ab93dca4605f56827692447fb552ae1ee2d",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "fbb04399270aaedf9fd5017619d00cb90e1f9a66b4805b5580b24d9bdac04fe3",
+        "fingerprint": "b55f551a4214fecce051057e4a13b0cff16606da299128cd83e26d6a0963e543",
+        "observationId": "59898439e5ada1b9ebc59851100dceb9e3a88d4bbb7dd0b52d20e5b07779e113",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "8b496b17e70a28062062123abcd5e859f53adc3424c9bbdee8ddc0a003511ad0",
+        "fingerprint": "cce44d8e3c98f1be771b902042558070b92f9039170a5464aec71bdcfdd9fe25",
+        "observationId": "b65e2aba895a0819cdd2ce6644cf7db7558e6dd93f99cfe6a5b5f79b327a017e",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "a47884ab63803e76e0288779d42f6e36007bf5e49fb3c638f75224aa4441e266",
+        "fingerprint": "775067807292a42f69fe101259013caa5341248f2169e340124bc026258275c3",
+        "observationId": "dbfd0e38216aa5b0cbd0160d70f34d8f67f5702bc1b813c0cd32ac7af7a14e06",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "85180846ddafd7a440409074bfcf01b57ffbe9eadec558cd68f59fe96b0f6bd8",
+        "fingerprint": "5ab0e5555c331a9dc4aa4a7bad34804e68cb6d9d7528a5072e180fa1b3b21bec",
+        "observationId": "032e7833a22d321046b9b1685d607d13f32090cee712bf5c7cb9cfbbfcd80990",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "c042f081c45723a8415cadb4bce72c69d27bee63f2423bf7082c88ba21286b4b",
+        "fingerprint": "098f3f0f22956cec3d84d34835749f3a26624c27c9b2cc00338c4d471fae4ed4",
+        "observationId": "c7b354329a8f8c2b90278327c960558bb434ea9ad69464274a5792310536f4b2",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "fcaef1c01b9910ea1cb30cf96085db9ac1ef5d1297ed10666dd9e29c3c2e7e42",
+        "fingerprint": "2504ee8bfcf15d6c25bd7b820492c568a9822ead4e7ec13dded42910e8db9d3c",
+        "observationId": "21658b0d25eee68c3eeb95fe15e5d7ad0510b5c566b5a011aa61df121a7ccf03",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "396806631f84316a49e4f7ea98c26b79082e2d09e71e9db7c92f7d349431d08f",
+        "fingerprint": "8a609f61011000eea8922d769bdaa79df9afaee0a9e3a25135ae8a1b8ecce9fc",
+        "observationId": "fc8ff3bd5fb231a82a4342b554b083009b88f993468355a11c064e7358207200",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "3b60ea085ad71bafbba4044342ea9d382ef1b8fc75b3fa7411fcf472861ab21c",
+        "fingerprint": "817e6a2849591653d62a0b5e327d5c5b7698522aca1cc5c0e8affd5db369db41",
+        "observationId": "b2486a5972adabce64da46f3ace8f71275e975b9e7b8a4bdcc7b2de9c59e5d32",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "d0013b7d11139c10af8cc46f6e6c36e6f94dc455eef4530d100c4397612377e1",
+        "fingerprint": "4c31f76066d3c7aa65baff915ddc9120527ae05560ea0debd5cf9cc4d8cefe47",
+        "observationId": "6e7e6e43fcb5e74ba832c7df7e83513a5178fa20bf459bc3cfd0fe55a48e9745",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "aa223b7fd618aa7715362ece892f211d17c010ed5b0d9c5f0b9502bb48ce9748",
+        "fingerprint": "0f99659a91623f4abbc7bfab54868a1e5fb83416cf446d879da0394905df4da2",
+        "observationId": "0f7b9f560fa458e7251f0e1f5e642d33d1c7108b5cfac6c01630bff165e18b7b",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "dc916d90b182a05be9f4abf2441c89f41dcae309ed9a589b162cea088e9d1e4c",
+        "fingerprint": "5f489ab8300771825f0ad926d1ba4cd23217c884d35932d32aeaf24e3b7d180e",
+        "observationId": "c6bc72c827f3184b2a09deadce53267972fb98cd213936f6ddaa87832e8dbf83",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "92319725cd6bcf2adde4ac6bd2e31766e6c69bb5c82c62799b75e9eba5f14309",
+        "fingerprint": "69f35596b13682d50ad85638c41a02e1b6b08ceb6a3f71038fae66aaa152bff9",
+        "observationId": "929064fb7019b7a08f38163f083038f5638a351d8bfebf7fda5461829023fd19",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "525a4a5cb4c7e68ffdfebfbcf54e3f815073edd9810a0f42ad08df6a35c73d98",
+        "fingerprint": "32dcfb67cb8fc46fb42656ef92621273083983c272a5f075228e5b0ecde2f762",
+        "observationId": "29acd7ef1cc4db586ff812bb31d52db5761155a30ffda0d0102e7826b14f6f5c",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "131d76df30e1c8b1e29717439449943a742aec7b0e65f86caace54ae4fe6e8b4",
+        "fingerprint": "aab0e75d08ae693e5e03fdedc87cd41e2b6347e7cf2fcf54df8d84dcf755ee9d",
+        "observationId": "6f9a4ba1d96ee96dcf56f3c2d858ccdae33443dd3468d5a0b6916986a6476ca1",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "6cee34202c97917510144ef2d131e70014eb4ed4ae73504eaf085513bb8d0bf1",
+        "fingerprint": "d15f008ad1d0270239b01e4453220bcdc51f39a16f61101426b9de9c68d315ae",
+        "observationId": "ff5d6a30cb6204a68278f0ca9cd480586ff4174006dae808f3b55e81b5d79075",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "10fcc84ef59eec6b0544a53cf872000c5c018baa58b22eb98ffd403eca0554e1",
+        "fingerprint": "cae1fa0fb8f9cb99989ab9c100f6219a62eac3dea1f22e4e798c0a3b2829f0bf",
+        "observationId": "8b82597b5e2aa8022bf10995a4c681fe5a0903a42405b1e3630a2970e632db80",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "911fa7873cdc1f25586bcb432c401bbb2b669d7f348def1bb38021bbcfdedc4e",
+        "fingerprint": "c27f6bdeb9883e01cd6d0b6c722ce6927f1c3c1ecf3a19c98ec49644332cba06",
+        "observationId": "5d91f1cac7c42d8321a5698a00a32ff4054df01e077ddd7d93ec7c6cf9502781",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "8311e08b63547bb403d3e663493850b386df2f76b62d833258d31b34056d9c45",
+        "fingerprint": "63589f18ddbd7d10ee03d6449578cdcc7c57633c5872dc043e553ab8e04a6c68",
+        "observationId": "bde599f3fdee403ec867f736dd23cf3e0a581bba87f421743cc87328c695fb30",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "f5c9c51391c009af905ca604f876c4fdb1a9cb4977a934f5fe09256b2f3d02d1",
+        "fingerprint": "c397f9fa0bd206b595b04b453bf3b1f25b00d5f975271266755b8b26f146a14e",
+        "observationId": "1e1993d5ffa27e9d03d41c9c40fd6ef847b49b89118c3411fff92f1c731b896f",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "1e8fdfa28958bb1e822cd9bb520d5cf6e02fbf1be754e03b36bd8f9940a18901",
+        "fingerprint": "5e7e896cc98cb89e0d015c40a76bb15cdef61d22de88b24250f21bcece347abf",
+        "observationId": "71a3ea5fed55c422afc14fd400ba47493cbd90fa693269622a08f511b2328911",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "4f155f09043f7b91a31aca3ba7a8bd2d0f61fde1b178e386846de8955314ab98",
+        "fingerprint": "20e22135d513279525c9e71c8eea54629e52323d7e5466cc19f523f6bd81b71d",
+        "observationId": "fe271866539e47bbcfcf901ca6bb63ccd5f2919f9f7ada1b9e6491e54a94488e",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "fc69eaac5c53416ab68f764faf89e55752cac1d307154e90a1b4330ece85a397",
+        "fingerprint": "b1dc271e60ebc37f2dd8206bc560bcd413cc5919ffa3dd77ea1db9b93ede8ca1",
+        "observationId": "c20cb82d4f31f70839f4130a76c0355c2a852243e76c94d26f86fb915c3f9668",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "f9330fdac1724d456cc13aeb8fa49a7644b1c7bda46b6da71ad43ff0e4908c5d",
+        "fingerprint": "d7e8396530d9f6b4539323aa2ac494e8100b51b39db57148e18eeaebeb096879",
+        "observationId": "ad20b22147a03605741f058a0458175fe878bbe53dec27e73d385760e0ec14b0",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "dac2b9df23505cfa9493857eb0891a19e6c783f1afd7f158ce7eed03c4e12def",
+        "fingerprint": "6635e4e8bd2435bbf43ed009d6af37151c9852f08fb849ae05c3f7f5346c794c",
+        "observationId": "d8a0db02172fdce6d2c273f0271e21b22a45edb12dbe54df983ca23820115e35",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "d728ecd36fa19f2a9d213ba72eb59637483d4d980ae8c19524a775e161088424",
+        "fingerprint": "cdc221f0d65d05ae229254a4ab8899e477b952bece1ddf7cd5eea71f6534f0ec",
+        "observationId": "7cfa0984f60695ee1b9a8ecdeead7f9f36f3af9b9ae4a34b435692753758ac06",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "1c8890bbaadc89fd3ff6e33be71ca8b7b599d79dbdd8e7b37e1ff3472cc8fefc",
+        "fingerprint": "2119229537a4e2847341cf725479a625328d20b64c880a760e80b26fb1c2a979",
+        "observationId": "b5e67dd745a697c301d1112582dabac92978b1745c0e57f9c44345c53e0609c3",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "e255ed2fe8374c63c52b8ba7ea99047c0304875bb2e484a03347613761ab4924",
+        "fingerprint": "655d6b50ebbd5dcc8365dbdacf37df602e118ead5f2648cc7c3ee87ea83a9bae",
+        "observationId": "f9dbe3228a9077f80065b378b5cf31efa113c039a61f82cd08c87f89004e86ca",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "707612c369ce96868bb6359b55ecf328d0122fc7b7ff11c054fb48b1caacdca4",
+        "fingerprint": "9d2f9ccdf51ba71e63fee609d767db4ad244d93c9b5d57d9af7ab0a98dd8291c",
+        "observationId": "27f249c8f2fa621446d1e2441e19773ec81e065e540d44a143194cacf3ee0593",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "3cf7774c43e6a1d1ff0cad4e3d3fa92381da8103fa5f4babd6b32d412323b6e3",
+        "fingerprint": "c4900a1c18609dc9889302f41ca6ca681f3893edeef6ebf91b43f26d43ef666f",
+        "observationId": "30b98cea2d76d59198a650ab9de690c4192b5d4a36ef455beb2ea52035074cec",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "cb0a3d566681df8e09102d7765c035573242a2de1c6abe3a76acc26bb2bd6a6a",
+        "fingerprint": "cfefe1f4695ef44c2a3b21ccbfbf7737b926027cc5531375fe92e0f5299fddc3",
+        "observationId": "bd90af181da093eba5b5e74934546976cc77e6d385af99d8619f49652e31fcb2",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "bd5377485cac159fd39414a4bd5bd941fb5484c4b1551e19e0b7916bfa3163d4",
+        "fingerprint": "6445949797c8614b23f30d169479ad29380fd373e32d5c3084783c4c8d50116c",
+        "observationId": "b0bbd75560265604f32421e307297586d898a9cb015a5a7c4f0f281fbabaad68",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "83accf72ed6d8efcf80a92cfed7f2260ea7ccb2a97a5c70d034436b1894a51de",
+        "fingerprint": "4aa12087ef1b0cfad1e18555d5ef5cd8e8e09f1647f95492fa0f650e2e21fa59",
+        "observationId": "ec4a5d4671810a7239e0d0c3de0a3c2df1fe9c977d04a198d13b183ff62e688d",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "e5e704476a736ce22877874faeb75ca0f993e72ba54c1617f0bf3530d1b3a10f",
+        "fingerprint": "913259fc35584ce7f0648d7c5a4bdfdcb3fa301c8777fb0646da9bd932472c1d",
+        "observationId": "0d58ffe4f76dfdcdb7338d38a5fdac50fa5d271a8b83151f6015636f6f97a65a",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "bb156993ab6e266cd40a0d66fa446ef297d5ee175273122eaff9e7700c7f362e",
+        "fingerprint": "a67cea36b14d5757457b516d329d3dbd5686b9147d4c977fb639e2e8ef977262",
+        "observationId": "d2b40cbc91afde55df5e807870f875527a84d7d82ef74ec53cbf41d428e4b736",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "86cf7e5a459b2acdfde56b8253a5f6342c465774b61624c76213bc60fdbcdbb0",
+        "fingerprint": "353c7ffd6a0e717ad54a3c7f0b9a847018a4af852cea114ecc9f64054ff2f451",
+        "observationId": "7e4e4658cf13f47e9ffb6a36921b52d90ba7651fe1f0f249858d8cb837024939",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "bf8bce770dfb705ecedd1ddfc877fea72088be503330934ffa9d32aac4141519",
+        "fingerprint": "840b81f3dee0d82ec00024053e9b0556d11f4bd54afa186ebdc1d3d95c0d41f6",
+        "observationId": "b25202e4d7a2c116925ba0c29fa3fd3461e37f1c2eeefe56267eb50613c78f93",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "c2bd1293111ac5bb9e072473b2937d8c1f57598aea9550446d58e43222a4028c",
+        "fingerprint": "f4d80bae0f4e1803f2eebed8974a6d45e53df0382cd9ca447eac36cc1239e2ab",
+        "observationId": "2b38d12f7396ac8773790fa7f900269a9899b3c8e00ef7280ca805f0a1892e80",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      }
+    ]
+  }
 }
