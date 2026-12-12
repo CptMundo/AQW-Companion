@@ -7,8 +7,25 @@ const root=path.resolve(__dirname,'..'),marker='/* AQWC_EVIDENCE_BRIDGE */[]',he
 const hash=v=>crypto.createHash('sha256').update(v).digest('hex'),json=v=>JSON.stringify(v),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const txt=(v,n=500)=>typeof v==='string'&&v.trim()===v&&v.length>0&&v.length<=n;
 const labels=new Set(['Tank','Solo DPS','Burst DPS','AoE DPS','Farmer','Offensive Support','Defensive Support','Healer']);
-function validSkills(rows){
- if(!Array.isArray(rows)||rows.length<5||rows.length>12)return false;
+// Short historical kits must match every slot and name. Never infer completeness
+// from a low row count alone. The default remains five distinct active slots.
+const shortKits=new Map([
+ ['Hobo Highlord (Class)',['hobo-highlord-class','Auto Attack']],
+ ['Obsidian No Class',['obsidian-no-class','Auto Attack']],
+ ['Simple Class',['simple-class','Auto Attack']],
+ ['No Class',['no-class','Simple Strike']],
+ ['Giftbox (Class)',['giftbox-class','Simple Strike']]
+]);
+const unknownMana=new Map([
+ ['The Collector (Class) (Merge)',['the-collector-class-merge','1','Auto Attack']],
+ ['Vindicator Of They (Merge)',['vindicator-of-they-merge','1','Auto Attack']],
+ ['PaladinSlayer',['paladinslayer-1','1','BLADE OF MASSIVE DESTRUCTION']],
+ ['Eternal Inversionist (Class) (AC)',['eternal-inversionist-class-ac','3','Ancient Wrap']]
+]);
+function validSkills(rows,identity={}){
+ if(!Array.isArray(rows)||rows.length<1||rows.length>12)return false;
+ const exact=slug=>identity.sourceHint==='https://aqwwiki.wikidot.com/'+slug;
+ const short=shortKits.get(identity.name),missing=unknownMana.get(identity.name);
  const slots=new Set(),names=new Set();
  for(const a of rows){
   if(!Array.isArray(a)||a.length!==7)return false;
@@ -16,7 +33,19 @@ function validSkills(rows){
   if(!txt(name,100)||names.has(name)||!txt(effect)||icon!==null)return false;
   names.add(name);
   if(passive){if(mana!==null||cd!==null||type!=='Passive')return false;}
-  else{if(!/^[1-5]$/.test(slot)||slots.has(slot)||!Number.isFinite(mana)||mana< -1000||mana>1000||!Number.isFinite(cd)||cd<=0||cd>1000||!['Physical','Magical','Hybrid','True Damage'].includes(type))return false;slots.add(slot);}
+  else{
+   if(!/^[1-5]$/.test(slot)||slots.has(slot)||!Number.isFinite(cd)||cd<=0||cd>1000)return false;
+   const unconfirmed=missing&&exact(missing[0])&&slot===missing[1]&&name===missing[2];
+   if(unconfirmed?mana!==null:!Number.isFinite(mana)||mana< -1000||mana>1000)return false;
+   const dual=identity.name==='PvP Test - Bard'&&exact('pvp-test-bard')&&slot==='5'&&name==='Dissonance'&&type==='Physical / Magical';
+   if(!dual&&!['Physical','Magical','Hybrid','True Damage'].includes(type))return false;
+   slots.add(slot);
+  }
+ }
+ if(short&&exact(short[0])){
+  const expected=[['1',short[1]]];
+  if(identity.name!=='Giftbox (Class)')expected.push(['2','Uprising'],['P4','Aggression'],['P4','Resolute']);
+  return rows.length===expected.length&&expected.every(([slot,name],i)=>rows[i][0]===slot&&rows[i][1]===name);
  }
  return slots.size===5;
 }
@@ -41,7 +70,7 @@ function plan(queue,manifest,reviews){
    if(!q.sourceHint||o.sourceUrl!==q.sourceHint||o.sourceId!=='aqw-wiki'||!c||c.name!==q.name||c.source!==q.sourceHint||c.family!==q.family)reason='exact-class-identity-required';
    else if(q.field==='art')reason='artwork-rights-review-required';
    else if(!['skills','roles'].includes(q.field))reason='unsupported-field';
-   else if(q.field==='skills'&&!validSkills(c.value))reason='invalid-or-incomplete-skill-profile';
+   else if(q.field==='skills'&&!validSkills(c.value,q))reason='invalid-or-incomplete-skill-profile';
    else if(q.field==='roles'&&(!Array.isArray(c.value)||!c.value.length||c.value.length>4||new Set(c.value).size!==c.value.length||!c.value.every(v=>labels.has(v))))reason='invalid-editorial-role-labels';
    else if(memory.comparisons.find(x=>x.requestId===q.id)?.distinctClaims!==1)reason='conflicting-observations';
    else if(memory.entries.filter(x=>x.status==='ready-for-human-review'&&x.observation.requestId===q.id).length!==1)reason='multiple-observations-review-required';
@@ -108,6 +137,20 @@ function selftest(){
  assert.throws(()=>publisher.classReview(report,'b'.repeat(40),next.candidate));
  const active=Array.from({length:5},(_,i)=>[String(i+1),'Skill '+i,null,0,2,'Physical','Fixture']);
  const early=['P1','Early passive',null,null,null,'Passive','Fixture'];
+ const gift={name:'Giftbox (Class)',sourceHint:'https://aqwwiki.wikidot.com/giftbox-class'};
+ const single=[['1','Simple Strike',null,0,2,'Physical','Basic hit.']];
+ assert.ok(validSkills(single,gift));
+ assert.ok(!validSkills(single)&&!validSkills(single,{...gift,name:'Giftbox (Helm)'}));
+ assert.ok(!validSkills(single,{...gift,sourceHint:src}));
+ const simple={name:'No Class',sourceHint:'https://aqwwiki.wikidot.com/no-class'};
+ const short=[...single,['2','Uprising',null,20,4,'Physical','Debuff.'],...['Aggression','Resolute'].map(n=>['P4',n,null,null,null,'Passive','Bonus.'])];
+ assert.ok(validSkills(short,simple));
+ assert.ok(!validSkills(short.slice(0,3),simple)&&!validSkills(short,gift));
+ const uncertain=[['1','Auto Attack',null,null,2,'Physical','Hit.'],...active.slice(1)];
+ const collector={name:'The Collector (Class) (Merge)',sourceHint:'https://aqwwiki.wikidot.com/the-collector-class-merge'};
+ assert.ok(validSkills(uncertain,collector)&&!validSkills(uncertain));
+ assert.ok(!validSkills(uncertain,{...collector,sourceHint:src}));
+ assert.ok(!validSkills(uncertain.map((a,i)=>i===1?[...a.slice(0,3),null,...a.slice(4)]:a),collector));
  assert.ok(validSkills([...active,early]));
  for(const bad of [['P2',...early.slice(1)],['P1','Early passive',null,1,null,'Passive','Fixture'],['P1','Early passive',null,null,null,'Physical','Fixture']])
   assert.equal(validSkills([...active,bad]),false);

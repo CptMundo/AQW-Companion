@@ -40,3 +40,27 @@ const alpha=api.groupClasses(pilot).find(g=>g.label==='Alpha Omega');assert.equa
 assert.equal(api.skills({name:'Alpha DOOMmega',source:url('wrong')},{}).length,0);assert.equal(api.skills({name:'CardClasher (Armor)',source:url('cardclasher-class')},{}).length,0);assert.equal(api.skills(pilot.find(x=>x.name==='Arcana Invoker'),{}).length,8);
 assert.equal(api.build(new Map(),new Map(),[{Name:'CardClasher',Type:'Armor',Count:1}],true,[]).find(x=>x.name==='CardClasher (Class)').ownership,'Not in snapshot');
 const audit=api.coverage(all,existing);assert.equal(audit.entries,all.length);assert.ok(audit.groups<=audit.entries);assert.ok(audit.skillProfiles>=11);assert.ok(audit.unresolved.every(x=>x.missing.length));console.log('CLASS_COVERAGE '+JSON.stringify({...audit,unresolved:audit.unresolved.length}));
+
+// Pin reviewed name + URL pairs without collapsing ownership, inventory or other feeds.
+const ownedVariants=api.build(new Map(db.items),new Map(db.acquisition),[
+ {Name:'ArchFiend (0 AC)',Type:'Class',Count:1},
+ {Name:'Yami no Ronin (Armor)',Type:'Armor',Count:1},
+ {Name:'BladeMaster',Type:'Class',Count:1}
+],true,art);
+const variant=name=>ownedVariants.find(x=>x.name===name);
+assert.equal(variant('ArchFiend (0 AC)').source,url('archfiend-0-ac'));
+assert.equal(variant('ArchFiend (0 AC)').ownership,'Owned');
+assert.equal(variant('ArchFiend (AC)').ownership,'Not in snapshot');
+assert.equal(variant('Yami no Ronin (Class)').ownership,'Not in snapshot');
+assert.equal(variant('BladeMaster').source,null);
+assert.equal(variant('BladeMaster (Class) (0 AC)').ownership,'Not in snapshot');
+assert.equal(variant('Bard (Class)').source,url('bard'));
+assert.equal(variant('Drakel Warlord (Legend)').source,url('drakel-warlord-legend'));
+assert.equal(variant('ArchPaladin (Class) (AC)').canonical,'ArchPaladin');
+assert.equal(ownedVariants.filter(x=>x.name==='Alpha Omega (Legend)').length,1);
+assert.ok(!all.some(x=>['Giftbox (Helm)','Yami no Ronin (Armor)','DragonSoul Shinobi (Armor)','ProtoSartorium (Armor)','Legion Evolved Dark Caster (Armor)','Frost SpiritReaver (Armor)'].includes(x.name)));
+const unrelated=api.build(new Map([['a',{name:'Bard (Class)',type:'Class',slug:url('alternate')}]]),new Map(),[],false,[]);
+assert.equal(unrelated.find(x=>x.name==='Bard (Class)').source,url('alternate'));
+assert.equal(api.skillStats(null,null,'Passive'),'Passive');
+assert.equal(api.skillStats(null,2,'Physical'),'Mana unconfirmed · 2s · Physical');
+assert.equal(api.skillStats(0,2,'Physical'),'0 mana · 2s · Physical');
