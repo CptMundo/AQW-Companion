@@ -31,3 +31,9 @@ The tests check identity, source host, local file signatures, content keys, slot
 The 2026-12-12 follow-up retains the class portrait on skill and effect matches. The matching icon uses the same slot, skill and source lookup as the detail view. The slot label survives an unavailable image. The ordinary class grid does not request a full skill bar for every class.
 
 The additional 78 unchanged images in assets/class-skills use their documented filenames at https://aqwwiki.wdfiles.com/local--files/classes-skills/. The selection covers frequently repeated abilities, complete class kits including Void Highlord, Verus DoomKnight, Dragon of Time and Yami no Ronin, and several classes that lacked a single local file. Together with the prior icons, 1,834 placements resolve locally using 123 distinct icons, including 24 embedded images. The remaining 1,067 placements use 413 remote references. Local coverage is measured by tests against the exact icon lookup used by the site.
+
+## Alternate portraits
+
+The Alternate portraits checkbox changes both the grid and the selected profile. It starts off and keeps its state during navigation within the page. No account setting is written. The browser requests one portrait per visible card and can try the other view if the selected image fails.
+
+The alternatePortraits table in class-index.js binds a second original URL and content key to 355 exact entries using the same source and contributor credits as the primary view. The other 20 keep their primary image. Each profile with two views links both originals under Artwork & credits. The second views use 234 distinct PNGs, including two already available in the primary set. The combined catalog uses 477 portrait files. The control deliberately avoids assuming that every pair is in a uniform gender order.
