@@ -1,6 +1,8 @@
 # AQW Companion — live priorities and backlog
 Update when owner changes priorities; don't assume every historical idea is approved. Technical status must be refreshed from main/PRs, not this roadmap.
 ## P0 active
+
+- Owner approved Smart Progression Engine, Personal Farming Planner and Engine Reliability; defer Equipment Advisor and Personal Loadouts. PR471 first integration open (head 6a5b790149dbaa3934b38f9f988269b02c7e47c1): reviewed action ordering in Home, shared farming-map prioritization in existing Wishlist and safe mixed-literal journal parser. Full account-wide progression, broader planning, 114 evidence requests, historical journal validation remain. Exact-head CI then explicit merge approval; no new tabs or unauthorized API access.
 - 2026-12-12 Class Index. #456–470 merged, 292 cards for 375 entries. #469 and #470 published with 208 complete local kits, collection filters and Wishlist, comparison, activity builds, tiers and farm suggestions. Next expand verified plans, local icons, gear and ranking evidence. Seek player review before claiming validation. Check real accounts with consent. Keep nine uncertain costs, CTR Aegis exception and nine unresolved roles visible. Review journal warnings. No automated Wiki access or automatic release.
 - PR437–440 and PR447–450 merged. PR356/363/350 closed unmerged. Earlier stage notes below are historical.
 - PR449 opened on PR447: individual engine metrics, simple More info, visible-tab minute refresh, bounded structured change history with before/after and exact commit; independent publisher telemetry not measured. Validate exact-head CI, approved merge/retarget, trusted main persistence and public browser; no autonomous publication enabled.
