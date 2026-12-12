@@ -8721,7 +8721,6 @@ function renderNextProjects(){
   rows.push({project:p,recommendation,stats});
  }
  if(!rows.length){root.append(node('p','No unfinished Wishlist goals. Add an item to start tracking it.','muted tiny'));root.scrollTop=scroll;return}
- root.append(node('p','Your next steps · reviewed actions first, checklist progress second. Access and completion must be confirmed in game.','muted tiny'));
  const ranked=api.progressionOrder(rows);
  const renderGoal=({project:p,recommendation:r,stats})=>{
   const line=node('div',undefined,'homeentry home-next-project');line.dataset.goal=api.key(p.name);line.dataset.state=r.state;
