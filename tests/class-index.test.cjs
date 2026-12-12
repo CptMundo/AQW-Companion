@@ -93,11 +93,26 @@ assert.equal(additions.length,4);
 const skillClaims=additions.flatMap(b=>b.submissions.map(o=>o.claim)).filter(c=>c.family==='class-skills');
 assert.equal(skillClaims.length,160);
 assert.equal(skillClaims.reduce((n,x)=>n+x.value.length,0),1228);
+// Exact source-reviewed corrections preserve every other historical field.
+const defaultManaCases=[["The Collector (Class) (Merge)","the-collector-class-merge","Auto Attack"],["The Collector (Class) (AC)","the-collector-class-ac","Auto Attack"],["The Collector (Class) (0 AC)","the-collector-class-0-ac","Auto Attack"],["Vindicator Of They (Merge)","vindicator-of-they-merge","Auto Attack"],["Vindicator Of They (AC)","vindicator-of-they-ac","Auto Attack"],["PaladinSlayer","paladinslayer-1","BLADE OF MASSIVE DESTRUCTION"],["PALADINSLAYER","paladinslayer-2","BLADE OF MASSIVE DESTRUCTION"]];
+const defaultManaById=new Map(defaultManaCases.map(([name,slug,skill])=>[JSON.stringify([name,url(slug)]),skill]));
 for(const claim of skillClaims){
  const row=all.find(r=>r.name===claim.name&&r.source===claim.source);
  assert.ok(row,claim.name);
- assert.deepEqual(api.skills(row,existing),claim.value,claim.name);
+ const skillName=defaultManaById.get(JSON.stringify([row.name,row.source]));
+ const expected=skillName?claim.value.map(s=>s[0]==='1'&&s[1]===skillName&&s[3]===null&&s[4]===2&&s[5]==='Physical'?[...s.slice(0,3),0,...s.slice(4)]:s):claim.value;
+ assert.deepEqual(api.skills(row,existing),expected,claim.name);
 }
+for(const [name,slug,skill] of defaultManaCases){
+ const row=all.find(r=>r.name===name&&r.source===url(slug));
+ assert.ok(row,name);const found=api.skills(row,existing).find(s=>s[0]==='1'&&s[1]===skill);
+ assert.equal(found[3],0,name);assert.equal(api.skillStats(found[3],found[4],found[5]),'0 mana · 2s · Physical');
+ const wrong={...row,source:url('unrelated-fixture')};const wrongSkill=api.skills(wrong,existing).find(s=>s[0]==='1'&&s[1]===skill);
+ if(wrongSkill)assert.equal(wrongSkill[3],null,'No cross-source correction');
+}
+assert.equal(kit('Cryomancer Mini Pet Coming Soon').find(s=>s[1]==='Decisive Strike')[3],null);
+assert.equal(all.flatMap(r=>api.skills(r,existing)).filter(s=>s[5]!=='Passive'&&s[3]===null).length,2);
+console.log('Seven exact official-source default mana corrections passed');
 
 // Search matches the same variant that passes the ownership and role filters.
 const results=(q,rows=all,role='all',ownership='all')=>api.searchGroups(rows,q,role,ownership,existing);

@@ -966,12 +966,19 @@ function build(meta,acq,inventory,loaded,art){
  }
  return [...rows.values()].sort((a,b)=>a.name.localeCompare(b.name)||String(a.source).localeCompare(String(b.source)));
 }
+// Source-reviewed default attack costs, separate from the immutable historical evidence batches.
+const confirmedDefaultMana=Object.freeze({"[\"The Collector (Class) (Merge)\",\"https://aqwwiki.wikidot.com/the-collector-class-merge\"]":"Auto Attack","[\"The Collector (Class) (AC)\",\"https://aqwwiki.wikidot.com/the-collector-class-ac\"]":"Auto Attack","[\"The Collector (Class) (0 AC)\",\"https://aqwwiki.wikidot.com/the-collector-class-0-ac\"]":"Auto Attack","[\"Vindicator Of They (Merge)\",\"https://aqwwiki.wikidot.com/vindicator-of-they-merge\"]":"Auto Attack","[\"Vindicator Of They (AC)\",\"https://aqwwiki.wikidot.com/vindicator-of-they-ac\"]":"Auto Attack","[\"PaladinSlayer\",\"https://aqwwiki.wikidot.com/paladinslayer-1\"]":"BLADE OF MASSIVE DESTRUCTION","[\"PALADINSLAYER\",\"https://aqwwiki.wikidot.com/paladinslayer-2\"]":"BLADE OF MASSIVE DESTRUCTION"});
+function withConfirmedDefaultMana(row,kit){
+ const name=confirmedDefaultMana[JSON.stringify([row.name,row.source])];
+ if(!name)return kit;
+ return kit.map(skill=>skill[0]==='1'&&skill[1]===name&&skill[3]===null&&skill[4]===2&&skill[5]==='Physical'?[...skill.slice(0,3),0,...skill.slice(4)]:skill);
+}
 function skills(row,existing){
  if(row.reference)return skills(row.reference,existing);
  const reviewed=reviewedRecord(row);if(reviewed)return reviewedSkills[reviewed.family]||[];
  const slugs={'Lord of Order':'lord-of-order-quest','Legion Revenant':'legion-revenant-class','Paladin Chronomancer':'paladin-chronomancer','Chrono ShadowHunter':'chrono-shadowhunter'};
  if(['https://aqwwiki.wikidot.com/shadowscythe-general-class-merge','https://aqwwiki.wikidot.com/shadowscythe-general-class-ac'].includes(row.source)&&/^ShadowScythe General \(Class\) \((Merge|AC)\)$/.test(row.name))return ssg;
- const canonical=profileBindings[JSON.stringify([row.name,row.source])]||row.name;const current=(profileBindings[JSON.stringify([row.name,row.source])]||row.source==='https://aqwwiki.wikidot.com/'+slugs[canonical])?existing[canonical]||[]:[];return current.length?current:bridgeById.get(row.id)?.skills||[];
+ const canonical=profileBindings[JSON.stringify([row.name,row.source])]||row.name;const current=(profileBindings[JSON.stringify([row.name,row.source])]||row.source==='https://aqwwiki.wikidot.com/'+slugs[canonical])?existing[canonical]||[]:[];return withConfirmedDefaultMana(row,current.length?current:bridgeById.get(row.id)?.skills||[]);
 }
 // Display only. Each slug is paired with the exact name in classVisuals.
 // Never derive membership from a suffix, shared skills, art or inventory text.
