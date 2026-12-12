@@ -1,5 +1,361 @@
 {
   "schema": 1,
   "integrated": [],
-  "pending": null
+  "pending": {
+    "schema": 1,
+    "id": "starter-20261212",
+    "expectedCandidates": 6,
+    "submissions": [
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/mage",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Seven documented skills and passives.",
+        "provenance": "AQW Wiki Mage; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "0b3a151f5600ae94d3fef8d69965e136258d73900584cb28ef9f2565d97ddff2",
+        "fingerprint": "49d494821abf14b52e2326a8ad57740fdd2a0d18a03a6f456ca31b521ebc3c30",
+        "claim": {
+          "name": "Mage",
+          "source": "https://aqwwiki.wikidot.com/mage",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Single-target weapon hit."
+            ],
+            [
+              "2",
+              "Fireball",
+              null,
+              20,
+              6,
+              "Magical",
+              "Applies Scorched damage over time. Consumes Frozen Blood for double damage."
+            ],
+            [
+              "3",
+              "Ice Shard",
+              null,
+              15,
+              6,
+              "Magical",
+              "Unless Scorched is present, Frozen Blood cuts haste and damage dealt by 20% for 10s."
+            ],
+            [
+              "4",
+              "Explosion",
+              null,
+              10,
+              3,
+              "Magical",
+              "Hits one enemy plus up to three others. Consumes Scorched for a detonation 1s later."
+            ],
+            [
+              "P4",
+              "Hot Headed",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% magic damage and hit chance."
+            ],
+            [
+              "P4",
+              "Chilled Out",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 10% less damage."
+            ],
+            [
+              "5",
+              "Arcane Shield",
+              null,
+              0,
+              20,
+              "Magical",
+              "For 10s, mana absorbs part of incoming damage. Scales with spell power."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/mage",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on Explosion hitting up to four enemies.",
+        "provenance": "AQW Wiki Mage; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "cd0e6dce4269a38bc99a998eff73a445e36621355dad829b4ac5dbcd01d12aea",
+        "fingerprint": "de3fb8ac9c8546e74c9936e5c0a6b2c7b4f380654ed6cc9b1dc458ae83e8c64d",
+        "claim": {
+          "name": "Mage",
+          "source": "https://aqwwiki.wikidot.com/mage",
+          "family": "class-roles",
+          "value": [
+            "AoE DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/healer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Seven documented skills and passives.",
+        "provenance": "AQW Wiki Healer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "029b0e1179e4bae1f670d3ad0056d2177a8c8a4235f831094f742f30ccc2a777",
+        "fingerprint": "856676f024888d59b5e58145d1ff848787ef9d7f515ae09c65e37d7e6a9acd3a",
+        "claim": {
+          "name": "Healer",
+          "source": "https://aqwwiki.wikidot.com/healer",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Single-target weapon hit."
+            ],
+            [
+              "2",
+              "Heartbeat",
+              null,
+              15,
+              2,
+              "Magical",
+              "Magic damage plus 15% of your current HP."
+            ],
+            [
+              "3",
+              "Healing Word",
+              null,
+              20,
+              8,
+              "Magical",
+              "Strong heal and 16s of Radiance healing on the primary ally or yourself. Smaller heal on up to six others."
+            ],
+            [
+              "4",
+              "Energy Flow",
+              null,
+              5,
+              12,
+              "Magical",
+              "Gain mana when the target takes damage for 12s. Reduces its damage output by 30% for 8s."
+            ],
+            [
+              "P4",
+              "Pure Hearted",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% healing power and hit chance."
+            ],
+            [
+              "P4",
+              "Resolute",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage resistance."
+            ],
+            [
+              "5",
+              "Holy",
+              null,
+              20,
+              8,
+              "Magical",
+              "350% damage with a 2.5× multiplier against undead."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/healer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial role based on group healing from Healing Word.",
+        "provenance": "AQW Wiki Healer; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "edfe2b1b1ddb7ec45336ce7751f725ed52e87d515df8cd2d00683b71bec9fbe9",
+        "fingerprint": "33d9037f5b2f725e1e0506a3c2f68e64fed0b932473408adc39380f2fb9dc3c8",
+        "claim": {
+          "name": "Healer",
+          "source": "https://aqwwiki.wikidot.com/healer",
+          "family": "class-roles",
+          "value": [
+            "Healer"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/rogue",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Seven documented skills and passives. Concealed Blade duration omitted: description and note disagree (7 vs 12 seconds).",
+        "provenance": "AQW Wiki Rogue; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "a5c44700c38685cee214753534cba523f4cb2838d854893f4993bc9407d6abd8",
+        "fingerprint": "13f3ee52b0d650a747cb4bad30740a66ada36773c21d15ff8c934650acaf095a",
+        "claim": {
+          "name": "Rogue",
+          "source": "https://aqwwiki.wikidot.com/rogue",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              1.5,
+              "Physical",
+              "Damage scales with attack power instead of weapon damage."
+            ],
+            [
+              "2",
+              "Viper's Kiss",
+              null,
+              10,
+              3,
+              "Physical",
+              "Weapon hit followed by 7s of poison."
+            ],
+            [
+              "3",
+              "Footwork",
+              null,
+              20,
+              16,
+              "Physical",
+              "Gain 30% haste and dodge for 7s."
+            ],
+            [
+              "4",
+              "Stiletto",
+              null,
+              20,
+              20,
+              "Physical",
+              "Concealed Blade boosts attacks against enemies below 40% HP. The bonus grows as HP falls. Duration disputed."
+            ],
+            [
+              "P4",
+              "Elusive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% dodge."
+            ],
+            [
+              "P4",
+              "Incisive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit chance and +15% critical chance."
+            ],
+            [
+              "5",
+              "Opportunity's Strike",
+              null,
+              10,
+              4,
+              "Physical",
+              "Stronger as Viper's Kiss approaches expiry."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/rogue",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial capability based on single-target poison, finisher and self dodge buff.",
+        "provenance": "AQW Wiki Rogue; CC BY-SA 3.0 unless otherwise stated. Factual summary only.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "20a4b608006b7be044beaa2412cb1baa65e6d58544fbe59cca26cd8a50ed5782",
+        "fingerprint": "ab92a7da1cb0d3a3ad07de526424d41e0f7e51b2e8838a3287a2296ae19bdd23",
+        "claim": {
+          "name": "Rogue",
+          "source": "https://aqwwiki.wikidot.com/rogue",
+          "family": "class-roles",
+          "value": [
+            "Solo DPS"
+          ]
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "requestId": "0b3a151f5600ae94d3fef8d69965e136258d73900584cb28ef9f2565d97ddff2",
+        "fingerprint": "49d494821abf14b52e2326a8ad57740fdd2a0d18a03a6f456ca31b521ebc3c30",
+        "observationId": "b1da184b14c52371c317f4bb6dfeabfb556e4daeb9592798fab056f6545912d0",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "cd0e6dce4269a38bc99a998eff73a445e36621355dad829b4ac5dbcd01d12aea",
+        "fingerprint": "de3fb8ac9c8546e74c9936e5c0a6b2c7b4f380654ed6cc9b1dc458ae83e8c64d",
+        "observationId": "804a98e76767486c6c86430e6aec3b9c2339db3f6dc46b5cc447685204fe4286",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "029b0e1179e4bae1f670d3ad0056d2177a8c8a4235f831094f742f30ccc2a777",
+        "fingerprint": "856676f024888d59b5e58145d1ff848787ef9d7f515ae09c65e37d7e6a9acd3a",
+        "observationId": "1e8bee842078a96a074890dbe327b77ac9c5bea4f5762fd5c4708e3c28405c09",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "edfe2b1b1ddb7ec45336ce7751f725ed52e87d515df8cd2d00683b71bec9fbe9",
+        "fingerprint": "33d9037f5b2f725e1e0506a3c2f68e64fed0b932473408adc39380f2fb9dc3c8",
+        "observationId": "328f6a0f1acda3f7b3915ea8f8a56a67f3ff3f9ff306bcca1472f035ec9b4f5d",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "a5c44700c38685cee214753534cba523f4cb2838d854893f4993bc9407d6abd8",
+        "fingerprint": "13f3ee52b0d650a747cb4bad30740a66ada36773c21d15ff8c934650acaf095a",
+        "observationId": "30a9ff38fd2fbe0e94505d106575f5d2dfecd523f58d4d640b3091d83655736e",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "20a4b608006b7be044beaa2412cb1baa65e6d58544fbe59cca26cd8a50ed5782",
+        "fingerprint": "ab92a7da1cb0d3a3ad07de526424d41e0f7e51b2e8838a3287a2296ae19bdd23",
+        "observationId": "17c39f2d183b9e269451e0b710983e05bf6d76859952703c15b25854bafb23c3",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      }
+    ]
+  }
 }
