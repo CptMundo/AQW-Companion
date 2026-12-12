@@ -253,6 +253,9 @@ console.log('LOCAL_SKILL_ICONS',{localUses,completeKits,distinct:sources.size});
   assert.ok(strips.length>0);
   const artUrls=strips.flatMap(n=>collect(n,'img')).map(n=>n.src);
   assert.ok(artUrls.length&&artUrls.every(s=>s.startsWith('assets/')||s.startsWith('data:image/')));
+  get('remote-icons').checked=true;get('remote-icons').onchange();
+  assert.ok(find(grid,'ci-strip').flatMap(n=>collect(n,'img')).some(n=>n.src.startsWith('https://aqwwiki.wdfiles.com/local--files/classes-skills/')));
+  get('remote-icons').checked=false;get('remote-icons').onchange();
   search.value='ArchFiend';search.oninput();
   const card=find(grid,'ci-card')[0];
   assert.deepEqual(find(card,'ci-types')[0].children.map(n=>n.textContent),['0 AC','AC']);
@@ -331,3 +334,23 @@ for(const name of ['ArchFiend (AC)','ArchFiend (0 AC)','Arcana Invoker','ArchMag
  console.log('CLASS_DECISIONS',{encounters:fights.length,ratings:scores.length,setups:all.flatMap(r=>api.setupsFor(r,{fights})).length});
  assert.ok(scores.length>200);
 }
+
+ // Generic inventory names from the owner's screenshot: keep exact version ownership separate.
+ {
+  const names=['Antique Hunter','ArchPaladin','Bard'];
+  const rows=api.build(new Map(db.items),new Map(db.acquisition),names.map(Name=>({Name,Type:'Class',Count:1})),true,art);
+  for(const name of names){
+   const generic=rows.find(r=>r.name===name&&r.source===null);
+   assert.ok(generic?.reference,name+' has documented reference');
+   assert.ok(generic.art&&generic.roles.length&&api.skills(generic,existing).length,name+' has art, roles, skills');
+   assert.equal(generic.ownership,'Owned');
+   const group=api.groupClasses(rows).find(g=>g.label===name);
+   assert.ok(group.variants.includes(generic));
+   assert.ok(group.variants.filter(r=>r.source).every(r=>r.ownership==='Not owned'));
+   assert.ok(api.skills(generic,existing).every(s=>api.skillIcon(generic,s,globalThis.AQW_DRAKATH_SKILL_ICONS)));
+  }
+  assert.equal(api.catalogState(rows).collected,0);
+  assert.equal(api.catalogState(rows).total,292);
+  const unrelated=api.build(new Map(),new Map(),[{Name:'Antique Hunter',Type:'Armor',Count:1}],true,[]);
+  assert.ok(!unrelated.some(r=>r.reference));
+ }
