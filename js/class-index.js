@@ -930,7 +930,7 @@ const bundledSkillIcons=new Set(["AIa1.png","AIa2.png","AIa3.png","AIa4.png","AI
 function skillIcon(row,skill,embedded={}){
  const [slot,name,legacy]=skill;
  const v=visualFor(row);
- const file=v?v.icons[slot+' '+name]:legacy;
+ const referenceVisual=row.reference?visualFor(row.reference):v;const file=referenceVisual?referenceVisual.icons[slot+' '+name]:legacy;
  if(!file||!/^[-A-Za-z0-9_]+\.png$/.test(file))return null;
  if(bundledSkillIcons.has(file))return 'assets/class-skills/'+file;
  return embedded?.[file]?.data||'https://aqwwiki.wdfiles.com/local--files/classes-skills/'+file;
@@ -948,9 +948,26 @@ function build(meta,acq,inventory,loaded,art){
  for(const [name,slug] of supplemental)add({name,type:'Class'},'https://aqwwiki.wikidot.com/'+slug);
  for(const r of reviewedRecords)add({name:r.name,type:'Class'},r.source);
  for(const x of inventory.filter(x=>isClass(x.Type)))if(![...rows.values()].some(v=>norm(v.name)===norm(classIdentity(x.Name,null).name)))add({name:x.Name,type:'Class'},null);
+ // Generic owned inventory labels can show a documented reference without assigning an edition.
+ const known=[...rows.values()].filter(r=>visualFor(r)),byLabel=new Map();
+ for(const row of known){
+  const variant=variantOf(row);if(!variant)continue;
+  const label=ownedName(variant.label);if(!byLabel.has(label))byLabel.set(label,[]);
+  byLabel.get(label).push(row);
+ }
+ for(const row of rows.values()){
+  if(row.source||row.ownership!=='Owned')continue;
+  const matches=byLabel.get(ownedName(row.name));if(!matches?.length)continue;
+  const first=matches[0],visual=visualFor(first);
+  const shared=first.roles.filter(role=>matches.every(v=>v.roles.includes(role)));
+  if(!shared.length||!matches.every(v=>visualFor(v).asset===visual.asset&&JSON.stringify(visualFor(v).icons)===JSON.stringify(visual.icons)))continue;
+  row.reference={id:first.id,name:first.name,source:first.source,label:variantOf(first).label};
+  row.art=first.art;row.roles=shared;
+ }
  return [...rows.values()].sort((a,b)=>a.name.localeCompare(b.name)||String(a.source).localeCompare(String(b.source)));
 }
 function skills(row,existing){
+ if(row.reference)return skills(row.reference,existing);
  const reviewed=reviewedRecord(row);if(reviewed)return reviewedSkills[reviewed.family]||[];
  const slugs={'Lord of Order':'lord-of-order-quest','Legion Revenant':'legion-revenant-class','Paladin Chronomancer':'paladin-chronomancer','Chrono ShadowHunter':'chrono-shadowhunter'};
  if(['https://aqwwiki.wikidot.com/shadowscythe-general-class-merge','https://aqwwiki.wikidot.com/shadowscythe-general-class-ac'].includes(row.source)&&/^ShadowScythe General \(Class\) \((Merge|AC)\)$/.test(row.name))return ssg;
@@ -1040,6 +1057,8 @@ for(const [label,entries] of [
  }
 }
 function variantOf(row){
+ if(row.reference)return {label:row.reference.label,type:'Version unconfirmed',name:row.name};
+ if(row.source===wikiBase+'bard'&&row.name==='Bard (Class)')return {label:'Bard',type:'Class',name:row.name};
  const entry=variantDirectory.get(row.source);
  return entry?.name===row.name?entry:null;
 }
@@ -1232,7 +1251,7 @@ function classPlan(r,ctx){
 function recommend(rows,ctx,missing,plans){
  if(!ctx.loaded)return [];
  const result=[],goals=ctx.goals||[],used=new Set();
- const ownedRoles=new Set(rows.filter(r=>r.ownership==='Owned').flatMap(r=>r.roles));
+ const ownedRoles=new Set(rows.filter(r=>r.ownership==='Owned'&&!r.reference).flatMap(r=>r.roles));
  const seasonal=ctx.events||[];
  function add(r,goal,plan){
   const steps=goal?.steps||[],name=r?.name||goal.name;
@@ -1279,12 +1298,24 @@ function recommend(rows,ctx,missing,plans){
 }
 const sessionChoices={pair:['',''],activity:'Farming',fight:'',grades:new Map(),gear:new Map()};
 
+// Display-only capability refinement; keep reviewed engine ledger replay identical.
+function displayRoles(row){
+ const ref=row.reference||row;
+ if(ref.name==='ArchPaladin (0 AC)'&&ref.source===wikiBase+'archpaladin-0-ac'&&row.roles.includes('Defensive Support'))return [...new Set([...row.roles,'Healer'])];
+ if(row.reference?.label==='ArchPaladin'&&row.roles.includes('Defensive Support'))return [...new Set([...row.roles,'Healer'])];
+ return row.roles;
+}
+const historicalRoles=new Set(['hobo-highlord-class','simple-class','no-class','obsidian-no-class','giftbox-class','infinity-hero','hollowborn-no-class','umbra-infinity-demo-class','ctr-aegis'].map(s=>wikiBase+s));
+function roleLabel(row){
+ const labels=displayRoles(row);
+ return labels.length?labels.join(' · '):historicalRoles.has(row.source)?'Historical / test kit':'Role not classified';
+}
 function render(root,ctx){
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const button=(text,fn,cls='smallbutton')=>{const n=el('button',text,cls);n.type='button';n.onclick=fn;return n;};
  const link=(text,url)=>{const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
- const rows=build(ctx.meta,ctx.acq,ctx.inventory,ctx.loaded,ctx.art),grid=root.querySelector('[data-ci-grid]'),detail=root.querySelector('[data-ci-detail]'),search=root.querySelector('[data-ci-search]'),role=root.querySelector('[data-ci-role]'),own=root.querySelector('[data-ci-own]'),summary=root.querySelector('[data-ci-summary]'),mode=root.querySelector('[data-ci-mode]');
- const alternate=root.querySelector('[data-ci-alternate]');
+ const rows=build(ctx.meta,ctx.acq,ctx.inventory,ctx.loaded,ctx.art).map(r=>({...r,roles:displayRoles(r)})),grid=root.querySelector('[data-ci-grid]'),detail=root.querySelector('[data-ci-detail]'),search=root.querySelector('[data-ci-search]'),role=root.querySelector('[data-ci-role]'),own=root.querySelector('[data-ci-own]'),summary=root.querySelector('[data-ci-summary]'),mode=root.querySelector('[data-ci-mode]');
+ const alternate=root.querySelector('[data-ci-alternate]'),remoteIcons=root.querySelector('[data-ci-remote-icons]');
  const state=sessionChoices,collection=catalogState(rows),catalog=rows.filter(r=>exactPage(r));
  const plans=new Map(catalog.map(r=>[r.id,classPlan(r,ctx)]));
  const goals=ctx.goals||[],fights=ctx.fights||[];
@@ -1563,7 +1594,7 @@ function render(root,ctx){
   if(!active.length)return null;
   const strip=el('span',undefined,'ci-strip');
   strip.setAttribute('aria-hidden','true');
-  for(const skill of active)strip.append(skillBadge(row,skill,true));
+  for(const skill of active)strip.append(skillBadge(row,skill,!remoteIcons?.checked));
   return strip;
  }
  function matchedSkill(row,skill){
@@ -1599,12 +1630,12 @@ function render(root,ctx){
   frame.append(img);img.src=primary;
   return frame;
  }
- function tags(r){const n=el('p',r.roles.length?r.roles.join(' · '):'Role not classified','ci-roles');if(r.roles.length)n.title='Editorial capability labels; not measured rankings';return n;}
+ function tags(r){const n=el('p',roleLabel(r),'ci-roles');if(r.roles.length)n.title='Editorial capability labels; not measured rankings';return n;}
  function navigate(id){if(ctx.navigate)ctx.navigate(id);else{setSelection(id);draw();}}
  function show(r){navigate(r.id);}
  function profile(r){
   grid.hidden=true;detail.hidden=false;detail.replaceChildren(button(mode.value==='index'?'← All classes':'← Back to results',()=>{navigate(null);(mode.value==='index'?search:mode).focus();}));const head=el('div',undefined,'ci-profile-head'),info=el('div');info.append(el('h2',r.name),tags(r),el('p',[r.ownership,...r.flags].join(' · '),'muted tiny'));if(r.source)info.append(link(directoryPages.has(r.source)?'AQW Wiki · source & acquisition ↗':'AQW Wiki · source ↗',r.source));
-  if(!directoryPages.has(r.source))info.append(button('How to obtain',()=>ctx.obtain(r.name)));
+  if(r.reference){info.append(el('p','Owned inventory label · exact edition unconfirmed. Portrait and skills are a documented reference, not verified edition ownership.','muted tiny'),link('Reference class source ↗',r.reference.source));}else if(!directoryPages.has(r.source))info.append(button('How to obtain',()=>ctx.obtain(r.name)));
   if(r.art?.original){
    const credits=el('details',undefined,'ci-credits');
    credits.append(el('summary','Artwork & credits'),el('p',r.art.credit),link('Source image ↗',r.art.original));
@@ -1626,7 +1657,7 @@ function render(root,ctx){
      b.title=v.name;
      b.setAttribute('aria-pressed',String(v.id===r.id));
      b.disabled=v.id===r.id;
-     b.append(el('strong',variantOf(v).type),el('small',v.ownership,v.ownership==='Owned'?'ci-owned':'muted'));
+     b.append(el('strong',variantOf(v).type),el('small',v.reference?'Owned · version unconfirmed':v.ownership,v.ownership==='Owned'?'ci-owned':'muted'));
      section.append(b);
     }
     detail.append(section);
@@ -1681,7 +1712,7 @@ function render(root,ctx){
     const strip=skillStrip(r);
     if(strip)card.append(strip);
    }
-   const status=g.variants.length>1&&r.ownership!=='Unknown'?
+   const status=g.variants.some(v=>v.reference&&v.ownership==='Owned')?'Owned · version unconfirmed':g.variants.length>1&&r.ownership!=='Unknown'?
     g.variants.filter(v=>v.ownership==='Owned').length+' of '+g.variants.length+' owned':r.ownership;
    card.append(tags(r),el('small',status,r.ownership==='Owned'?'ci-owned':'muted'));
    const ready=g.variants.filter(v=>v.ownership==='Not owned'&&plans.get(v.id)?.ready);
@@ -1691,9 +1722,9 @@ function render(root,ctx){
   if(matches.length>limit)grid.append(button('Show more ('+(matches.length-limit)+')',()=>{limit+=48;draw();}));
   if(!matches.length)grid.append(el('p',rows.length?'No matching classes.':'Catalog loading or unavailable.','muted'));
  }
- alternate.onchange=draw;
+ alternate.onchange=draw;if(remoteIcons)remoteIcons.onchange=draw;
  for(const input of [search,role,own,mode,access].filter(Boolean))input[input===search?'oninput':'onchange']=()=>{limit=48;if(selection!==null)navigate(null);else draw();};
  draw();
 }
-return {catalogState,classPlan,recommend,stockProgress,accessFor,evidenceFor,setupsFor,forgeState,build,skills,skillIcon,skillStats,filter,searchGroups,previewSkills,roles,render,setSelection,readRoute,recordRoute,groupClasses,coverage};
+return {displayRoles,roleLabel,catalogState,classPlan,recommend,stockProgress,accessFor,evidenceFor,setupsFor,forgeState,build,skills,skillIcon,skillStats,filter,searchGroups,previewSkills,roles,render,setSelection,readRoute,recordRoute,groupClasses,coverage};
 });
