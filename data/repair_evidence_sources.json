@@ -11,7 +11,9 @@
         "category",
         "recipe",
         "artwork",
-        "join"
+        "join",
+        "class-skills",
+        "class-roles"
       ],
       "hosts": [
         "aqwwiki.wikidot.com"
