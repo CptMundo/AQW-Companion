@@ -447,7 +447,11 @@ async function main(){
   assert.equal(await page.locator('#planner-suggestions .planner-quest-card:focus').getAttribute('data-quest-id'),nextQuestId);
   await page.locator('#plannersearch').fill('');
   await go('home','overview');
-  assert.ok(await next.getByText('Your saved goals, sorted by checklist progress.',{exact:false}).isVisible());
+  assert.ok(await next.getByText('Your next steps · reviewed actions first, checklist progress second.',{exact:false}).isVisible());
+   const states=await next.locator('.home-next-goals .home-next-project').evaluateAll(rows=>rows.map(row=>row.dataset.state));
+   const ranks={'Verify claim':0,'Turn-in stock available':0,'Direct stock available':0,'Materials missing':1,'Possession gate missing':1,'Stock unknown':2,'Verify previous quest':2,'Verify requirement order':2,'Pending review':3};
+   assert.ok(states.every(s=>Object.hasOwn(ranks,s)),'Recognized progression states');
+   assert.ok(states.every((s,i)=>i===0||ranks[states[i-1]]<=ranks[s]),'Reviewed actions precede unknown and pending goals');
   await page.setViewportSize({width:390,height:844});assert.ok(await next.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.setViewportSize({width:1360,height:1100});
   await next.locator('.home-next-project').first().getByRole('button',{name:'View goal ↗'}).click();assert.ok(await page.locator('#unlocks').isVisible());assert.equal(await page.locator('#unlocksearch').inputValue(),'');assert.ok(await page.locator('.unlockcard:focus').count());assert.ok(await page.locator('.unlockcard').count()>1);
   // Exercise the new collection workflow using real catalog data and synthetic inventory.

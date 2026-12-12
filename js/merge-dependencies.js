@@ -316,6 +316,25 @@ function farmingRoutineRoutes(combined,tasks,options={}){
  }
  return {quests,groups:[...groups.values()].sort((a,b)=>a.join.localeCompare(b.join)),unmapped};
 }
-const api={key,describe,direct,selectedRoute,plan,combine,stockIndex,recommend,rankRecommendations,recommendationCounts,recurringOpportunities,farmingDestinations,farmingRoutineRoutes,stagedGoal};
+// Reviewed next action takes precedence over an arbitrary manual checklist percentage.
+function progressionOrder(rows){
+ const rank=x=>Number.isInteger(x.recommendation?.rank)&&x.recommendation.rank>=0&&x.recommendation.rank<=3?x.recommendation.rank:3;
+ const pct=x=>Number.isFinite(x.stats?.trackedPct)?Math.max(0,Math.min(100,x.stats.trackedPct)):0;
+ const missing=x=>Number.isSafeInteger(x.recommendation?.missingTypes)&&x.recommendation.missingTypes>=0?x.recommendation.missingTypes:Infinity;
+ return [...rows].sort((a,b)=>rank(a)-rank(b)||(rank(a)===1&&rank(b)===1?missing(a)-missing(b):0)||pct(b)-pct(a)||String(a.project.name).localeCompare(String(b.project.name))||String(a.project.id||'').localeCompare(String(b.project.id||'')));
+}
+// Only known material farm entries and recurring quest farm stops count as opportunities.
+// Acceptance and turn-in visits remain visible but do not inflate shared farm counts.
+function farmingOpportunity(group){
+ const goals=new Set(),materials=new Set();
+ const add=(item,names)=>{if(key(item))materials.add(key(item));for(const name of names||[])if(key(name))goals.add(key(name));};
+ for(const e of group.entries||[])if(e.type==='material'&&e.kind==='consume'&&Number.isSafeInteger(e.count)&&e.count>0)add(e.item,e.goals);
+ for(const q of group.routines||[])if(q.roles?.some(r=>r.role==='Farm / boss'))for(const m of q.matches||[])if(Number.isSafeInteger(m.missing)&&m.missing>0)add(m.item,m.goals);
+ return {goals:goals.size,materials:materials.size};
+}
+function farmingOrder(groups){
+ return groups.map(group=>({group,...farmingOpportunity(group)})).sort((a,b)=>b.goals-a.goals||b.materials-a.materials||a.group.join.localeCompare(b.group.join)).map(x=>x.group);
+}
+const api={key,describe,direct,selectedRoute,plan,combine,stockIndex,recommend,rankRecommendations,recommendationCounts,recurringOpportunities,farmingDestinations,farmingRoutineRoutes,stagedGoal,progressionOrder,farmingOpportunity,farmingOrder};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.AQWCMergeDependencies=api;
 })(typeof globalThis==='object'?globalThis:this);
