@@ -25,3 +25,6 @@ Owner confirms both direct original URLs (Skill152.png and Skill53.png) display 
 
 ## 2026-12-12 — OpenRouter key form confirmation
 Screenshot confirms descriptive key name, blank tags, no expiration, custom $0 credit limit and N/A reset. Creation not yet confirmed. Official docs confirm key cap may reject requests at the limit; test openrouter/free first, if key-limit 402 occurs adjust key limit without purchasing credits, keep paid routing disabled and no automatic top-up. Never share key; no secret received, no billing or code changes. Next user confirms creation.
+
+## 2026-12-12 — Hub next step: local API smoke test
+Owner reports API key creation and asks next step. Key must remain local; recommend revoke/replace the previously exposed credential without recording it. Suggested Windows PowerShell smoke test with hidden input, POST to official OpenRouter chat completions using only openrouter/free and max_tokens 30, no paid fallback. Check actual success/error and proceed to separate local read-only MVP thereafter. No secret used or stored, no live API test performed by assistant, no new product code, PR, merge or spending. Free router does not guarantee access to all four desired branded models; their native subscriptions/agents remain separate. Existing priorities unchanged.
