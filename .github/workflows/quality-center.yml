@@ -10,6 +10,10 @@ on:
       - 'js/quality-center-live.js'
       - 'scripts/adaptive_audit*.cjs'
       - 'scripts/class_data_engine.cjs'
+      - 'data/class_evidence_batches.json'
+      - 'data/class_evidence_pilot.json'
+      - 'scripts/manual_evidence_bridge.cjs'
+      - 'scripts/autonomous_publisher.cjs'
       - 'js/class-index.js'
       - 'js/routine-library.js'
       - 'scripts/test_artwork_lookup.cjs'
@@ -28,6 +32,10 @@ on:
       - 'js/quality-center-live.js'
       - 'scripts/adaptive_audit*.cjs'
       - 'scripts/class_data_engine.cjs'
+      - 'data/class_evidence_batches.json'
+      - 'data/class_evidence_pilot.json'
+      - 'scripts/manual_evidence_bridge.cjs'
+      - 'scripts/autonomous_publisher.cjs'
       - 'js/class-index.js'
       - 'js/routine-library.js'
       - 'scripts/test_artwork_lookup.cjs'
@@ -65,6 +73,7 @@ jobs:
       - run: node scripts/adaptive_audit_v4.cjs review_output/quality-evidence/requests.json review_output/quality-plan/plan.json review_output/quality-evidence/summary.json review_output/quality-adaptive
       - run: node scripts/unified_evidence_queue.cjs review_output/quality-evidence/requests.json review_output/quality-evidence/summary.json review_output/quality-unified
       - run: node scripts/quality_center.cjs review_output/quality-audit/summary.json review_output/quality-evidence/summary.json review_output/quality-center review_output/quality-adaptive/summary.json review_output/quality-unified/summary.json
+      - run: grep -qF 'Manual class evidence' review_output/quality-center/index.html
       - run: grep -F 'Unified Evidence Queue' review_output/quality-center/index.html && test -f review_output/quality-center/unified-summary.json
       - run: grep -F 'Adaptive Audit Engine' review_output/quality-center/index.html && grep -F 'Class Data Engine' review_output/quality-center/index.html && test -f review_output/quality-center/adaptive-summary.json && test -f review_output/quality-center/class-evidence.json
       - run: cp review_output/artwork-lookup-benchmark.json review_output/quality-center/

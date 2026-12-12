@@ -1,7 +1,7 @@
 name: Manual evidence bridge
 on:
   pull_request:
-    paths: ['scripts/manual_evidence_bridge.cjs','scripts/repair_engine_e2.cjs','scripts/repair_engine_e3.cjs','data/class_evidence_pilot.json','data/repair_evidence_sources.json','js/class-index.js','scripts/class_data_engine.cjs','.github/workflows/manual-evidence-bridge.yml']
+    paths: ['scripts/manual_evidence_bridge.cjs','scripts/repair_engine_e2.cjs','scripts/repair_engine_e3.cjs','data/class_evidence_batches.json','scripts/autonomous_publisher.cjs','data/class_evidence_pilot.json','data/repair_evidence_sources.json','js/class-index.js','scripts/class_data_engine.cjs','.github/workflows/manual-evidence-bridge.yml']
   workflow_dispatch:
 permissions:
   contents: read

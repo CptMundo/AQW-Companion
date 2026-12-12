@@ -89,6 +89,23 @@ function selftest(){
  assert.equal(plan(queue,{schema:1,submissions:[o,{...o,claim:{...o.claim,value:['Healer']}}]},r).counts.accepted,0);
  const p=plan(queue,m,r),v=validate(db,input,code,p);assert.equal(v.changes.length,1);assert.ok(v.rollbackVerified);
  assert.equal(validSkills([]),false);assert.equal(validSkills([['1','X','unlicensed.png',0,2,'Physical','test']]),false);
+ const pilot={...m,...r,expectedCandidates:1},empty={schema:1,integrated:[],pending:null};
+ const target=queue.find(x=>x.sourceHint===src+'-variant'&&x.field==='roles');
+ const obs={...o,requestId:target.id,fingerprint:target.fingerprint,sourceUrl:target.sourceHint,claim:{...o.claim,source:target.sourceHint,value:['Healer']}};
+ const pending={schema:1,id:'fixture-b',expectedCandidates:1,submissions:[obs],reviews:[{...r.reviews[0],requestId:target.id,fingerprint:target.fingerprint,observationId:e3.observationId(obs)}]};
+ const next=batches(db,input,pilot,{...empty,pending},v.candidate);
+ assert.equal(next.summary.pendingFields,1);
+ assert.equal(next.summary.changes[0].source,target.sourceHint);
+ const done=batches(db,input,pilot,{...empty,integrated:[pending]},next.candidate);
+ assert.equal(done.summary.pendingFields,0);
+ assert.throws(()=>batches(db,input,pilot,{...empty,pending:{...pending,reviews:[]}},v.candidate));
+ assert.throws(()=>batches(db,input,pilot,{...empty,pending:{...pilot,id:'repeat'}},v.candidate));
+ assert.throws(()=>batches(db,input,pilot,empty,next.candidate));
+ const publisher=require('./autonomous_publisher.cjs'),base='a'.repeat(40);
+ const report={schema:1,baseSha:base,mode:'manual-class-review',...next.summary};
+ assert.equal(publisher.classReview(report,base,next.candidate).status,'review-required');
+ assert.throws(()=>publisher.classReview(report,base,next.candidate+'x'));
+ assert.throws(()=>publisher.classReview(report,'b'.repeat(40),next.candidate));
  console.log('Manual Evidence Bridge fixtures passed');
 }
 function baseline(tracked){
@@ -96,21 +113,68 @@ function baseline(tracked){
  const code=tracked.replace(/const bridgeProfiles=\/\* AQWC_EVIDENCE_BRIDGE \*\/.*;$/m,()=> 'const bridgeProfiles='+marker+';');
  return code;
 }
-function replay(db,input,manifest,tracked){
- const code=baseline(tracked);
- const queue=engine.inspect(db,input,load(code)).requests;
- const p=plan(queue,manifest,{schema:1,reviews:manifest.reviews}),v=validate(db,input,code,p);
- assert.ok(manifest.expectedCandidates>0);
- assert.equal(p.counts.accepted,manifest.expectedCandidates);
- assert.equal(v.candidate,tracked,'Published profiles must match reviewed evidence exactly');
- return {p,v};
+function batches(db,input,pilot,ledger,tracked){
+ assert.equal(ledger.schema,1);
+ assert.ok(Array.isArray(ledger.integrated)&&ledger.integrated.length<=100);
+ const code=baseline(tracked),profiles=[],changes=[],ids=new Set();
+ let current=code;
+ function apply(batch){
+  assert.equal(batch.schema,1);
+  assert.match(batch.id,/^[a-z0-9-]{1,64}$/);
+  assert.ok(!ids.has(batch.id));ids.add(batch.id);
+  const queue=engine.inspect(db,input,load(current)).requests;
+  const p=plan(queue,batch,batch);
+  assert.ok(p.counts.accepted>0);
+  assert.equal(p.counts.accepted,batch.expectedCandidates);
+  assert.equal(p.counts.accepted,batch.submissions.length,'Batch must pass in full');
+  assert.equal(p.counts.accepted,batch.reviews.length);
+  for(const profile of p.profiles){
+   const prev=profiles.find(x=>x.name===profile.name&&x.source===profile.source);
+   if(!prev){profiles.push(profile);continue;}
+   for(const field of ['skills','roles'])if(profile[field]){
+    assert.ok(!prev[field]);
+    prev[field]=profile[field];
+    prev.fieldProvenance={...prev.fieldProvenance,[field]:profile.provenance};
+   }
+  }
+  const v=validate(db,input,code,{profiles,counts:{accepted:changes.length+p.counts.accepted}});
+  const key=x=>json([x.name,x.source,x.field]);
+  const byKey=new Map(v.changes.map(x=>[key(x),x]));
+  for(const old of changes)assert.equal(json(byKey.get(key(old))),json(old));
+  const added=v.changes.filter(x=>!changes.some(y=>key(x)===key(y)));
+  assert.equal(added.length,p.counts.accepted);
+  changes.push(...added);
+  current=v.candidate;
+  return added;
+ }
+ apply({...pilot,id:'warrior-pilot'});
+ for(const batch of ledger.integrated)apply(batch);
+ assert.equal(current,tracked,'Integrated batches must exactly reproduce the runtime');
+ const integratedFields=changes.length;
+ const added=ledger.pending===null?[]:apply(ledger.pending);
+ const rollback=current.replace(/^const bridgeProfiles=.*$/m,()=>tracked.match(/^const bridgeProfiles=.*$/m)[0]);
+ assert.equal(rollback,tracked);
+ return {candidate:current,summary:{integratedBatches:1+ledger.integrated.length,integratedFields,
+  pendingFields:added.length,pendingBatch:ledger.pending?.id??null,changes:added,
+  beforeHash:hash(tracked),afterHash:hash(current),rollbackVerified:true,externalCalls:0,productionApplied:0}};
+}
+function inspectBatches(db){
+ return batches(db,engine.readInputs(),read(path.join(root,'data/class_evidence_pilot.json')),
+  read(path.join(root,'data/class_evidence_batches.json')),fs.readFileSync(path.join(root,'js/class-index.js'),'utf8'));
 }
 function main(){
  if(process.argv[2]==='--test')return selftest();
- const out=path.resolve(process.argv[2]||''),limit=path.join(root,'review_output')+path.sep;assert.ok(out.startsWith(limit)&&!fs.existsSync(out));
- const db=read(path.join(root,'data/companion_database.json')),input=engine.readInputs(),manifest=read(path.join(root,'data/class_evidence_pilot.json'));
- const {p,v}=replay(db,input,manifest,fs.readFileSync(path.join(root,'js/class-index.js'),'utf8'));
- const report={schema:1,mode:'reviewed-profile-replay',counts:p.counts,results:p.results,rejected:p.rejected,duplicates:p.duplicates,changes:v.changes,before:{...v.before,unresolved:v.before.unresolved.length},after:{...v.after,unresolved:v.after.unresolved.length},rollbackVerified:v.rollbackVerified,externalCalls:0,productionApplied:0,independentlyVerified:0};
- fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'class-index.candidate.js'),v.candidate);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('MANUAL_EVIDENCE_BRIDGE '+JSON.stringify(report));
+ const out=path.resolve(process.argv[2]||''),limit=path.join(root,'review_output')+path.sep;
+ assert.ok(out.startsWith(limit)&&!fs.existsSync(out));
+ const {candidate,summary}=inspectBatches(read(path.join(root,'data/companion_database.json')));
+ const baseSha=require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+ const report={schema:1,mode:'manual-class-review',baseSha,...summary};
+ const handoff=require('./autonomous_publisher.cjs').classReview(report,baseSha,candidate);
+ fs.mkdirSync(out,{recursive:true});
+ if(summary.pendingFields)fs.writeFileSync(path.join(out,'class-index.candidate.js'),candidate);
+ for(const [file,value] of [['report',report],['handoff',handoff]])
+  fs.writeFileSync(path.join(out,file+'.json'),JSON.stringify(value,null,2)+'\n');
+ console.log('MANUAL_EVIDENCE_BRIDGE '+json(handoff));
 }
-if(require.main===module)main();module.exports={replay,plan,validate,validSkills};
+if(require.main===module)main();
+module.exports={batches,inspectBatches,plan,validate,validSkills};

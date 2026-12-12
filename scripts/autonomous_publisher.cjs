@@ -32,3 +32,18 @@ function test(){
 }
 if(require.main===module){if(process.argv[2]==='--test')test();else {const [file,base]=process.argv.slice(2);console.log(JSON.stringify(plan(JSON.parse(fs.readFileSync(file,'utf8')),base)));}}
 module.exports={plan,verifyHead};
+
+// Separate from D6. Class evidence can only produce a review handoff.
+function classReview(r,base,candidate){
+ assert.match(base,SHA);assert.equal(r.baseSha,base);
+ assert.equal(r.schema,1);assert.equal(r.mode,'manual-class-review');
+ assert.equal(r.productionApplied,0);assert.equal(r.externalCalls,0);assert.equal(r.rollbackVerified,true);
+ assert.match(r.beforeHash,HASH);assert.match(r.afterHash,HASH);
+ assert.equal(require('node:crypto').createHash('sha256').update(candidate).digest('hex'),r.afterHash);
+ assert.equal(r.pendingFields,r.changes.length);assert.ok(r.pendingFields<=100);
+ assert.equal(r.beforeHash===r.afterHash,r.pendingFields===0);
+ for(const c of r.changes)assert.ok(['skills','roles'].includes(c.field)&&c.before.length===0&&c.after.length>0);
+ return {baseSha:base,status:r.pendingFields?'review-required':'no-change',pendingFields:r.pendingFields,
+  candidateHash:r.afterHash,autoPublish:false,autoMerge:false};
+}
+module.exports.classReview=classReview;
