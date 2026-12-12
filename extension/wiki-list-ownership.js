@@ -64,7 +64,7 @@ function groupRows(rows){
 }
 function label(match,duplicate=false){
  if(duplicate||!match||!['owned','not-found'].includes(match.state))return {text:'? Unknown',color:'#ffdb93'};
- if(match.state==='not-found')return {text:'Not in snapshot',color:'#b6cddd'};
+ if(match.state==='not-found')return {text:'Not owned',color:'#b6cddd'};
  const place=match.inventory&&match.bank?'Inventory + Bank':match.bank?'Bank':'Inventory';
  return {text:'✓ '+place+' ×'+Number(match.total).toLocaleString(),color:'#90edb5'};
 }

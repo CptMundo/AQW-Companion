@@ -122,7 +122,7 @@
  const panel=(title,open=false)=>{const d=make('details','','aqwc-hub-panel'),summary=make('summary',title),body=make('div');d.open=open;d.append(summary,body);appendHub(d);return body};
  const row=(parent,title,detail,href)=>{const r=make('div','','aqwc-hub-row');if(href){const a=make('a',title,'aqwc-hub-name');a.href=href;r.append(a)}else r.append(make('strong',title,'aqwc-hub-name'));if(detail)r.append(make('small',detail));parent.append(r);return r};
  const tag=(r,label,ready=false)=>{const t=make('span',label,'aqwc-hub-tag');if(ready)t.setAttribute('data-tone','ready');r.insertBefore(t,r.children[1]||null);return t};
- const status=(state)=>state==='owned'?'Owned':state==='not-found'?'Not in snapshot':'Ownership unverified';
+ const status=(state)=>state==='owned'?'Owned':state==='not-found'?'Not owned':'Ownership unverified';
  const safeSource=s=>typeof s==='string'&&/^https:\/\/aqwwiki\.wikidot\.com\/[a-z0-9][a-z0-9-]*$/.test(s)?s:null;
  const localHref=slug=>location.origin+'/'+slug;
  let latest=null,requestId=0,refreshTimer=null,activePlanKey='';

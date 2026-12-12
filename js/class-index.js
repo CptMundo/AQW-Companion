@@ -938,7 +938,7 @@ function skillIcon(row,skill,embedded={}){
 function build(meta,acq,inventory,loaded,art){
  const rows=new Map(),owned=new Set(inventory.filter(x=>isClass(x.Type)&&Number(x.Count)>0).map(x=>ownedName(classIdentity(x.Name,null).name)));
  const arts=new Map();for(const a of [...art,...reviewedRecords.map(r=>r.art)]){if(a.type!=='Class'||!source(a.source)||!a.credit||a.representative||!/^https:\/\//.test(a.image||''))continue;const k=JSON.stringify([norm(a.name),source(a.source)]);if(!arts.has(k))arts.set(k,a);}
- function add(v,src){if(!v||!isClass(v.type)||typeof v.name!=='string'||!v.name.trim())return;const identity=classIdentity(v.name,src),name=identity.name,url=identity.source,id=JSON.stringify([norm(name),url]);if(rows.has(id))return;const reviewed=reviewedRecord({name,source:url}),canonical=profileBindings[JSON.stringify([name,url])]||name;const image=classPortrait({name,source:url})||arts.get(id)||arts.get(JSON.stringify([norm(canonical),url]))||null;rows.set(id,{id,name,canonical,source:url,flags:v.flags||[],family:reviewed?.family||null,baseRecommendation:reviewed?.base||null,roles:reviewed?reviewedRoles[reviewed.family]:roles[canonical]||bridgeById.get(id)?.roles||[],art:image,ownership:owned.has(ownedName(name))?'Owned':loaded?'Not in snapshot':'Unknown'});}
+ function add(v,src){if(!v||!isClass(v.type)||typeof v.name!=='string'||!v.name.trim())return;const identity=classIdentity(v.name,src),name=identity.name,url=identity.source,id=JSON.stringify([norm(name),url]);if(rows.has(id))return;const reviewed=reviewedRecord({name,source:url}),canonical=profileBindings[JSON.stringify([name,url])]||name;const image=classPortrait({name,source:url})||arts.get(id)||arts.get(JSON.stringify([norm(canonical),url]))||null;rows.set(id,{id,name,canonical,source:url,flags:v.flags||[],family:reviewed?.family||null,baseRecommendation:reviewed?.base||null,roles:reviewed?reviewedRoles[reviewed.family]:roles[canonical]||bridgeById.get(id)?.roles||[],art:image,ownership:owned.has(ownedName(name))?'Owned':loaded?'Not owned':'Unknown'});}
  for(const v of meta.values())add(v,v.slug);
  for(const [key,v] of acq){
   const base=meta.get(key),bad=conflictingAcquisition.get(v?.name);
@@ -1143,7 +1143,7 @@ function catalogState(rows){
  const unresolved=new Set(rows.filter(r=>!exactPage(r)&&r.ownership==='Owned').map(r=>ownedName(r.name)));
  const unclear=g=>unresolved.has(ownedName(g.label))||g.variants.some(v=>unresolved.has(ownedName(v.canonical))||unresolved.has(ownedName(v.name.replace(/ \(Class\)$/,''))));
  const owned=g=>g.variants.some(v=>v.ownership==='Owned');
- const absent=new Set(groups.filter(g=>!unclear(g)&&g.variants.every(v=>v.ownership==='Not in snapshot')).flatMap(g=>g.variants.map(v=>v.id)));
+ const absent=new Set(groups.filter(g=>!unclear(g)&&g.variants.every(v=>v.ownership==='Not owned')).flatMap(g=>g.variants.map(v=>v.id)));
  return {total:groups.length,owned:groups.filter(owned).length,versions:known.length,
   collected:known.filter(v=>v.ownership==='Owned').length,absent};
 }
@@ -1318,7 +1318,7 @@ function render(root,ctx){
   return rows.filter(r=>{
    if(own.value==='missing'&&!collection.absent.has(r.id))return false;
    if(!kind||kind==='all')return true;
-   if(kind==='ready')return plans.get(r.id)?.ready&&r.ownership==='Not in snapshot';
+   if(kind==='ready')return plans.get(r.id)?.ready&&r.ownership==='Not owned';
    if(kind==='tracked')return !!wishMatch(r,goals);
    return accessFor(r).has(kind);
   });
@@ -1684,7 +1684,7 @@ function render(root,ctx){
    const status=g.variants.length>1&&r.ownership!=='Unknown'?
     g.variants.filter(v=>v.ownership==='Owned').length+' of '+g.variants.length+' owned':r.ownership;
    card.append(tags(r),el('small',status,r.ownership==='Owned'?'ci-owned':'muted'));
-   const ready=g.variants.filter(v=>v.ownership==='Not in snapshot'&&plans.get(v.id)?.ready);
+   const ready=g.variants.filter(v=>v.ownership==='Not owned'&&plans.get(v.id)?.ready);
    if(ready.length)card.append(el('small','Materials covered · '+ready.map(v=>variantOf(v)?.type||v.name).join(', '),'ci-owned'));
    grid.append(card);
   }
