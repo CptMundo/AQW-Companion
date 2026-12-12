@@ -8756,7 +8756,7 @@ function renderNextProjects(){
 
 function appendAccountNextActions(root,rows,api){
  const routines=pinnedTasks.filter(routineIsRecurring).map(t=>({id:routineCanonicalId(t.id),freq:t.freq,done:taskDone(t),blocked:!!routineConflict(t)}));
- const stats=api.accountNextSummary(rows,routines),box=node('section',undefined,'home-next-project'),head=node('div',undefined,'home-next-head');
+ const stats=api.accountNextSummary(rows,routines),box=node('section',undefined,'homeentry home-next-account'),head=node('div',undefined,'home-next-head');
  head.append(node('strong','Your next adventure'),node('small','From your saved progress','muted tiny'));box.append(head);
  box.append(node('small',stats.claim+' goal(s) with listed stock ready to check · '+stats.farm+' with missing requirements · '+(stats.check+stats.review)+' need verification','muted tiny'));
  const addAction=(title,detail,action)=>{const line=node('div',undefined,'home-next-head'),copy=node('div',undefined,'home-next-content'),button=node('button','View ↗','smallbutton');button.type='button';button.setAttribute('aria-label','View '+title);button.onclick=action;copy.append(node('strong',title),node('small',detail,'muted tiny'));line.append(copy,button);box.append(line)};
