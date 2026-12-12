@@ -1,0 +1,27 @@
+# Class Index artwork and ability icons
+
+Reviewed on 2026-12-12 for the unofficial, non-commercial AQW Companion. Game artwork belongs to [Artix Entertainment](https://www.artix.com/) and appears here to illustrate [AdventureQuest Worlds](https://www.aq.com/) classes. See the [Artix fan content guidelines](https://www.artix.com/community/brand-and-assets-usage/). These images are not project branding. The project is independent of Artix. This review does not authorize automated access to the Wiki, commercial use or unrelated redistribution.
+
+## Source and identity
+
+The classVisuals entries in [class-index.js](../js/class-index.js) record the page slug from the [AQW Wiki directory](https://aqwwiki.wikidot.com/classes), exact Companion name, source image URL, artwork key, page acknowledgments and ability filenames. Append the slug to https://aqwwiki.wikidot.com/ for the class page. The profile links that page and credits its contributors. The attribution text follows the Wiki's [CC BY-SA 3.0 notice](https://creativecommons.org/licenses/by-sa/3.0/) where applicable. Game artwork remains subject to Artix's separate terms.
+
+Each of the 375 entries, including historical records, uses one portrait documented on its own page. The selected screenshot is usually the first standard view. Source backgrounds and historical appearances vary. Different pages can explicitly show the same image. Exact file hashes deduplicate the 246 selected URLs into 245 unchanged PNGs. Paths under assets/classes use the first 16 hexadecimal characters of the SHA-256 digest. Imgur is a source link only for these portraits. No new remote image service, proxy or Wiki crawler is required.
+
+Skill data and editorial roles remain in the existing evidence process. Rendering joins the exact class identity with the ability slot and name. It leaves the skill ledger's icon column untouched. A changed ability must be reviewed before it receives an icon. The two shared image-tags icons and selected starter and KS Alpha Pirate files are local under assets/class-skills. Previously bundled icons remain in assets/drakath-skill-icons.js. Remaining filenames refer to the existing https://aqwwiki.wdfiles.com/local--files/classes-skills/ path and load on demand. If a remote image fails, the slot or passive rank remains readable. A documented icon reference does not prove external availability.
+
+## Corrections and exceptions
+
+The [KS Alpha Pirate](https://aqwwiki.wikidot.com/ks-alpha-pirate) page documents eight entries, including Cutlass Combo, Plunder and Sharpened Steel. The directory-b-20261212 submission and its review digest were corrected with the runtime. Solo DPS is an editorial assessment based on the listed single-target attacks and self buffs. No gameplay performance was measured.
+
+[CTR Aegis](https://aqwwiki.wikidot.com/ctr-aegis) was a rotating test slot. Its own page shows a portrait and records conversion to a Limited Event Coin on January 20, 2023. Keep the historical record and the open evidence request. Do not borrow a permanent kit from a class with matching artwork.
+
+## Verification
+
+Run the following from the repository root with a fresh output directory.
+
+    node tests/class-index.test.cjs
+    node scripts/manual_evidence_bridge.cjs --test
+    node scripts/manual_evidence_bridge.cjs review_output/class-visuals
+
+The tests check identity, source host, local file signatures, content keys, slot matching, the historical exception, the corrected skills and the reviewed ledger. Roll back the changed submissions, review IDs, runtime, tests and media together.

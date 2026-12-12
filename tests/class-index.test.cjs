@@ -84,13 +84,15 @@ assert.equal(kit('Eternal Inversionist (Class) (Non-AC)').find(row=>row[1]==='An
 assert.equal(kit('Mythic Elemental Warrior (Class)').length,8);
 assert.equal(kit('Troll Spellsmith (Non-AC)').find(row=>row[1]==='Spellsmith Sigil')[4],2);
 assert.equal(kit('Troll Spellsmith (AC)').find(row=>row[1]==='Spellsmith Sigil')[4],5);
-assert.equal(kit('KS Alpha Pirate').length,7);
+assert.deepEqual(kit('KS Alpha Pirate').map(s=>s[1]),['Auto Attack','Cutlass Combo','Plunder','Hand Cannon','Sea Legs','Buried Treasure','Cannon Fire','Sharpened Steel']);
+assert.deepEqual(all.find(x=>x.name==='KS Alpha Pirate').roles,['Solo DPS']);
+assert.deepEqual(kit('KS Alpha Pirate')[1].slice(3,5),[4,3]);
 assert.equal(kit('CTR Aegis').length,0);
 const additions=require('../data/class_evidence_batches.json').integrated.filter(b=>['legacy-20261212','variants-20261212','directory-a-20261212','directory-b-20261212'].includes(b.id));
 assert.equal(additions.length,4);
 const skillClaims=additions.flatMap(b=>b.submissions.map(o=>o.claim)).filter(c=>c.family==='class-skills');
 assert.equal(skillClaims.length,160);
-assert.equal(skillClaims.reduce((n,x)=>n+x.value.length,0),1227);
+assert.equal(skillClaims.reduce((n,x)=>n+x.value.length,0),1228);
 for(const claim of skillClaims){
  const row=all.find(r=>r.name===claim.name&&r.source===claim.source);
  assert.ok(row,claim.name);
@@ -126,4 +128,40 @@ assert.equal(results('<script>').length,0);
 assert.deepEqual(api.previewSkills(kit('Giftbox (Class)')).map(s=>s[1]),['Simple Strike']);
 assert.ok(api.previewSkills(kit('ArchPaladin (Class) (AC)')).every(s=>s[5]!=='Passive'));
 assert.equal(all.find(x=>x.name==='Lich (Class)').art?.source,url('lich-class'));
-assert.equal(all.find(x=>x.name==='Frostval Barbarian (AC)').art,null);
+assert.equal(all.find(x=>x.name==='Frostval Barbarian (AC)').art.source,url('frostval-barbarian-ac'));
+assert.equal(unrelated.find(x=>x.name==='Bard (Class)').art,null);
+
+// Catalog media is bound to the exact name, source and ability slot.
+const digest=require('node:crypto'),images=new Set(),icons=new Set();
+let totalSkills=0;
+for(const row of all){
+ const a=row.art;
+ assert.ok(a&&a.source===row.source&&a.name===row.name&&a.credit,row.name);
+ assert.match(a.original,/^https:\/\/(?:i\.imgur\.com|aqwwiki\.wdfiles\.com\/local--files)\/[a-zA-Z0-9%/-]+\.png$/);
+ assert.match(a.image,/^assets\/classes\/[a-f0-9]{16}\.png$/);
+ if(!images.has(a.image)){
+  const bytes=fs.readFileSync(a.image);
+  assert.equal(bytes.readUInt32BE(0),0x89504e47);
+  assert.ok(bytes.readUInt32BE(16)>100&&bytes.readUInt32BE(20)>150);
+  assert.ok(a.image.endsWith(digest.createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.png'));
+  images.add(a.image);
+ }
+ const current=api.skills(row,existing);
+ if(row.source!==url('ctr-aegis'))assert.ok(current.length,row.name);
+ for(const skill of current){
+  const image=api.skillIcon(row,skill);
+  assert.ok(image, row.name+' · '+skill[1]);
+  if(image.startsWith('assets/'))assert.ok(fs.existsSync(image));
+  else assert.match(image,/^https:\/\/aqwwiki\.wdfiles\.com\/local--files\/classes-skills\/[a-zA-Z0-9_-]+\.png$/);
+  assert.equal(api.skillIcon(row,['wrong',skill[1]]),null);
+  assert.equal(api.skillIcon(row,[skill[0],'renamed']),null);
+  icons.add(image);totalSkills++;
+ }
+}
+assert.equal(images.size,fs.readdirSync('assets/classes').filter(x=>x.endsWith('.png')).length);
+assert.equal(audit.artReferences,375);
+assert.equal(audit.skillProfiles,374);
+assert.equal(totalSkills,2901);
+assert.equal(icons.size,536);
+assert.equal(api.skillIcon({name:'Unknown',source:null},['1','Auto Attack']),null);
+console.log('CLASS_VISUALS',{portraits:images.size,icons:icons.size,totalSkills});
