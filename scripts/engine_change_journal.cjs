@@ -5,7 +5,34 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=
 const paths=['data/companion_database.json','index.html','js/class-index.js','js/routine-library.js'],MAX_COMMITS=20,MAX_ROWS=1000;
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:150*1024*1024});
 const fields={recipe:'ingredients',category:'type',quest:'questRoutes',acquisition:'methods'};
-const jsonLiteral=(text,re)=>{const m=text.match(re);return m?JSON.parse(m[1]):null;};
+// Restricted data-only literal reader: no evaluation of historical scripts.
+// Accept JSON, single-quoted strings and bare object keys; reject expressions.
+function parseDataLiteral(raw){
+ try{return JSON.parse(raw)}catch{}
+ const token=/\s+|"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*'|[A-Za-z_$][\w$]*|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|[{}\[\],:]/gy;
+ let pos=0,out='';
+ while(pos<raw.length){
+  token.lastIndex=pos;const m=token.exec(raw);if(!m)throw Error('Unsupported data literal');
+  const t=m[0];pos=token.lastIndex;
+  if(t[0]==="'"){
+   const inner=t.slice(1,-1);
+   if(/\\(?!['"\\/bfnrtu])/.test(inner))throw Error('Unsupported string escape');
+   let value='';for(let i=0;i<inner.length;i++){
+    if(inner[i]!=='\\'){value+=inner[i];continue}
+    const ch=inner[++i];if(ch==="'"){value+="'";continue}
+    if(ch==='u'){const hex=inner.slice(i+1,i+5);if(!/^[0-9a-f]{4}$/i.test(hex))throw Error('Invalid Unicode escape');value+=String.fromCharCode(parseInt(hex,16));i+=4;continue}
+    value+=JSON.parse('"\\'+ch+'"');
+   }
+   out+=JSON.stringify(value);
+  }else if(/^[A-Za-z_$]/.test(t)){
+   if(/^\s*:/.test(raw.slice(pos)))out+=JSON.stringify(t);
+   else if(['true','false','null'].includes(t))out+=t;
+   else throw Error('Unsupported data expression');
+  }else out+=t;
+ }
+ return JSON.parse(out);
+}
+const jsonLiteral=(text,re)=>{const m=text.match(re);return m?parseDataLiteral(m[1]):null;};
 function collect(path,text){
  const rows=new Map(),ambiguous=new Set();
  function add(kind,id,name,source,value,field){
@@ -64,6 +91,9 @@ function test(){
  const x=collect('index.html','const workbookSkillDetails={"A":[["1","Hit","icon",0,2,"Physical","Effect"]]};\nconst extraReviewedTasks=[{"id":"q","name":"Quest","freq":"daily"}];');assert.equal(x.rows.size,2);assert.equal(compare({rows:new Map(),ambiguous:new Set()},x).length,2);
  const duplicate=collect(paths[0],JSON.stringify({acquisition:[...JSON.parse(db(1)).acquisition,...JSON.parse(db(1)).acquisition]}));assert.equal(compare(a,duplicate).length,0);
  const routine=collect('js/routine-library.js','const entries=[{"id":"q","name":"Named Quest","freq":"daily","join":"/join fixture"}];');assert.equal(routine.rows.size,1);assert.ok([...routine.rows.values()].some(r=>r.name==='Named Quest'));
+ const mixed=collect('index.html', "const extraReviewedTasks=[{\"id\":\"a\",\"name\":\"First\"},{id:'b',name:'Second',freq:'daily',rewards:['Token ×2']}];");assert.equal(mixed.rows.size,2);
+ assert.throws(()=>parseDataLiteral("[{id:danger()}]"));
+ assert.throws(()=>parseDataLiteral("[{id:undefined}]"));
  assert.ok(compact('x'.repeat(2000)).truncated);console.log('Engine change journal fixtures passed');
 }
 if(require.main===module){if(process.argv[2]==='--test')test();else{const [base,out]=process.argv.slice(2);const report=summarize(base);fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('ENGINE_CHANGE_JOURNAL '+JSON.stringify({commits:report.commitsCompared,total:report.total,retained:report.retained,counts:report.counts,warnings:report.warnings.length}));}}
