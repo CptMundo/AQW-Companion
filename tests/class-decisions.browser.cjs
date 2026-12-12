@@ -12,7 +12,7 @@ module.exports=async function classDecisions(page,selectTheme,capture){
  await search.fill('ArchFiend');
  await root.locator('.ci-card').click();
  await root.locator('.ci-variant').filter({hasText:'0 AC'}).evaluate(b=>{if(!b.disabled)b.click()});
- await root.getByText('Abyssal Contract',{exact:true}).waitFor();
+ await root.locator('.ci-line').getByText('Abyssal Contract',{exact:true}).waitFor();
  await root.getByRole('button',{name:'+ Add to Wishlist'}).click();
  await root.getByRole('button',{name:'View in Wishlist'}).waitFor();
  const goals=await page.evaluate(()=>JSON.parse(localStorage.getItem('aqw-companion-unlocks')));
@@ -46,7 +46,7 @@ module.exports=async function classDecisions(page,selectTheme,capture){
  await pick('Build activity','PvP');
  await root.locator('.ci-editor summary').click();
  await pick('Plan Helm','Anima');
- await root.locator('.ci-editor').getByText('Not marked unlocked').waitFor();
+ await root.locator('.ci-editor .ci-slots > div').filter({has:page.getByLabel('Plan Helm',{exact:true})}).getByText('Not marked unlocked').waitFor();
  await fit('profile');
  console.log('CLASS_DECISIONS_BROWSER_OK');
 };

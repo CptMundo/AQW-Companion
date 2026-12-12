@@ -9706,7 +9706,7 @@ function classDecisionContext(){
    // The generic community lookup removes edition suffixes. Never accept a sibling recipe.
    const candidate=getRecipe(r.name);
    const exact=candidate?.name===r.name&&itemTypeGroup(candidate.type)==='Class'&&
-    (candidate.steps||[]).every(s=>!s.source||s.source===r.source);
+    (candidate.steps||[]).every(s=>s.source===r.source);
    const steps=plan?plan.lines.map(l=>({kind:'material',label:l.item+' ×'+l.target,item:l.item,target:l.target,source:r.source})):
     exact&&candidate.steps?.length?[...candidate.steps]:[];
    if(plan?.gate)steps.unshift({kind:'manual',label:'Verify '+plan.gate,source:r.source});
