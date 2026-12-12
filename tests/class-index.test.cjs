@@ -104,8 +104,8 @@ const results=(q,rows=all,role='all',ownership='all')=>api.searchGroups(rows,q,r
 assert.deepEqual(results('  ').map(x=>x.primary.id),api.groupClasses(all).map(x=>x.primary.id));
 assert.equal(results('vHL').length,2);
 assert.equal(results('vdk')[0].primary.name,'Verus DoomKnight (Class)');
-assert.equal(results('LoO').length,3);
-assert.equal(results('AP').length,2);
+assert.deepEqual(results('LoO').map(g=>g.variants.map(v=>v.source).sort()),[['lord-of-order-0-ac','lord-of-order-ac','lord-of-order-quest'].map(url)]);
+assert.deepEqual(results('AP').map(g=>[g.label,g.variants.length]),[['ArchPaladin',2]]);
 assert.equal(results('CAV').length,1);
 assert.equal(results('CSH').length,1);
 for(const [alias,expected] of [['LR','Legion Revenant'],['SC','StoneCrusher'],['SSG','ShadowScythe General'],['SWoT','ShadowWalker of Time'],['SSoT','ShadowStalker of Time']]){
@@ -113,7 +113,7 @@ for(const [alias,expected] of [['LR','Legion Revenant'],['SC','StoneCrusher'],['
  assert.ok(matches.length&&matches.every(g=>g.primary.name.startsWith(expected)),alias);
 }
 assert.equal(results('vhl',[{...all[0],name:'Unverified',source:null}]).length,0);
-assert.equal(results('Hymn of Light').length,2);
+assert.deepEqual(results('Hymn of Light').map(g=>[g.label,g.variants.length]),[['ArchPaladin',2]]);
 assert.ok(results('Hymn of Light').every(g=>g.skill[1]==='Hymn of Light'));
 assert.ok(results('restitution').every(g=>g.skill[5]==='Passive'));
 assert.equal(results('raise the stakes')[0].skill[1],'Duel');
@@ -207,3 +207,73 @@ assert.ok(localUses>=1834&&completeKits>=134&&sources.size>=123);
 assert.ok(results('Cutlass Combo').every(g=>g.primary.art&&api.skillIcon(g.primary,g.skill).startsWith('assets/')));
 for(const r of results('VHL').map(g=>g.primary))assert.ok(api.skills(r,existing).every(s=>api.skillIcon(r,s).startsWith('assets/')));
 console.log('LOCAL_SKILL_ICONS',{localUses,completeKits,distinct:sources.size});
+
+// Families are presentation only. Account, route and evidence IDs stay exact.
+{
+ const cards=api.groupClasses(all),families=cards.filter(g=>g.variants.length>1);
+ assert.equal(cards.length,292);
+ assert.equal(families.length,74);
+ assert.equal(families.flatMap(g=>g.variants).length,157);
+ assert.deepEqual(cards.flatMap(g=>g.variants.map(v=>v.id)).sort(),all.map(v=>v.id).sort());
+ const family=name=>families.find(g=>g.label===name);
+ assert.deepEqual(family('Abyssal Angel').variants.map(v=>v.name),['Abyssal Angel (Legend)','Abyssal Angel (Non-Legend)']);
+ assert.equal(family('Legion DoomKnight').variants.length,4);
+ assert.equal(family('Classic Legion DoomKnight').variants.length,3);
+ assert.equal(family('ArchPaladin').variants.length,2);
+ assert.equal(results('ArchPaladin (Class) (AC)')[0].primary.source,url('archpaladin-ac'));
+ assert.equal(results('ArchFiend',ownedVariants)[0].primary.ownership,'Owned');
+ assert.deepEqual(results('ArchFiend',ownedVariants,'all','Not in snapshot')[0].variants.map(v=>v.name),['ArchFiend (AC)']);
+ const pair=family('ArchFiend').variants;
+ for(const patch of [{source:null},{source:url('archfiend-wrong')},{name:'Other (AC)'}]){
+  assert.equal(api.groupClasses([pair[0],{...pair[1],...patch}]).length,2);
+ }
+ assert.ok(cards.some(g=>g.label==='Void Highlord Tester'&&g.variants.length===1));
+ assert.equal(cards.filter(g=>g.label.toLowerCase()==='paladinslayer').length,2);
+}
+
+// Render the website with the actual catalog and a minimal DOM.
+{
+ const node=tag=>({tag,children:[],attributes:{},value:'all',append(...items){this.children.push(...items);},
+  replaceChildren(...items){this.children=items;},setAttribute(k,v){this.attributes[k]=v;},focus(){}});
+ const controls={},root={querySelector:key=>controls[key]??=node(key)};
+ const get=key=>root.querySelector('[data-ci-'+key+']');
+ const search=get('search'),grid=get('grid'),detail=get('detail');
+ const find=(n,cls)=>[n,...(n.children||[]).flatMap(c=>find(c,cls))].filter(x=>x.className?.split(' ').includes(cls));
+ const collect=(n,cls)=>[n,...(n.children||[]).flatMap(c=>collect(c,cls))].filter(x=>x.tag===cls);
+ get('alternate').parentElement=node('label');
+ search.value='';get('mode').value='index';
+ const oldDocument=globalThis.document;
+ globalThis.document={createElement:node};
+ try{
+  api.setSelection(null);
+  api.render(root,{meta:new Map(db.items),acq:new Map(db.acquisition),inventory:[{Name:'ArchFiend (AC)',Type:'Class',Count:1}],
+   loaded:true,art,skillRows:existing,icons:globalThis.AQW_DRAKATH_SKILL_ICONS,presets:()=>[]});
+  assert.equal(find(grid,'ci-card').length,48);
+  const strips=find(grid,'ci-strip');
+  assert.ok(strips.length>0);
+  const artUrls=strips.flatMap(n=>collect(n,'img')).map(n=>n.src);
+  assert.ok(artUrls.length&&artUrls.every(s=>s.startsWith('assets/')||s.startsWith('data:image/')));
+  search.value='ArchFiend';search.oninput();
+  const card=find(grid,'ci-card')[0];
+  assert.deepEqual(find(card,'ci-types')[0].children.map(n=>n.textContent),['0 AC','AC']);
+  card.onclick();
+  assert.equal(collect(detail,'h2')[0].textContent,'ArchFiend (AC)');
+  const choices=find(detail,'ci-variant');
+  assert.deepEqual(choices.map(n=>n.disabled),[false,true]);
+  choices[0].onclick();
+  assert.equal(collect(detail,'h2')[0].textContent,'ArchFiend (0 AC)');
+  assert.equal(collect(detail,'a')[0].href,url('archfiend-0-ac'));
+  assert.deepEqual(find(detail,'ci-variant').map(n=>n.disabled),[true,false]);
+  detail.children[0].onclick();
+  assert.equal(search.value,'ArchFiend');
+  assert.equal(grid.hidden,false);
+  get('own').value='Owned';get('own').onchange();
+  assert.equal(find(grid,'ci-types')[0].children.length,1);
+  find(grid,'ci-card')[0].onclick();
+  assert.equal(find(detail,'ci-variant').length,2);
+ }finally{
+  api.setSelection(null);
+  if(oldDocument===undefined)delete globalThis.document;
+  else globalThis.document=oldDocument;
+ }
+}

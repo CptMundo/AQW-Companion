@@ -956,7 +956,105 @@ function skills(row,existing){
  if(['https://aqwwiki.wikidot.com/shadowscythe-general-class-merge','https://aqwwiki.wikidot.com/shadowscythe-general-class-ac'].includes(row.source)&&/^ShadowScythe General \(Class\) \((Merge|AC)\)$/.test(row.name))return ssg;
  const canonical=profileBindings[JSON.stringify([row.name,row.source])]||row.name;const current=(profileBindings[JSON.stringify([row.name,row.source])]||row.source==='https://aqwwiki.wikidot.com/'+slugs[canonical])?existing[canonical]||[]:[];return current.length?current:bridgeById.get(row.id)?.skills||[];
 }
-function groupClasses(rows){const groups=new Map();for(const r of rows){const key=r.family==='Alpha Omega'?'family:Alpha Omega':r.id;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}return [...groups.values()].map(variants=>({label:variants[0].family==='Alpha Omega'?'Alpha Omega':variants[0].name,variants,primary:variants.find(v=>v.ownership==='Owned')||variants.find(v=>v.name==='Alpha Omega (Non-Legend)')||variants[0]})).sort((a,b)=>a.label.localeCompare(b.label));}
+// Display only. Each slug is paired with the exact name in classVisuals.
+// Never derive membership from a suffix, shared skills, art or inventory text.
+const variantDirectory=new Map();
+for(const [label,entries] of [
+ ["Abyssal Angel",[["abyssal-angel-legend","Legend"],["abyssal-angel-non-legend","Non-Legend"]]],
+ ["Abyssal Angel's Shadow",[["abyssal-angel-s-shadow-0-ac","0 AC"],["abyssal-angel-s-shadow-ac","AC"]]],
+ ["Alpha Omega",[["alpha-omega-legend","Legend"],["alpha-omega-non-legend","Non-Legend"],["alpha-doommega","Alpha DOOMmega"]]],
+ ["Antique Hunter",[["antique-hunter-class-0-ac","0 AC"],["antique-hunter-class-ac","AC"]]],
+ ["Arachnomancer",[["arachnomancer-ac","AC"],["arachnomancer-0-ac","Non-AC"]]],
+ ["ArchFiend",[["archfiend-0-ac","0 AC"],["archfiend-ac","AC"]]],
+ ["ArchPaladin",[["archpaladin-0-ac","0 AC"],["archpaladin-ac","AC"]]],
+ ["Artifact Hunter",[["artifact-hunter-class-ac","AC"],["artifact-hunter-class-merge","Merge"]]],
+ ["BeastMaster",[["beastmaster-ac","AC"],["beastmaster-0-ac","Non-AC"]]],
+ ["BladeMaster",[["blademaster-class-ac","AC"],["blademaster-class-0-ac","0 AC"]]],
+ ["Blaze Binder",[["blaze-binder-ac","AC"],["blaze-binder-merge","Merge"]]],
+ ["Blood Ancient",[["blood-ancient-ac","AC"],["blood-ancient-merge","Merge"]]],
+ ["Blood Titan",[["blood-titan-legend","Legend"],["blood-titan-non-legend","Non-Legend"]]],
+ ["Chaos Slayer Berserker",[["chaos-slayer-berserker-ac","AC"],["chaos-slayer-berserker-0-ac","Non-AC"]]],
+ ["Chaos Slayer Cleric",[["chaos-slayer-cleric-ac","AC"],["chaos-slayer-cleric-0-ac","Non-AC"]]],
+ ["Chaos Slayer Mystic",[["chaos-slayer-mystic-ac","AC"],["chaos-slayer-mystic-0-ac","Non-AC"]]],
+ ["Chaos Slayer Thief",[["chaos-slayer-thief-ac","AC"],["chaos-slayer-thief-0-ac","Non-AC"]]],
+ ["Chrono Assassin",[["chrono-assassin-ac","AC"],["chrono-assassin-merge","Merge"]]],
+ ["Chunin",[["chunin-ac","AC"],["chunin-merge","Merge"]]],
+ ["Classic DoomKnight",[["classic-doomknight-ac","AC"],["classic-doomknight-0-ac","Non-AC"]]],
+ ["Classic Legion DoomKnight",[["classic-legion-doomknight-ac","AC"],["classic-legion-doomknight-merge-1","Merge 1"],["classic-legion-doomknight-merge-2","Merge 2"]]],
+ ["Cryomancer",[["cryomancer-ac","AC"],["cryomancer-merge","Merge"]]],
+ ["Daimon",[["daimon-legend","Legend"],["daimon-non-legend","Non-Legend"]]],
+ ["Dark BattleMage",[["dark-battlemage-legend","Legend"],["dark-battlemage-non-legend","Non-Legend"]]],
+ ["Dark Glaceran Warlord",[["dark-glaceran-warlord-class-0-ac","0 AC"],["dark-glaceran-warlord-class-ac","AC"]]],
+ ["Dark Harbinger",[["dark-harbinger-0-ac","0 AC"],["dark-harbinger-ac","AC"]]],
+ ["Dark Ultra OmniNight",[["dark-ultra-omninight-0-ac","0 AC"],["dark-ultra-omninight-ac","AC"]]],
+ ["Darkblood StormKing",[["darkblood-stormking-ac","AC"],["darkblood-stormking-0-ac","Non-AC"]]],
+ ["DeathKnight",[["deathknight-class-ac","AC"],["deathknight-class-0-ac","Non-AC"]]],
+ ["DeathKnight Lord",[["deathknight-lord-ac-1","AC 1"],["deathknight-lord-ac-2","AC 2"],["deathknight-lord-merge","Merge"]]],
+ ["DoomKnight",[["doomknight-ac","AC"],["doomknight-0-ac","Non-AC"]]],
+ ["Draco Knight",[["draco-knight-ac","AC"],["draco-knight-special","Special"]]],
+ ["Dragon Shinobi",[["dragon-shinobi-class-ac","AC"],["dragon-shinobi-class-merge","Merge"]]],
+ ["Dragonslayer General",[["dragonslayer-general-class-ac","AC"],["dragonslayer-general-class-merge","Merge"]]],
+ ["Drakel Warlord",[["drakel-warlord-non-legend","AC"],["drakel-warlord-legend","Legend"]]],
+ ["Elemental Dracomancer",[["elemental-dracomancer-ac","AC"],["elemental-dracomancer-0-ac","Non-AC"]]],
+ ["Eternal Inversionist",[["eternal-inversionist-class-ac","AC"],["eternal-inversionist-class-0-ac","Non-AC"]]],
+ ["Evolved Leprechaun",[["evolved-leprechaun-ac","AC"],["evolved-leprechaun-merge","Merge"]]],
+ ["Evolved Pumpkin Lord",[["evolved-pumpkin-lord-legend","Legend"],["evolved-pumpkin-lord-non-legend","Non-Legend"]]],
+ ["Evolved Shaman",[["evolved-shaman-ac","AC"],["evolved-shaman-0-ac","Non-AC"]]],
+ ["Frostval Barbarian",[["frostval-barbarian-0-ac","0 AC"],["frostval-barbarian-ac","AC"]]],
+ ["Glacial Berserker",[["glacial-berserker-class-ac","AC"],["glacial-berserker-class-0-ac","Non-AC"]]],
+ ["Horc Evader",[["horc-evader-0-ac","0 AC"],["horc-evader-ac","AC"]]],
+ ["Immortal Chronomancer",[["immortal-chronomancer-class-ac","AC"],["immortal-chronomancer-class-special","Special"]]],
+ ["Immortal Dark Caster",[["immortal-dark-caster-class-0-ac","0 AC"],["immortal-dark-caster-class-ac","AC"]]],
+ ["Infinite Dark Caster",[["infinite-dark-caster-0-ac","0 AC"],["infinite-dark-caster-ac","AC"]]],
+ ["Legion DoomKnight",[["legion-doomknight-class-0-ac","0 AC"],["legion-doomknight-class-ac","AC"],["legion-doomknight-class-merge-1","Merge 1"],["legion-doomknight-class-merge-2","Merge 2"]]],
+ ["Lord Of Order",[["lord-of-order-0-ac","0 AC"],["lord-of-order-ac","AC"],["lord-of-order-quest","Quest"]]],
+ ["Lycan",[["lycan-class-0-ac","0 AC"],["lycan-class-ac","AC"]]],
+ ["Master Martial Artist",[["master-martial-artist-class-0-ac","0 AC"],["master-martial-artist-class-ac","AC"]]],
+ ["Necromancer",[["necromancer-ac","AC"],["necromancer-merge","Merge"]]],
+ ["Northlands Monk",[["northlands-monk-class-0-ac","0 AC"],["northlands-monk-class-ac","AC"],["northlands-monk-class-free-player","Free Player"]]],
+ ["Overworld Chronomancer",[["overworld-chronomancer-ac","AC"],["overworld-chronomancer-merge","Merge"]]],
+ ["Pyromancer",[["pyromancer-class-ac","AC"],["pyromancer-class-merge","Merge"]]],
+ ["Royal Vampire Lord",[["royal-vampire-lord-class-ac","AC"],["royal-vampire-lord-class-merge","Merge"]]],
+ ["Savage Glaceran Warlord",[["savage-glaceran-warlord-class-ac","AC"],["savage-glaceran-warlord-class-special","Special"]]],
+ ["Scarlet Sorceress",[["scarlet-sorceress-0-ac","0 AC"],["scarlet-sorceress-ac","AC"]]],
+ ["Shadow Dragon Shinobi",[["shadow-dragon-shinobi-class-ac","AC"],["shadow-dragon-shinobi-class-merge","Merge"]]],
+ ["ShadowScythe General",[["shadowscythe-general-class-ac","AC"],["shadowscythe-general-class-merge","Merge"]]],
+ ["SkyGuard Grenadier",[["skyguard-grenadier-ac","AC"],["skyguard-grenadier-0-ac","Non-AC"]]],
+ ["StoneCrusher",[["stonecrusher-ac","AC"],["stonecrusher-merge","Merge"]]],
+ ["SwordMaster",[["swordmaster-class-ac","AC"],["swordmaster-class-merge","Merge"]]],
+ ["SwordMaster Assassin",[["swordmaster-assassin-0-ac","0 AC"],["swordmaster-assassin-ac","AC"]]],
+ ["The Collector",[["the-collector-class-0-ac","0 AC"],["the-collector-class-ac","AC"],["the-collector-class-merge","Merge"]]],
+ ["Thief of Hours",[["thief-of-hours-ac","AC"],["thief-of-hours-0-ac","Non-AC"]]],
+ ["Timeless Chronomancer",[["timeless-chronomancer-class-ac","AC"],["timeless-chronomancer-class-merge","Merge"]]],
+ ["Timeless Dark Caster",[["timeless-dark-caster-0-ac","0 AC"],["timeless-dark-caster-ac","AC"],["timeless-dark-caster-quest","Quest"]]],
+ ["Troll Spellsmith",[["troll-spellsmith-ac","AC"],["troll-spellsmith-0-ac","Non-AC"]]],
+ ["Ultra OmniKnight",[["ultra-omniknight-ac","AC"],["ultra-omniknight-merge","Merge"]]],
+ ["Undead Leperchaun",[["undead-leperchaun-legend","Legend"],["undead-leperchaun-non-legend","Non-Legend"]]],
+ ["UndeadSlayer",[["undeadslayer-ac","AC"],["undeadslayer-0-ac","Non-AC"]]],
+ ["Unlucky Leperchaun",[["unlucky-leperchaun-non-legend","AC"],["unlucky-leperchaun-legend","Legend"]]],
+ ["Vampire Lord",[["vampire-lord-class-ac","AC"],["vampire-lord-class-merge","Merge"]]],
+ ["Vindicator Of They",[["vindicator-of-they-ac","AC"],["vindicator-of-they-merge","Merge"]]]
+]){
+ for(const [slug,type] of entries){
+  variantDirectory.set(wikiBase+slug,{label,type,name:classVisuals[slug].name});
+ }
+}
+function variantOf(row){
+ const entry=variantDirectory.get(row.source);
+ return entry?.name===row.name?entry:null;
+}
+function groupClasses(rows){
+ const groups=new Map();
+ for(const r of rows){
+  const entry=variantOf(r),key=entry?'family:'+entry.label:r.id;
+  if(!groups.has(key))groups.set(key,{label:entry?.label||r.name,variants:[]});
+  groups.get(key).variants.push(r);
+ }
+ return [...groups.values()].map(({label,variants})=>({
+  label,variants,primary:variants.find(v=>v.ownership==='Owned')||
+   variants.find(v=>v.name==='Alpha Omega (Non-Legend)')||variants[0]
+ })).sort((a,b)=>a.label.localeCompare(b.label));
+}
 function coverage(rows,existing){return {entries:rows.length,groups:groupClasses(rows).length,exactSources:rows.filter(r=>r.source).length,artReferences:rows.filter(r=>r.art).length,skillProfiles:rows.filter(r=>skills(r,existing).length).length,roleLabels:rows.filter(r=>r.roles.length).length,unresolved:rows.filter(r=>!r.source||!r.art||!skills(r,existing).length||!r.roles.length).map(r=>({id:r.id,name:r.name,source:r.source,missing:[!r.source?'source':null,!r.art?'art':null,!skills(r,existing).length?'skills':null,!r.roles.length?'roles':null].filter(Boolean)}))};}
 function filter(rows,q,role,own){return rows.filter(r=>norm(r.name).includes(norm(q))&&(role==='all'||r.roles.includes(role)||(role==='pending'&&!r.roles.length))&&(own==='all'||r.ownership===own));}
 // Keep the exact variant and slot with each hit. Filter before grouping so
@@ -1039,16 +1137,25 @@ function render(root,ctx){
   }
   return body;
  }
- function skillBadge(row,skill){
+ function skillBadge(row,skill,localOnly=false){
   const badge=el('span',skill[0],'ci-skill-icon'),src=skillIcon(row,skill,ctx.icons);
   badge.title=skill[0]+' · '+skill[1];
-  if(!src)return badge;
+  if(!src||(localOnly&&src.startsWith('https:')))return badge;
   const img=el('img');
   img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
   img.onload=()=>{badge.firstChild.textContent='';};
   img.onerror=()=>img.remove();
   badge.append(img);img.src=src;
   return badge;
+ }
+ // Show active slots without requesting remote images for a whole grid.
+ function skillStrip(row){
+  const active=previewSkills(skills(row,ctx.skillRows)).sort((a,b)=>Number(a[0])-Number(b[0]));
+  if(!active.length)return null;
+  const strip=el('span',undefined,'ci-strip');
+  strip.setAttribute('aria-hidden','true');
+  for(const skill of active)strip.append(skillBadge(row,skill,true));
+  return strip;
  }
  function matchedSkill(row,skill){
   const [slot,name,,mana,cd,type,effect]=skill;
@@ -1099,7 +1206,23 @@ function render(root,ctx){
   if(r.source&&['hollowborn-vindicator-member-preview','legion-paladin-member-trial','void-highlord-tester','umbra-infinity-demo-class','cryomancer-mini-pet-coming-soon','giftbox-class','necromancer-ptr','legion-doomknight-tester','legion-revenant-member-test','lightcaster-test','pvp-test-healer','pvp-test-bard'].includes(r.source.slice(wikiBase.length))){
    info.append(el('p','Historical or test version. Skills apply only to this entry.','muted tiny'));
   }
-  if(r.family==='Alpha Omega'){const variants=groupClasses(rows).find(g=>g.variants.some(v=>v.id===r.id))?.variants||[];if(variants.length>1){const section=el('section',undefined,'ci-section');section.append(el('h3','Class variants'),el('p','Same skills; separate items and ownership.','muted tiny'));for(const v of variants){const b=button(v.name+' · '+v.ownership,()=>show(v));b.disabled=v.id===r.id;section.append(b);}detail.append(section);}}
+  const entry=variantOf(r);
+  if(entry){
+   const variants=rows.filter(v=>variantOf(v)?.label===entry.label);
+   if(variants.length>1){
+    const section=el('section',undefined,'ci-section ci-variants');
+    section.append(el('h3','Class variants'));
+    for(const v of variants){
+     const b=button('',()=>show(v),'smallbutton ci-variant');
+     b.title=v.name;
+     b.setAttribute('aria-pressed',String(v.id===r.id));
+     b.disabled=v.id===r.id;
+     b.append(el('strong',variantOf(v).type),el('small',v.ownership,v.ownership==='Owned'?'ci-owned':'muted'));
+     section.append(b);
+    }
+    detail.append(section);
+   }
+  }
   const ss=skills(r,ctx.skillRows),sec=el('section',undefined,'ci-section');sec.append(el('h3','Skills & effects'),el('p','Base mana and cooldown before modifiers. Source summaries, not encounter rotations.','muted tiny'));
   if(r.source===wikiBase+'ctr-aegis'&&r.name==='CTR Aegis'){
    sec.append(el('p','CTR Aegis held different abilities during testing. It was replaced by a Limited Event Coin on January 20, 2023. No fixed skill set is documented.'));
@@ -1130,9 +1253,23 @@ function render(root,ctx){
   for(const g of matches.slice(0,limit)){
    const r=g.primary,card=button('',()=>show(r),'ci-card');
    card.append(picture(r,true),el('strong',g.label));
+   const entry=variantOf(r);
+   if(entry){
+    const types=el('span',undefined,'ci-types');
+    for(const v of g.variants){
+     const type=el('span',variantOf(v).type,v.ownership==='Owned'?'ci-owned':'');
+     type.title=v.name+' · '+v.ownership;
+     types.append(type);
+    }
+    card.append(types);
+   }
    if(g.skill)card.append(matchedSkill(r,g.skill));
-   const owned=r.ownership==='Unknown'?'Unknown':g.variants.filter(v=>v.ownership==='Owned').length+' owned';
-   const status=g.variants.length>1?owned+' · '+g.variants.length+' variants':r.ownership;
+   else{
+    const strip=skillStrip(r);
+    if(strip)card.append(strip);
+   }
+   const status=g.variants.length>1&&r.ownership!=='Unknown'?
+    g.variants.filter(v=>v.ownership==='Owned').length+' of '+g.variants.length+' owned':r.ownership;
    card.append(tags(r),el('small',status,r.ownership==='Owned'?'ci-owned':'muted'));
    grid.append(card);
   }

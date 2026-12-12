@@ -37,3 +37,11 @@ The additional 78 unchanged images in assets/class-skills use their documented f
 The Alternate portraits checkbox changes both the grid and the selected profile. It starts off and keeps its state during navigation within the page. No account setting is written. The browser requests one portrait per visible card and can try the other view if the selected image fails.
 
 The alternatePortraits table in class-index.js binds a second original URL and content key to 355 exact entries using the same source and contributor credits as the primary view. The other 20 keep their primary image. Each profile with two views links both originals under Artwork & credits. The second views use 234 distinct PNGs, including two already available in the primary set. The combined catalog uses 477 portrait files. The control deliberately avoids assuming that every pair is in a uniform gender order.
+
+## Grouped class cards and active skill previews
+
+On 2026-12-12 the index groups 157 exact records into 74 cards and keeps 218 standalone entries. Each of the 375 records still has its own route and source. The explicit variantDirectory uses the page and the exact classVisuals name. Its short labels follow catalog names, including Non-AC and numbered merges. They do not infer a purchase price or availability. This display grouping makes no claim of equivalent skills, roles or builds.
+
+Filtering happens before grouping. The grid lists matching types and prefers a matching owned entry when search relevance is tied. Inside a profile the selector always lists all documented variants with their individual snapshot states. A generic or unrecognized inventory item stays separate.
+
+The ordinary grid now shows up to five active slots, sorted numerically. On the unfiltered empty-account grid 730 of 1,428 active slots have local images across 215 cards. The rest show slot numbers with the skill name on hover. The historical CTR Aegis entry has no fixed bar. No new image files or remote requests are needed for these strips. Skill matches and profiles keep the existing exact icon resolver. Run node tests/class-index.test.cjs to check the catalog, search, routing and selector.
