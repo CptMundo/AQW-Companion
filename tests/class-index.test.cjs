@@ -203,7 +203,7 @@ for(const r of all){
  if(complete)completeKits++;
 }
 assert.deepEqual([...copies].sort(),fs.readdirSync('assets/class-skills').filter(x=>x.endsWith('.png')).map(x=>'assets/class-skills/'+x).sort());
-assert.ok(localUses>=2082&&completeKits>=208&&sources.size>=207);
+assert.ok(localUses>=2086&&completeKits>=212&&sources.size>=209);
 assert.ok(results('Cutlass Combo').every(g=>g.primary.art&&api.skillIcon(g.primary,g.skill).startsWith('assets/')));
 for(const r of results('VHL').map(g=>g.primary))assert.ok(api.skills(r,existing).every(s=>api.skillIcon(r,s).startsWith('assets/')));
 console.log('LOCAL_SKILL_ICONS',{localUses,completeKits,distinct:sources.size});
@@ -412,4 +412,13 @@ for(const name of ['ArchFiend (AC)','ArchFiend (0 AC)','Arcana Invoker','ArchMag
  const corrupt=Buffer.from(png);corrupt[30]^=1;assert.throws(()=>stage.checkPng(corrupt));
  assert.throws(()=>stage.plan(fake,{schema:1,files:[item]},()=>png,original,()=>true));
  console.log('Reviewed class icon batch staging fixtures passed');
+}
+
+// Owner-supplied WebP copies, decoded without pixel changes to local PNGs.
+{
+ const stage=require('../scripts/stage_class_icons.cjs');
+ const expected=[['Dark Cryomancer','Flash Freeze','Skill152.png'],['Sakura Cryomancer (Class)','Flash Freeze','Skill152.png'],['Evolved Shaman (AC)','Freezing Flame','Skill53.png'],['Evolved Shaman (Non-AC)','Freezing Flame','Skill53.png']];
+ for(const [name,skill,file] of expected){const r=all.find(x=>x.name===name);assert.ok(r,name);const kit=api.skills(r,existing);const s=kit.find(x=>x[1]===skill);assert.ok(s,name);assert.equal(api.skillIcon(r,s),'assets/class-skills/'+file);assert.ok(kit.every(x=>!api.skillIcon(r,x,globalThis.AQW_DRAKATH_SKILL_ICONS).startsWith('https:')),name);}
+ for(const [name,sha] of [["Skill53.png","7b143e27e948013cad005cf0d005fe82ac52936417b4020dc327a35e17f75f9d"],["Skill152.png","764560d0e33aca08f3815f59343deede8333c76f32967af6324700ab835a7d95"]]){const b=fs.readFileSync('assets/class-skills/'+name);stage.checkPng(b);assert.equal(stage.hash(b),sha,name);}
+ console.log('Owner-supplied class skill icon pilot passed');
 }

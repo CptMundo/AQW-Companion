@@ -55,3 +55,13 @@ Local profile coverage is 1,949 of 2,901 placements, 166 distinct local icons in
 ### Near-complete profiles · 2026-12-12
 
 41 additional exact PNG filenames from 21 displayed profiles cover 133 more placements and complete another 50 variants. 40 distinct byte sequences were decoded. Skill54.png and Skill68.png share bytes and retain their separate source filenames. Use the existing contributor credits and classes-skills URL above. The current totals are 2,082 local placements, 208 complete kits, 207 local icon references and 329 remaining remote references covering 819 slots. The default grid uses 880 local active images on 225 cards. No external requests added.
+
+### Owner-supplied icon pilot · 2026-12-12
+The owner opened the documented Wiki source URLs and provided Skill53.webp and Skill152.webp. Both received files decoded as single-frame WebP. They were converted to PNG with no changes to decoded RGBA pixels or dimensions. These are owner-supplied copies, **not independently retrieved byte-identical original Wiki PNGs**. Artix and Wiki contributor attribution and the original URLs remain as documented above. No external automated retrieval or permission inference.
+
+| Source filename | Received WebP SHA-256 | Stored PNG SHA-256 |
+|---|---|---|
+| [Skill53.png](https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill53.png) | `4ecf7c8f0fd3e579dc262b546c6b760e6b66cfb4562bbf6254438a66cb77a8e7` | `7b143e27e948013cad005cf0d005fe82ac52936417b4020dc327a35e17f75f9d` |
+| [Skill152.png](https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill152.png) | `b0fe9e52ba4576aa7629cc6ee3e296ea47f809adef3eb196c9e6ebed4aecf386` | `764560d0e33aca08f3815f59343deede8333c76f32967af6324700ab835a7d95` |
+
+Skill53 maps to Freezing Flame for both Evolved Shaman variants; Skill152 maps to Flash Freeze for Dark Cryomancer and Sakura Cryomancer (Class). Candidate coverage: 2086/2901 local icon placements, 212/374 complete local kits, 209 local icon references and 327 remote references covering 815 slots. No class skill or role claims changed. Test the exact resolver, complete kits, PNG structure and digests; no claim of independent original-source binary verification.
