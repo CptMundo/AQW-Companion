@@ -57,3 +57,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: Hub V0.2 interface launched on Windows; three-round test instructions provided, live calls pending. No product change or spending.
 
 - 2026-12-12: PR477 merge verified at 76061b98, 5/7 push workflows green at check. Proposed incremental modularization/performance, repair-loop completion and account integrity coverage; discussion only.
+
+- 2026-12-12: V0.2 sequential queue observed; public context loaded but inclusion unchecked, no completed model result yet. Discussion only.
