@@ -436,9 +436,7 @@ async function main(){
   await go('home','overview');
   const next=page.locator('#homeprojectslist');assert.ok(await page.getByRole('heading',{name:"🎯 Your Wishlist",exact:true}).isVisible());
   assert.ok(await next.locator('.home-next-project').count()>0);
-  const nextAccount=next.locator('.home-next-account');assert.equal(await nextAccount.count(),1);assert.ok(await nextAccount.getByText('Your next adventure',{exact:true}).isVisible());
-  assert.equal(await nextAccount.getByRole('button',{name:'View goal ↗'}).count(),0);
-  assert.ok(await nextAccount.getByRole('button',{name:'View Forge progress',exact:true}).isVisible());
+  assert.equal(await next.locator('.home-next-account').count(),0,'Home Wishlist must remain compact');assert.equal(await next.getByText('Your next adventure',{exact:true}).count(),0);
   const routine=next.locator('.home-next-routines');assert.ok(await routine.isVisible());assert.equal(await routine.evaluate(e=>e.open),false);await routine.locator(':scope > summary').click();
   assert.ok(await routine.locator('.home-next-routine').count()<=3);
   assert.ok(await routine.getByRole('link',{name:'Quest source ↗'}).first().isVisible());
