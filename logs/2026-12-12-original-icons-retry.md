@@ -1,0 +1,2 @@
+# 2026-12-12 — original icon retrieval retry
+Owner reiterated 100% actual class content. Verified unchanged main and open PR475 14/14, PR476 9/9 exact-head workflows. Read all canonical context files. Public Wiki class/gallery text accessible; Skill152.png direct and attachment URL inaccessible via web, curl DNS failure and container download failure. No verified original archive found from public search. No product edits, new PNGs, PRs or merges. Same actual totals; propose practical two-file browser diagnostic and permitted original archive instead of more engine work.
