@@ -37,3 +37,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: next Hub step is local free-only API smoke test; no credential recorded or used, no implementation or spending.
 
 - 2026-12-12: PowerShell header control-character error; corrected local free-only test supplied, connection not confirmed. No credential recorded.
+
+- 2026-12-12: local free test returned 401 after manual key entry; recommend rotate and copy key, verify authentication separately. No secret recorded.
