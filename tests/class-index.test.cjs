@@ -354,3 +354,13 @@ for(const name of ['ArchFiend (AC)','ArchFiend (0 AC)','Arcana Invoker','ArchMag
   const unrelated=api.build(new Map(),new Map(),[{Name:'Antique Hunter',Type:'Armor',Count:1}],true,[]);
   assert.ok(!unrelated.some(r=>r.reference));
  }
+
+// Historical/test kits are intentionally not assigned competitive roles.
+{
+ const historical=all.filter(r=>!r.roles.length);
+ assert.equal(historical.length,9);
+ assert.ok(historical.every(r=>api.roleLabel(r)==='Historical / test kit'));
+ const ap=all.find(r=>r.name==='ArchPaladin (0 AC)'&&r.source===url('archpaladin-0-ac'));
+ assert.ok(api.displayRoles(ap).includes('Healer'));
+ assert.equal(api.roleLabel({roles:[],source:null}),'Role not classified');
+}
