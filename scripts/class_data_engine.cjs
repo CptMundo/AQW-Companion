@@ -8,8 +8,8 @@ function readInputs(html=fs.readFileSync(path.join(root,'index.html'),'utf8')){
  const art=html.match(/const WISHLIST_ART=Object\.freeze\((\[.*?\])\);/),skills=html.match(/const workbookSkillDetails=(.*?);\n/);
  assert.ok(art&&skills,'Class Index inputs must match the actual site');return {art:JSON.parse(art[1]),skills:JSON.parse(skills[1])};
 }
-function inspect(db,input=readInputs()){
- const rows=classes.build(new Map(db.items),new Map(db.acquisition),[],false,input.art),coverage=classes.coverage(rows,input.skills),requests=[];
+function inspect(db,input=readInputs(),classesOverride=classes){
+ const rows=classesOverride.build(new Map(db.items),new Map(db.acquisition),[],false,input.art),coverage=classesOverride.coverage(rows,input.skills),requests=[];
  for(const r of coverage.unresolved)for(const field of r.missing){
   assert.ok(Object.hasOwn(FIELDS,field));const identity={name:r.name,source:r.source,id:r.id},family=FIELDS[field];
   const id=hash(['class-evidence-v1',r.id,field]);requests.push({id,fingerprint:hash([identity,field]),name:r.name,sourceHint:r.source,family,field,priority:field==='roles'?3:2,status:r.source?'awaiting-evidence':'identity-review',productionEligible:false});
