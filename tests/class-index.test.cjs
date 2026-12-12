@@ -390,3 +390,26 @@ for(const name of ['ArchFiend (AC)','ArchFiend (0 AC)','Arcana Invoker','ArchMag
   assert.equal(state.collected,0);
   assert.equal(api.catalogState(api.build(new Map(db.items),new Map(db.acquisition),[{Name:'ArchMage',Type:'Armor',Count:1}],true,art)).owned,0);
  }
+
+
+// Offline reviewed icon batch staging: exact source, original bytes, no network.
+{
+ const stage=require('../scripts/stage_class_icons.cjs');
+ const q=stage.queue(all,existing,api,globalThis.AQW_DRAKATH_SKILL_ICONS);
+ assert.equal(q.files.size,536-sources.size);
+ assert.equal([...q.files.values()].reduce((n,r)=>n+r.length,0),totalSkills-localUses);
+ assert.equal(q.kits.length,audit.skillProfiles-completeKits);
+ // A synthetic fixture uses a known valid local PNG; it is never written to the catalog.
+ const png=fs.readFileSync('assets/class-skills/Skill01.png'),name='Fixture.png';
+ const fake={files:new Map([[name,[{className:'Fixture',skill:'Hit'}]]]),kits:[[name]]};
+ const original='const bundledSkillIcons=new Set(["Skill01.png"]);';
+ const item={filename:name,source:'https://aqwwiki.wdfiles.com/local--files/classes-skills/'+name,sha256:stage.hash(png),reviewed:true,reviewNote:'Synthetic fixture only'};
+ const plan=items=>stage.plan(fake,{schema:1,files:items},()=>png,original);
+ const p=plan([item]);assert.equal(p.summary.localSlotGain,1);assert.equal(p.summary.completeKitGain,1);assert.equal(p.summary.remainingRemoteFiles,0);
+ assert.ok(p.updated.includes('"Fixture.png"'));assert.deepEqual(p.entries[0].bytes,png);
+ for(const bad of [{...item,reviewed:false},{...item,source:item.source+'x'},{...item,sha256:'0'.repeat(64)},{...item,filename:'../Fixture.png'}])assert.throws(()=>plan([bad]));
+ assert.throws(()=>plan([item,item]));assert.throws(()=>stage.checkPng(png.subarray(0,40)));
+ const corrupt=Buffer.from(png);corrupt[30]^=1;assert.throws(()=>stage.checkPng(corrupt));
+ assert.throws(()=>stage.plan(fake,{schema:1,files:[item]},()=>png,original,()=>true));
+ console.log('Reviewed class icon batch staging fixtures passed');
+}
