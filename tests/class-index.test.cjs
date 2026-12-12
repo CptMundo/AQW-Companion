@@ -101,12 +101,14 @@ for(const claim of skillClaims){
  assert.ok(row,claim.name);
  const skillName=defaultManaById.get(JSON.stringify([row.name,row.source]));
  const expected=skillName?claim.value.map(s=>s[0]==='1'&&s[1]===skillName&&s[3]===null&&s[4]===2&&s[5]==='Physical'?[...s.slice(0,3),0,...s.slice(4)]:s):claim.value;
+ assert.deepEqual(api.historicalSkills(row,existing),claim.value,claim.name+' historical replay');
  assert.deepEqual(api.skills(row,existing),expected,claim.name);
 }
 for(const [name,slug,skill] of defaultManaCases){
  const row=all.find(r=>r.name===name&&r.source===url(slug));
  assert.ok(row,name);const found=api.skills(row,existing).find(s=>s[0]==='1'&&s[1]===skill);
  assert.equal(found[3],0,name);assert.equal(api.skillStats(found[3],found[4],found[5]),'0 mana · 2s · Physical');
+ assert.equal(api.historicalSkills(row,existing).find(s=>s[0]==='1'&&s[1]===skill)[3],null,name+' historical value');
  const wrong={...row,source:url('unrelated-fixture')};const wrongSkill=api.skills(wrong,existing).find(s=>s[0]==='1'&&s[1]===skill);
  if(wrongSkill)assert.equal(wrongSkill[3],null,'No cross-source correction');
 }

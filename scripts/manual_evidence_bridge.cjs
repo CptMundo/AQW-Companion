@@ -107,12 +107,14 @@ function validate(db,input,code,p){
  const pending=new Map(p.profiles.map(x=>[json([x.name,x.source]),x])),changes=[];
  for(let i=0;i<a.length;i++){
   const before=a[i],after=b[i],profile=pending.get(json([before.name,before.source]));
-  const oldSkills=original.skills(before,input.skills),newSkills=next.skills(after,input.skills);
-  if(!profile){assert.equal(json(before),json(after));assert.equal(json(oldSkills),json(newSkills));continue;}
+  // Replay immutable claims against the historical layer; independently guard effective runtime changes.
+  const oldSkills=original.historicalSkills(before,input.skills),newSkills=next.historicalSkills(after,input.skills);
+  const oldEffective=original.skills(before,input.skills),newEffective=next.skills(after,input.skills);
+  if(!profile){assert.equal(json(before),json(after));assert.equal(json(oldSkills),json(newSkills));assert.equal(json(oldEffective),json(newEffective));continue;}
   pending.delete(json([before.name,before.source]));
   assert.equal(json({...before,roles:after.roles}),json(after));
   if(profile.roles){assert.equal(before.roles.length,0);assert.equal(json(after.roles),json(profile.roles));changes.push({name:before.name,source:before.source,field:'roles',before:before.roles,after:after.roles});}else assert.equal(json(before.roles),json(after.roles));
-  if(profile.skills){assert.equal(oldSkills.length,0);assert.equal(json(newSkills),json(profile.skills));changes.push({name:before.name,source:before.source,field:'skills',before:oldSkills,after:newSkills});}else assert.equal(json(oldSkills),json(newSkills));
+  if(profile.skills){assert.equal(oldSkills.length,0);assert.equal(json(newSkills),json(profile.skills));assert.equal(oldEffective.length,0);assert.equal(json(newEffective),json(next.withConfirmedDefaultMana(after,profile.skills)));changes.push({name:before.name,source:before.source,field:'skills',before:oldSkills,after:newSkills});}else{assert.equal(json(oldSkills),json(newSkills));assert.equal(json(oldEffective),json(newEffective));}
  }
  assert.equal(pending.size,0);assert.equal(changes.length,p.counts.accepted);
  const rollback=candidate.replace('/* AQWC_EVIDENCE_BRIDGE */'+JSON.stringify(p.profiles),marker);
