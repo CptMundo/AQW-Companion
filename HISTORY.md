@@ -33,3 +33,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: guided OpenRouter key setup, free-only/no purchase, secret stays local. Creation not confirmed; no implementation.
 
 - 2026-12-12: screenshot key form confirmed; $0 cap may reject free requests, creation not confirmed. No secret or spending.
+
+- 2026-12-12: next Hub step is local free-only API smoke test; no credential recorded or used, no implementation or spending.
