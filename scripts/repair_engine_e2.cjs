@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),registry=require('../data/repair_evidence_sources.json');
 const roles=['primary','official-release','community-guide','community-tool','derived-dataset','unverified'];
-const families=['category','recipe','artwork','join'];
+const families=['category','recipe','artwork','join','class-skills','class-roles'];
 function validate(r){
  assert.equal(r.schema,1);assert.ok(Array.isArray(r.sources));const ids=new Set();
  for(const s of r.sources){
