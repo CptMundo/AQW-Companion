@@ -1,7 +1,7 @@
 # AQW Companion — CURRENT checkpoint
 Date: 2026-12-12 Europe/Zurich. Continuity v2.
 Repository https://github.com/CptMundo/AQW-Companion ; site https://cptmundo.github.io/AQW-Companion/
-Read AGENTS.md, PROJECT_RULES.md, ROADMAP.md on project-context. Documentation-only branch; previous MASTER blob 99b989a4a8b118592468cad7738bccefd98e792c preserved in Git history. History on demand.
+Read AGENTS.md, PROJECT_RULES.md, ROADMAP.md on project-context. Documentation-only branch; previous MASTER blob 3634a7e65efb1a794664626d20e09b5748cc8e5f preserved in Git history. History on demand.
 ## Current main and review queue
 Owner approved grouping, another visual batch and merge. #465 and #466 were already merged on arrival. #467 variant selector and local skill previews → #468 original icon batch merged 2026-12-12, 27/27 green workflows each. No open PR at last check. Main 2de86597f5dc055555aa49790c6a87db80a26497, exact reviewed tree 8931f255a5c55eb0754d65a1ce88d15b95be0422. See logs/2026-12-12-pr467-variants.md and docs/CLASS_VISUALS.md.
 Class Index now shows 292 cards instead of 373. 74 explicitly mapped groups hold 157 records. 218 are standalone. Keep 375 exact IDs, routes, profile sources, art, ownership, skills, builds and acquisition separate. Search and filters run before grouping. All known variants remain selectable in the profile. Classic and test versions stay separate.
@@ -13,5 +13,7 @@ Quality Center cron 53 */6 UTC, D6 43 */6 UTC. Publisher opt-in AQWC_AUTONOMOUS_
 Wikidot trial request posted 11 Dec 11:23, approval pending; https://developer.wikidot.com/i-want-api-access ; account settings https://www.wikidot.com/account/settings#/api ; reminder 26 Dec to contact TeRq if still pending. Apus informal Discord feedback conditional on ToS, not authorization. Site-side API approval and reuse scope separately required. No unofficial bulk access, credentials or live transport.
 ## Owner feedback
 2026-12-12: Positive visual feedback on the published Class Index after #467–468. Keep the grouped cards and inline skill previews as a design reference. No new implementation requested.
+## Options discussed (not approved)
+2026-12-12: Prioritize 41 source-matched icons for 50 nearly complete variants, then group-level missing filter, two-class comparison and activity-specific build checks. See PR467 log. No product change.
 ## Handoff
 Refresh main and relevant PRs. Prioritize remaining exact skill icon coverage using permitted originals. Keep the UI and per-slot source binding, credits, tests and script version pin together. Review mobile and real-account behavior with consent. Then resolve the nine unclassified roles only with evidence and investigate journal warnings. Ultra/Boss guides manual. Save compact MASTER and dated log every project reply.
