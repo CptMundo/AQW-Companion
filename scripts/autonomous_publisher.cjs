@@ -40,10 +40,26 @@ function classReview(r,base,candidate){
  assert.equal(r.productionApplied,0);assert.equal(r.externalCalls,0);assert.equal(r.rollbackVerified,true);
  assert.match(r.beforeHash,HASH);assert.match(r.afterHash,HASH);
  assert.equal(require('node:crypto').createHash('sha256').update(candidate).digest('hex'),r.afterHash);
- assert.equal(r.pendingFields,r.changes.length);assert.ok(r.pendingFields<=100);
+ assert.equal(r.pendingFields,r.changes.length);assert.ok(Array.isArray(r.pendingBatches)&&r.pendingBatches.length<=100);
+ let cursor=0,previous=r.beforeHash;
+ const ids=new Set(),seen=new Set();
+ for(const batch of r.pendingBatches){
+  assert.match(batch.id,/^[a-z0-9-]{1,64}$/);
+  assert.ok(!ids.has(batch.id));ids.add(batch.id);
+  assert.ok(Number.isSafeInteger(batch.fields)&&batch.fields>0&&batch.fields<=100);
+  assert.equal(batch.beforeHash,previous);assert.match(batch.afterHash,HASH);
+  assert.notEqual(batch.afterHash,previous);previous=batch.afterHash;
+  for(let i=0;i<batch.fields;i++){
+   const change=r.changes[cursor++];
+   assert.equal(change.batchId,batch.id);
+   const key=JSON.stringify([change.name,change.source,change.field]);
+   assert.ok(!seen.has(key));seen.add(key);
+  }
+ }
+ assert.equal(cursor,r.pendingFields);assert.equal(previous,r.afterHash);
  assert.equal(r.beforeHash===r.afterHash,r.pendingFields===0);
  for(const c of r.changes)assert.ok(['skills','roles'].includes(c.field)&&c.before.length===0&&c.after.length>0);
- return {baseSha:base,status:r.pendingFields?'review-required':'no-change',pendingFields:r.pendingFields,
+ return {baseSha:base,status:r.pendingFields?'review-required':'no-change',pendingFields:r.pendingFields,batches:r.pendingBatches.map(({id,fields})=>({id,fields})),
   candidateHash:r.afterHash,autoPublish:false,autoMerge:false};
 }
 module.exports.classReview=classReview;
