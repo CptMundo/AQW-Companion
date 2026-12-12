@@ -1,52 +1,11 @@
 {
   "schema": 1,
-  "baseSha": "997ba3957c7af673f3940bfa3001899ebffbef80",
+  "baseSha": "15a3d9490afee3641a37c23bfb44a737ac66b8cc",
   "scope": "Tracked public data merged in recent first-parent Git history; not deployment or engine authorship verification. Selected structured sources only.",
   "commitsCompared": 20,
   "total": 0,
   "retained": 0,
   "counts": {},
   "batches": [],
-  "warnings": [
-    {
-      "commit": "997ba3957c7af673f3940bfa3001899ebffbef80",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "84a0891dd424119ad7a2153e11ede893f5368dd6",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "2de86597f5dc055555aa49790c6a87db80a26497",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "d14c74fdc16f3a56c44d274fcc593a9c84103956",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "44f40d4139e41ab797d25d2642cf75d0bc1f0f23",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "401837d204e3852ed0f2dc399bf297f5f13344c9",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "2159a6695935aee8acdd4d34906eb75429eae48a",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "8dbef815a4716726ad68538591bd1af2cad0a75b",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    }
-  ]
+  "warnings": []
 }
