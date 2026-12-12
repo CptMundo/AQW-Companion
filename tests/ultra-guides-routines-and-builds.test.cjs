@@ -1067,7 +1067,17 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(home.includes('steps complete'));assert.ok(home.includes("document.createElement('progress')"));
  assert.ok(home.includes('Quests that help your Wishlist'));assert.ok(home.includes('section.open=expanded'));
  assert.ok(!home.includes('home-next-metric'));assert.ok(!home.includes('Materials / gates'));
- assert.ok(home.includes('projectStock(read,p)>0'));assert.ok(home.includes('api.progressionOrder(rows)'));assert.ok(home.includes('reviewed actions first, checklist progress second'));
+ assert.match(home,/stock=projectStock\(read,p\);if\([^\n]*stock>0\)continue/);assert.ok(home.includes('api.progressionOrder(rows)'));assert.ok(home.includes('reviewed actions first, checklist progress second'));
+ // Run the actual Home goal loop against synthetic ownership states.
+ const renderSource=home.slice(0,home.indexOf('function appendAccountNextActions('));
+ const fixtures=[{name:'Owned',stock:1},{name:'Unknown',stock:null},{name:'Missing',stock:0}];
+ const makeNode=()=>({children:[],dataset:{},scrollTop:0,querySelector:()=>null,replaceChildren(){this.children=[]},append(...x){this.children.push(...x)}});
+ const root=makeNode();let observed;
+ const fakeApi={key:s=>s.toLowerCase(),recommend:()=>({rank:0,state:'Direct stock available'}),progressionOrder:()=>[]};
+ const context={$:()=>root,window:{AQWCMergeDependencies:fakeApi},current:{},unlocks:fixtures,reviewedStockIndex:()=>()=>null,projectStock:(_,p)=>p.stock,projectProgress:()=>({trackedTotal:0}),reviewedDependencyRoute:()=>null,node:makeNode,appendAccountNextActions:(_,rows)=>{observed=rows.map(r=>[r.project.name,r.recommendation.rank,r.recommendation.state])},appendNextRoutineOpportunities:()=>{}};
+ vm.runInNewContext(renderSource+'\nrenderNextProjects();',context);
+ assert.deepEqual(JSON.parse(JSON.stringify(observed)),[['Unknown',2,'Stock unknown'],['Missing',0,'Direct stock available']]);
+ assert.equal(fixtures.length,3);
  console.log('Home Wishlist: compact checklist, plain next actions and optional quest recommendations passed.');}
 
  // Audit 1: critical shared mechanics and roster preservation.

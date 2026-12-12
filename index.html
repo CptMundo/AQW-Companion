@@ -1227,7 +1227,7 @@ function sharedWishlistStock(name){
  for(const item of items)if(key(item.Name)===k){const count=Number(item.Count);if(!Number.isSafeInteger(count)||count<0)return null;sum+=count;if(!Number.isSafeInteger(sum))return null}
  return sum;
 }
-let sharedWishlistTab='materials',sharedWishlistReadyOpen=false;
+let sharedWishlistTab='materials',sharedWishlistReadyOpen=false,sharedFarmSession=3;
 function renderSharedWishlist(){
  const panel=$('shared-wishlist-plan'),body=$('shared-wishlist-body'),api=window.AQWCMergeDependencies;
  if(!panel||!body||!api)return;
@@ -1273,7 +1273,8 @@ function renderSharedWishlist(){
   for(const [key,label,target] of [['materials','Materials',materialsPanel],['route','Farming Route',routeHost]]){
    const button=node('button',label,'smallbutton');button.type='button';button.dataset.view=key;button.setAttribute('aria-controls',target.id);button.onclick=()=>{sharedWishlistTab=key;updateTabs()};tabs.append(button)
   }
-  function updateTabs(){materialsPanel.hidden=sharedWishlistTab!=='materials';routeHost.hidden=sharedWishlistTab!=='route';for(const button of tabs.children)button.setAttribute('aria-pressed',String(button.dataset.view===sharedWishlistTab))}
+  let routeBuilt=false;
+  function updateTabs(){materialsPanel.hidden=sharedWishlistTab!=='materials';routeHost.hidden=sharedWishlistTab!=='route';if(!routeHost.hidden&&!routeBuilt){appendSharedFarmRoute(routeHost,result,true);routeBuilt=true}for(const button of tabs.children)button.setAttribute('aria-pressed',String(button.dataset.view===sharedWishlistTab))}
   body.append(tabs);
   const renderRows=(parent,rows,title)=>{
    if(!rows.length)return;
@@ -1301,7 +1302,6 @@ function renderSharedWishlist(){
    const ready=node('details',undefined,'shared-plan-ready');ready.open=sharedWishlistReadyOpen;ready.append(node('summary','Completed requirements ('+(readyRows.length+readyEquipment.length)+')'));ready.addEventListener('toggle',()=>{if(ready.isConnected)sharedWishlistReadyOpen=ready.open});
    renderRows(ready,readyRows,readyEquipment.length?'Materials':null);renderRows(ready,readyEquipment,'Required equipment');materialsPanel.append(ready);
   }
-  appendSharedFarmRoute(routeHost,result,true);
   body.append(materialsPanel,routeHost,coverage);updateTabs();
 
  }catch(error){body.append(node('p','Combined requirements unavailable: '+error.message,'muted tiny'))}
@@ -1323,6 +1323,16 @@ function appendSharedFarmRoute(body,result,expanded){
  panel.append(node('p','Maps with the most shared farm goals first. This is not a travel or time estimate. Accept relevant quests before farming.','muted tiny'));
  const stages=result.goals.filter(g=>g.stage);
  const overview=node('p',groups.length+' maps · '+routines.quests.length+' recurring quests'+(route.deferred.length?' · '+route.deferred.length+' stock checks':''),'muted tiny shared-farm-summary');panel.append(overview);
+ const session=node('section',undefined,'shared-farm-stage'),controls=node('div',undefined,'shared-farm-head'),label=node('label','Session focus'),select=document.createElement('select'),focus=node('div',undefined,'shared-farm-session-focus');
+ label.htmlFor='shared-farm-session-size';select.id='shared-farm-session-size';
+ for(const [value,title] of [['1','One farm stop'],['3','Three farm stops'],['all','All documented farm stops']]){const opt=node('option',title);opt.value=value;select.append(opt)}
+ select.value=String(sharedFarmSession);controls.append(label,select);session.append(controls,node('small','Only documented farm / boss stops. Check acceptance, access, stock caps and turn-in separately; no time estimate.','muted tiny'),focus);
+ function renderFocus(){
+  focus.replaceChildren();const stops=api.sessionFocus(groups,sharedFarmSession);
+  if(!stops.length)focus.append(node('small','No confirmed farm stops in this selection. Review the destinations below.','muted tiny'));
+  for(const stop of stops){const line=node('div',undefined,'shared-farm-head');line.append(node('small',stop.join+' · '+stop.goals+' goal(s) · '+stop.materials+' material type(s)'),makeCopyJoin(stop.join));focus.append(line)}
+ }
+ select.onchange=()=>{sharedFarmSession=select.value==='all'?'all':Number(select.value);renderFocus()};renderFocus();panel.append(session);
  for(const goal of stages){
   const s=goal.stage,box=node('section',undefined,'shared-farm-stage');box.dataset.stage=s.id;
   box.append(node('strong',goal.name+' · '+s.name),node('small',s.checked+' / '+s.total+' quests manually checked'+(s.claim?' · Verify class claim':s.blocked?' · Verify earlier quest':' · Current stage '+s.index),'muted tiny'));
@@ -8446,7 +8456,8 @@ function renderHomeMilestones(){
  const box=$('home-milestone-highlights'),nextBox=$('home-next-milestone'),api=window.AQWAccountStatistics;if(!box||!nextBox||!api?.milestoneImage)return;
  box.replaceChildren();nextBox.replaceChildren();if(!current)return;
  try{
- const projects=unlocks.map(p=>({name:p.name,type:p.type,owned:window.AQWCWishlistCollections?.isCollection(p)?!!current&&projectStock(reviewedStockIndex(),p)>0:owned(p.name)}));
+ const ownedNames=new Set(items.filter(x=>Number(x.Count)>0).map(x=>inventoryRecipeKey(x.Name))),collectionRead=unlocks.some(p=>window.AQWCWishlistCollections?.isCollection(p))?reviewedStockIndex():null;
+ const projects=unlocks.map(p=>({name:p.name,type:p.type,owned:window.AQWCWishlistCollections?.isCollection(p)?!!current&&projectStock(collectionRead,p)>0:ownedNames.has(inventoryRecipeKey(p.name))}));
  const stats=api.analyze({current,snapshots,projects,progress:milestoneTrackerProgress(),forgeUnlocked:forgeUnlocked.size,forgeTotal:forgeCatalog.length,metadataLookup:name=>communityItems.get(communityKey(name))});
  const {latest,next}=api.homeMilestoneHighlights(stats,snapshots);
  const head=node('div',undefined,'home-badge-discovery-head'),open=node('button','Milestones ↗','smallbutton');open.type='button';open.onclick=()=>selectTab('milestones');head.append(node('strong','Latest milestone'),open);
@@ -8701,14 +8712,16 @@ function renderNextProjects(){
  if(!api?.recommend){root.append(node('p','Recommendations unavailable. Open Wishlist to review your goals.','muted tiny'));return}
  const read=reviewedStockIndex(),seen=new Set(),rows=[];
  for(const p of unlocks){
-  const k=api.key(p.name);if(!k||seen.has(k)||projectStock(read,p)>0)continue;seen.add(k);
+  const k=api.key(p.name),stock=projectStock(read,p);if(!k||seen.has(k)||stock>0)continue;seen.add(k);
   let recommendation;
   try{recommendation=api.recommend(p,{quest:window.AQWCDependencies,integrity:window.AQWCRecipeIntegrity,stock:read})}
   catch(error){recommendation={rank:3,state:'Pending review',detail:'Review this goal in Wishlist.',coverage:'Requirements unavailable'};console.warn('Recommendation unavailable',p.name,error)}
+  if(stock===null)recommendation={rank:2,state:'Stock unknown',detail:'Check exact item identity and ownership in Wishlist.',coverage:'Ownership ambiguous'};
   const stats=projectProgress(p,reviewedDependencyRoute(p.name)||window.AQWCDependencies?.matches(p.name)?read:null);
   rows.push({project:p,recommendation,stats});
  }
- if(!rows.length){root.append(node('p','No unfinished Wishlist goals. Add an item to start tracking it.','muted tiny'));return}
+ appendAccountNextActions(root,rows,api);
+ if(!rows.length){root.append(node('p','No unfinished Wishlist goals. Add an item to start tracking it.','muted tiny'));root.scrollTop=scroll;return}
  root.append(node('p','Your next steps · reviewed actions first, checklist progress second. Access and completion must be confirmed in game.','muted tiny'));
  const ranked=api.progressionOrder(rows);
  const renderGoal=({project:p,recommendation:r,stats})=>{
@@ -8741,6 +8754,19 @@ function renderNextProjects(){
  root.append(goals);appendNextRoutineOpportunities(root,rows,routinesExpanded);root.scrollTop=scroll;
 }
 
+function appendAccountNextActions(root,rows,api){
+ const routines=pinnedTasks.filter(routineIsRecurring).map(t=>({id:routineCanonicalId(t.id),freq:t.freq,done:taskDone(t),blocked:!!routineConflict(t)}));
+ const stats=api.accountNextSummary(rows,routines),box=node('section',undefined,'homeentry home-next-account'),head=node('div',undefined,'home-next-head');
+ head.append(node('strong','Your next adventure'),node('small','From your saved progress','muted tiny'));box.append(head);
+ box.append(node('small',stats.claim+' goal(s) with listed stock ready to check · '+stats.farm+' with missing requirements · '+(stats.check+stats.review)+' need verification','muted tiny'));
+ const addAction=(title,detail,action)=>{const line=node('div',undefined,'home-next-head'),copy=node('div',undefined,'home-next-content'),button=node('button','View ↗','smallbutton');button.type='button';button.setAttribute('aria-label','View '+title);button.onclick=action;copy.append(node('strong',title),node('small',detail,'muted tiny'));line.append(copy,button);box.append(line)};
+ addAction('Daily & weekly priorities',stats.pending.daily+' daily · '+stats.pending.weekly+' weekly pinned and not checked complete (alternatives excluded when blocked)',()=>selectTab('planner'));
+ const forge=api.forgeReviewCandidates(forgeCatalog,forgeUnlocked);
+ addAction('Forge progress',forge.length?forge.map(f=>f.name+' ('+f.slot+')').join(' · ')+' — next tracker checks, not confirmed eligibility':'All listed Forge checks complete',()=>selectTab('forge'));
+ addAction('Class opportunities','Compare reviewed material plans and class roles against your snapshot.',()=>{const mode=$('class-index')?.querySelector('[data-ci-mode]');if(mode)mode.value='next';activateTab('class-index')});
+ addAction('Milestones & badges','See the closest recorded milestone; official badges require badge evidence.',()=>selectTab('milestones'));
+ root.append(box);
+}
 function appendNextRoutineOpportunities(root,rows,expanded=false){
  const api=window.AQWCMergeDependencies;if(!api?.recurringOpportunities)return;
  const opportunities=api.recurringOpportunities(rows,taskCatalog,{
@@ -9907,7 +9933,7 @@ function loadForgeUnlocks(){
 function saveForgeUnlocks(){
  try{localStorage.setItem(FORGE_PROGRESS_KEY,JSON.stringify([...forgeUnlocked]))}
  catch(e){console.error('Forge unlock save failed',e);message('Could not save Forge progress in this browser. Please check site storage.','error');return false}
- renderHomeMilestones();return true
+ renderHomeMilestones();renderNextProjects();return true
 }
 function renderForgeTracker(){
  const list=$('forge-list');if(!list)return;list.replaceChildren();

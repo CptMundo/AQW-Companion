@@ -346,7 +346,8 @@ async function main(){
   await shared.locator('input[data-goal="void highlord"]').check();await shared.locator('input[data-goal="necrotic sword of the abyss"]').check();
   const crystals=shared.locator('[data-material="void crystal a"]');assert.ok(await crystals.getByText('Void Crystal A ×2',{exact:true}).isVisible());
   assert.ok(await shared.locator('[data-material="roentgenium of nulgath"]').getByText('Roentgenium of Nulgath ×17',{exact:true}).isVisible());
-  const farmRoute=shared.locator('.shared-farm-route');assert.equal(await farmRoute.isVisible(),false);await shared.getByRole('button',{name:'Farming Route',exact:true}).click();assert.equal(await shared.locator('#shared-materials-view').isVisible(),false);assert.ok(await farmRoute.isVisible());
+  const farmRoute=shared.locator('.shared-farm-route');assert.equal(await farmRoute.count(),0,'Hidden farming route is not constructed');await shared.getByRole('button',{name:'Farming Route',exact:true}).click();assert.equal(await shared.locator('#shared-materials-view').isVisible(),false);assert.ok(await farmRoute.isVisible());
+  const session=shared.locator('#shared-farm-session-size');assert.ok(await session.isVisible());await session.selectOption('1');assert.ok(await shared.locator('.shared-farm-session-focus .shared-farm-head').count()<=1);await session.selectOption('3');
   const farmStop=farmRoute.locator('[data-join="/join tercessuinotlim"]');
   assert.equal(await farmStop.locator('[data-kind="goal"]').count(),2);
   assert.ok(await farmStop.getByRole('link',{name:'Source ↗'}).first().isVisible());
@@ -435,6 +436,9 @@ async function main(){
   await go('home','overview');
   const next=page.locator('#homeprojectslist');assert.ok(await page.getByRole('heading',{name:"🎯 Your Wishlist",exact:true}).isVisible());
   assert.ok(await next.locator('.home-next-project').count()>0);
+  const nextAccount=next.locator('.home-next-account');assert.equal(await nextAccount.count(),1);assert.ok(await nextAccount.getByText('Your next adventure',{exact:true}).isVisible());
+  assert.equal(await nextAccount.getByRole('button',{name:'View goal ↗'}).count(),0);
+  assert.ok(await nextAccount.getByRole('button',{name:'View Forge progress',exact:true}).isVisible());
   const routine=next.locator('.home-next-routines');assert.ok(await routine.isVisible());assert.equal(await routine.evaluate(e=>e.open),false);await routine.locator(':scope > summary').click();
   assert.ok(await routine.locator('.home-next-routine').count()<=3);
   assert.ok(await routine.getByRole('link',{name:'Quest source ↗'}).first().isVisible());
