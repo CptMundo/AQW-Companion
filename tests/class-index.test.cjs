@@ -79,7 +79,7 @@ const kit=name=>api.skills(all.find(row=>row.name===name),existing);
 assert.equal(kit('Giftbox (Class)').length,1);
 assert.equal(kit('Hobo Highlord (Class)').length,4);
 assert.equal(kit('Infinity Hero').length,3);
-assert.equal(kit('Eternal Inversionist (Class) (AC)').find(row=>row[1]==='Ancient Wrap')[3],null);
+assert.equal(kit('Eternal Inversionist (Class) (AC)').find(row=>row[1]==='Ancient Wrap')[3],12);
 assert.equal(kit('Eternal Inversionist (Class) (Non-AC)').find(row=>row[1]==='Ancient Wrap')[3],12);
 assert.equal(kit('Mythic Elemental Warrior (Class)').length,8);
 assert.equal(kit('Troll Spellsmith (Non-AC)').find(row=>row[1]==='Spellsmith Sigil')[4],2);
@@ -96,11 +96,19 @@ assert.equal(skillClaims.reduce((n,x)=>n+x.value.length,0),1228);
 // Exact source-reviewed corrections preserve every other historical field.
 const defaultManaCases=[["The Collector (Class) (Merge)","the-collector-class-merge","Auto Attack"],["The Collector (Class) (AC)","the-collector-class-ac","Auto Attack"],["The Collector (Class) (0 AC)","the-collector-class-0-ac","Auto Attack"],["Vindicator Of They (Merge)","vindicator-of-they-merge","Auto Attack"],["Vindicator Of They (AC)","vindicator-of-they-ac","Auto Attack"],["PaladinSlayer","paladinslayer-1","BLADE OF MASSIVE DESTRUCTION"],["PALADINSLAYER","paladinslayer-2","BLADE OF MASSIVE DESTRUCTION"]];
 const defaultManaById=new Map(defaultManaCases.map(([name,slug,skill])=>[JSON.stringify([name,url(slug)]),skill]));
+const corroboratedCases=[["Cryomancer Mini Pet Coming Soon","cryomancer-mini-pet-coming-soon","2","Decisive Strike",2,15,"Heavy weapon strike. Historical test-class value; the item became a pet in December 2014."],["Eternal Inversionist (Class) (AC)","eternal-inversionist-class-ac","3","Ancient Wrap",5,12,"Apply an 8s DoT. Raise damage taken and cut accuracy by 25%."]];
+const corroboratedById=new Map(corroboratedCases.map(([name,slug,...fields])=>[JSON.stringify([name,url(slug)]),fields]));
 for(const claim of skillClaims){
  const row=all.find(r=>r.name===claim.name&&r.source===claim.source);
  assert.ok(row,claim.name);
  const skillName=defaultManaById.get(JSON.stringify([row.name,row.source]));
- const expected=skillName?claim.value.map(s=>s[0]==='1'&&s[1]===skillName&&s[3]===null&&s[4]===2&&s[5]==='Physical'?[...s.slice(0,3),0,...s.slice(4)]:s):claim.value;
+ const extra=corroboratedById.get(JSON.stringify([row.name,row.source]));
+ const expected=claim.value.map(s=>{
+  if(s[3]!==null||s[5]!=='Physical')return s;
+  if(skillName&&s[0]==='1'&&s[1]===skillName&&s[4]===2)return [...s.slice(0,3),0,...s.slice(4)];
+  if(extra&&s[0]===extra[0]&&s[1]===extra[1]&&s[4]===extra[2])return [...s.slice(0,3),extra[3],s[4],s[5],extra[4]];
+  return s;
+ });
  assert.deepEqual(api.historicalSkills(row,existing),claim.value,claim.name+' historical replay');
  assert.deepEqual(api.skills(row,existing),expected,claim.name);
 }
@@ -112,8 +120,17 @@ for(const [name,slug,skill] of defaultManaCases){
  const wrong={...row,source:url('unrelated-fixture')};const wrongSkill=api.skills(wrong,existing).find(s=>s[0]==='1'&&s[1]===skill);
  if(wrongSkill)assert.equal(wrongSkill[3],null,'No cross-source correction');
 }
-assert.equal(kit('Cryomancer Mini Pet Coming Soon').find(s=>s[1]==='Decisive Strike')[3],null);
-assert.equal(all.flatMap(r=>api.skills(r,existing)).filter(s=>s[5]!=='Passive'&&s[3]===null).length,2);
+for(const [name,slug,slot,skill,cd,mana,effect] of corroboratedCases){
+ const row=all.find(r=>r.name===name&&r.source===url(slug));assert.ok(row,name);
+ const old=api.historicalSkills(row,existing),current=api.skills(row,existing),index=old.findIndex(s=>s[0]===slot&&s[1]===skill);
+ assert.ok(index>=0);assert.equal(old[index][3],null);assert.equal(current[index][3],mana);
+ assert.equal(current[index][4],cd);assert.equal(current[index][6],effect);
+ assert.deepEqual(current.filter((_,i)=>i!==index),old.filter((_,i)=>i!==index));
+ assert.deepEqual(api.withConfirmedDefaultMana({...row,source:url('unrelated-fixture')},old),old);
+ const known=old.map((s,i)=>i===index?[...s.slice(0,3),99,...s.slice(4)]:s);
+ assert.deepEqual(api.withConfirmedDefaultMana(row,known),known);
+}
+assert.equal(all.flatMap(r=>api.skills(r,existing)).filter(s=>s[5]!=='Passive'&&s[3]===null).length,0);
 console.log('Seven exact official-source default mana corrections passed');
 
 // Search matches the same variant that passes the ownership and role filters.

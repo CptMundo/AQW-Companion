@@ -968,10 +968,17 @@ function build(meta,acq,inventory,loaded,art){
 }
 // Source-reviewed default attack costs, separate from the immutable historical evidence batches.
 const confirmedDefaultMana=Object.freeze({"[\"The Collector (Class) (Merge)\",\"https://aqwwiki.wikidot.com/the-collector-class-merge\"]":"Auto Attack","[\"The Collector (Class) (AC)\",\"https://aqwwiki.wikidot.com/the-collector-class-ac\"]":"Auto Attack","[\"The Collector (Class) (0 AC)\",\"https://aqwwiki.wikidot.com/the-collector-class-0-ac\"]":"Auto Attack","[\"Vindicator Of They (Merge)\",\"https://aqwwiki.wikidot.com/vindicator-of-they-merge\"]":"Auto Attack","[\"Vindicator Of They (AC)\",\"https://aqwwiki.wikidot.com/vindicator-of-they-ac\"]":"Auto Attack","[\"PaladinSlayer\",\"https://aqwwiki.wikidot.com/paladinslayer-1\"]":"BLADE OF MASSIVE DESTRUCTION","[\"PALADINSLAYER\",\"https://aqwwiki.wikidot.com/paladinslayer-2\"]":"BLADE OF MASSIVE DESTRUCTION"});
+// Two formerly ambiguous costs resolved by exact documentary corroboration, not gameplay tests.
+const corroboratedMana=Object.freeze({"[\"Cryomancer Mini Pet Coming Soon\",\"https://aqwwiki.wikidot.com/cryomancer-mini-pet-coming-soon\"]":{"slot":"2","skill":"Decisive Strike","cd":2,"mana":15,"effect":"Heavy weapon strike. Historical test-class value; the item became a pet in December 2014."},"[\"Eternal Inversionist (Class) (AC)\",\"https://aqwwiki.wikidot.com/eternal-inversionist-class-ac\"]":{"slot":"3","skill":"Ancient Wrap","cd":5,"mana":12,"effect":"Apply an 8s DoT. Raise damage taken and cut accuracy by 25%."}});
 function withConfirmedDefaultMana(row,kit){
- const name=confirmedDefaultMana[JSON.stringify([row.name,row.source])];
- if(!name)return kit;
- return kit.map(skill=>skill[0]==='1'&&skill[1]===name&&skill[3]===null&&skill[4]===2&&skill[5]==='Physical'?[...skill.slice(0,3),0,...skill.slice(4)]:skill);
+ const key=JSON.stringify([row.name,row.source]),name=confirmedDefaultMana[key],extra=corroboratedMana[key];
+ if(!name&&!extra)return kit;
+ return kit.map(skill=>{
+  if(skill[3]!==null||skill[5]!=='Physical')return skill;
+  if(name&&skill[0]==='1'&&skill[1]===name&&skill[4]===2)return [...skill.slice(0,3),0,...skill.slice(4)];
+  if(extra&&skill[0]===extra.slot&&skill[1]===extra.skill&&skill[4]===extra.cd)return [...skill.slice(0,3),extra.mana,skill[4],skill[5],extra.effect];
+  return skill;
+ });
 }
 function historicalSkills(row,existing){
  if(row.reference)return historicalSkills(row.reference,existing);
