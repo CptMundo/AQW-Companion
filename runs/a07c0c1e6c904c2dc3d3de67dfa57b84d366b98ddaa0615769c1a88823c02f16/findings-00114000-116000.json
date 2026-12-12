@@ -1,0 +1,999 @@
+[
+  {
+    "domain": "drops",
+    "id": "8384:0",
+    "name": "Elemental Attempt Guard",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/elemental-attempt-guard",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Elemental Attempt",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8409:0",
+    "name": "Ice Cream Machine",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/ice-cream-machine",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8423:0",
+    "name": "Jack-O-Lantern 1",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/jack-o-lantern-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8424:0",
+    "name": "Jack-O-Lantern 2",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/jack-o-lantern-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8442:0",
+    "name": "Kitty Boo Boo's Secret (House Item)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/kitty-boo-boo-s-secret-house-item",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kitty Boo Boo",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8444:0",
+    "name": "Kitty Boo Boo's Super Secret (House Item)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/kitty-boo-boo-s-super-secret-house-item",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kitty Boo Boo",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "8445",
+    "name": "Korn Drumset",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/korn-drumset",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "8450",
+    "name": "Legion Weaponscrafter",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/legion-weaponscrafter",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "8471:0",
+    "name": "NibbleOn Frostval Tree",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/nibbleon-frostval-tree",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frostval Zard",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8483:0",
+    "name": "Overturned Table (L)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/overturned-table-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8495:0",
+    "name": "Pumpkin Patch",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/pumpkin-patch",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8498:0",
+    "name": "Purple Dragon Fountain",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/purple-dragon-fountain",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Locked Chest (Monster) (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8515:0",
+    "name": "Sora's Birthday Cake",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/sora-s-birthday-cake",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8517:0",
+    "name": "Splatted Knight On A Tree (L)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/splatted-knight-on-a-tree-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8518:0",
+    "name": "Splatted Knight On A Tree (R)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/splatted-knight-on-a-tree-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8519:0",
+    "name": "Splatted Shield",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/splatted-shield",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8520:0",
+    "name": "Splatted Tree (I)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/splatted-tree-i",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8521:0",
+    "name": "Splatted Tree (II)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/splatted-tree-ii",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8522:0",
+    "name": "Spring Heeled Jack Pumpkin",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/spring-heeled-jack-pumpkin",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8531:0",
+    "name": "Treasure Pile (House Item)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/treasure-pile-house-item",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8574:0",
+    "name": "Crystallized Mana Guard",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/crystallized-mana-guard",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Crystalized Mana",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8589:0",
+    "name": "Green Dragon Fountain",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/green-dragon-fountain",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Locked Chest (Monster) (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8597:0",
+    "name": "Starstone Pile",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/starstone-pile",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "8618",
+    "name": "Space Adventurer Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/space-adventurer-helm",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "8657:0",
+    "name": "Pitch Black Dungeon",
+    "type": "houses",
+    "source": "https://aqwwiki.wikidot.com/pitch-black-dungeon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8670:0",
+    "name": "Yulgar's 50's Inn",
+    "type": "houses",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-50-s-inn",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8672:0",
+    "name": "Yulgar's Diner",
+    "type": "houses",
+    "source": "https://aqwwiki.wikidot.com/yulgar-s-diner",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "8673:0",
+    "name": "Aciel Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/aciel-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Gifts of the Cryomancer"
+  },
+  {
+    "domain": "recipes",
+    "id": "8673",
+    "name": "Aciel Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/aciel-plushie",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "quest-routes",
+    "id": "8674:0",
+    "name": "Aciel Birthday Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/aciel-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Gifts of the Cryomancer"
+  },
+  {
+    "domain": "recipes",
+    "id": "8674",
+    "name": "Aciel Birthday Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/aciel-birthday-plushie",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "quest-routes",
+    "id": "8679:0",
+    "name": "Altar of Caladbacon",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Flaming Feathers Quest"
+  },
+  {
+    "domain": "recipes",
+    "id": "8679",
+    "name": "Altar of Caladbacon",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/altar-of-caladbacon",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "8682:0",
+    "name": "Ambitious EbilCorp Zorbak",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/ambitious-ebilcorp-zorbak",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "8703:0",
+    "name": "Blademaster Shuriken House Guard",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/black-friday-house-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Black Friday House Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8722:0",
+    "name": "Cap'n Varrrrrtigo (L)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/cap-n-varrrrrtigo-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "fishbones-monster,Fishbones (Monster) (Level 15) (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8723:0",
+    "name": "Cap'n Varrrrrtigo (R)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/cap-n-varrrrrtigo-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "fishbones-monster,Fishbones (Monster) (Level 15) (2)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "8735",
+    "name": "Dage's Throne",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/dage-s-throne",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "8736:0",
+    "name": "Daimyo in a Pumpkin",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/daimyo-in-a-pumpkin",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8738:0",
+    "name": "Dark Enigma Puzzlebox",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/dark-enigma-puzzlebox",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8752:0",
+    "name": "Destroyed Feast",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/destroyed-feast",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8754:0",
+    "name": "Fancy Chair",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/fancy-chair",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vampire Ghoul (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8757:0",
+    "name": "Feegrix Teleport Pad",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/feegrix-teleport-pad",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Mecha Furble",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8763:0",
+    "name": "Flester the Silver Statue (L)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/flester-the-silver-statue-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Flester the Silver",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8764:0",
+    "name": "Flester the Silver Statue (R)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/flester-the-silver-statue-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Flester the Silver",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "8792:0",
+    "name": "GIANT Aciel Birthday Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/aciel-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Gifts of the Cryomancer"
+  },
+  {
+    "domain": "recipes",
+    "id": "8792",
+    "name": "GIANT Aciel Birthday Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/giant-aciel-birthday-plushie",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "quest-routes",
+    "id": "8793:0",
+    "name": "GIANT Aciel Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/aciel-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Gifts of the Cryomancer"
+  },
+  {
+    "domain": "recipes",
+    "id": "8793",
+    "name": "GIANT Aciel Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/giant-aciel-plushie",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "8795:0",
+    "name": "Giant Candy Corn",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/giant-candy-corn",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8798:0",
+    "name": "GIANT Haunted Teka Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/giant-haunted-teka-plushie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8806:0",
+    "name": "Happy Tryx",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/happy-tryx",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8807:0",
+    "name": "Haunted Teka Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/haunted-teka-plushie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8810:0",
+    "name": "Haunted Tombstone",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/haunted-tombstone",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8812:0",
+    "name": "Heaving Tree (L)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/heaving-tree-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8814:0",
+    "name": "Heaving Tree (R)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/heaving-tree-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8822:0",
+    "name": "Hoard Beanbag (1)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/hoard-beanbag-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8825:0",
+    "name": "Hoard Beanbag (2)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/hoard-beanbag-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8826:0",
+    "name": "Hoard Rug",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/hoard-rug",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8831:0",
+    "name": "Horrorfied Enigma Puzzlebox",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/horrorfied-enigma-puzzlebox",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8833:0",
+    "name": "House Guest Do Dawn",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/house-guest-do-dawn",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8834:0",
+    "name": "House Guest Do Dusk",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/house-guest-do-dusk",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8847:0",
+    "name": "Lae Plushie",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/lae-plushie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8848:0",
+    "name": "Lae's Birthday Cake",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/lae-s-birthday-cake",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "8871",
+    "name": "Legion Fire",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/legion-fire",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "8876:0",
+    "name": "Malothian Eggs",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/malothian-eggs",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Locked Chest (Monster) (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8877:0",
+    "name": "Malothian Tree",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/malothian-tree",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Locked Chest (Monster) (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8882:0",
+    "name": "Melon Splat",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/melon-splat",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8883:0",
+    "name": "MechaFurble (R)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/mechafurble-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Mecha Furble",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8884:0",
+    "name": "MechaFurble (L)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/mechafurble-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Mecha Furble",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8888:0",
+    "name": "Memet Monster Cake",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/memet-monster-cake",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "monster-cake-monster,Monster Cake (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8908:0",
+    "name": "Paradox Portal Cake",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/paradox-portal-cake",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Mors Temporis",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8919:0",
+    "name": "Pink Amethite House Guard (R)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/pink-amethite-house-guard-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Amethite (Level 30)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8921:0",
+    "name": "Pink Amethite House Guard (L)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/pink-amethite-house-guard-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Amethite (Level 30)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "8923",
+    "name": "Pink Mirror Desk (R)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/pink-mirror-desk-r",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "8925",
+    "name": "Pink Mirror Desk (L)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/pink-mirror-desk-l",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "8936:0",
+    "name": "Red Dragon Fountain",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/red-dragon-fountain",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Locked Chest (Monster) (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8947:0",
+    "name": "Sad Tryx",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/sad-tryx",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8948:0",
+    "name": "Sad Pumpkin",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/sad-pumpkin",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "8969:0",
+    "name": "Shadowwalker House Guard",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/black-friday-house-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Black Friday House Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8976:0",
+    "name": "Tallback Chair",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/tallback-chair",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vampire Ghoul (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9014:0",
+    "name": "Black Skull Bow",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/black-skull-bow",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9022:0",
+    "name": "Bright Bow of Light",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/bright-bow-of-light",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9034",
+    "name": "Cupid of Gold Bow",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/cupid-of-gold-bow",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "9035",
+    "name": "Cupid of Love Bow",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/cupid-of-love-bow",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  }
+]
