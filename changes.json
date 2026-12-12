@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "baseSha": "d14c74fdc16f3a56c44d274fcc593a9c84103956",
+  "baseSha": "2de86597f5dc055555aa49790c6a87db80a26497",
   "scope": "Tracked public data merged in recent first-parent Git history; not deployment or engine authorship verification. Selected structured sources only.",
   "commitsCompared": 20,
   "total": 0,
@@ -8,6 +8,11 @@
   "counts": {},
   "batches": [],
   "warnings": [
+    {
+      "commit": "2de86597f5dc055555aa49790c6a87db80a26497",
+      "path": "index.html",
+      "reason": "Source format unavailable or unsupported"
+    },
     {
       "commit": "d14c74fdc16f3a56c44d274fcc593a9c84103956",
       "path": "index.html",
