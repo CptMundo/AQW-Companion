@@ -31,3 +31,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: Development Hub architecture proposed: local private read-only MVP, optional paid API routing with budget controls, later isolated PR workflow. No implementation or spending authorized.
 
 - 2026-12-12: guided OpenRouter key setup, free-only/no purchase, secret stays local. Creation not confirmed; no implementation.
+
+- 2026-12-12: screenshot key form confirmed; $0 cap may reject free requests, creation not confirmed. No secret or spending.
