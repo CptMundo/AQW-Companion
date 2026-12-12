@@ -79,3 +79,11 @@ Seven previously unconfirmed costs are resolved using official Artix publication
 - https://aqwwiki.wikidot.com/paladinslayer-1 (PaladinSlayer)
 - https://aqwwiki.wikidot.com/paladinslayer-2 (PALADINSLAYER)
 Two active costs remain explicitly unknown: Cryomancer Mini Pet Coming Soon / Decisive Strike and Eternal Inversionist (AC) / Ancient Wrap, because the exact source conflicts. No role assignments, icon coverage, or gameplay validation changed.
+
+### Corroborated historical/current mana fields · 2026-12-12
+The two outstanding documentary costs are now resolved without changing the immutable evidence ledger. Cryomancer Mini Pet Coming Soon / Decisive Strike: 15 mana, the historical value corroborated by the exact Fandom page (15 mana and 190% damage) and exact Wikidot page (20/15 mana, 150/190% damage, historical item changed into a pet December 26, 2014). Do not apply the later Warrior rebalance to this retired test item. Eternal Inversionist AC / Ancient Wrap: 12 mana, corroborated by the current AC page's 15/12 values, its explicit same-skills link to the 0 AC page (12 mana), and contemporary community guide (12 mana). The older official 2016 preview had different mechanics and cost; not used as current evidence. This resolves the last two null active mana costs in the 374 documented fixed profiles, not a gameplay validation or a new fixed kit for CTR Aegis. Historical evidence remains intact. The nine historical/test role exceptions and 327 missing local icon filenames remain unchanged.
+- https://aqwwiki.wikidot.com/cryomancer-mini-pet-coming-soon
+- https://aqw.fandom.com/wiki/Cryomancer_Mini_Pet_Coming_Soon
+- https://aqwwiki.wikidot.com/eternal-inversionist-class-ac
+- https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac
+- https://kumaugami.blogspot.com/2016/11/eternal-inversionist.html
