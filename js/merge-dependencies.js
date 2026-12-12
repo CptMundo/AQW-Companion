@@ -273,12 +273,26 @@ function farmingDestinations(combined,integrity){
  return {groups:[...groups.values()].sort((a,b)=>a.join.localeCompare(b.join)),unmapped,deferred};
 }
 
+// Index each known shortage once by goal. Keep the original material order,
+// deduplicate repeated goal references and never turn unknown stock into zero.
+function routineNeedRows(goals,needed){
+ const byGoal=new Map();
+ for(const row of needed.values()){
+  const seen=new Set();
+  for(const g of row.goals){
+   const k=key(g.name);if(seen.has(k))continue;seen.add(k);
+   if(!byGoal.has(k))byGoal.set(k,[]);
+   byGoal.get(k).push({item:row.item,missing:row.missing});
+  }
+ }
+ return goals.map(project=>({project,recommendation:{needs:byGoal.get(key(project.name))||[]}}));
+}
 // Match recurring quest rewards against the combined, not per-project, shortage.
 // The same quest is only one opportunity per period, regardless of map count.
 function farmingRoutineRoutes(combined,tasks,options={}){
  const all=[...combined.rows,...combined.possession],conflicts=new Set(all.filter(r=>r.overlap||r.outputConflict).map(r=>key(r.item)));
  const needed=new Map(combined.rows.filter(r=>Number.isSafeInteger(r.missing)&&r.missing>0&&!conflicts.has(key(r.item))).map(r=>[key(r.item),r]));
- const rows=combined.goals.map(project=>({project,recommendation:{needs:[...needed.values()].filter(r=>r.goals.some(g=>key(g.name)===key(project.name))).map(r=>({item:r.item,missing:r.missing}))}}));
+ const rows=routineNeedRows(combined.goals,needed);
  const opportunities=recurringOpportunities(rows,tasks,options),groups=new Map(),unmapped=[],quests=[];
  const safeJoin=v=>typeof v==='string'&&/^\/join [a-z0-9-]+$/i.test(v)?v.toLowerCase():null;
  const safeSource=v=>typeof v==='string'&&/^https:\/\/aqwwiki\.wikidot\.com\/[a-z0-9-]+$/i.test(v)?v:null;
@@ -335,6 +349,44 @@ function farmingOpportunity(group){
 function farmingOrder(groups){
  return groups.map(group=>({group,...farmingOpportunity(group)})).sort((a,b)=>b.goals-a.goals||b.materials-a.materials||a.group.join.localeCompare(b.group.join)).map(x=>x.group);
 }
-const api={key,describe,direct,selectedRoute,plan,combine,stockIndex,recommend,rankRecommendations,recommendationCounts,recurringOpportunities,farmingDestinations,farmingRoutineRoutes,stagedGoal,progressionOrder,farmingOpportunity,farmingOrder};
+// Keep explicit farm locations separate from merge, acceptance and turn-in
+// destinations. Session size limits suggested stops, not estimated minutes.
+function sessionFocus(groups,limit=3){
+ const rows=[];
+ for(const group of groups||[]){
+  if(!/^\/join [a-z0-9-]+$/i.test(group.join||''))continue;
+  const goals=new Set(),materials=new Set();
+  function add(item,names){const k=key(item);if(!k)return;materials.add(k);for(const name of names||[])if(key(name))goals.add(key(name))}
+  for(const e of group.entries||[])if(e.type==='material'&&e.kind==='consume'&&e.stageFarm===true&&pos(e.count))add(e.item,e.goals);
+  for(const q of group.routines||[])if(q.roles?.some(r=>r.role==='Farm / boss'))for(const m of q.matches||[])if(pos(m.missing))add(m.item,m.goals);
+  if(goals.size&&materials.size)rows.push({join:group.join,goals:goals.size,materials:materials.size});
+ }
+ rows.sort((a,b)=>b.goals-a.goals||b.materials-a.materials||a.join.localeCompare(b.join));
+ return limit==='all'?rows:rows.slice(0,[1,3].includes(limit)?limit:3);
+}
+function accountNextSummary(rows,routines){
+ const counts=[0,0,0,0];
+ for(const {recommendation:r} of rows||[]){const rank=Number.isInteger(r?.rank)&&r.rank>=0&&r.rank<=3?r.rank:3;counts[rank]++}
+ const periods={daily:new Map(),weekly:new Map()};
+ for(const r of routines||[]){
+  if(!periods[r.freq]||!r.id)continue;
+  const old=periods[r.freq].get(r.id)||{done:false,blocked:false};
+  periods[r.freq].set(r.id,{done:old.done||!!r.done,blocked:old.blocked||!!r.blocked});
+ }
+ const pending=Object.fromEntries(Object.entries(periods).map(([freq,byId])=>[freq,[...byId.values()].filter(r=>!r.done&&!r.blocked).length]));
+ return {claim:counts[0],farm:counts[1],check:counts[2],review:counts[3],pending};
+}
+// Explicit, reviewed predecessor chains already present in the Forge tracker.
+// A missing manual check never implies in-game availability.
+const forgePredecessors=Object.freeze({'cape:vainglory':'cape:absolution','cape:avarice':'cape:vainglory','cape:penitence':'cape:avarice','cape:lament':'cape:penitence','helm:vim':'helm:forge','helm:examen':'helm:vim','helm:anima':'helm:examen','helm:pneuma':'helm:anima'});
+function forgeReviewCandidates(catalog,unlocked){
+ const candidates=[];
+ for(const slot of ['Weapon','Cape','Helm']){
+  const rows=(catalog||[]).filter(r=>r.slot===slot&&!unlocked.has(r.id)&&(!forgePredecessors[r.id]||unlocked.has(forgePredecessors[r.id])));
+  const next=rows.find(r=>forgePredecessors[r.id])||rows[0];if(next)candidates.push(next);
+ }
+ return candidates;
+}
+const api={key,describe,direct,selectedRoute,plan,combine,stockIndex,recommend,rankRecommendations,recommendationCounts,recurringOpportunities,farmingDestinations,farmingRoutineRoutes,stagedGoal,progressionOrder,farmingOpportunity,farmingOrder,routineNeedRows,sessionFocus,accountNextSummary,forgeReviewCandidates};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.AQWCMergeDependencies=api;
 })(typeof globalThis==='object'?globalThis:this);
