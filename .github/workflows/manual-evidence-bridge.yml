@@ -1,0 +1,31 @@
+name: Manual evidence bridge
+on:
+  pull_request:
+    paths: ['scripts/manual_evidence_bridge.cjs','scripts/repair_engine_e2.cjs','scripts/repair_engine_e3.cjs','data/class_evidence_pilot.json','data/repair_evidence_sources.json','js/class-index.js','scripts/class_data_engine.cjs','.github/workflows/manual-evidence-bridge.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check js/class-index.js
+      - run: node scripts/repair_engine_e2.cjs
+      - run: node scripts/repair_engine_e3.cjs --test
+      - run: node scripts/class_data_engine.cjs --test
+      - run: node scripts/manual_evidence_bridge.cjs --test
+      - run: node scripts/manual_evidence_bridge.cjs review_output/manual-evidence
+      - run: git diff --exit-code && git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manual-evidence-candidate
+          path: review_output/manual-evidence/
+          if-no-files-found: error
+          retention-days: 30
