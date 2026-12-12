@@ -127,7 +127,7 @@ function init(){
  const cat=select([['','All equipment'],...Object.entries(types)],'Equipment');
  const min=el('input');min.type='number';min.min='0';min.max='1000';min.value='0';min.setAttribute('aria-label','Minimum boost percent');min.addEventListener('input',resetPage);min.className='bf-min';
  const avail=select([['','All availability'],['unrestricted','No listed restriction'],...['Legend','Rare','Pseudo-Rare','Seasonal','Special Offer'].map(x=>[x,x])],'Availability');
- const own=select([['','All ownership'],['owned','Owned'],['not-found','Not in snapshot'],['ambiguous','Ambiguous']],'Ownership');
+ const own=select([['','All ownership'],['owned','Owned'],['not-found','Not owned'],['ambiguous','Ambiguous']],'Ownership');
  const order=select([['highest','Highest boost'],['lowest','Lowest boost'],['name','Name A–Z']],'Sort');
  const clear=button('Reset',()=>{selected.clear();q.value=cat.value=avail.value=own.value='';min.value='0';order.value='highest';resetPage()});
  const ml=el('label','Min %','bf-min-label');ml.append(min);
@@ -203,7 +203,7 @@ function draw(){
  if(!filtered.length)results.append(el('p','No items match these filters.','muted'));
  for(const r of filtered.slice(page*48,page*48+48)){
   const row=el('div',undefined,'bf-row'),left=el('div',undefined,'bf-item'),a=el('a',r.name);a.href='https://aqwwiki.wikidot.com/'+r.slug;a.target='_blank';a.rel='noopener noreferrer';
-  const c=candidate(r),o=owned[r.slug],meta=el('small',[types[r.category],...r.flags,o==='owned'?'Owned':o==='not-found'?'Not in snapshot':o==='ambiguous'?'Ambiguous match':'Ownership unknown'].join(' · '),'muted');
+  const c=candidate(r),o=owned[r.slug],meta=el('small',[types[r.category],...r.flags,o==='owned'?'Owned':o==='not-found'?'Not owned':o==='ambiguous'?'Ambiguous match':'Ownership unknown'].join(' · '),'muted');
   const visual=el('a',undefined,'bf-artwork');visual.href=a.href;visual.target='_blank';visual.rel='noopener noreferrer';visual.setAttribute('aria-label','View '+r.name+' on Wiki');const fallback=el('span','No artwork available','bf-art-placeholder');visual.append(fallback);const src=artworkUrl(artwork[r.slug]);if(src){const img=el('img');img.alt=r.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.addEventListener('load',()=>{fallback.hidden=true});img.addEventListener('error',()=>{img.remove();fallback.hidden=false});visual.append(img);img.src=src}row.append(visual);left.append(a,meta);const chips=el('div',undefined,'bf-chips');core.showChips(chips,r.boost);row.append(left,chips);
   const duplicate=evidence.duplicate(r);
   if(!c.variant&&!duplicate&&typeof add==='function'){const isSaved=tracked.has(norm(c.name)),b=button(isSaved?'✓ Wishlist':'+ Wishlist',()=>{if(b.disabled)return;try{add(c.name,c.type);draw()}catch(err){status.textContent='Could not add item to Wishlist.'}},'smallbutton');b.disabled=isSaved;row.append(b)}results.append(row)
