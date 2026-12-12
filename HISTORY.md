@@ -18,5 +18,6 @@ This is a small chronological decision ledger, not the entire legacy archive. Gi
 - #438, #439, #440 merged sequentially with 23/23 PR checks. Main 4fe979fed8b33c6a6249e6f63c373f73e318840c; prior main checks passed, final main CI pending. #356, #363, #350 remain conflicted and unmerged; no forced merge. See MASTER.
 - 2026-12-12: Recommended abandoning legacy PR merges #356/#363/#350 while preserving useful requirements and history; no closure performed pending explicit approval.
 - 2026-12-12: Owner approved closure of #356/#363/#350; all closed unmerged, no branch deletion. Main unchanged, final CI 2/2. Manual Evidence Bridge V1 recommended next; not implemented.
+- 2026-12-12: PR451 V1/V2 manual class evidence bridge opened; exact head 1c2e7230d02c91d34bcad3e40afee45fc5d9be68. Real Warrior isolated pilot run 48908091183 passed, 2 fields, skills 13→14 and roles 26→27, no production changes; full CI pending. See MASTER.
 ## Append rule
 Add dated compact decision/change with PR/head, test evidence, limitations, next action only when useful. For high-volume audits use per-topic/per-batch files, keep this index compact and archive old ledger segments; do not concatenate full history into MASTER. All earlier revisions recoverable from Git history. Never write account-private data here.
