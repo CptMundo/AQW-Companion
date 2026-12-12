@@ -2,6 +2,8 @@
 Update when owner changes priorities; don't assume every historical idea is approved. Technical status must be refreshed from main/PRs, not this roadmap.
 ## P0 active
 
+- 2026-12-13 owner rejected the account-wide Your next adventure panel. PR481 restores compact goal-first Home Wishlist while retaining PR480 underlying improvements; exact-head CI and explicit merge approval pending. Do not reintroduce this panel without approval.
+
 - 2026-12-12 owner approved implementation of points 1, 2 and 4 (Smart Progression V2, Personal Farming V2, performance). PR480 first integration merged after 26/26 exact-head checks with owner authorization; see MASTER for post-merge status. Account Intelligence not approved. Continue deeper evidence-aware planning and measured optimization. Class icon acquisition remains paused.
 
 - 2026-12-12 owner decision: pause remaining Class Index icon acquisition until authorized Wikidot API access/asset transfer is available. PR479 published, 327 distinct icons pending; no repeated retrieval audits. Recommended next product work is account-wide Smart Progression and Personal Farming Planner extension of PR471, then Engine Reliability and measured performance; implementation details to be approved. Existing scope and exclusions unchanged.
