@@ -1317,10 +1317,10 @@ function appendSharedFarmRoute(body,result,expanded){
  });
  const stops=new Map(route.groups.map(g=>[g.join,{...g,routines:[]}]));
  for(const g of routines.groups){if(!stops.has(g.join))stops.set(g.join,{join:g.join,entries:[],routines:[]});stops.get(g.join).routines=g.entries}
- const groups=[...stops.values()].sort((a,b)=>a.join.localeCompare(b.join));
+ const groups=api.farmingOrder([...stops.values()]);
  const panel=node('details',undefined,'dependency-panel shared-farm-route');panel.open=expanded;
  panel.append(node('summary','Smart Farming Route · '+groups.length+' destination(s) · '+routines.quests.length+' quest(s)'));
- panel.append(node('p','Grouped by map. Accept relevant quests before farming.','muted tiny'));
+ panel.append(node('p','Maps with the most shared farm goals first. This is not a travel or time estimate. Accept relevant quests before farming.','muted tiny'));
  const stages=result.goals.filter(g=>g.stage);
  const overview=node('p',groups.length+' maps · '+routines.quests.length+' recurring quests'+(route.deferred.length?' · '+route.deferred.length+' stock checks':''),'muted tiny shared-farm-summary');panel.append(overview);
  for(const goal of stages){
@@ -1334,7 +1334,7 @@ function appendSharedFarmRoute(body,result,expanded){
  if(routines.quests.length){const note=node('details',undefined,'shared-plan-allocation');note.append(node('summary','Recurring quest notes'),node('p','A quest listed at several stops is still one completion per tracking period. Rewards are not deducted until imported. Check eligibility and alternatives in game.','muted tiny'));panel.append(note)}
  for(const group of groups){
   const box=node('section',undefined,'shared-farm-stop');box.dataset.join=group.join;
-  const header=node('div',undefined,'shared-farm-head');header.append(node('strong',group.join.slice(6)),makeCopyJoin(group.join));box.append(header);
+  const header=node('div',undefined,'shared-farm-head');header.append(node('strong',group.join.slice(6)),makeCopyJoin(group.join));box.append(header);const opportunity=api.farmingOpportunity(group);if(opportunity.goals>1)box.append(node('small',opportunity.goals+' goals can advance here · '+opportunity.materials+' distinct material types','muted tiny'));
   for(const entry of group.entries){
    const line=node('div',undefined,'shared-farm-entry');line.dataset.item=api.key(entry.item);line.dataset.kind=entry.type;
    const label=entry.type==='goal'?entry.item:entry.item+' ×'+fmt(entry.count);
@@ -8709,8 +8709,8 @@ function renderNextProjects(){
   rows.push({project:p,recommendation,stats});
  }
  if(!rows.length){root.append(node('p','No unfinished Wishlist goals. Add an item to start tracking it.','muted tiny'));return}
- root.append(node('p','Your saved goals, sorted by checklist progress.','muted tiny'));
- const ranked=[...rows].sort((a,b)=>b.stats.trackedPct-a.stats.trackedPct||a.project.name.localeCompare(b.project.name));
+ root.append(node('p','Your next steps · reviewed actions first, checklist progress second. Access and completion must be confirmed in game.','muted tiny'));
+ const ranked=api.progressionOrder(rows);
  const renderGoal=({project:p,recommendation:r,stats})=>{
   const line=node('div',undefined,'homeentry home-next-project');line.dataset.goal=api.key(p.name);line.dataset.state=r.state;
   const left=node('div',undefined,'home-next-content');
@@ -8728,7 +8728,7 @@ function renderNextProjects(){
   else if(r.rank===1){const need=r.needs?.find(n=>n.item===r.item);hint=r.state==='Possession gate missing'?'Next: obtain '+r.item+'.':need?'Next: collect '+fmt(need.missing)+' '+need.item+'.':r.detail}
   else if(r.rank===2)hint=r.state==='Stock unknown'?'Next: check your inventory in Wishlist.':r.state==='Verify previous quest'?'Next: check the previous quest.':'Next: check the requirements in Wishlist.';
   else hint='Open Wishlist to review the requirements.';
-  left.append(node('small',hint,'home-next-action-detail'));
+  left.append(node('small',r.state+' · '+hint,'home-next-action-detail'));
   line.append(left);return line;
  };
  const goals=node('div',undefined,'home-next-goals');
