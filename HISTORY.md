@@ -23,3 +23,5 @@ This is a small chronological decision ledger, not the entire legacy archive. Gi
 Add dated compact decision/change with PR/head, test evidence, limitations, next action only when useful. For high-volume audits use per-topic/per-batch files, keep this index compact and archive old ledger segments; do not concatenate full history into MASTER. All earlier revisions recoverable from Git history. Never write account-private data here.
 
 - 2026-12-12: Claude Code discussed as optional independent reviewer; proposal only, no integration or product changes. PR475/476 remain open; source-permission blocker unchanged. See MASTER.
+
+- 2026-12-12: Claude pricing and independent quotas verified; proposed free review then optional Pro and GitHub handoffs. No implementation or spending authorized.
