@@ -16,5 +16,6 @@ This is a small chronological decision ledger, not the entire legacy archive. Gi
 - 12 Dec: API follow-up reminder set for 26 Dec; six PRs open; #438 8/8, #439 9/9, #440 6/6 mergeable, historical #356/#363/#350 blocked. Main unchanged, no merge.
 ## 2026-12-12 — ordered merges
 - #438, #439, #440 merged sequentially with 23/23 PR checks. Main 4fe979fed8b33c6a6249e6f63c373f73e318840c; prior main checks passed, final main CI pending. #356, #363, #350 remain conflicted and unmerged; no forced merge. See MASTER.
+- 2026-12-12: Recommended abandoning legacy PR merges #356/#363/#350 while preserving useful requirements and history; no closure performed pending explicit approval.
 ## Append rule
 Add dated compact decision/change with PR/head, test evidence, limitations, next action only when useful. For high-volume audits use per-topic/per-batch files, keep this index compact and archive old ledger segments; do not concatenate full history into MASTER. All earlier revisions recoverable from Git history. Never write account-private data here.
