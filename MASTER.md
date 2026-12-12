@@ -16,3 +16,6 @@ Quality Center run 49020217988 matches main: 237999 checks; 3012 general evidenc
 
 ## Other recent discussion only
 Claude/Codex independent review pilot proposed; multi-model hub (Codex/Claude/Gemini/Grok) optional private local read-only-first MVP, no subscriptions, API charges, credentials, external integrations or implementation authorized. Keep separate from Companion. See prior MASTER blob for full pricing/architecture discussion. No decisions changed. Update compact MASTER and dated log each project reply.
+
+## 2026-12-12 — Development Hub setup step 1
+Owner opened OpenRouter Create API key dialog and requested guidance. Recommended descriptive key name, optional tags blank, no expiry if available, zero/lowest positive key limit, no credit purchase or auto top-up, free-only model routing; keep secret in password manager/local environment, never in chat or GitHub. Actual dropdown choices and key creation not confirmed. Official free variants: 50 requests/day and 20/minute on unfunded accounts, shared quota. No secret received, no billing, code, PR or merge changes. Next: confirm key creation without revealing key, configure private local MVP only after implementation authorization. Existing project priorities unchanged.
