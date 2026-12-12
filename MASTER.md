@@ -17,3 +17,6 @@ Refresh main and open PRs. No pending merge. Next options are permitted local ic
 
 ## 12 Dec 18:54 — planning checkpoint
 Owner asked what to do next; no implementation or merge approval. Open PR search returned zero; public site HTML shows beta 0.13.21. Proposed next: integrate account-aware Smart Progression, shared-material Farming Planner, compatible owned Equipment Advisor, persistent personal loadouts; inspect existing implementations before changes. Continue verified icon/recipe coverage and engine evidence routing; API permission pending. No product changes or new gameplay validation. Priorities proposed, not approved.
+
+## Owner decision — 12 Dec
+Approved implementation of Smart Progression Engine, Personal Farming Planner and Engine Reliability only. Equipment Advisor and Personal Loadouts deferred. No merge approval yet. Existing modules located: js/account-progress.js, js/wishlist-routes.js, js/quality-center-live.js. No implementation yet; resume from main and inspect integration points. Owner explicitly requests execution rather than repeated plans.
