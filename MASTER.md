@@ -34,3 +34,6 @@ Owner requested implementation and merge in the class icon scope. Read all four 
 
 ## 2026-12-12 — Hub smoke test troubleshooting
 Owner's PowerShell 5.1 screenshot shows Invoke-RestMethod ArgumentException: Specified value has invalid Control characters (parameter value), consistent with an invalid Authorization header before successful HTTP request; no confirmed API response. Provided corrected local test stripping whitespace, validating key format, constructing JSON with ConvertTo-Json, free-only router, cleanup. Previously exposed key should be revoked/replaced; do not record any credential. No connection success, charges, implementation, PR or merge confirmed. Await local test result.
+
+## 2026-12-12 — OpenRouter authentication troubleshooting
+Second local PowerShell test passed format validation but returned HTTP 401 Unauthorized after owner manually typed key. Official OpenRouter documentation distinguishes 401 authentication from 402 credit errors. Recommend revoke previously shared key, create a fresh key, copy rather than type, test GET /api/v1/key locally without model usage, then retry free-only chat. No credential recorded or used by assistant; actual connection remains unverified. No product code, PR, merge or spending changes.
