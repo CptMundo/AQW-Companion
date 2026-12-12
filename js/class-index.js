@@ -18,7 +18,7 @@ function classIdentity(name,src){
  return {name,source:url};
 }
 // Reviewed bridge candidates are generated offline; empty until separately reviewed and merged.
-const bridgeProfiles=/* AQWC_EVIDENCE_BRIDGE */[];
+const bridgeProfiles=/* AQWC_EVIDENCE_BRIDGE */[{"name":"Warrior (Class)","source":"https://aqwwiki.wikidot.com/warrior-class","provenance":{"observedOn":"2026-12-12","source":"https://aqwwiki.wikidot.com/warrior-class","license":"Factual summaries; source attribution retained. No artwork rights inferred."},"skills":[["1","Auto Attack",null,0,2,"Physical","Weapon-based single-target hit."],["2","Decisive Strike",null,5,2,"Physical","130% weapon damage; target loses 10% damage resistance for 5s."],["3","Imbalancing Strike",null,20,10,"Physical","240% weapon damage and 3s stun."],["4","Prepared Strike",null,10,12,"Physical","Next two basic attacks always hit and crit; double damage if On Guard was active when cast."],["P4","Aggression",null,null,null,"Passive","+10% hit chance and physical damage."],["P4","Resolute",null,null,null,"Passive","+10% damage resistance."],["5","On Guard",null,15,10,"Physical","+50% damage resistance for 5s."]],"roles":["Tank"]}];
 const bridgeById=new Map(bridgeProfiles.map(r=>[JSON.stringify([norm(r.name),source(r.source)]),r]));
 function build(meta,acq,inventory,loaded,art){
  const rows=new Map(),owned=new Set(inventory.filter(x=>isClass(x.Type)&&Number(x.Count)>0).map(x=>norm(classIdentity(x.Name,null).name)));

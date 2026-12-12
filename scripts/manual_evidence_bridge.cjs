@@ -58,7 +58,7 @@ function plan(queue,manifest,reviews){
 function load(code){const sandbox={module:{exports:{}},URL};vm.runInNewContext(code,sandbox,{timeout:5000});return sandbox.module.exports;}
 function validate(db,input,code,p){
  assert.equal(code.split(marker).length,2,'Expected empty bridge overlay exactly once');
- const candidate=code.replace(marker,'/* AQWC_EVIDENCE_BRIDGE */'+JSON.stringify(p.profiles));
+ const candidate=code.replace(marker,()=> '/* AQWC_EVIDENCE_BRIDGE */'+JSON.stringify(p.profiles));
  const original=load(code),next=load(candidate),meta=new Map(db.items),acq=new Map(db.acquisition);
  const a=original.build(meta,acq,[],false,input.art),b=next.build(meta,acq,[],false,input.art);
  assert.equal(a.length,b.length);
@@ -80,7 +80,7 @@ function validate(db,input,code,p){
 function selftest(){
  const src='https://aqwwiki.wikidot.com/fixture',db={items:[['a',{name:'Fixture',type:'Class',slug:src}],['b',{name:'Fixture',type:'Class',slug:src+'-variant'}]],acquisition:[]},input={art:[],skills:{}},queue=engine.inspect(db,input).requests,q=queue.find(x=>x.name==='Fixture'&&x.sourceHint===src&&x.field==='roles');
  const o={requestId:q.id,fingerprint:q.fingerprint,sourceId:'aqw-wiki',sourceUrl:src,method:'manual-source-review',observedOn:'2026-12-12',observation:'fixture',provenance:'fixture',permissionBasis:'fixture',claim:{name:q.name,source:src,family:q.family,value:['Tank']}};
- const m={schema:1,submissions:[o]},r={schema:1,reviews:[{requestId:q.id,fingerprint:q.fingerprint,observationId:e3.observationId(o),decision:'approved-for-isolated-validation',reviewer:'fixture',note:'synthetic'}]},code=fs.readFileSync(path.join(root,'js/class-index.js'),'utf8');
+ const m={schema:1,submissions:[o]},r={schema:1,reviews:[{requestId:q.id,fingerprint:q.fingerprint,observationId:e3.observationId(o),decision:'approved-for-isolated-validation',reviewer:'fixture',note:'synthetic'}]},code=baseline(fs.readFileSync(path.join(root,'js/class-index.js'),'utf8'));
  assert.equal(plan(queue,m,{schema:1,reviews:[]}).counts.accepted,0);
  assert.equal(plan(queue,{schema:1,submissions:[o,o]},r).counts.duplicates,1);
  assert.equal(plan(queue,{schema:1,submissions:[{...o,fingerprint:'c'.repeat(64)}]},r).counts.accepted,0);
@@ -91,13 +91,26 @@ function selftest(){
  assert.equal(validSkills([]),false);assert.equal(validSkills([['1','X','unlicensed.png',0,2,'Physical','test']]),false);
  console.log('Manual Evidence Bridge fixtures passed');
 }
+function baseline(tracked){
+ // Reconstruct the empty baseline, then require exact reproduction of all published profiles.
+ const code=tracked.replace(/const bridgeProfiles=\/\* AQWC_EVIDENCE_BRIDGE \*\/.*;$/m,()=> 'const bridgeProfiles='+marker+';');
+ return code;
+}
+function replay(db,input,manifest,tracked){
+ const code=baseline(tracked);
+ const queue=engine.inspect(db,input,load(code)).requests;
+ const p=plan(queue,manifest,{schema:1,reviews:manifest.reviews}),v=validate(db,input,code,p);
+ assert.ok(manifest.expectedCandidates>0);
+ assert.equal(p.counts.accepted,manifest.expectedCandidates);
+ assert.equal(v.candidate,tracked,'Published profiles must match reviewed evidence exactly');
+ return {p,v};
+}
 function main(){
  if(process.argv[2]==='--test')return selftest();
  const out=path.resolve(process.argv[2]||''),limit=path.join(root,'review_output')+path.sep;assert.ok(out.startsWith(limit)&&!fs.existsSync(out));
- const db=read(path.join(root,'data/companion_database.json')),input=engine.readInputs(),queue=engine.inspect(db,input).requests,manifest=read(path.join(root,'data/class_evidence_pilot.json'));
- const p=plan(queue,manifest,{schema:1,reviews:manifest.reviews}),code=fs.readFileSync(path.join(root,'js/class-index.js'),'utf8'),v=validate(db,input,code,p);
- assert.equal(p.counts.accepted,manifest.expectedCandidates,'Pilot must remain nonempty and exact; stale evidence requires review');
- const report={schema:1,mode:'isolated-documentary-pilot',counts:p.counts,results:p.results,rejected:p.rejected,duplicates:p.duplicates,changes:v.changes,before:{...v.before,unresolved:v.before.unresolved.length},after:{...v.after,unresolved:v.after.unresolved.length},rollbackVerified:v.rollbackVerified,externalCalls:0,productionApplied:0,independentlyVerified:0};
+ const db=read(path.join(root,'data/companion_database.json')),input=engine.readInputs(),manifest=read(path.join(root,'data/class_evidence_pilot.json'));
+ const {p,v}=replay(db,input,manifest,fs.readFileSync(path.join(root,'js/class-index.js'),'utf8'));
+ const report={schema:1,mode:'reviewed-profile-replay',counts:p.counts,results:p.results,rejected:p.rejected,duplicates:p.duplicates,changes:v.changes,before:{...v.before,unresolved:v.before.unresolved.length},after:{...v.after,unresolved:v.after.unresolved.length},rollbackVerified:v.rollbackVerified,externalCalls:0,productionApplied:0,independentlyVerified:0};
  fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'class-index.candidate.js'),v.candidate);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('MANUAL_EVIDENCE_BRIDGE '+JSON.stringify(report));
 }
-if(require.main===module)main();module.exports={plan,validate,validSkills};
+if(require.main===module)main();module.exports={replay,plan,validate,validSkills};
