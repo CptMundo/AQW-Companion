@@ -952,7 +952,7 @@ function build(meta,acq,inventory,loaded,art){
  const known=[...rows.values()].filter(r=>visualFor(r)),byLabel=new Map();
  for(const row of known){
   const variant=variantOf(row);if(!variant)continue;
-  const label=ownedName(variant.label);if(!byLabel.has(label))byLabel.set(label,[]);
+  const label=ownedName(variant.alias||variant.label);if(!byLabel.has(label))byLabel.set(label,[]);
   byLabel.get(label).push(row);
  }
  for(const row of rows.values()){
@@ -960,7 +960,7 @@ function build(meta,acq,inventory,loaded,art){
   const matches=byLabel.get(ownedName(row.name));if(!matches?.length)continue;
   const first=matches[0],visual=visualFor(first);
   const shared=first.roles.filter(role=>matches.every(v=>v.roles.includes(role)));
-  if(!shared.length||!matches.every(v=>visualFor(v).asset===visual.asset&&JSON.stringify(visualFor(v).icons)===JSON.stringify(visual.icons)))continue;
+  if(!shared.length||!matches.every(v=>visualFor(v).asset===visual.asset&&sameIconMap(visualFor(v).icons,visual.icons)))continue;
   row.reference={id:first.id,name:first.name,source:first.source,label:variantOf(first).label};
   row.art=first.art;row.roles=shared;
  }
@@ -1056,10 +1056,14 @@ for(const [label,entries] of [
   variantDirectory.set(wikiBase+slug,{label,type,name:classVisuals[slug].name});
  }
 }
-function variantOf(row){
+// Explicit, exact local catalog page references for generic typed class names.
+ // These are display aliases, not acquisition or ownership aliases.
+ const standaloneReferences=new Map([["Alpha Pirate","alpha-pirate-class","Alpha Pirate (Class)"],["ArchMage","archmage-class","ArchMage (Class)"],["Assassin","assassin-class","Assassin (Class)"],["BattleMage","battlemage-class","BattleMage (Class)"],["Brutal Berserker","brutal-berserker-class","Brutal Berserker (Class)"],["CardClasher Ace","cardclasher-ace-class","CardClasher Ace (Class)"],["Chaos Champion Prime","chaos-champion-prime-class","Chaos Champion Prime (Class)"],["Chaos Shaper","chaos-shaper-class","Chaos Shaper (Class)"],["Chrono DragonKnight","chrono-dragonknight-class","Chrono DragonKnight (Class)"],["Chrono ShadowSlayer","chrono-shadowslayer-class","Chrono ShadowSlayer (Class)"],["Continuum Chronomancer","continuum-chronomancer-class","Continuum Chronomancer (Class)"],["Corrupted Chronomancer","corrupted-chronomancer-class","Corrupted Chronomancer (Class)"],["Dark Caster","dark-caster-class","Dark Caster (Class)"],["Debris Highlord","debris-highlord-class","Debris Highlord (Class)"],["Dragon Knight","dragon-knight-class","Dragon Knight (Class)"],["Dragon of Time","dragon-of-time-class","Dragon of Time (Class)"],["Dragonlord","dragonlord-class","Dragonlord (Class)"],["Dragonslayer","dragonslayer-class","Dragonslayer (Class)"],["DragonSoul Shinobi","dragonsoul-shinobi-class","DragonSoul Shinobi (Class)"],["Enchanted Vampire Lord","enchanted-vampire-lord-class","Enchanted Vampire Lord (Class)"],["Eternal Chronomancer","eternal-chronomancer-class","Eternal Chronomancer (Class)"],["FireLord Summoner","firelord-summoner-class","FireLord Summoner (Class)"],["Flame Dragon Warrior","flame-dragon-warrior-class","Flame Dragon Warrior (Class)"],["Frost SpiritReaver","frost-spiritreaver-class","Frost SpiritReaver (Class)"],["Glacial Warlord","glacial-warlord-class","Glacial Warlord (Class)"],["Grim Necromancer","grim-necromancer-class","Grim Necromancer (Class)"],["Guardian","guardian-class","Guardian (Class)"],["Infinity Titan","infinity-titan-class","Infinity Titan (Class)"],["Legendary Hero","legendary-hero-class","Legendary Hero (Class)"],["Legion Evolved Dark Caster","legion-evolved-dark-caster-class","Legion Evolved Dark Caster (Class)"],["Legion Paladin","legion-paladin-class","Legion Paladin (Class)"],["Legion Revenant","legion-revenant-class","Legion Revenant (Class)"],["Lich","lich-class","Lich (Class)"],["LightCaster","lightcaster-class","LightCaster (Class)"],["Love Caster","love-caster-class","Love Caster (Class)"],["Martial Artist","martial-artist-class","Martial Artist (Class)"],["Mythic Elemental Warrior","mythic-elemental-warrior-class","Mythic Elemental Warrior (Class)"],["Naval Commander","naval-commander-class","Naval Commander (Class)"],["Ninja","ninja-class","Ninja (Class)"],["Ninja Warrior","ninja-warrior-class","Ninja Warrior (Class)"],["Obsidian Paladin Chronomancer","obsidian-paladin-chronomancer-class","Obsidian Paladin Chronomancer (Class)"],["Paladin","paladin-class","Paladin (Class)"],["Paladin Chronomancer","paladin-chronomancer-class","Paladin Chronomancer (Class)"],["Phantom Chronomancer","phantom-chronomancer-class","Phantom Chronomancer (Class)"],["Pink Romancer","pink-romancer-class","Pink Romancer (Class)"],["Prismatic ClawSuit","prismatic-clawsuit-class","Prismatic ClawSuit (Class)"],["ProtoSartorium","protosartorium-class","ProtoSartorium (Class)"],["Quantum Chronomancer","quantum-chronomancer-class","Quantum Chronomancer (Class)"],["Sakura Cryomancer","sakura-cryomancer-class","Sakura Cryomancer (Class)"],["Scion of Flames","scion-of-flames-class","Scion of Flames (Class)"],["Shadow Ripper","shadow-ripper-class","Shadow Ripper (Class)"],["ShadowFlame DragonLord","shadowflame-dragonlord-class","ShadowFlame DragonLord (Class)"],["ShadowStalker of Time","shadowstalker-of-time-class","ShadowStalker of Time (Class)"],["ShadowWalker of Time","shadowwalker-of-time-class","ShadowWalker of Time (Class)"],["Troubador of Love","troubador-of-love-class","Troubador of Love (Class)"],["Underworld Chronomancer","underworld-chronomancer-class","Underworld Chronomancer (Class)"],["Verus DoomKnight","verus-doomknight-class","Verus DoomKnight (Class)"],["Void Highlord","void-highlord-class","Void Highlord (Class)"],["Warrior","warrior-class","Warrior (Class)"],["Yami no Ronin","yami-no-ronin-class","Yami no Ronin (Class)"]].map(([alias,slug,name])=>[wikiBase+slug,{alias,label:name,type:'Class',name}]));
+ function sameIconMap(a,b){const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&a[k]===b[k]);}
+ function variantOf(row){
  if(row.reference)return {label:row.reference.label,type:'Version unconfirmed',name:row.name};
  if(row.source===wikiBase+'bard'&&row.name==='Bard (Class)')return {label:'Bard',type:'Class',name:row.name};
- const entry=variantDirectory.get(row.source);
+ const entry=variantDirectory.get(row.source)||standaloneReferences.get(row.source);
  return entry?.name===row.name?entry:null;
 }
 function groupClasses(rows){
@@ -1161,7 +1165,8 @@ function catalogState(rows){
  const known=rows.filter(r=>exactPage(r)),groups=groupClasses(known);
  const unresolved=new Set(rows.filter(r=>!exactPage(r)&&r.ownership==='Owned').map(r=>ownedName(r.name)));
  const unclear=g=>unresolved.has(ownedName(g.label))||g.variants.some(v=>unresolved.has(ownedName(v.canonical))||unresolved.has(ownedName(v.name.replace(/ \(Class\)$/,''))));
- const owned=g=>g.variants.some(v=>v.ownership==='Owned');
+ const referenceGroups=new Set(rows.filter(r=>r.reference&&r.ownership==='Owned').map(r=>r.reference.label));
+ const owned=g=>g.variants.some(v=>v.ownership==='Owned')||referenceGroups.has(g.label);
  const absent=new Set(groups.filter(g=>!unclear(g)&&g.variants.every(v=>v.ownership==='Not owned')).flatMap(g=>g.variants.map(v=>v.id)));
  return {total:groups.length,owned:groups.filter(owned).length,versions:known.length,
   collected:known.filter(v=>v.ownership==='Owned').length,absent};
@@ -1337,7 +1342,9 @@ function render(root,ctx){
   else{
    progress.append(el('strong',collection.owned+' / '+collection.total+' classes'),meter(collection.owned,collection.total),
     el('span',collection.collected+' / '+collection.versions+' versions','muted tiny'));
-   if(rows.length>catalog.length)progress.append(fine((rows.length-catalog.length)+' unlinked inventory or catalog entries are excluded from progress.'));
+   const refs=rows.filter(r=>r.reference).length,unlinked=rows.length-catalog.length-refs;
+    if(refs)progress.append(fine(refs+' owned labels linked to a class group; exact editions unconfirmed.'));
+    if(unlinked>0)progress.append(fine(unlinked+' unlinked inventory or catalog entries are excluded from progress.'));
   }
  }
  function chooseMode(value){
@@ -1698,8 +1705,8 @@ function render(root,ctx){
    const r=g.primary,card=button('',()=>show(r),'ci-card');
    card.append(picture(r,true),el('strong',g.label));
    const entry=variantOf(r);
-   if(entry){
-    const types=el('span',undefined,'ci-types');
+   if(entry&&(!entry.alias||g.variants.length>1)){
+     const types=el('span',undefined,'ci-types');
     for(const v of g.variants){
      const type=el('span',variantOf(v).type,v.ownership==='Owned'?'ci-owned':'');
      type.title=v.name+' · '+v.ownership;
