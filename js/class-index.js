@@ -178,7 +178,7 @@ const bridgeById=new Map(bridgeProfiles.map(r=>[JSON.stringify([norm(r.name),sou
 function build(meta,acq,inventory,loaded,art){
  const rows=new Map(),owned=new Set(inventory.filter(x=>isClass(x.Type)&&Number(x.Count)>0).map(x=>ownedName(classIdentity(x.Name,null).name)));
  const arts=new Map();for(const a of [...art,...reviewedRecords.map(r=>r.art)]){if(a.type!=='Class'||!source(a.source)||!a.credit||a.representative||!/^https:\/\//.test(a.image||''))continue;const k=JSON.stringify([norm(a.name),source(a.source)]);if(!arts.has(k))arts.set(k,a);}
- function add(v,src){if(!v||!isClass(v.type)||typeof v.name!=='string'||!v.name.trim())return;const identity=classIdentity(v.name,src),name=identity.name,url=identity.source,id=JSON.stringify([norm(name),url]);if(rows.has(id))return;const reviewed=reviewedRecord({name,source:url}),canonical=profileBindings[JSON.stringify([name,url])]||name;const image=arts.get(id)||arts.get(JSON.stringify([norm(canonical),url]))||null;rows.set(id,{id,name,canonical,source:url,flags:v.flags||[],family:reviewed?.family||null,baseRecommendation:reviewed?.base||null,roles:reviewed?reviewedRoles[reviewed.family]:roles[canonical]||bridgeById.get(id)?.roles||[],art:image,ownership:owned.has(ownedName(name))?'Owned':loaded?'Not in snapshot':'Unknown'});}
+ function add(v,src){if(!v||!isClass(v.type)||typeof v.name!=='string'||!v.name.trim())return;const identity=classIdentity(v.name,src),name=identity.name,url=identity.source,id=JSON.stringify([norm(name),url]);if(rows.has(id))return;const reviewed=reviewedRecord({name,source:url}),canonical=profileBindings[JSON.stringify([name,url])]||name;const artName=name==='Lich (Class)'&&url===wikiBase+'lich-class'?'Lich':canonical;const image=arts.get(id)||arts.get(JSON.stringify([norm(artName),url]))||null;rows.set(id,{id,name,canonical,source:url,flags:v.flags||[],family:reviewed?.family||null,baseRecommendation:reviewed?.base||null,roles:reviewed?reviewedRoles[reviewed.family]:roles[canonical]||bridgeById.get(id)?.roles||[],art:image,ownership:owned.has(ownedName(name))?'Owned':loaded?'Not in snapshot':'Unknown'});}
  for(const v of meta.values())add(v,v.slug);
  for(const [key,v] of acq){
   const base=meta.get(key),bad=conflictingAcquisition.get(v?.name);
@@ -199,6 +199,52 @@ function skills(row,existing){
 function groupClasses(rows){const groups=new Map();for(const r of rows){const key=r.family==='Alpha Omega'?'family:Alpha Omega':r.id;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}return [...groups.values()].map(variants=>({label:variants[0].family==='Alpha Omega'?'Alpha Omega':variants[0].name,variants,primary:variants.find(v=>v.ownership==='Owned')||variants.find(v=>v.name==='Alpha Omega (Non-Legend)')||variants[0]})).sort((a,b)=>a.label.localeCompare(b.label));}
 function coverage(rows,existing){return {entries:rows.length,groups:groupClasses(rows).length,exactSources:rows.filter(r=>r.source).length,artReferences:rows.filter(r=>r.art).length,skillProfiles:rows.filter(r=>skills(r,existing).length).length,roleLabels:rows.filter(r=>r.roles.length).length,unresolved:rows.filter(r=>!r.source||!r.art||!skills(r,existing).length||!r.roles.length).map(r=>({id:r.id,name:r.name,source:r.source,missing:[!r.source?'source':null,!r.art?'art':null,!skills(r,existing).length?'skills':null,!r.roles.length?'roles':null].filter(Boolean)}))};}
 function filter(rows,q,role,own){return rows.filter(r=>norm(r.name).includes(norm(q))&&(role==='all'||r.roles.includes(role)||(role==='pending'&&!r.roles.length))&&(own==='all'||r.ownership===own));}
+// Keep the exact variant and slot with each hit. Filter before grouping so
+// ownership and roles cannot come from another member of a class family.
+const searchText=value=>norm(value).replace(/[‘’]/g,"'");
+// Whole-query shortcuts only. They change discovery, never identity or ownership.
+const shortcuts=new Map([
+ ['ap',['archpaladin-ac','archpaladin-0-ac']],
+ ['loo',['lord-of-order-ac','lord-of-order-0-ac','lord-of-order-quest']],
+ ['lr',['legion-revenant-class']],
+ ['vhl',['void-highlord-class','void-highlord-ioda-class']],
+ ['vdk',['verus-doomknight-class']],
+ ['csh',['chrono-shadowhunter']],
+ ['sc',['stonecrusher-ac','stonecrusher-merge']],
+ ['cav',['chaos-avenger']],
+ ['ssg',['shadowscythe-general-class-ac','shadowscythe-general-class-merge']],
+ ['swot',['shadowwalker-of-time-class']],
+ ['ssot',['shadowstalker-of-time-class']]
+]);
+function searchGroups(rows,query,role,own,existing){
+ const term=searchText(query),shortcut=shortcuts.get(term);
+ const hits=new Map(),filtered=filter(rows,'',role,own).filter(row=>{
+  const label=searchText(row.name);
+  if(shortcut&&label!==term){
+   if(!shortcut.some(slug=>row.source===wikiBase+slug))return false;
+   hits.set(row.id,{order:1});
+   return true;
+  }
+  if(!term||label.includes(term)){
+   hits.set(row.id,{order:label===term?0:1});
+   return true;
+  }
+  const kit=skills(row,existing);
+  const named=kit.find(s=>searchText(s[1]).includes(term));
+  if(named){hits.set(row.id,{order:2,skill:named});return true;}
+  // Short fragments in prose are usually noise (e.g. "AP").
+  const effect=term.length>=3&&kit.find(s=>searchText(s[6]).includes(term));
+  if(effect){hits.set(row.id,{order:3,skill:effect});return true;}
+  return false;
+ });
+ return groupClasses(filtered).map(group=>{
+  const best=group.variants.reduce((a,b)=>hits.get(a.id).order<=hits.get(b.id).order?a:b,group.primary);
+  return {...group,primary:best,...hits.get(best.id)};
+ }).sort((a,b)=>a.order-b.order);
+}
+function previewSkills(kit){
+ return kit.filter(s=>s[5]!=='Passive').slice(0,5);
+}
 let selection=null,limit=48;
 function setSelection(id){selection=typeof id==='string'?(previousRoutes.get(id)||id):null;}
 // History state is namespaced; never change the URL or extension deep-link hash.
@@ -214,7 +260,51 @@ function render(root,ctx){
  const button=(text,fn,cls='smallbutton')=>{const n=el('button',text,cls);n.type='button';n.onclick=fn;return n;};
  const link=(text,url)=>{const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
  const rows=build(ctx.meta,ctx.acq,ctx.inventory,ctx.loaded,ctx.art),grid=root.querySelector('[data-ci-grid]'),detail=root.querySelector('[data-ci-detail]'),search=root.querySelector('[data-ci-search]'),role=root.querySelector('[data-ci-role]'),own=root.querySelector('[data-ci-own]'),summary=root.querySelector('[data-ci-summary]'),mode=root.querySelector('[data-ci-mode]');
- function picture(row){const frame=el('div',undefined,'ci-art'),fallback=el('span',row.name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(),'ci-art-placeholder');fallback.setAttribute('aria-label','Artwork unavailable');frame.append(fallback);if(row.art){const img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>{fallback.hidden=true;img.classList.add('loaded');};const alternatives=[...new Set(row.art.alternates||[])].filter(u=>/^https:\/\//.test(u)&&u!==row.art.image);img.onerror=()=>{if(alternatives.length)img.src=alternatives.shift();else{img.remove();fallback.hidden=false;}};img.src=row.art.image;frame.title='Artwork: '+row.art.credit+' · AQW Wiki';frame.append(img);}return frame;}
+ function highlight(node,value){
+  const term=searchText(search.value),i=term&&!shortcuts.has(term)?searchText(value).indexOf(term):-1;
+  if(i<0){node.textContent=value;return;}
+  node.append(value.slice(0,i),el('mark',value.slice(i,i+term.length)),value.slice(i+term.length));
+ }
+ function preview(r){
+  const body=el('span',undefined,'ci-preview');
+  const active=previewSkills(skills(r,ctx.skillRows));
+  if(!active.length){body.append(el('span',r.source===wikiBase+'ctr-aegis'?'Test slot':'Skills pending','muted'));return body;}
+  body.setAttribute('aria-label','Active skills');
+  for(const [slot,name] of active){
+   const line=el('span',undefined,'ci-preview-line');
+   line.title=name;
+   line.append(el('span',slot,'ci-key'),el('span',name,'ci-preview-name'));
+   body.append(line);
+  }
+  return body;
+ }
+ function matchedSkill(skill){
+  const [slot,name,,mana,cd,type,effect]=skill;
+  const box=el('span',undefined,'ci-hit'),title=el('strong'),copy=el('span',undefined,'ci-hit-copy');
+  highlight(title,name);
+  const at=searchText(effect).indexOf(searchText(search.value));
+  const start=at>28?effect.lastIndexOf(' ',at-16)+1:0;
+  highlight(copy,(start?'… ':'')+effect.slice(start));
+  box.append(el('small',slot+' · '+skillStats(mana,cd,type),'muted'),title,copy);
+  return box;
+ }
+ function picture(row,card=false){
+  const frame=el('div',undefined,'ci-art');
+  const fallback=()=>{
+   frame.removeAttribute('title');
+   if(card)frame.replaceChildren(preview(row));
+   else frame.hidden=true;
+  };
+  if(!row.art){fallback();return frame;}
+  const img=el('img');
+  img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
+  img.onload=()=>img.classList.add('loaded');
+  const alternatives=[...new Set(row.art.alternates||[])].filter(u=>/^https:\/\//.test(u)&&u!==row.art.image);
+  img.onerror=()=>{if(alternatives.length)img.src=alternatives.shift();else fallback();};
+  frame.title='Artwork: '+row.art.credit+' · AQW Wiki';
+  frame.append(img);img.src=row.art.image;
+  return frame;
+ }
  function tags(r){const n=el('p',r.roles.length?r.roles.join(' · '):'Role not classified','ci-roles');if(r.roles.length)n.title='Editorial capability labels; not measured rankings';return n;}
  function navigate(id){if(ctx.navigate)ctx.navigate(id);else{setSelection(id);draw();}}
  function show(r){navigate(r.id);}
@@ -230,21 +320,31 @@ function render(root,ctx){
   if(r.source===wikiBase+'ctr-aegis'&&r.name==='CTR Aegis'){
    sec.append(el('p','Historical test slot. Its abilities varied with the test cycle. No fixed skill list is documented.'));
   }else if(!ss.length)sec.append(el('p',r.source?'Skills not yet documented here. Use the class source above.':'Skills and exact class source not yet documented.','muted tiny'));
-  for(const [slot,name,file,mana,cd,type,effect] of ss){const row=el('div',undefined,'ci-skill'),ico=el('span',slot,'ci-skill-icon'),img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>{ico.firstChild.textContent='';};img.onerror=()=>img.remove();if(file){img.src=ctx.icons?.[file]?.data||'https://aqwwiki.wdfiles.com/local--files/classes-skills/'+file;ico.append(img);}const body=el('div');body.append(el('strong',slot+' · '+name),el('p',skillStats(mana,cd,type),'muted tiny'),el('p',effect));row.append(ico,body);sec.append(row);}
+  for(const [slot,name,file,mana,cd,type,effect] of ss){const row=el('div',undefined,'ci-skill'),ico=el('span',slot,'ci-skill-icon'),img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>{ico.firstChild.textContent='';};img.onerror=()=>img.remove();if(file){img.src=ctx.icons?.[file]?.data||'https://aqwwiki.wdfiles.com/local--files/classes-skills/'+file;ico.append(img);}const body=el('div'),title=el('strong'),description=el('p');
+   highlight(title,name);highlight(description,effect);
+   body.append(title,el('p',skillStats(mana,cd,type),'muted tiny'),description);
+   row.append(ico,body);sec.append(row);
+  }
   detail.append(sec);const builds=el('section',undefined,'ci-section');builds.append(el('h3','Enhancements'));const presets=r.source?ctx.presets(r.canonical||r.name):[];if(!presets.length)builds.append(el('p','No verified setup yet.','muted tiny'));
   for(const p of presets){const block=el('div',undefined,'ci-setup');block.append(el('strong',p.activity));const slots=el('div',undefined,'ci-slots');for(const [label,value] of p.slots){const cell=el('div');cell.append(el('small',label,'muted'),el('strong',value||'Not documented'));slots.append(cell);}block.append(slots,el('p',p.note||'Community example; not a universal best build.','muted tiny'));if(p.source)block.append(link('Build source ↗',p.source));builds.append(block);}if(r.baseRecommendation){builds.append(el('p','Wiki base enhancement: '+r.baseRecommendation+' (not a tested Forge loadout).','muted tiny'));}if(presets.length||r.baseRecommendation)detail.append(builds);
  }
  function draw(){
-  const selected=rows.find(r=>r.id===selection);summary.textContent=groupClasses(rows).length+' class groups';
-  if(selected){mode.value='index';profile(selected);return;}detail.hidden=true;grid.hidden=false;grid.replaceChildren();
-  const matches=groupClasses(filter(rows,search.value,role.value,own.value));
+  const selected=rows.find(r=>r.id===selection);
+  if(selected){
+   mode.value='index';
+   const count=skills(selected,ctx.skillRows).length;
+   summary.textContent=count+(count===1?' skill':' skills');
+   profile(selected);return;
+  }detail.hidden=true;grid.hidden=false;grid.replaceChildren();
+  const matches=searchGroups(rows,search.value,role.value,own.value,ctx.skillRows);
+  summary.textContent=matches.length+(matches.length===1?' class group':' class groups');
   if(mode.value==='tier'){const panel=el('section',undefined,'ci-section');panel.append(el('h3','Tier List'),el('p','Rankings are not available yet.','muted'),button('Browse classes',()=>{mode.value='index';draw();}));grid.append(panel);return;}
-  for(const g of matches.slice(0,limit)){const r=g.primary,card=button('',()=>show(r),'ci-card');card.append(picture(r),el('strong',g.label),tags(r),el('small',g.variants.length>1?g.variants.filter(v=>v.ownership==='Owned').length+' owned · '+g.variants.length+' variants':r.ownership,r.ownership==='Owned'?'ci-owned':'muted'));grid.append(card);}
+  for(const g of matches.slice(0,limit)){const r=g.primary,card=button('',()=>show(r),'ci-card');card.append(g.skill?matchedSkill(g.skill):picture(r,true),el('strong',g.label),tags(r),el('small',g.variants.length>1?g.variants.filter(v=>v.ownership==='Owned').length+' owned · '+g.variants.length+' variants':r.ownership,r.ownership==='Owned'?'ci-owned':'muted'));grid.append(card);}
   if(matches.length>limit)grid.append(button('Show more ('+(matches.length-limit)+')',()=>{limit+=48;draw();}));
   if(!matches.length)grid.append(el('p',rows.length?'No matching classes.':'Catalog loading or unavailable.','muted'));
  }
  for(const input of [search,role,own,mode])input[input===search?'oninput':'onchange']=()=>{limit=48;if(selection!==null)navigate(null);else draw();};
  draw();
 }
-return {build,skills,skillStats,filter,roles,render,setSelection,readRoute,recordRoute,groupClasses,coverage};
+return {build,skills,skillStats,filter,searchGroups,previewSkills,roles,render,setSelection,readRoute,recordRoute,groupClasses,coverage};
 });
