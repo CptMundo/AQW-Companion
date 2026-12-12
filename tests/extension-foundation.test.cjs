@@ -327,7 +327,7 @@ console.log('Import & Sync primary action, advanced tools and confirmed sync fee
  const duplicates=api.groupRows([rows[0],{...rows[0],slug:'archpaladin-alt'}]);assert.equal(duplicates.length,1);assert.equal(duplicates[0].slugs.size,2);
  assert.equal(api.label({state:'owned',inventory:1,bank:1,total:2}).text,'✓ Inventory + Bank ×2');
  assert.equal(api.label({state:'owned',inventory:0,bank:1,total:1}).text,'✓ Bank ×1');
- assert.equal(api.label({state:'not-found'}).text,'Not in snapshot');
+ assert.equal(api.label({state:'not-found'}).text,'Not owned');
  assert.equal(api.label({state:'owned',total:1},true).text,'? Unknown');
  const snap={items:[{ID:'1',Name:'ArchPaladin',Type:'Class',Count:1,Bank:0},{ID:'2',Name:'ArchPaladin',Type:'Armor',Count:1,Bank:1},{ID:'3',Name:'Example',Type:'Class',Count:1,Bank:0},{ID:'4',Name:'Example (Class)',Type:'Class',Count:1,Bank:1}],syncedAt:'2026-11-24',exportedAt:'2026-11-24'};
  const chromeMock={runtime:{onMessage:{addListener(){}},getURL:x=>'chrome-extension://test/'+x},storage:{local:{async get(k){return {[k]:snap}}}}};
