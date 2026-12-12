@@ -21,3 +21,5 @@ This is a small chronological decision ledger, not the entire legacy archive. Gi
 - 2026-12-12: PR451 V1/V2 manual class evidence bridge opened; exact head 1c2e7230d02c91d34bcad3e40afee45fc5d9be68. Real Warrior isolated pilot run 48908091183 passed, 2 fields, skills 13→14 and roles 26→27, no production changes; full CI pending. See MASTER.
 ## Append rule
 Add dated compact decision/change with PR/head, test evidence, limitations, next action only when useful. For high-volume audits use per-topic/per-batch files, keep this index compact and archive old ledger segments; do not concatenate full history into MASTER. All earlier revisions recoverable from Git history. Never write account-private data here.
+
+- 2026-12-12: Claude Code discussed as optional independent reviewer; proposal only, no integration or product changes. PR475/476 remain open; source-permission blocker unchanged. See MASTER.
