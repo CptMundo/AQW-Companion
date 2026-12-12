@@ -133,18 +133,28 @@ assert.equal(unrelated.find(x=>x.name==='Bard (Class)').art,null);
 
 // Catalog media is bound to the exact name, source and ability slot.
 const digest=require('node:crypto'),images=new Set(),icons=new Set();
-let totalSkills=0;
+const primaryImages=new Set(),alternateImages=new Set();
+let totalSkills=0,alternateCount=0;
 for(const row of all){
  const a=row.art;
  assert.ok(a&&a.source===row.source&&a.name===row.name&&a.credit,row.name);
- assert.match(a.original,/^https:\/\/(?:i\.imgur\.com|aqwwiki\.wdfiles\.com\/local--files)\/[a-zA-Z0-9%/-]+\.png$/);
- assert.match(a.image,/^assets\/classes\/[a-f0-9]{16}\.png$/);
- if(!images.has(a.image)){
-  const bytes=fs.readFileSync(a.image);
-  assert.equal(bytes.readUInt32BE(0),0x89504e47);
-  assert.ok(bytes.readUInt32BE(16)>100&&bytes.readUInt32BE(20)>150);
-  assert.ok(a.image.endsWith(digest.createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.png'));
-  images.add(a.image);
+ primaryImages.add(a.image);
+ if(a.alternate){
+  assert.notEqual(a.alternate.image,a.image,row.name);
+  assert.notEqual(a.alternate.original,a.original,row.name);
+  alternateImages.add(a.alternate.image);
+  alternateCount++;
+ }
+ for(const view of [a,a.alternate].filter(Boolean)){
+  assert.match(view.original,/^https:\/\/(?:i\.imgur\.com|aqwwiki\.wdfiles\.com\/local--files)\/[a-zA-Z0-9%/-]+\.png$/);
+  assert.match(view.image,/^assets\/classes\/[a-f0-9]{16}\.png$/);
+  if(!images.has(view.image)){
+   const bytes=fs.readFileSync(view.image);
+   assert.equal(bytes.readUInt32BE(0),0x89504e47);
+   assert.ok(bytes.readUInt32BE(16)>100&&bytes.readUInt32BE(20)>150);
+   assert.ok(view.image.endsWith(digest.createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.png'));
+   images.add(view.image);
+  }
  }
  const current=api.skills(row,existing);
  if(row.source!==url('ctr-aegis'))assert.ok(current.length,row.name);
@@ -158,6 +168,10 @@ for(const row of all){
   icons.add(image);totalSkills++;
  }
 }
+assert.equal(primaryImages.size,245);
+assert.equal(alternateCount,355);
+assert.equal(alternateImages.size,234);
+assert.equal(images.size,477);
 assert.equal(images.size,fs.readdirSync('assets/classes').filter(x=>x.endsWith('.png')).length);
 assert.equal(audit.artReferences,375);
 assert.equal(audit.skillProfiles,374);
