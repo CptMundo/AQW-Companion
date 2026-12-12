@@ -61,3 +61,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: V0.2 sequential queue observed; public context loaded but inclusion unchecked, no completed model result yet. Discussion only.
 
 - 2026-12-12: reviewed exported Hub V0.2 roundtable; one useful model, one upstream 429; rejected unsupported framework assumptions and private-account fixtures. Proposed targeted performance/integrity/reliability work only.
+
+- 2026-12-12: reviewed cumulative three-round Hub exports; 3 Nemotron replies, 3 Gemma upstream 429, all roundtable. Technical consolidation proposals only; stale PR477/icon baseline corrected. No product changes.
