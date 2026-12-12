@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "expectedCandidates": 2,
+  "submissions": [
+    {
+      "sourceId": "aqw-wiki",
+      "sourceUrl": "https://aqwwiki.wikidot.com/warrior-class",
+      "method": "manual-source-review",
+      "observedOn": "2026-12-12",
+      "observation": "Documentary review of exact Warrior class page; factual summaries, no gameplay testing.",
+      "provenance": "AQW Wiki Warrior (Class), current page; source attribution CC BY-SA 3.0 unless otherwise stated.",
+      "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+      "requestId": "f79ce37e2a40551efce422d392b1110aa169bc42432bc706665fd918059fa44c",
+      "fingerprint": "5ca71196c093265b19d684f9e3f7790a4d1ad7831180f6a9c8ba4de3bbec30fe",
+      "claim": {
+        "name": "Warrior (Class)",
+        "source": "https://aqwwiki.wikidot.com/warrior-class",
+        "family": "class-skills",
+        "value": [
+          [
+            "1",
+            "Auto Attack",
+            null,
+            0,
+            2,
+            "Physical",
+            "Weapon-based single-target hit."
+          ],
+          [
+            "2",
+            "Decisive Strike",
+            null,
+            5,
+            2,
+            "Physical",
+            "130% weapon damage; target loses 10% damage resistance for 5s."
+          ],
+          [
+            "3",
+            "Imbalancing Strike",
+            null,
+            20,
+            10,
+            "Physical",
+            "240% weapon damage and 3s stun."
+          ],
+          [
+            "4",
+            "Prepared Strike",
+            null,
+            10,
+            12,
+            "Physical",
+            "Next two basic attacks always hit and crit; double damage if On Guard was active when cast."
+          ],
+          [
+            "P4",
+            "Aggression",
+            null,
+            null,
+            null,
+            "Passive",
+            "+10% hit chance and physical damage."
+          ],
+          [
+            "P4",
+            "Resolute",
+            null,
+            null,
+            null,
+            "Passive",
+            "+10% damage resistance."
+          ],
+          [
+            "5",
+            "On Guard",
+            null,
+            15,
+            10,
+            "Physical",
+            "+50% damage resistance for 5s."
+          ]
+        ]
+      }
+    },
+    {
+      "sourceId": "aqw-wiki",
+      "sourceUrl": "https://aqwwiki.wikidot.com/warrior-class",
+      "method": "manual-source-review",
+      "observedOn": "2026-12-12",
+      "observation": "Source stat model Tank Melee; Tank is an editorial capability label, not a tested boss recommendation.",
+      "provenance": "AQW Wiki Warrior (Class), current page; source attribution CC BY-SA 3.0 unless otherwise stated.",
+      "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+      "requestId": "31201cef6aa410c2edc72636262969a9840bcac8de5f06bb5e37d148314d26e0",
+      "fingerprint": "2360b89845b7f8afd3cf688a2ba7c8064340efd678e98df5bac31ab14948d718",
+      "claim": {
+        "name": "Warrior (Class)",
+        "source": "https://aqwwiki.wikidot.com/warrior-class",
+        "family": "class-roles",
+        "value": [
+          "Tank"
+        ]
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "requestId": "f79ce37e2a40551efce422d392b1110aa169bc42432bc706665fd918059fa44c",
+      "fingerprint": "5ca71196c093265b19d684f9e3f7790a4d1ad7831180f6a9c8ba4de3bbec30fe",
+      "observationId": "3002d933f704938415fb055c803467ab15d6a4f8bb550fbfd6b1bde3b64ecdb9",
+      "decision": "approved-for-isolated-validation",
+      "reviewer": "Assistant documentary review",
+      "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+    },
+    {
+      "requestId": "31201cef6aa410c2edc72636262969a9840bcac8de5f06bb5e37d148314d26e0",
+      "fingerprint": "2360b89845b7f8afd3cf688a2ba7c8064340efd678e98df5bac31ab14948d718",
+      "observationId": "79f686007689eed14099b5d3be4edffb33cf9ea2a89fb77e390957f9c419a244",
+      "decision": "approved-for-isolated-validation",
+      "reviewer": "Assistant documentary review",
+      "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+    }
+  ]
+}
