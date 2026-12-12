@@ -165,3 +165,31 @@ assert.equal(totalSkills,2901);
 assert.equal(icons.size,536);
 assert.equal(api.skillIcon({name:'Unknown',source:null},['1','Auto Attack']),null);
 console.log('CLASS_VISUALS',{portraits:images.size,icons:icons.size,totalSkills});
+
+// Count icon uses separately from unique PNGs. Never count a remote URL as local.
+require('../assets/drakath-skill-icons.js');
+const copies=new Set(),sources=new Set();
+let localUses=0,completeKits=0;
+for(const r of all){
+ const ss=api.skills(r,existing);
+ let complete=ss.length>0;
+ for(const s of ss){
+  const src=api.skillIcon(r,s,globalThis.AQW_DRAKATH_SKILL_ICONS);
+  if(src.startsWith('https:')){complete=false;continue;}
+  localUses++;sources.add(src);
+  if(src.startsWith('data:image/png;base64,'))continue;
+  assert.match(src,/^assets\/class-skills\/[\w-]+\.png$/);
+  if(!copies.has(src)){
+   const b=fs.readFileSync(src);
+   assert.equal(b.readUInt32BE(0),0x89504e47,src);
+   assert.ok(b.readUInt32BE(16)>=32&&b.readUInt32BE(20)>=32,src);
+   copies.add(src);
+  }
+ }
+ if(complete)completeKits++;
+}
+assert.deepEqual([...copies].sort(),fs.readdirSync('assets/class-skills').filter(x=>x.endsWith('.png')).map(x=>'assets/class-skills/'+x).sort());
+assert.ok(localUses>=1834&&completeKits>=134&&sources.size>=123);
+assert.ok(results('Cutlass Combo').every(g=>g.primary.art&&api.skillIcon(g.primary,g.skill).startsWith('assets/')));
+for(const r of results('VHL').map(g=>g.primary))assert.ok(api.skills(r,existing).every(s=>api.skillIcon(r,s).startsWith('assets/')));
+console.log('LOCAL_SKILL_ICONS',{localUses,completeKits,distinct:sources.size});

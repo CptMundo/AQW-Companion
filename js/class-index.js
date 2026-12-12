@@ -566,7 +566,7 @@ function classPortrait(row){
 }
 // Keep UI-only icon metadata out of the evidence ledger. A changed name or
 // slot must not accidentally receive the old ability's image.
-const bundledSkillIcons=new Set(["Auto_Attack.png","Passive_Skill.png","Skill01.png","Skill02.png","Skill03.png","Skill04.png","Skill05.png","Skill06.png","Skill07.png","Skill08.png","Skill159.png","Skill160.png","Skill161.png","Skill17.png","Skill18.png","Skill19.png","Skill20.png","Skill30.png","Skill34.png","Skill61.png","Skill62.png"]);
+const bundledSkillIcons=new Set(["Auto_Attack.png","DoTA1.png","DoTA2.png","DoTA3.png","DoTA4.png","DoTAA.png","DoTPassive.png","GWA1.png","GWA2.png","GWA3.png","GWA4.png","GWAA.png","GWp.png","MN1.png","MN2.png","MN3.png","MN4.png","MNAA.png","MNPassive.png","Passive_Skill.png","Skill01.png","Skill02.png","Skill03.png","Skill04.png","Skill05.png","Skill06.png","Skill07.png","Skill08.png","Skill100.png","Skill102.png","Skill110.png","Skill115.png","Skill118.png","Skill119.png","Skill12.png","Skill128.png","Skill135.png","Skill136.png","Skill137.png","Skill138.png","Skill159.png","Skill16.png","Skill160.png","Skill161.png","Skill17.png","Skill171.png","Skill172.png","Skill173.png","Skill174.png","Skill18.png","Skill19.png","Skill20.png","Skill21.png","Skill218.png","Skill219.png","Skill22.png","Skill220.png","Skill221.png","Skill23.png","Skill252.png","Skill26.png","Skill28.png","Skill30.png","Skill34.png","Skill46.png","Skill60.png","Skill61.png","Skill62.png","Skill63.png","Skill64.png","Skill65.png","Skill66.png","Skill72.png","Skill73.png","Skill81.png","Skill82.png","Skill83.png","Skill84.png","Skill85.png","Skill90.png","Skill95.png","VDK1.png","VDK2.png","VDK3.png","VDK4.png","VDKPASSIVE.png","VDKaa.png","VHL1.png","VHL2.png","VHL3.png","VHL4.png","VHLAA.png","VHLPassive.png","YNR1.png","YNR2.png","YNR3.png","YNR4.png","YNRAA.png","YNRPassive.png"]);
 function skillIcon(row,skill,embedded={}){
  const [slot,name,legacy]=skill;
  const v=visualFor(row);
@@ -678,14 +678,27 @@ function render(root,ctx){
   }
   return body;
  }
- function matchedSkill(skill){
+ function skillBadge(row,skill){
+  const badge=el('span',skill[0],'ci-skill-icon'),src=skillIcon(row,skill,ctx.icons);
+  badge.title=skill[0]+' · '+skill[1];
+  if(!src)return badge;
+  const img=el('img');
+  img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.onload=()=>{badge.firstChild.textContent='';};
+  img.onerror=()=>img.remove();
+  badge.append(img);img.src=src;
+  return badge;
+ }
+ function matchedSkill(row,skill){
   const [slot,name,,mana,cd,type,effect]=skill;
   const box=el('span',undefined,'ci-hit'),title=el('strong'),copy=el('span',undefined,'ci-hit-copy');
   highlight(title,name);
   const at=searchText(effect).indexOf(searchText(search.value));
   const start=at>28?effect.lastIndexOf(' ',at-16)+1:0;
   highlight(copy,(start?'… ':'')+effect.slice(start));
-  box.append(el('small',slot+' · '+skillStats(mana,cd,type),'muted'),title,copy);
+  const heading=el('span',undefined,'ci-match-heading');
+  heading.append(skillBadge(row,skill),title);
+  box.append(heading,el('small',slot+' · '+skillStats(mana,cd,type),'muted'),copy);
   return box;
  }
  function picture(row,card=false){
@@ -725,7 +738,10 @@ function render(root,ctx){
   if(r.source===wikiBase+'ctr-aegis'&&r.name==='CTR Aegis'){
    sec.append(el('p','CTR Aegis held different abilities during testing. It was replaced by a Limited Event Coin on January 20, 2023. No fixed skill set is documented.'));
   }else if(!ss.length)sec.append(el('p',r.source?'Skills not yet documented here. Use the class source above.':'Skills and exact class source not yet documented.','muted tiny'));
-  for(const skill of ss){const [slot,name,,mana,cd,type,effect]=skill,file=skillIcon(r,skill,ctx.icons);const row=el('div',undefined,'ci-skill'),ico=el('span',slot,'ci-skill-icon'),img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onload=()=>{ico.firstChild.textContent='';};img.onerror=()=>img.remove();if(file){img.src=file;ico.append(img);}const body=el('div'),title=el('strong'),description=el('p');
+  for(const skill of ss){
+   const [,name,,mana,cd,type,effect]=skill;
+   const row=el('div',undefined,'ci-skill'),ico=skillBadge(r,skill);
+   const body=el('div'),title=el('strong'),description=el('p');
    highlight(title,name);highlight(description,effect);
    body.append(title,el('p',skillStats(mana,cd,type),'muted tiny'),description);
    row.append(ico,body);sec.append(row);
@@ -744,7 +760,15 @@ function render(root,ctx){
   const matches=searchGroups(rows,search.value,role.value,own.value,ctx.skillRows);
   summary.textContent=matches.length+(matches.length===1?' class group':' class groups');
   if(mode.value==='tier'){const panel=el('section',undefined,'ci-section');panel.append(el('h3','Tier List'),el('p','Rankings are not available yet.','muted'),button('Browse classes',()=>{mode.value='index';draw();}));grid.append(panel);return;}
-  for(const g of matches.slice(0,limit)){const r=g.primary,card=button('',()=>show(r),'ci-card');card.append(g.skill?matchedSkill(g.skill):picture(r,true),el('strong',g.label),tags(r),el('small',g.variants.length>1?(r.ownership==='Unknown'?'Unknown':g.variants.filter(v=>v.ownership==='Owned').length+' owned')+' · '+g.variants.length+' variants':r.ownership,r.ownership==='Owned'?'ci-owned':'muted'));grid.append(card);}
+  for(const g of matches.slice(0,limit)){
+   const r=g.primary,card=button('',()=>show(r),'ci-card');
+   card.append(picture(r,true),el('strong',g.label));
+   if(g.skill)card.append(matchedSkill(r,g.skill));
+   const owned=r.ownership==='Unknown'?'Unknown':g.variants.filter(v=>v.ownership==='Owned').length+' owned';
+   const status=g.variants.length>1?owned+' · '+g.variants.length+' variants':r.ownership;
+   card.append(tags(r),el('small',status,r.ownership==='Owned'?'ci-owned':'muted'));
+   grid.append(card);
+  }
   if(matches.length>limit)grid.append(button('Show more ('+(matches.length-limit)+')',()=>{limit+=48;draw();}));
   if(!matches.length)grid.append(el('p',rows.length?'No matching classes.':'Catalog loading or unavailable.','muted'));
  }
