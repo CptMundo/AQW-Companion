@@ -7,8 +7,8 @@ const link=(label,url)=>{const a=node('a',label);a.href=url;return a;};
 const metric=(label,value)=>{const e=node('div',undefined,'metric');e.append(node('span',label),node('strong',fmt(value)));return e;};
 const types={recipe:'Recipe',skill:'Skill',quest:'Quest',artwork:'Artwork',class:'Class profile',item:'Item metadata',category:'Category',acquisition:'Acquisition'};
 let historyKey='',journalKey='',journal=null,limit=20,busy=false;
-function renderHistory(rows){
- const last=rows.at(-1),m=last.metrics,opened=new Set(Array.from(cards.querySelectorAll('details[open]')).map(d=>d.parentElement.dataset.engine));
+function renderHistory(rows,last){
+ const m=last.metrics,opened=new Set(Array.from(cards.querySelectorAll('details[open]')).map(d=>d.parentElement.dataset.engine));
  cards.replaceChildren();
  const defs=[
  ['Audit Engine','Offline checks completed',m.checks,[['Checks planned',m.totalChecks],['Identity review records',m.identityReview]],'Counts are checks in the latest report, not distinct corrected bugs.'],
@@ -61,9 +61,21 @@ async function fetchJson(name){const r=await fetch(root+name,{cache:'no-store',c
 async function refresh(){
  if(busy)return;busy=true;button.disabled=true;
  const tasks=[
- (async()=>{try{const d=await fetchJson('history.json');if(d.schema!==1||!Array.isArray(d.runs)||!d.runs.length||d.runs.length>120)throw Error('Invalid report');for(const x of d.runs)if(!/^\d+$/.test(x.runId)||!Number.isFinite(Date.parse(x.at))||!x.metrics||!Object.values(x.metrics).every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('Invalid history');const key=JSON.stringify(d),last=d.runs.at(-1);if(key!==historyKey){renderHistory(d.runs);historyKey=key;}status.textContent='Latest report: '+new Date(last.at).toLocaleString()+' · '+d.runs.length+' retained runs';}catch{status.textContent='Report unavailable. Previous values, if shown, may be stale.';}})(),
- (async()=>{try{const d=await fetchJson('changes.json');if(d.schema!==1||!/^[a-f0-9]{40}$/.test(d.baseSha)||!Array.isArray(d.batches)||d.batches.length>20||!Number.isSafeInteger(d.total)||!Number.isSafeInteger(d.retained)||d.retained<0||d.retained>1000||d.total<d.retained||!Array.isArray(d.warnings))throw Error('Invalid journal');let n=0;for(const b of d.batches){if(!/^[a-f0-9]{40}$/.test(b.commit)||!Number.isFinite(Date.parse(b.at))||!Array.isArray(b.changes))throw Error('Invalid batch');n+=b.changes.length;for(const c of b.changes)if(!Object.hasOwn(types,c.kind)||!['added','updated','removed'].includes(c.action)||typeof c.name!=='string'||typeof c.field!=='string')throw Error('Invalid change');}if(n!==d.retained)throw Error('Invalid count');const key=JSON.stringify(d);if(key!==journalKey){journal=d;renderChanges();journalKey=key;}changeStatus.textContent=fmt(d.total)+' recorded field changes across '+fmt(d.commitsCompared)+' recent commits · '+fmt(d.retained)+' details available. Merged data, not verified deployment or engine authorship.'+(d.warnings.length?' Some source formats could not be compared.':'');}catch{changeStatus.textContent='Change history not available yet. Previous entries, if shown, may be stale.';}})()
- ];await Promise.all(tasks);button.disabled=false;busy=false;
+ (async()=>{try{const d=await fetchJson('history.json');if(d.schema!==1||!Array.isArray(d.runs)||!d.runs.length||d.runs.length>120)throw Error('Invalid report');for(const x of d.runs)if(!/^\d+$/.test(x.runId)||!/^[a-f0-9]{40}$/.test(x.baseSha)||!Number.isFinite(Date.parse(x.at))||!x.metrics||!Object.values(x.metrics).every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('Invalid history');return d.runs;}catch{status.textContent='Report unavailable. Previous values, if shown, may be stale.';}})(),
+ (async()=>{try{const d=await fetchJson('changes.json');if(d.schema!==1||!/^[a-f0-9]{40}$/.test(d.baseSha)||!Array.isArray(d.batches)||d.batches.length>20||!Number.isSafeInteger(d.total)||!Number.isSafeInteger(d.retained)||d.retained<0||d.retained>1000||d.total<d.retained||!Array.isArray(d.warnings))throw Error('Invalid journal');let n=0;for(const b of d.batches){if(!/^[a-f0-9]{40}$/.test(b.commit)||!Number.isFinite(Date.parse(b.at))||!Array.isArray(b.changes))throw Error('Invalid batch');n+=b.changes.length;for(const c of b.changes)if(!Object.hasOwn(types,c.kind)||!['added','updated','removed'].includes(c.action)||typeof c.name!=='string'||typeof c.field!=='string')throw Error('Invalid change');}if(n!==d.retained)throw Error('Invalid count');const key=JSON.stringify(d);if(key!==journalKey){journal=d;renderChanges();journalKey=key;}changeStatus.textContent=fmt(d.total)+' recorded field changes across '+fmt(d.commitsCompared)+' recent commits · '+fmt(d.retained)+' details available. Merged data, not verified deployment or engine authorship.'+(d.warnings.length?' Some source formats could not be compared.':'');return d.baseSha;}catch{changeStatus.textContent='Change history not available yet. Previous entries, if shown, may be stale.';}})()
+ ];
+ try{
+  const [rows,journalSha]=await Promise.all(tasks);
+  if(!rows)return;
+  // Concurrent audits can finish out of commit order. The journal writer
+  // checks main before publishing. Keep the table in completion order.
+  const matched=journalSha&&rows.findLast(row=>row.baseSha===journalSha);
+  const selected=matched||rows.at(-1);
+  const key=JSON.stringify([rows,selected.runId]);
+  if(key!==historyKey){renderHistory(rows,selected);historyKey=key;}
+  const label=matched?'Report for journal commit ':'Latest completed report · journal match unavailable · ';
+  status.textContent=label+selected.baseSha.slice(0,7)+' · '+new Date(selected.at).toLocaleString()+' · '+rows.length+' retained runs';
+ }finally{button.disabled=false;busy=false;}busy=false;
 }
 button.addEventListener('click',refresh);filter.addEventListener('change',()=>{limit=20;renderChanges();});search.addEventListener('input',()=>{limit=20;renderChanges();});more.addEventListener('click',()=>{limit+=20;renderChanges();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});setInterval(()=>{if(!document.hidden)refresh();},60000);refresh();
