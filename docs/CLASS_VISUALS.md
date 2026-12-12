@@ -65,3 +65,17 @@ The owner opened the documented Wiki source URLs and provided Skill53.webp and S
 | [Skill152.png](https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill152.png) | `b0fe9e52ba4576aa7629cc6ee3e296ea47f809adef3eb196c9e6ebed4aecf386` | `764560d0e33aca08f3815f59343deede8333c76f32967af6324700ab835a7d95` |
 
 Skill53 maps to Freezing Flame for both Evolved Shaman variants; Skill152 maps to Flash Freeze for Dark Cryomancer and Sakura Cryomancer (Class). Candidate coverage: 2086/2901 local icon placements, 212/374 complete local kits, 209 local icon references and 327 remote references covering 815 slots. No class skill or role claims changed. Test the exact resolver, complete kits, PNG structure and digests; no claim of independent original-source binary verification.
+
+### Default attack mana follow-up · 2026-12-12
+Seven previously unconfirmed costs are resolved using official Artix publications, without changing the historical evidence ledger. The Vindicator of They Lorepedia entry explicitly records a zero-mana, two-second physical Auto Attack; the October 4, 2024 balance notes establish functional equivalence with The Collector. The exact current Wiki variants list the same attack and cooldown without a mana value. The July 30, 2026 PaladinSlayer class rework explicitly lists zero mana for Blade of Massive Destruction, matching the current skill in both exact Wiki variants. Corrections apply only to the seven exact name/source/slot/skill matches, with the previously missing mana value. Sources:
+- https://www.aq.com/lore/classes/vindicatorofthey
+- https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515 (October 4, 2024, Collector of Updates)
+- https://www.aq.com/gamedesignnotes/AQW-HeroMartClassUpdates-30Jul26-10415
+- https://aqwwiki.wikidot.com/the-collector-class-merge (The Collector (Class) (Merge))
+- https://aqwwiki.wikidot.com/the-collector-class-ac (The Collector (Class) (AC))
+- https://aqwwiki.wikidot.com/the-collector-class-0-ac (The Collector (Class) (0 AC))
+- https://aqwwiki.wikidot.com/vindicator-of-they-merge (Vindicator Of They (Merge))
+- https://aqwwiki.wikidot.com/vindicator-of-they-ac (Vindicator Of They (AC))
+- https://aqwwiki.wikidot.com/paladinslayer-1 (PaladinSlayer)
+- https://aqwwiki.wikidot.com/paladinslayer-2 (PALADINSLAYER)
+Two active costs remain explicitly unknown: Cryomancer Mini Pet Coming Soon / Decisive Strike and Eternal Inversionist (AC) / Ancient Wrap, because the exact source conflicts. No role assignments, icon coverage, or gameplay validation changed.
