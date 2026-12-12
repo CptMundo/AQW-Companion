@@ -63,3 +63,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: reviewed exported Hub V0.2 roundtable; one useful model, one upstream 429; rejected unsupported framework assumptions and private-account fixtures. Proposed targeted performance/integrity/reliability work only.
 
 - 2026-12-12: reviewed cumulative three-round Hub exports; 3 Nemotron replies, 3 Gemma upstream 429, all roundtable. Technical consolidation proposals only; stale PR477/icon baseline corrected. No product changes.
+
+- 2026-12-13 — Owner rejected Your next adventure panel; PR481 opened on verified main, head b2779654c5173e7534b484e6a229cbf67ee1ac67. Restore compact goal-first Home Wishlist, preserve underlying farming/performance/ownership work; update visual and synthetic regression assertions. CI/merge approval pending. PR480 17/17 push workflows successful; Pages not separately verified.
