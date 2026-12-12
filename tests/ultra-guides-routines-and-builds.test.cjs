@@ -1069,12 +1069,13 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(!home.includes('home-next-metric'));assert.ok(!home.includes('Materials / gates'));
  assert.match(home,/stock=projectStock\(read,p\);if\([^\n]*stock>0\)continue/);assert.ok(home.includes('api.progressionOrder(rows)'));assert.ok(home.includes('reviewed actions first, checklist progress second'));
  // Run the actual Home goal loop against synthetic ownership states.
- const renderSource=home.slice(0,home.indexOf('function appendAccountNextActions('));
+ assert.ok(!home.includes('Your next adventure'));assert.ok(!home.includes('home-next-account'));
+ const renderSource=home.slice(0,home.indexOf('function appendNextRoutineOpportunities('));
  const fixtures=[{name:'Owned',stock:1},{name:'Unknown',stock:null},{name:'Missing',stock:0}];
  const makeNode=()=>({children:[],dataset:{},scrollTop:0,querySelector:()=>null,replaceChildren(){this.children=[]},append(...x){this.children.push(...x)}});
  const root=makeNode();let observed;
- const fakeApi={key:s=>s.toLowerCase(),recommend:()=>({rank:0,state:'Direct stock available'}),progressionOrder:()=>[]};
- const context={$:()=>root,window:{AQWCMergeDependencies:fakeApi},current:{},unlocks:fixtures,reviewedStockIndex:()=>()=>null,projectStock:(_,p)=>p.stock,projectProgress:()=>({trackedTotal:0}),reviewedDependencyRoute:()=>null,node:makeNode,appendAccountNextActions:(_,rows)=>{observed=rows.map(r=>[r.project.name,r.recommendation.rank,r.recommendation.state])},appendNextRoutineOpportunities:()=>{}};
+ const fakeApi={key:s=>s.toLowerCase(),recommend:()=>({rank:0,state:'Direct stock available'}),progressionOrder:rows=>{observed=rows.map(r=>[r.project.name,r.recommendation.rank,r.recommendation.state]);return []}};
+ const context={$:()=>root,window:{AQWCMergeDependencies:fakeApi},current:{},unlocks:fixtures,reviewedStockIndex:()=>()=>null,projectStock:(_,p)=>p.stock,projectProgress:()=>({trackedTotal:0}),reviewedDependencyRoute:()=>null,node:makeNode,appendNextRoutineOpportunities:()=>{}};
  vm.runInNewContext(renderSource+'\nrenderNextProjects();',context);
  assert.deepEqual(JSON.parse(JSON.stringify(observed)),[['Unknown',2,'Stock unknown'],['Missing',0,'Direct stock available']]);
  assert.equal(fixtures.length,3);
