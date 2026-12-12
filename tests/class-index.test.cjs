@@ -96,3 +96,34 @@ for(const claim of skillClaims){
  assert.ok(row,claim.name);
  assert.deepEqual(api.skills(row,existing),claim.value,claim.name);
 }
+
+// Search matches the same variant that passes the ownership and role filters.
+const results=(q,rows=all,role='all',ownership='all')=>api.searchGroups(rows,q,role,ownership,existing);
+assert.deepEqual(results('  ').map(x=>x.primary.id),api.groupClasses(all).map(x=>x.primary.id));
+assert.equal(results('vHL').length,2);
+assert.equal(results('vdk')[0].primary.name,'Verus DoomKnight (Class)');
+assert.equal(results('LoO').length,3);
+assert.equal(results('AP').length,2);
+assert.equal(results('CAV').length,1);
+assert.equal(results('CSH').length,1);
+for(const [alias,expected] of [['LR','Legion Revenant'],['SC','StoneCrusher'],['SSG','ShadowScythe General'],['SWoT','ShadowWalker of Time'],['SSoT','ShadowStalker of Time']]){
+ const matches=results(alias);
+ assert.ok(matches.length&&matches.every(g=>g.primary.name.startsWith(expected)),alias);
+}
+assert.equal(results('vhl',[{...all[0],name:'Unverified',source:null}]).length,0);
+assert.equal(results('Hymn of Light').length,2);
+assert.ok(results('Hymn of Light').every(g=>g.skill[1]==='Hymn of Light'));
+assert.ok(results('restitution').every(g=>g.skill[5]==='Passive'));
+assert.equal(results('raise the stakes')[0].skill[1],'Duel');
+assert.ok(results('blaze')[0].label.startsWith('Blaze Binder'));
+assert.ok(results('blaze').some(g=>g.skill?.[1]==='Legacy Ablaze'));
+assert.equal(results('Hymn of Light',all,'Tank').length,0);
+assert.equal(results('healing word',all,'all','Owned').length,0);
+assert.deepEqual(results('fiendish strike',ownedVariants,'all','Owned').map(g=>g.primary.name),['ArchFiend (0 AC)']);
+assert.equal(results("Cantor’s Lament").length,results("Cantor's Lament").length);
+assert.ok(results("Cantor’s Lament").length>0);
+assert.equal(results('<script>').length,0);
+assert.deepEqual(api.previewSkills(kit('Giftbox (Class)')).map(s=>s[1]),['Simple Strike']);
+assert.ok(api.previewSkills(kit('ArchPaladin (Class) (AC)')).every(s=>s[5]!=='Passive'));
+assert.equal(all.find(x=>x.name==='Lich (Class)').art?.source,url('lich-class'));
+assert.equal(all.find(x=>x.name==='Frostval Barbarian (AC)').art,null);
