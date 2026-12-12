@@ -12,7 +12,7 @@ function validSkills(rows){
  const slots=new Set(),names=new Set();
  for(const a of rows){
   if(!Array.isArray(a)||a.length!==7)return false;
-  const [slot,name,icon,mana,cd,type,effect]=a,passive=['P4','P10'].includes(slot);
+  const [slot,name,icon,mana,cd,type,effect]=a,passive=['P1','P4','P10'].includes(slot);
   if(!txt(name,100)||names.has(name)||!txt(effect)||icon!==null)return false;
   names.add(name);
   if(passive){if(mana!==null||cd!==null||type!=='Passive')return false;}
@@ -106,6 +106,11 @@ function selftest(){
  assert.equal(publisher.classReview(report,base,next.candidate).status,'review-required');
  assert.throws(()=>publisher.classReview(report,base,next.candidate+'x'));
  assert.throws(()=>publisher.classReview(report,'b'.repeat(40),next.candidate));
+ const active=Array.from({length:5},(_,i)=>[String(i+1),'Skill '+i,null,0,2,'Physical','Fixture']);
+ const early=['P1','Early passive',null,null,null,'Passive','Fixture'];
+ assert.ok(validSkills([...active,early]));
+ for(const bad of [['P2',...early.slice(1)],['P1','Early passive',null,1,null,'Passive','Fixture'],['P1','Early passive',null,null,null,'Physical','Fixture']])
+  assert.equal(validSkills([...active,bad]),false);
  console.log('Manual Evidence Bridge fixtures passed');
 }
 function baseline(tracked){

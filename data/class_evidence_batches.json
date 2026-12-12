@@ -1951,7 +1951,7 @@
   "pending": {
     "schema": 1,
     "id": "endgame-20261212",
-    "expectedCandidates": 56,
+    "expectedCandidates": 100,
     "submissions": [
       {
         "sourceId": "aqw-wiki",
@@ -5128,6 +5128,3228 @@
             "Solo DPS"
           ]
         }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/classic-alpha-pirate",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives. Stiletto duration omitted due to conflicting 7s and 12s.",
+        "provenance": "AQW Wiki Classic Alpha Pirate; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "59c6d60294fcadf85b59c67b6ac53dc106464c0130a3ed7f904b30522668a4be",
+        "fingerprint": "7924f9038d38ed79176359c9b8a4e5417683d2087a16d4fe71f738d8c0c582a5",
+        "claim": {
+          "name": "Classic Alpha Pirate",
+          "source": "https://aqwwiki.wikidot.com/classic-alpha-pirate",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              1.5,
+              "Physical",
+              "Damage scales with attack power instead of weapon damage."
+            ],
+            [
+              "2",
+              "Viper's Kiss",
+              null,
+              10,
+              3,
+              "Physical",
+              "Weapon hit followed by 7s of poison."
+            ],
+            [
+              "3",
+              "Footwork",
+              null,
+              20,
+              16,
+              "Physical",
+              "Gain 30% haste and dodge for 7s."
+            ],
+            [
+              "4",
+              "Stiletto",
+              null,
+              20,
+              20,
+              "Physical",
+              "Concealed Blade boosts attacks against enemies below 40% HP. The bonus grows as HP falls. Duration disputed."
+            ],
+            [
+              "P4",
+              "Elusive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% dodge."
+            ],
+            [
+              "P4",
+              "Incisive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit chance and +15% critical chance."
+            ],
+            [
+              "5",
+              "Opportunity's Strike",
+              null,
+              10,
+              4,
+              "Physical",
+              "Stronger as Viper's Kiss approaches expiry."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/classic-barber",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives. Stiletto duration omitted due to conflicting 7s and 12s.",
+        "provenance": "AQW Wiki Classic Barber; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "f43de1eaeaacc8266db62d2958c078984de6cdb02994e7c319de5b769b376c81",
+        "fingerprint": "975431e7e18de8fc3f04501bba327549f36bf2624cde1c2519ad4ab589de9ae0",
+        "claim": {
+          "name": "Classic Barber",
+          "source": "https://aqwwiki.wikidot.com/classic-barber",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              1.5,
+              "Physical",
+              "Damage scales with attack power instead of weapon damage."
+            ],
+            [
+              "2",
+              "Viper's Kiss",
+              null,
+              10,
+              3,
+              "Physical",
+              "Weapon hit followed by 7s of poison."
+            ],
+            [
+              "3",
+              "Footwork",
+              null,
+              20,
+              16,
+              "Physical",
+              "Gain 30% haste and dodge for 7s."
+            ],
+            [
+              "4",
+              "Stiletto",
+              null,
+              20,
+              20,
+              "Physical",
+              "Concealed Blade boosts attacks against enemies below 40% HP. The bonus grows as HP falls. Duration disputed."
+            ],
+            [
+              "P4",
+              "Elusive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% dodge."
+            ],
+            [
+              "P4",
+              "Incisive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit chance and +15% critical chance."
+            ],
+            [
+              "5",
+              "Opportunity's Strike",
+              null,
+              10,
+              4,
+              "Physical",
+              "Stronger as Viper's Kiss approaches expiry."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/classic-pirate-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives. Stiletto duration omitted due to conflicting 7s and 12s.",
+        "provenance": "AQW Wiki Classic Pirate (Class); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "7c729cd7f55e1822559885fba1c729f9cf225075ea7896c4872befc7a6fba61e",
+        "fingerprint": "56581c007664a75e7f83ab4c1339ac3500530bebad27650d4d037e34a1bb1247",
+        "claim": {
+          "name": "Classic Pirate (Class)",
+          "source": "https://aqwwiki.wikidot.com/classic-pirate-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              1.5,
+              "Physical",
+              "Damage scales with attack power instead of weapon damage."
+            ],
+            [
+              "2",
+              "Viper's Kiss",
+              null,
+              10,
+              3,
+              "Physical",
+              "Weapon hit followed by 7s of poison."
+            ],
+            [
+              "3",
+              "Footwork",
+              null,
+              20,
+              16,
+              "Physical",
+              "Gain 30% haste and dodge for 7s."
+            ],
+            [
+              "4",
+              "Stiletto",
+              null,
+              20,
+              20,
+              "Physical",
+              "Concealed Blade boosts attacks against enemies below 40% HP. The bonus grows as HP falls. Duration disputed."
+            ],
+            [
+              "P4",
+              "Elusive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% dodge."
+            ],
+            [
+              "P4",
+              "Incisive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit chance and +15% critical chance."
+            ],
+            [
+              "5",
+              "Opportunity's Strike",
+              null,
+              10,
+              4,
+              "Physical",
+              "Stronger as Viper's Kiss approaches expiry."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/renegade",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives. Stiletto duration omitted due to conflicting 7s and 12s.",
+        "provenance": "AQW Wiki Renegade; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "1824a051fb74037921b2962e6d19cf23517930524a56c279c514980f9a9c4447",
+        "fingerprint": "404dd035e2631d8544ff5a75a7dfe98d41f6bcf592de420a14513939059a7245",
+        "claim": {
+          "name": "Renegade",
+          "source": "https://aqwwiki.wikidot.com/renegade",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              1.5,
+              "Physical",
+              "Damage scales with attack power instead of weapon damage."
+            ],
+            [
+              "2",
+              "Viper's Kiss",
+              null,
+              10,
+              3,
+              "Physical",
+              "Weapon hit followed by 7s of poison."
+            ],
+            [
+              "3",
+              "Footwork",
+              null,
+              20,
+              16,
+              "Physical",
+              "Gain 30% haste and dodge for 7s."
+            ],
+            [
+              "4",
+              "Stiletto",
+              null,
+              20,
+              20,
+              "Physical",
+              "Concealed Blade boosts attacks against enemies below 40% HP. The bonus grows as HP falls. Duration disputed."
+            ],
+            [
+              "P4",
+              "Elusive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% dodge."
+            ],
+            [
+              "P4",
+              "Incisive",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit chance and +15% critical chance."
+            ],
+            [
+              "5",
+              "Opportunity's Strike",
+              null,
+              10,
+              4,
+              "Physical",
+              "Stronger as Viper's Kiss approaches expiry."
+            ],
+            [
+              "P10",
+              "Legendary",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% strength, intellect, endurance and luck."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/mage-rare",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Mage (Rare); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "25921f6510ea306e92e107602a5ba42db5e6915dba3eea23f600c03980429d1f",
+        "fingerprint": "3657a2063febc97219f9497bd31a40a54f792d1d0c0442c90e3b1b96b2ad1f1c",
+        "claim": {
+          "name": "Mage (Rare)",
+          "source": "https://aqwwiki.wikidot.com/mage-rare",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Single-target weapon hit."
+            ],
+            [
+              "2",
+              "Fireball",
+              null,
+              20,
+              6,
+              "Magical",
+              "Applies Scorched damage over time. Consumes Frozen Blood for double damage."
+            ],
+            [
+              "3",
+              "Ice Shard",
+              null,
+              15,
+              6,
+              "Magical",
+              "Unless Scorched is present, Frozen Blood cuts haste and damage dealt by 20% for 10s."
+            ],
+            [
+              "4",
+              "Explosion",
+              null,
+              10,
+              3,
+              "Magical",
+              "Hits one enemy plus up to three others. Consumes Scorched for a detonation 1s later."
+            ],
+            [
+              "P4",
+              "Hot Headed",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% magic damage and hit chance."
+            ],
+            [
+              "P4",
+              "Chilled Out",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 10% less damage."
+            ],
+            [
+              "5",
+              "Arcane Shield",
+              null,
+              0,
+              20,
+              "Magical",
+              "For 10s, mana absorbs part of incoming damage. Scales with spell power."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/heavy-metal-rockstar",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Heavy Metal Rockstar; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "633e8bdc5773724549e047e021936b48e7405a096b88c21e41f12e337c252117",
+        "fingerprint": "ada383cac9a2530996582968e871bad9deec1314fafc845700f69ad26862c831",
+        "claim": {
+          "name": "Heavy Metal Rockstar",
+          "source": "https://aqwwiki.wikidot.com/heavy-metal-rockstar",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Twisted Slash",
+              null,
+              0,
+              2,
+              "Physical",
+              "Reduce target haste by 25% for 10s."
+            ],
+            [
+              "2",
+              "Rotting Riff",
+              null,
+              8,
+              5,
+              "Physical",
+              "Gain 25% damage for 3s and recover HP based on damage dealt during a 4s window."
+            ],
+            [
+              "3",
+              "Shattering Sanity",
+              null,
+              15,
+              5,
+              "Physical",
+              "Stronger at low HP. Cut enemy critical chance by 20% for 10s. Cursed Echo grants 30% critical chance for 40s."
+            ],
+            [
+              "4",
+              "Deathly Roar",
+              null,
+              18,
+              5,
+              "Physical",
+              "Cut enemy dodge by 30% and gain 30% haste for 14s."
+            ],
+            [
+              "P4",
+              "Undying Vitality",
+              null,
+              null,
+              null,
+              "Passive",
+              "+300% endurance."
+            ],
+            [
+              "P4",
+              "Malediction",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage and hit chance."
+            ],
+            [
+              "5",
+              "Sacrificial Pact",
+              null,
+              0,
+              3,
+              "Physical",
+              "Spend HP and take 33% more damage for 5s. With Reverberating, gain 33% damage for 8s. Both effects stack three times."
+            ],
+            [
+              "P10",
+              "Effigy of Death",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% critical chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/unchained-rockstar",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Unchained Rockstar; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "22c20f5ebab8ec6e983601cca19bec598cfcdc671238c3d00ca2d7e8dcc4647f",
+        "fingerprint": "ee333451572ec32ec97403ca637364983d3ceb22aef1b52d8ef948453719875f",
+        "claim": {
+          "name": "Unchained Rockstar",
+          "source": "https://aqwwiki.wikidot.com/unchained-rockstar",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Twisted Slash",
+              null,
+              0,
+              2,
+              "Physical",
+              "Reduce target haste by 25% for 10s."
+            ],
+            [
+              "2",
+              "Rotting Riff",
+              null,
+              8,
+              5,
+              "Physical",
+              "Gain 25% damage for 3s and recover HP based on damage dealt during a 4s window."
+            ],
+            [
+              "3",
+              "Shattering Sanity",
+              null,
+              15,
+              5,
+              "Physical",
+              "Stronger at low HP. Cut enemy critical chance by 20% for 10s. Cursed Echo grants 30% critical chance for 40s."
+            ],
+            [
+              "4",
+              "Deathly Roar",
+              null,
+              18,
+              5,
+              "Physical",
+              "Cut enemy dodge by 30% and gain 30% haste for 14s."
+            ],
+            [
+              "P4",
+              "Undying Vitality",
+              null,
+              null,
+              null,
+              "Passive",
+              "+300% endurance."
+            ],
+            [
+              "P4",
+              "Malediction",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage and hit chance."
+            ],
+            [
+              "5",
+              "Sacrificial Pact",
+              null,
+              0,
+              3,
+              "Physical",
+              "Spend HP and take 33% more damage for 5s. With Reverberating, gain 33% damage for 8s. Both effects stack three times."
+            ],
+            [
+              "P10",
+              "Effigy of Death",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% critical chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/grunge-rocker",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Grunge Rocker; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "188452ff78f8d87bea5fbc2d9015e260b118718f8d165532c83494d4d454c645",
+        "fingerprint": "09a9bd3a96cc3670e63fd750e686c6e63149f912d38dccac7e3faa4b19c8df3d",
+        "claim": {
+          "name": "Grunge Rocker",
+          "source": "https://aqwwiki.wikidot.com/grunge-rocker",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Shocking Soudwave",
+              null,
+              10,
+              6,
+              "Physical",
+              "Gain 15% damage and 10% haste for 8s."
+            ],
+            [
+              "3",
+              "Mental Breakdown",
+              null,
+              15,
+              8,
+              "Physical",
+              "Hits harder at low HP and grants 15% critical chance for 10s."
+            ],
+            [
+              "4",
+              "Subsuming Scream",
+              null,
+              10,
+              6,
+              "Physical",
+              "Drain health and cut enemy dodge by 30% for 8s."
+            ],
+            [
+              "P4",
+              "Wild Thrash",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% endurance."
+            ],
+            [
+              "P4",
+              "Mosh Instinct",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ],
+            [
+              "5",
+              "Enraging Pain",
+              null,
+              0,
+              3,
+              "Physical",
+              "Spend health for 20% extra damage for 10s."
+            ],
+            [
+              "P10",
+              "Rampage",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% hit chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/defender-1",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Defender (1); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "6534e7d80ce1b9dc19f778dbfed31f4cc6802ac09df27a4f2d07bc9b9b1565f9",
+        "fingerprint": "585c60eaad5c11160461928f99f04cc47843c1259718d6d64164b6dc9529bfd9",
+        "claim": {
+          "name": "Defender (1)",
+          "source": "https://aqwwiki.wikidot.com/defender-1",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Stanced Strike",
+              null,
+              0,
+              2,
+              "Physical",
+              "Shield strike."
+            ],
+            [
+              "2",
+              "Shield’s Blessing",
+              null,
+              10,
+              6,
+              "Hybrid",
+              "Give yourself and up to six allies 25% physical resistance, 10% haste and 10% damage for 10s."
+            ],
+            [
+              "3",
+              "Infernal Shield Slam",
+              null,
+              8,
+              3,
+              "Hybrid",
+              "Burn the target and gain 3% damage for 6s. Both stack five times."
+            ],
+            [
+              "4",
+              "Shield Veil",
+              null,
+              15,
+              10,
+              "Hybrid",
+              "Give the group 40% physical resistance for 4s and yourself an extra 20% for 10s. Consume Infernal Shield stacks to heal over 10s."
+            ],
+            [
+              "P4",
+              "Halo of Protection",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% physical resistance."
+            ],
+            [
+              "P4",
+              "Selfless Decree",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% healing and damage over time."
+            ],
+            [
+              "5",
+              "Shield of Wrath",
+              null,
+              10,
+              6,
+              "Hybrid",
+              "Damage scales with Infernal Shield stacks without spending them."
+            ],
+            [
+              "P1",
+              "Energizing Rally",
+              null,
+              null,
+              null,
+              "Passive",
+              "From rank 1, Shield’s Blessing has a 20% chance to make skills free for 3s."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/defender-2",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Defender (2); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "ab8760f8233c39d3fa0c78ce3bb48500444f4829c2ad778246c79452305c7d97",
+        "fingerprint": "4ae667faadb2a99e1a9d0fff716994fa120a6cf16dfc4f3c7b414973c708cc84",
+        "claim": {
+          "name": "Defender (2)",
+          "source": "https://aqwwiki.wikidot.com/defender-2",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Stanced Strike",
+              null,
+              0,
+              2,
+              "Physical",
+              "Shield strike."
+            ],
+            [
+              "2",
+              "Shield’s Blessing",
+              null,
+              10,
+              6,
+              "Hybrid",
+              "Give yourself and up to six allies 25% physical resistance, 10% haste and 10% damage for 10s."
+            ],
+            [
+              "3",
+              "Infernal Shield Slam",
+              null,
+              8,
+              3,
+              "Hybrid",
+              "Burn the target and gain 3% damage for 6s. Both stack five times."
+            ],
+            [
+              "4",
+              "Shield Veil",
+              null,
+              15,
+              10,
+              "Hybrid",
+              "Give the group 40% physical resistance for 4s and yourself an extra 20% for 10s. Consume Infernal Shield stacks to heal over 10s."
+            ],
+            [
+              "P4",
+              "Halo of Protection",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% physical resistance."
+            ],
+            [
+              "P4",
+              "Selfless Decree",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% healing and damage over time."
+            ],
+            [
+              "5",
+              "Shield of Wrath",
+              null,
+              10,
+              6,
+              "Hybrid",
+              "Damage scales with Infernal Shield stacks without spending them."
+            ],
+            [
+              "P1",
+              "Energizing Rally",
+              null,
+              null,
+              null,
+              "Passive",
+              "From rank 1, Shield’s Blessing has a 20% chance to make skills free for 3s."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/defender-3",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Defender (3); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "de89e1207bd50ca81467907d58461c21c7fd761637fe7cb82b112079ac1b22e2",
+        "fingerprint": "4172d14c0e9eb00d5f517533f7189042425de39e6992923f41f4346f05ed6f19",
+        "claim": {
+          "name": "Defender (3)",
+          "source": "https://aqwwiki.wikidot.com/defender-3",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Stanced Strike",
+              null,
+              0,
+              2,
+              "Physical",
+              "Shield strike."
+            ],
+            [
+              "2",
+              "Shield’s Blessing",
+              null,
+              10,
+              6,
+              "Hybrid",
+              "Give yourself and up to six allies 25% physical resistance, 10% haste and 10% damage for 10s."
+            ],
+            [
+              "3",
+              "Infernal Shield Slam",
+              null,
+              8,
+              3,
+              "Hybrid",
+              "Burn the target and gain 3% damage for 6s. Both stack five times."
+            ],
+            [
+              "4",
+              "Shield Veil",
+              null,
+              15,
+              10,
+              "Hybrid",
+              "Give the group 40% physical resistance for 4s and yourself an extra 20% for 10s. Consume Infernal Shield stacks to heal over 10s."
+            ],
+            [
+              "P4",
+              "Halo of Protection",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% physical resistance."
+            ],
+            [
+              "P4",
+              "Selfless Decree",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% healing and damage over time."
+            ],
+            [
+              "5",
+              "Shield of Wrath",
+              null,
+              10,
+              6,
+              "Hybrid",
+              "Damage scales with Infernal Shield stacks without spending them."
+            ],
+            [
+              "P1",
+              "Energizing Rally",
+              null,
+              null,
+              null,
+              "Passive",
+              "From rank 1, Shield’s Blessing has a 20% chance to make skills free for 3s."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/classic-defender-1",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Classic Defender (1); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "a8bb462b55b090152d174283d68102c4756e0b1653e67fa4a5ca18d2a6c5c0d6",
+        "fingerprint": "413a5882b6bf7bdf7eb81025fd56dd6f646b533a691c411e0b75a7b8a2c6f172",
+        "claim": {
+          "name": "Classic Defender (1)",
+          "source": "https://aqwwiki.wikidot.com/classic-defender-1",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Commanding Strike",
+              null,
+              10,
+              3,
+              "Physical",
+              "Force the enemy to target you for 6s."
+            ],
+            [
+              "3",
+              "Crushing Sweep",
+              null,
+              20,
+              4,
+              "Physical",
+              "Hit up to two enemies. For 10s they deal 15% less damage and take 10% more."
+            ],
+            [
+              "4",
+              "Retaliation",
+              null,
+              25,
+              5,
+              "Physical",
+              "Heavy single-target strike."
+            ],
+            [
+              "P4",
+              "Veterancy",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance."
+            ],
+            [
+              "P4",
+              "Founder's Mark",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% endurance."
+            ],
+            [
+              "5",
+              "Defender's Oath",
+              null,
+              30,
+              30,
+              "Magical",
+              "Heal an ally and grant an 8s shield that scales with attack power."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/classic-defender-2",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Classic Defender (2); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "e17c53b2d2bda6bfe68943ad063436cd3bdbda7c3ed19dc5cd5bb0e5aa08c1f9",
+        "fingerprint": "14ab6f02bda839ac2f72723fa319733ba70dfa0c023b34bec92eeda4b804cc02",
+        "claim": {
+          "name": "Classic Defender (2)",
+          "source": "https://aqwwiki.wikidot.com/classic-defender-2",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Commanding Strike",
+              null,
+              10,
+              3,
+              "Physical",
+              "Force the enemy to target you for 6s."
+            ],
+            [
+              "3",
+              "Crushing Sweep",
+              null,
+              20,
+              4,
+              "Physical",
+              "Hit up to two enemies. For 10s they deal 15% less damage and take 10% more."
+            ],
+            [
+              "4",
+              "Retaliation",
+              null,
+              25,
+              5,
+              "Physical",
+              "Heavy single-target strike."
+            ],
+            [
+              "P4",
+              "Veterancy",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance."
+            ],
+            [
+              "P4",
+              "Founder's Mark",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% endurance."
+            ],
+            [
+              "5",
+              "Defender's Oath",
+              null,
+              30,
+              30,
+              "Magical",
+              "Heal an ally and grant an 8s shield that scales with attack power."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/classic-defender-3",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Classic Defender (3); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "c47b28de9140af964efdbd0358e1d651b2cb534dd7eddd985ff8b0fe030bb8d3",
+        "fingerprint": "dd605f9880cc5da6ad229f45fd2806814f563252abec46c2b7789dc2c7c60d52",
+        "claim": {
+          "name": "Classic Defender (3)",
+          "source": "https://aqwwiki.wikidot.com/classic-defender-3",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Commanding Strike",
+              null,
+              10,
+              3,
+              "Physical",
+              "Force the enemy to target you for 6s."
+            ],
+            [
+              "3",
+              "Crushing Sweep",
+              null,
+              20,
+              4,
+              "Physical",
+              "Hit up to two enemies. For 10s they deal 15% less damage and take 10% more."
+            ],
+            [
+              "4",
+              "Retaliation",
+              null,
+              25,
+              5,
+              "Physical",
+              "Heavy single-target strike."
+            ],
+            [
+              "P4",
+              "Veterancy",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance."
+            ],
+            [
+              "P4",
+              "Founder's Mark",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% endurance."
+            ],
+            [
+              "5",
+              "Defender's Oath",
+              null,
+              30,
+              30,
+              "Magical",
+              "Heal an ally and grant an 8s shield that scales with attack power."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/timekeeper",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki TimeKeeper; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "f939f7a6abfca2213a7a279a34f0f907e86917cc09a33032f273327956cb42b0",
+        "fingerprint": "098593401a3337101cfa14ebfcd22562c740b4b7a558117face775d965a4c7e7",
+        "claim": {
+          "name": "TimeKeeper",
+          "source": "https://aqwwiki.wikidot.com/timekeeper",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Stretch Time",
+              null,
+              8,
+              3.5,
+              "Physical",
+              "Build Temporal Rift and cut enemy haste by 20% for 10s."
+            ],
+            [
+              "3",
+              "Compress Time",
+              null,
+              10,
+              10,
+              "Magical",
+              "Restore health and mana to yourself or an ally. Grant 25% dodge and 30% haste for 10s."
+            ],
+            [
+              "4",
+              "Relive the Past",
+              null,
+              20,
+              12,
+              "Hybrid",
+              "Spend Temporal Rift stacks to replay a share of up to 10s of damage dealt during Rift. More stacks strengthen the hit. Adds damage over 8s."
+            ],
+            [
+              "P4",
+              "Speed Perception",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% dodge."
+            ],
+            [
+              "P4",
+              "Quick Reactions",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 10% less damage and gain 10% hit chance."
+            ],
+            [
+              "5",
+              "Stop Time",
+              null,
+              20,
+              12,
+              "Physical",
+              "Build Temporal Rift and immobilize the target for 2s."
+            ],
+            [
+              "P10",
+              "Temporal Cataclysm",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 60% less periodic damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/timekeeper",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial label based on Temporal Rift damage conversion.",
+        "provenance": "AQW Wiki TimeKeeper; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "8fe267d47bb8a6f4a139f6232e618cba1d362e1c61e5839f35bba5c6e47d30b1",
+        "fingerprint": "1de98613ac7ab882700904590919a5b331726888ba63bc91829614232b11f374",
+        "claim": {
+          "name": "TimeKeeper",
+          "source": "https://aqwwiki.wikidot.com/timekeeper",
+          "family": "class-roles",
+          "value": [
+            "Burst DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/timekiller",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki TimeKiller; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "4c7fd6b23c43acbd792abb6b65c627dd5cfeededafb8b3275790079ffb6803c6",
+        "fingerprint": "57f94d909d7724b5cbca7fe0cdee25766a8d6d7f8545bc4e90490ecdcf1f69f2",
+        "claim": {
+          "name": "TimeKiller",
+          "source": "https://aqwwiki.wikidot.com/timekiller",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Stretch Time",
+              null,
+              8,
+              3.5,
+              "Physical",
+              "Build Temporal Rift and cut enemy haste by 20% for 10s."
+            ],
+            [
+              "3",
+              "Compress Time",
+              null,
+              10,
+              10,
+              "Magical",
+              "Restore health and mana to yourself or an ally. Grant 25% dodge and 30% haste for 10s."
+            ],
+            [
+              "4",
+              "Relive the Past",
+              null,
+              20,
+              12,
+              "Hybrid",
+              "Spend Temporal Rift stacks to replay a share of up to 10s of damage dealt during Rift. More stacks strengthen the hit. Adds damage over 8s."
+            ],
+            [
+              "P4",
+              "Speed Perception",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% dodge."
+            ],
+            [
+              "P4",
+              "Quick Reactions",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 10% less damage and gain 10% hit chance."
+            ],
+            [
+              "5",
+              "Stop Time",
+              null,
+              20,
+              12,
+              "Physical",
+              "Build Temporal Rift and immobilize the target for 2s."
+            ],
+            [
+              "P10",
+              "Temporal Cataclysm",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 60% less periodic damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/timekiller",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial label based on Temporal Rift damage conversion.",
+        "provenance": "AQW Wiki TimeKiller; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "c427a8a65aeb31c5557c2362f8e2c9d2446c07e1f824ad360c290d43b78c06b3",
+        "fingerprint": "44ada791d606a7c655efceda2c47542b45cb8baeeb8dcd4d707d41d313892d65",
+        "claim": {
+          "name": "TimeKiller",
+          "source": "https://aqwwiki.wikidot.com/timekiller",
+          "family": "class-roles",
+          "value": [
+            "Burst DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/nechronomancer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Nechronomancer; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "69987d413b5742636f8810e35c69d3adfcee37b945546b73bcd333eaca856dad",
+        "fingerprint": "78e93636bf5f3cc7b9c27c63161096e94af9e97b1807200a0cfa6f5b58ff49e8",
+        "claim": {
+          "name": "Nechronomancer",
+          "source": "https://aqwwiki.wikidot.com/nechronomancer",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Mortification",
+              null,
+              0,
+              2,
+              "Physical",
+              "Inflict Necrosis for 5s, up to 25 stacks."
+            ],
+            [
+              "2",
+              "Bleeding Time",
+              null,
+              0,
+              2,
+              "Physical",
+              "Build Chaos Rift for 30s (max four). Gain 12% damage per Frenzy stack for 8s (max eight). Passage of Time drains HP."
+            ],
+            [
+              "3",
+              "Temporal Reanimation",
+              null,
+              13,
+              5,
+              "Physical",
+              "Summon a minion that hits harder at low HP. Gain 30% haste and 20% critical chance for 8s. Critical chance stacks three times."
+            ],
+            [
+              "4",
+              "ShadowScythe’s Past",
+              null,
+              13,
+              20,
+              "Physical",
+              "Damage scales with Necrosis. Consume Chaos Rifts to echo up to 10s of damage on the primary target over 1s. Rift gain pauses for 1s."
+            ],
+            [
+              "P4",
+              "Clairvoyance",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit chance and dodge."
+            ],
+            [
+              "P4",
+              "Lingering Darkness",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% healing and damage over time."
+            ],
+            [
+              "5",
+              "ShadowScythe’s Future",
+              null,
+              13,
+              2.5,
+              "Physical",
+              "Spend Chaos Rifts to heal over 1s. Clear Passage of Time. For 12s boost HoT and DoT power by 20% and reduce enemy hit, dodge and critical chance by 20%."
+            ],
+            [
+              "P10",
+              "Dracolich Armor",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 35% less damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Necrotic Chronomancer; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "ff7e72b195783104915f296245633af39309363ba5a55005426186288ab621b0",
+        "fingerprint": "ac88d593442543c37109b614763b0786dbd9374c0014b5ad94ec2f3540f0cd27",
+        "claim": {
+          "name": "Necrotic Chronomancer",
+          "source": "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Mortification",
+              null,
+              0,
+              2,
+              "Physical",
+              "Inflict Necrosis for 5s, up to 25 stacks."
+            ],
+            [
+              "2",
+              "Bleeding Time",
+              null,
+              0,
+              2,
+              "Physical",
+              "Build Chaos Rift for 30s (max four). Gain 12% damage per Frenzy stack for 8s (max eight). Passage of Time drains HP."
+            ],
+            [
+              "3",
+              "Temporal Reanimation",
+              null,
+              13,
+              5,
+              "Physical",
+              "Summon a minion that hits harder at low HP. Gain 30% haste and 20% critical chance for 8s. Critical chance stacks three times."
+            ],
+            [
+              "4",
+              "ShadowScythe’s Past",
+              null,
+              13,
+              20,
+              "Physical",
+              "Damage scales with Necrosis. Consume Chaos Rifts to echo up to 10s of damage on the primary target over 1s. Rift gain pauses for 1s."
+            ],
+            [
+              "P4",
+              "Clairvoyance",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% hit chance and dodge."
+            ],
+            [
+              "P4",
+              "Lingering Darkness",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% healing and damage over time."
+            ],
+            [
+              "5",
+              "ShadowScythe’s Future",
+              null,
+              13,
+              2.5,
+              "Physical",
+              "Spend Chaos Rifts to heal over 1s. Clear Passage of Time. For 12s boost HoT and DoT power by 20% and reduce enemy hit, dodge and critical chance by 20%."
+            ],
+            [
+              "P10",
+              "Dracolich Armor",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 35% less damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/eternal-chronomancer-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Eternal Chronomancer (Class); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "193605550db4f56932e51dc744579437adf5e02c55757aaad12af1acfb6ec66b",
+        "fingerprint": "5ec505a64815679cd2beb6e085b89d1a1b15f494c04e93889f509c665571ee82",
+        "claim": {
+          "name": "Eternal Chronomancer (Class)",
+          "source": "https://aqwwiki.wikidot.com/eternal-chronomancer-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Time Strike",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Eternal Deadlock",
+              null,
+              15,
+              4,
+              "Physical",
+              "Reduce dodge by 25% for 5s and build Deadlock. At eight stacks, spend them for 20% critical chance for 3s."
+            ],
+            [
+              "3",
+              "The Fourth Dimension",
+              null,
+              15,
+              4,
+              "Physical",
+              "Build Temporal Rift and Deadlock. Spend eight Deadlocks for 20% physical damage for 3s."
+            ],
+            [
+              "4",
+              "Speed Abrasion",
+              null,
+              35,
+              16,
+              "Physical",
+              "Spend Temporal Rift stacks to replay a share of up to 10s of damage dealt during Rift. More stacks strengthen the hit."
+            ],
+            [
+              "P4",
+              "Speed of Time",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% hit chance."
+            ],
+            [
+              "P4",
+              "Time of Speed",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% haste."
+            ],
+            [
+              "5",
+              "Taking Eternity",
+              null,
+              10,
+              4,
+              "Physical",
+              "For 15s take 30% less damage and gain 20% damage and critical damage. Temporal Rift stacks also grant healing over 10s."
+            ],
+            [
+              "P10",
+              "Chronoternity",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% critical chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/eternal-chronomancer-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial label based on Temporal Rift damage conversion.",
+        "provenance": "AQW Wiki Eternal Chronomancer (Class); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "86fb25e4958fb79c078ab4f53006f5e262e83ba03b3be02cffa9de7350d959c4",
+        "fingerprint": "d33eb09b2d033a901e8f3b008b5f1200a7f080b8ecab612b50710fdc0d35e9c2",
+        "claim": {
+          "name": "Eternal Chronomancer (Class)",
+          "source": "https://aqwwiki.wikidot.com/eternal-chronomancer-class",
+          "family": "class-roles",
+          "value": [
+            "Burst DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/immortal-chronomancer-class-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Immortal Chronomancer (Class) (AC); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "135e763c17b43ca0d5df99d5a7bb8907c80a45baca59e1122949e789a5aa9e89",
+        "fingerprint": "ddca836168e3705dc93835fcd7e53ba201e9bfd4fa89564032ba44143abf67e1",
+        "claim": {
+          "name": "Immortal Chronomancer (Class) (AC)",
+          "source": "https://aqwwiki.wikidot.com/immortal-chronomancer-class-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Time Strike",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Eternal Deadlock",
+              null,
+              15,
+              4,
+              "Physical",
+              "Reduce dodge by 25% for 5s and build Deadlock. At eight stacks, spend them for 20% critical chance for 3s."
+            ],
+            [
+              "3",
+              "The Fourth Dimension",
+              null,
+              15,
+              4,
+              "Physical",
+              "Build Temporal Rift and Deadlock. Spend eight Deadlocks for 20% physical damage for 3s."
+            ],
+            [
+              "4",
+              "Speed Abrasion",
+              null,
+              35,
+              16,
+              "Physical",
+              "Spend Temporal Rift stacks to replay a share of up to 10s of damage dealt during Rift. More stacks strengthen the hit."
+            ],
+            [
+              "P4",
+              "Speed of Time",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% hit chance."
+            ],
+            [
+              "P4",
+              "Time of Speed",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% haste."
+            ],
+            [
+              "5",
+              "Taking Eternity",
+              null,
+              10,
+              4,
+              "Physical",
+              "For 15s take 30% less damage and gain 20% damage and critical damage. Temporal Rift stacks also grant healing over 10s."
+            ],
+            [
+              "P10",
+              "Chronoternity",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% critical chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/immortal-chronomancer-class-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial label based on Temporal Rift damage conversion.",
+        "provenance": "AQW Wiki Immortal Chronomancer (Class) (AC); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "fd32759692529654a0ce11f82eb407d0e971f56d1cc679d36df6e89026d149c0",
+        "fingerprint": "2517b7aaf4264a816251040c54acb4fc82b606bedd1d2647640911482a570cd2",
+        "claim": {
+          "name": "Immortal Chronomancer (Class) (AC)",
+          "source": "https://aqwwiki.wikidot.com/immortal-chronomancer-class-ac",
+          "family": "class-roles",
+          "value": [
+            "Burst DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/immortal-chronomancer-class-special",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Immortal Chronomancer (Class) (Special); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "1a07c1ac9bc2519b2eaadb9057cdad5e2d71ea28af043b9ba5ab65a26e733a00",
+        "fingerprint": "016a0dd30f31d2768f69ed707b0b896ea4b8ee958ff8671b658883a4fda2e7f7",
+        "claim": {
+          "name": "Immortal Chronomancer (Class) (Special)",
+          "source": "https://aqwwiki.wikidot.com/immortal-chronomancer-class-special",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Time Strike",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Eternal Deadlock",
+              null,
+              15,
+              4,
+              "Physical",
+              "Reduce dodge by 25% for 5s and build Deadlock. At eight stacks, spend them for 20% critical chance for 3s."
+            ],
+            [
+              "3",
+              "The Fourth Dimension",
+              null,
+              15,
+              4,
+              "Physical",
+              "Build Temporal Rift and Deadlock. Spend eight Deadlocks for 20% physical damage for 3s."
+            ],
+            [
+              "4",
+              "Speed Abrasion",
+              null,
+              35,
+              16,
+              "Physical",
+              "Spend Temporal Rift stacks to replay a share of up to 10s of damage dealt during Rift. More stacks strengthen the hit."
+            ],
+            [
+              "P4",
+              "Speed of Time",
+              null,
+              null,
+              null,
+              "Passive",
+              "+25% hit chance."
+            ],
+            [
+              "P4",
+              "Time of Speed",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% haste."
+            ],
+            [
+              "5",
+              "Taking Eternity",
+              null,
+              10,
+              4,
+              "Physical",
+              "For 15s take 30% less damage and gain 20% damage and critical damage. Temporal Rift stacks also grant healing over 10s."
+            ],
+            [
+              "P10",
+              "Chronoternity",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% critical chance."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/immortal-chronomancer-class-special",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial label based on Temporal Rift damage conversion.",
+        "provenance": "AQW Wiki Immortal Chronomancer (Class) (Special); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "5b892ff1fff8c6ff966ea463686c83faf92338fd2127aa1e41c7950136b61f1c",
+        "fingerprint": "2412f54d1e41abd99daee39f84b0de576645b16d3629d18d3a53905296d1bd81",
+        "claim": {
+          "name": "Immortal Chronomancer (Class) (Special)",
+          "source": "https://aqwwiki.wikidot.com/immortal-chronomancer-class-special",
+          "family": "class-roles",
+          "value": [
+            "Burst DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/vampire-lord-class-merge",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Vampire Lord (Class) (Merge); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "fa235b4cfbb88f7b1a662597bc946ccf69558ec15dbbcb2fadf7d2614b57be22",
+        "fingerprint": "816bfcf742a5d7da32a328fd4b575489bb6cd25f752a89bee53c9d0a17cdd797",
+        "claim": {
+          "name": "Vampire Lord (Class) (Merge)",
+          "source": "https://aqwwiki.wikidot.com/vampire-lord-class-merge",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Slash",
+              null,
+              0,
+              2.5,
+              "Physical",
+              "Deal 60% hybrid damage to up to three enemies."
+            ],
+            [
+              "2",
+              "Sonar Scream",
+              null,
+              0,
+              10,
+              "Magical",
+              "Guaranteed hit. Up to three foes take 30% more damage for 8s. In bat form, gain 50% hit chance instead."
+            ],
+            [
+              "3",
+              "Devour Blood",
+              null,
+              25,
+              5,
+              "Physical",
+              "Drain health from up to three foes. Outside bat form, also cut their damage by 50% for 5s."
+            ],
+            [
+              "4",
+              "Ghoul Gouge",
+              null,
+              25,
+              8,
+              "Hybrid",
+              "Hit up to three enemies. Outside bat form, add damage over 12s."
+            ],
+            [
+              "P4",
+              "Sanguine Lord",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ],
+            [
+              "P4",
+              "Ageless",
+              null,
+              null,
+              null,
+              "Passive",
+              "+30% intellect and −20% critical chance."
+            ],
+            [
+              "5",
+              "Aspect of The Bat",
+              null,
+              25,
+              15,
+              "True Damage",
+              "For 15s gain 500% haste and critical chance. Physical and overall damage each drop 45%, incoming damage rises 50%, and enemy debuffs stop applying."
+            ],
+            [
+              "P10",
+              "Pure Blood",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/royal-vampire-lord-class-merge",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Royal Vampire Lord (Class) (Merge); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "89d01c39eb2bd33ce396ad0e0bc82dc3d40dac9dca992aa1b2f55d7c237a19de",
+        "fingerprint": "a0c0d2119466f8f2aa446bb01a6845e2f22e8f8c74974805102ea9df130feb97",
+        "claim": {
+          "name": "Royal Vampire Lord (Class) (Merge)",
+          "source": "https://aqwwiki.wikidot.com/royal-vampire-lord-class-merge",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Slash",
+              null,
+              0,
+              2.5,
+              "Physical",
+              "Deal 60% hybrid damage to up to three enemies."
+            ],
+            [
+              "2",
+              "Sonar Scream",
+              null,
+              0,
+              10,
+              "Magical",
+              "Guaranteed hit. Up to three foes take 30% more damage for 8s. In bat form, gain 50% hit chance instead."
+            ],
+            [
+              "3",
+              "Devour Blood",
+              null,
+              25,
+              5,
+              "Physical",
+              "Drain health from up to three foes. Outside bat form, also cut their damage by 50% for 5s."
+            ],
+            [
+              "4",
+              "Ghoul Gouge",
+              null,
+              25,
+              8,
+              "Hybrid",
+              "Hit up to three enemies. Outside bat form, add damage over 12s."
+            ],
+            [
+              "P4",
+              "Sanguine Lord",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ],
+            [
+              "P4",
+              "Ageless",
+              null,
+              null,
+              null,
+              "Passive",
+              "+30% intellect and −20% critical chance."
+            ],
+            [
+              "5",
+              "Aspect of The Bat",
+              null,
+              25,
+              15,
+              "True Damage",
+              "For 15s gain 500% haste and critical chance. Physical and overall damage each drop 45%, incoming damage rises 50%, and enemy debuffs stop applying."
+            ],
+            [
+              "P10",
+              "Pure Blood",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/enchanted-vampire-lord-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Enchanted Vampire Lord (Class); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "e8c2f331794b2ea71cf8f66a6729b42662d18453ed3e32946d2cc31dca204ef6",
+        "fingerprint": "9e3e3e7bf9bb34eb416699ed6c472ecb8161702670bd1bd19b57e36d18b74f7e",
+        "claim": {
+          "name": "Enchanted Vampire Lord (Class)",
+          "source": "https://aqwwiki.wikidot.com/enchanted-vampire-lord-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Slash",
+              null,
+              0,
+              2.5,
+              "Physical",
+              "Deal 60% hybrid damage to up to three enemies."
+            ],
+            [
+              "2",
+              "Sonar Scream",
+              null,
+              0,
+              10,
+              "Magical",
+              "Guaranteed hit. Up to three foes take 30% more damage for 8s. In bat form, gain 50% hit chance instead."
+            ],
+            [
+              "3",
+              "Devour Blood",
+              null,
+              25,
+              5,
+              "Physical",
+              "Drain health from up to three foes. Outside bat form, also cut their damage by 50% for 5s."
+            ],
+            [
+              "4",
+              "Ghoul Gouge",
+              null,
+              25,
+              8,
+              "Hybrid",
+              "Hit up to three enemies. Outside bat form, add damage over 12s."
+            ],
+            [
+              "P4",
+              "Sanguine Lord",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ],
+            [
+              "P4",
+              "Ageless",
+              null,
+              null,
+              null,
+              "Passive",
+              "+30% intellect and −20% critical chance."
+            ],
+            [
+              "5",
+              "Aspect of The Bat",
+              null,
+              25,
+              15,
+              "True Damage",
+              "For 15s gain 500% haste and critical chance. Physical and overall damage each drop 45%, incoming damage rises 50%, and enemy debuffs stop applying."
+            ],
+            [
+              "P10",
+              "Pure Blood",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/pirate",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Pirate; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "d9ef78210131c98aa6f20450f5c39a23270f8297aa78135d7cbb2b353de5fc83",
+        "fingerprint": "9d21852da7358fd89581b6c35200251ea543e6c3de407dd96582fac893a670b2",
+        "claim": {
+          "name": "Pirate",
+          "source": "https://aqwwiki.wikidot.com/pirate",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Cutlass Combo",
+              null,
+              4,
+              3,
+              "Physical",
+              "Stack 3% critical chance and 7% critical damage for 8s, up to five times."
+            ],
+            [
+              "3",
+              "Plunder",
+              null,
+              0,
+              12,
+              "Physical",
+              "Randomly gain healing over time, 30% dodge or 30% critical damage for 8s."
+            ],
+            [
+              "4",
+              "Hand Cannon",
+              null,
+              15,
+              12,
+              "Physical",
+              "Burn the enemy or reduce resistance by 20% for 8s."
+            ],
+            [
+              "P4",
+              "Sea Legs",
+              null,
+              null,
+              null,
+              "Passive",
+              "+6% haste and +12% dodge."
+            ],
+            [
+              "P4",
+              "Buried Treasure",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance."
+            ],
+            [
+              "5",
+              "Cannon Fire",
+              null,
+              20,
+              12,
+              "Physical",
+              "Reduce enemy damage by 25% for 8s."
+            ],
+            [
+              "P10",
+              "Sharpened Steel",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/alpha-pirate-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Alpha Pirate (Class); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "e479c40cafce4fc1fe3fa08de4969a0119c27a1c1e2a94603b6e14cac0416a8e",
+        "fingerprint": "b885d5086677449d3e44bf7017d8afd54fee2e3a7f5cb199b84daac22e12f0e2",
+        "claim": {
+          "name": "Alpha Pirate (Class)",
+          "source": "https://aqwwiki.wikidot.com/alpha-pirate-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Cutlass Combo",
+              null,
+              4,
+              3,
+              "Physical",
+              "Stack 3% critical chance and 7% critical damage for 8s, up to five times."
+            ],
+            [
+              "3",
+              "Plunder",
+              null,
+              0,
+              12,
+              "Physical",
+              "Randomly gain healing over time, 30% dodge or 30% critical damage for 8s."
+            ],
+            [
+              "4",
+              "Hand Cannon",
+              null,
+              15,
+              12,
+              "Physical",
+              "Burn the enemy or reduce resistance by 20% for 8s."
+            ],
+            [
+              "P4",
+              "Sea Legs",
+              null,
+              null,
+              null,
+              "Passive",
+              "+6% haste and +12% dodge."
+            ],
+            [
+              "P4",
+              "Buried Treasure",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% critical chance."
+            ],
+            [
+              "5",
+              "Cannon Fire",
+              null,
+              20,
+              12,
+              "Physical",
+              "Reduce enemy damage by 25% for 8s."
+            ],
+            [
+              "P10",
+              "Sharpened Steel",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/naval-commander-class",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Naval Commander (Class); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "958c405bcb2ffa56d6cdcbd215dd2adeaa049bec7641bfec3815cbcad4e9830e",
+        "fingerprint": "626479cb279b1fec4ce8a7d62e59ff9412c3f5603673c539bef56227cce3dd14",
+        "claim": {
+          "name": "Naval Commander (Class)",
+          "source": "https://aqwwiki.wikidot.com/naval-commander-class",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "En Garde",
+              null,
+              0,
+              2,
+              "Physical",
+              "Guaranteed weapon hit. Restore 5 mana."
+            ],
+            [
+              "2",
+              "Strike'n Parry",
+              null,
+              8,
+              6,
+              "Physical",
+              "Reduce enemy damage by 40% for 1s and another 30% for 10s."
+            ],
+            [
+              "3",
+              "Flintlock Barrage",
+              null,
+              10,
+              6,
+              "Physical",
+              "Reduce enemy damage resistance by 30% for 10s."
+            ],
+            [
+              "4",
+              "Commander's Rally",
+              null,
+              20,
+              6,
+              "Physical",
+              "Group healing over time with 15% haste and damage for 15s. Each ally adds 50% non-basic damage, up to four stacks. Gain 30% dodge for 1s."
+            ],
+            [
+              "P4",
+              "Broadside Blast",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% critical chance."
+            ],
+            [
+              "P4",
+              "Gust of Wind",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% haste and +30% dodge."
+            ],
+            [
+              "5",
+              "Flintlock Fury",
+              null,
+              30,
+              15,
+              "Physical",
+              "Force the target to attack you for 4s."
+            ],
+            [
+              "P10",
+              "Reinforced Hull",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 15% less damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/legendary-naval-commander",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Legendary Naval Commander; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "85793e06a584ff964212419d19c0bf926581fba7cf240c883d381c7bf74bbcbb",
+        "fingerprint": "014d0f5c9970e4ea92fe126f9d139381ba7ca2ae6ea3835df6083c73ae1501dc",
+        "claim": {
+          "name": "Legendary Naval Commander",
+          "source": "https://aqwwiki.wikidot.com/legendary-naval-commander",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "En Garde",
+              null,
+              0,
+              2,
+              "Physical",
+              "Guaranteed weapon hit. Restore 5 mana."
+            ],
+            [
+              "2",
+              "Strike'n Parry",
+              null,
+              8,
+              6,
+              "Physical",
+              "Reduce enemy damage by 40% for 1s and another 30% for 10s."
+            ],
+            [
+              "3",
+              "Flintlock Barrage",
+              null,
+              10,
+              6,
+              "Physical",
+              "Reduce enemy damage resistance by 30% for 10s."
+            ],
+            [
+              "4",
+              "Commander's Rally",
+              null,
+              20,
+              6,
+              "Physical",
+              "Group healing over time with 15% haste and damage for 15s. Each ally adds 50% non-basic damage, up to four stacks. Gain 30% dodge for 1s."
+            ],
+            [
+              "P4",
+              "Broadside Blast",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% critical chance."
+            ],
+            [
+              "P4",
+              "Gust of Wind",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% haste and +30% dodge."
+            ],
+            [
+              "5",
+              "Flintlock Fury",
+              null,
+              30,
+              15,
+              "Physical",
+              "Force the target to attack you for 4s."
+            ],
+            [
+              "P10",
+              "Reinforced Hull",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 15% less damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/heroic-naval-commander",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Heroic Naval Commander; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "59193a9f49ed71d2eb58e85c70a8ad2f4a5b5e4b2f197f5acd0b6f2210a368ce",
+        "fingerprint": "c9f1a090586f213d2a85f11220988656153f424f10aee4bf3f8bb7a13b5acee7",
+        "claim": {
+          "name": "Heroic Naval Commander",
+          "source": "https://aqwwiki.wikidot.com/heroic-naval-commander",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "En Garde",
+              null,
+              0,
+              2,
+              "Physical",
+              "Guaranteed weapon hit. Restore 5 mana."
+            ],
+            [
+              "2",
+              "Strike'n Parry",
+              null,
+              8,
+              6,
+              "Physical",
+              "Reduce enemy damage by 40% for 1s and another 30% for 10s."
+            ],
+            [
+              "3",
+              "Flintlock Barrage",
+              null,
+              10,
+              6,
+              "Physical",
+              "Reduce enemy damage resistance by 30% for 10s."
+            ],
+            [
+              "4",
+              "Commander's Rally",
+              null,
+              20,
+              6,
+              "Physical",
+              "Group healing over time with 15% haste and damage for 15s. Each ally adds 50% non-basic damage, up to four stacks. Gain 30% dodge for 1s."
+            ],
+            [
+              "P4",
+              "Broadside Blast",
+              null,
+              null,
+              null,
+              "Passive",
+              "+20% critical chance."
+            ],
+            [
+              "P4",
+              "Gust of Wind",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% haste and +30% dodge."
+            ],
+            [
+              "5",
+              "Flintlock Fury",
+              null,
+              30,
+              15,
+              "Physical",
+              "Force the target to attack you for 4s."
+            ],
+            [
+              "P10",
+              "Reinforced Hull",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 15% less damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/northlands-monk-class-ac",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Northlands Monk (Class) (AC); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "f832b231e034ed213190de1516a0ebb8b56ce120df63ca6d9791f9e0da8170dd",
+        "fingerprint": "b72d5139b6f966159e5e24e7c4705f8c992fa7f2db5a5c5a44fe98caac0bb4a6",
+        "claim": {
+          "name": "Northlands Monk (Class) (AC)",
+          "source": "https://aqwwiki.wikidot.com/northlands-monk-class-ac",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Present",
+              null,
+              10,
+              6,
+              "Magical",
+              "Apply variable damage to one foe and healing to yourself over 4s."
+            ],
+            [
+              "3",
+              "Winter Wind",
+              null,
+              15,
+              8,
+              "Magical",
+              "Lower enemy haste by 15% and raise damage taken by 15% for 10s."
+            ],
+            [
+              "4",
+              "Northland Lights",
+              null,
+              15,
+              12,
+              "Magical",
+              "Grant yourself and up to six allies 10% hit chance, haste and damage for 10s. Each ally adds Frostval Spirit."
+            ],
+            [
+              "P4",
+              "Fortitude",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage resistance."
+            ],
+            [
+              "P4",
+              "Peacebringer",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% HoT and DoT power."
+            ],
+            [
+              "5",
+              "Holiday Spirit Bomb",
+              null,
+              20,
+              14,
+              "Magical",
+              "Hit harder with more Frostval Spirit stacks."
+            ],
+            [
+              "P10",
+              "Festive Fury",
+              null,
+              null,
+              null,
+              "Passive",
+              "+8% damage, critical chance and critical damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/northlands-monk-class-free-player",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Northlands Monk (Class) (Free Player); CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "aaba0a04de9d15070b40d3843ee663ad76a876163b7aef335e5646267cc71239",
+        "fingerprint": "df34b3c2e5f52932c4ffde0a0988c217188efa23e04c213fdedc2fb4eeab9b58",
+        "claim": {
+          "name": "Northlands Monk (Class) (Free Player)",
+          "source": "https://aqwwiki.wikidot.com/northlands-monk-class-free-player",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Present",
+              null,
+              10,
+              6,
+              "Magical",
+              "Apply variable damage to one foe and healing to yourself over 4s."
+            ],
+            [
+              "3",
+              "Winter Wind",
+              null,
+              15,
+              8,
+              "Magical",
+              "Lower enemy haste by 15% and raise damage taken by 15% for 10s."
+            ],
+            [
+              "4",
+              "Northland Lights",
+              null,
+              15,
+              12,
+              "Magical",
+              "Grant yourself and up to six allies 10% hit chance, haste and damage for 10s. Each ally adds Frostval Spirit."
+            ],
+            [
+              "P4",
+              "Fortitude",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% damage resistance."
+            ],
+            [
+              "P4",
+              "Peacebringer",
+              null,
+              null,
+              null,
+              "Passive",
+              "+10% HoT and DoT power."
+            ],
+            [
+              "5",
+              "Holiday Spirit Bomb",
+              null,
+              20,
+              14,
+              "Magical",
+              "Hit harder with more Frostval Spirit stacks."
+            ],
+            [
+              "P10",
+              "Festive Fury",
+              null,
+              null,
+              null,
+              "Passive",
+              "+8% damage, critical chance and critical damage."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chronocommander",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki ChronoCommander; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "e1db63d602c7265124b2002ad14ba9d5eff5fdda232250018e3c6bb306a3ff42",
+        "fingerprint": "d73b94a53bfd4e500ff61050a09368f2b6a473690cce896a97a1b4ea5310c83a",
+        "claim": {
+          "name": "ChronoCommander",
+          "source": "https://aqwwiki.wikidot.com/chronocommander",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Time Rift",
+              null,
+              4,
+              2,
+              "Physical",
+              "Build one Temporal Rift for 30s, up to four."
+            ],
+            [
+              "3",
+              "Time Rift Inversion",
+              null,
+              15,
+              12,
+              "Physical",
+              "Critical self-heal that scales with Rift stacks. Reduce damage taken by 55% for 22s."
+            ],
+            [
+              "4",
+              "Time Rift Collapse",
+              null,
+              22,
+              7,
+              "Physical",
+              "Spend Temporal Rift stacks to replay a share of up to 10s of damage dealt during Rift. More stacks strengthen the hit."
+            ],
+            [
+              "P4",
+              "Auxiliary Systems",
+              null,
+              null,
+              null,
+              "Passive",
+              "+150% endurance."
+            ],
+            [
+              "P4",
+              "Temporal Power Suit",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 10% less physical damage."
+            ],
+            [
+              "5",
+              "Severed Rift",
+              null,
+              10,
+              16,
+              "Physical",
+              "Inflict damage that doubles each tick, reduce enemy damage by 25% for 10s and force focus for 4s."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chronocommander",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial label based on forced focus and mitigation.",
+        "provenance": "AQW Wiki ChronoCommander; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "356f505b113e56b33796350cbe1677752fecc10e3696586435fc13282b887135",
+        "fingerprint": "573490fd174e68e52d663926fd3a158cb935367ebffdb68b184b0b97c0c11890",
+        "claim": {
+          "name": "ChronoCommander",
+          "source": "https://aqwwiki.wikidot.com/chronocommander",
+          "family": "class-roles",
+          "value": [
+            "Tank"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chrono-commandant",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Chrono Commandant; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "d764058bce40dcb1ef9ee647699799a27b67d25d62f4641450da30365fc999e7",
+        "fingerprint": "1db1d44d2aa3469680d1685ccf31757608ea94ecce5bd9fcb0634fd13468a22b",
+        "claim": {
+          "name": "Chrono Commandant",
+          "source": "https://aqwwiki.wikidot.com/chrono-commandant",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Time Rift",
+              null,
+              4,
+              2,
+              "Physical",
+              "Build one Temporal Rift for 30s, up to four."
+            ],
+            [
+              "3",
+              "Time Rift Inversion",
+              null,
+              15,
+              12,
+              "Physical",
+              "Critical self-heal that scales with Rift stacks. Reduce damage taken by 55% for 22s."
+            ],
+            [
+              "4",
+              "Time Rift Collapse",
+              null,
+              22,
+              7,
+              "Physical",
+              "Spend Temporal Rift stacks to replay a share of up to 10s of damage dealt during Rift. More stacks strengthen the hit."
+            ],
+            [
+              "P4",
+              "Auxiliary Systems",
+              null,
+              null,
+              null,
+              "Passive",
+              "+150% endurance."
+            ],
+            [
+              "P4",
+              "Temporal Power Suit",
+              null,
+              null,
+              null,
+              "Passive",
+              "Take 10% less physical damage."
+            ],
+            [
+              "5",
+              "Severed Rift",
+              null,
+              10,
+              16,
+              "Physical",
+              "Inflict damage that doubles each tick, reduce enemy damage by 25% for 10s and force focus for 4s."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chrono-commandant",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial label based on forced focus and mitigation.",
+        "provenance": "AQW Wiki Chrono Commandant; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "6d8b26cdc28174aa7e1e8f5142aeb395de94976bdfd2b2c501da55eb19bbded5",
+        "fingerprint": "0eb80ad038bc0af841aefabbea26a17487665395ff31b6a28e98490300ff2df4",
+        "claim": {
+          "name": "Chrono Commandant",
+          "source": "https://aqwwiki.wikidot.com/chrono-commandant",
+          "family": "class-roles",
+          "value": [
+            "Tank"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chronomancer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Chronomancer; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "14302f79aa3f1c7ca096324a351920c1b541bb5c600608aac3a3264903683ae3",
+        "fingerprint": "c914402b01a71425e199d56ac60db1ca8a5691656fef8d15c06b26193502ac59",
+        "claim": {
+          "name": "Chronomancer",
+          "source": "https://aqwwiki.wikidot.com/chronomancer",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Temporal Strike",
+              null,
+              3,
+              1.5,
+              "Hybrid",
+              "Build one Temporal Rift for 30s, up to four."
+            ],
+            [
+              "3",
+              "Rift Inversion",
+              null,
+              10,
+              12,
+              "Hybrid",
+              "Critical self-heal that scales with Rift stacks. Gain 15% haste for 16s."
+            ],
+            [
+              "4",
+              "Rift Collapse",
+              null,
+              20,
+              12,
+              "Hybrid",
+              "Spend Temporal Rift stacks to replay a share of up to 10s of damage dealt during Rift. More stacks strengthen the hit. Gains 80% increased critical chance."
+            ],
+            [
+              "P4",
+              "Fall Back",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% dodge."
+            ],
+            [
+              "P4",
+              "Spring Forward",
+              null,
+              null,
+              null,
+              "Passive",
+              "+5% critical chance, hit chance and haste."
+            ],
+            [
+              "5",
+              "Riftburn",
+              null,
+              15,
+              12,
+              "Magical",
+              "Inflict damage that doubles each tick and lower dodge by 15% for 10s."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chronomancer",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial label based on Temporal Rift damage conversion.",
+        "provenance": "AQW Wiki Chronomancer; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "f88d084b468dd9cfa607e84a1c5535aa6579ef85a76cde1ac98a84dbdfd86a0c",
+        "fingerprint": "8d3e0f14f6fbf9daaf8065a219e0bab33e972507564974302e2c34b7d91f2622",
+        "claim": {
+          "name": "Chronomancer",
+          "source": "https://aqwwiki.wikidot.com/chronomancer",
+          "family": "class-roles",
+          "value": [
+            "Burst DPS"
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chronomancer-prime",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Exact variant page reviewed for names, costs, timing, effects and passives.",
+        "provenance": "AQW Wiki Chronomancer Prime; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "e8f1d7ade1d211523024d2574ac701fb62918817dce7e672f16d88cf94c6245f",
+        "fingerprint": "580714994d60a04382789cc6795b03375e347ed2865cce942fb0f9bcc41c811d",
+        "claim": {
+          "name": "Chronomancer Prime",
+          "source": "https://aqwwiki.wikidot.com/chronomancer-prime",
+          "family": "class-skills",
+          "value": [
+            [
+              "1",
+              "Auto Attack",
+              null,
+              0,
+              2,
+              "Physical",
+              "Weapon-based hit."
+            ],
+            [
+              "2",
+              "Temporal Strike",
+              null,
+              3,
+              1.5,
+              "Hybrid",
+              "Build one Temporal Rift for 30s, up to four."
+            ],
+            [
+              "3",
+              "Rift Inversion",
+              null,
+              10,
+              12,
+              "Hybrid",
+              "Critical self-heal that scales with Rift stacks. Gain 15% haste for 16s."
+            ],
+            [
+              "4",
+              "Rift Collapse",
+              null,
+              20,
+              12,
+              "Hybrid",
+              "Spend Temporal Rift stacks to replay a share of up to 10s of damage dealt during Rift. More stacks strengthen the hit. Gains 80% increased critical chance."
+            ],
+            [
+              "P4",
+              "Fall Back",
+              null,
+              null,
+              null,
+              "Passive",
+              "+15% dodge."
+            ],
+            [
+              "P4",
+              "Spring Forward",
+              null,
+              null,
+              null,
+              "Passive",
+              "+5% critical chance, hit chance and haste."
+            ],
+            [
+              "5",
+              "Riftburn",
+              null,
+              15,
+              12,
+              "Magical",
+              "Inflict damage that doubles each tick and lower dodge by 15% for 10s."
+            ]
+          ]
+        }
+      },
+      {
+        "sourceId": "aqw-wiki",
+        "sourceUrl": "https://aqwwiki.wikidot.com/chronomancer-prime",
+        "method": "manual-source-review",
+        "observedOn": "2026-12-12",
+        "observation": "Editorial label based on Temporal Rift damage conversion.",
+        "provenance": "AQW Wiki Chronomancer Prime; CC BY-SA 3.0 unless otherwise stated. Original factual summaries.",
+        "permissionBasis": "Manually reviewed factual metadata and original summaries only. No bulk access, image copying or independent verification.",
+        "requestId": "64aae889fa87130a1f6de6b9a425ff75973f9fdb5d410e9cffd06a2a749e80cb",
+        "fingerprint": "c4908aeeca8c0f34d6bbe8024bb8c5b64f300a0d9f0a3e8e2058b5bd95d34260",
+        "claim": {
+          "name": "Chronomancer Prime",
+          "source": "https://aqwwiki.wikidot.com/chronomancer-prime",
+          "family": "class-roles",
+          "value": [
+            "Burst DPS"
+          ]
+        }
       }
     ],
     "reviews": [
@@ -5575,6 +8797,358 @@
         "requestId": "c2bd1293111ac5bb9e072473b2937d8c1f57598aea9550446d58e43222a4028c",
         "fingerprint": "f4d80bae0f4e1803f2eebed8974a6d45e53df0382cd9ca447eac36cc1239e2ab",
         "observationId": "2b38d12f7396ac8773790fa7f900269a9899b3c8e00ef7280ca805f0a1892e80",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "59c6d60294fcadf85b59c67b6ac53dc106464c0130a3ed7f904b30522668a4be",
+        "fingerprint": "7924f9038d38ed79176359c9b8a4e5417683d2087a16d4fe71f738d8c0c582a5",
+        "observationId": "c72943a0ce0cb6b476dfcaf4d3a1c88f1158100fef04af9dc5a84ca849e328f2",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "f43de1eaeaacc8266db62d2958c078984de6cdb02994e7c319de5b769b376c81",
+        "fingerprint": "975431e7e18de8fc3f04501bba327549f36bf2624cde1c2519ad4ab589de9ae0",
+        "observationId": "b2315b454c2e8ab213bbffdd5fa36736e0a987a5f8335a6612fcaaa27ec5d223",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "7c729cd7f55e1822559885fba1c729f9cf225075ea7896c4872befc7a6fba61e",
+        "fingerprint": "56581c007664a75e7f83ab4c1339ac3500530bebad27650d4d037e34a1bb1247",
+        "observationId": "87444b2c851317a240c4216c543229128815ec671bd32989dacc3d0e463cd188",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "1824a051fb74037921b2962e6d19cf23517930524a56c279c514980f9a9c4447",
+        "fingerprint": "404dd035e2631d8544ff5a75a7dfe98d41f6bcf592de420a14513939059a7245",
+        "observationId": "be2886ef41d2dbe508519cb4ba09ee8e46e772f90bf6bde4e23501c4e1efef02",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "25921f6510ea306e92e107602a5ba42db5e6915dba3eea23f600c03980429d1f",
+        "fingerprint": "3657a2063febc97219f9497bd31a40a54f792d1d0c0442c90e3b1b96b2ad1f1c",
+        "observationId": "7a3b1368884437730b374b07c3cb7bb286ad6d4a222827f5f0e317e2e0c124de",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "633e8bdc5773724549e047e021936b48e7405a096b88c21e41f12e337c252117",
+        "fingerprint": "ada383cac9a2530996582968e871bad9deec1314fafc845700f69ad26862c831",
+        "observationId": "9789b92917562a8f5990a1698bbb721c296efa7f644fd0ed21730a43a9d0be14",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "22c20f5ebab8ec6e983601cca19bec598cfcdc671238c3d00ca2d7e8dcc4647f",
+        "fingerprint": "ee333451572ec32ec97403ca637364983d3ceb22aef1b52d8ef948453719875f",
+        "observationId": "be6ce783405e5958ba774f176ed75f37ff705aafde40493818e8539862e158c7",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "188452ff78f8d87bea5fbc2d9015e260b118718f8d165532c83494d4d454c645",
+        "fingerprint": "09a9bd3a96cc3670e63fd750e686c6e63149f912d38dccac7e3faa4b19c8df3d",
+        "observationId": "6abaf31b4a2f61b9cdb1ac1d5dd3bdd451b635c83af02114b6fe2f7d4bf1c1de",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "6534e7d80ce1b9dc19f778dbfed31f4cc6802ac09df27a4f2d07bc9b9b1565f9",
+        "fingerprint": "585c60eaad5c11160461928f99f04cc47843c1259718d6d64164b6dc9529bfd9",
+        "observationId": "b1d5914dbbaddfeb17a4100cd6b729d4bd823867f0a792f231e7e172de7cd0bb",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "ab8760f8233c39d3fa0c78ce3bb48500444f4829c2ad778246c79452305c7d97",
+        "fingerprint": "4ae667faadb2a99e1a9d0fff716994fa120a6cf16dfc4f3c7b414973c708cc84",
+        "observationId": "6ade9c840ac74ccefcbbe360aa967a5fe6f9d1f005f92dff5c593b7ca0b9aded",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "de89e1207bd50ca81467907d58461c21c7fd761637fe7cb82b112079ac1b22e2",
+        "fingerprint": "4172d14c0e9eb00d5f517533f7189042425de39e6992923f41f4346f05ed6f19",
+        "observationId": "987b21b4f6d9ebcd0454da655469eacce7be25b5b573f6dd2349047784af3e57",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "a8bb462b55b090152d174283d68102c4756e0b1653e67fa4a5ca18d2a6c5c0d6",
+        "fingerprint": "413a5882b6bf7bdf7eb81025fd56dd6f646b533a691c411e0b75a7b8a2c6f172",
+        "observationId": "e83489b3f432e0b948518a4297b2f7760dbdaf2bafcfe8c0c394eb867c1424ab",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "e17c53b2d2bda6bfe68943ad063436cd3bdbda7c3ed19dc5cd5bb0e5aa08c1f9",
+        "fingerprint": "14ab6f02bda839ac2f72723fa319733ba70dfa0c023b34bec92eeda4b804cc02",
+        "observationId": "6d3eb052589251c0c57d56c80bbd1535f641baf48e3db126779e4096e14aba74",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "c47b28de9140af964efdbd0358e1d651b2cb534dd7eddd985ff8b0fe030bb8d3",
+        "fingerprint": "dd605f9880cc5da6ad229f45fd2806814f563252abec46c2b7789dc2c7c60d52",
+        "observationId": "ccb34e9ac81ea73293cf26da9702324d5defcaf2eb0908b6397270ba9570226f",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "f939f7a6abfca2213a7a279a34f0f907e86917cc09a33032f273327956cb42b0",
+        "fingerprint": "098593401a3337101cfa14ebfcd22562c740b4b7a558117face775d965a4c7e7",
+        "observationId": "cebda1c6acd3c8d862d7c794929d4779a8e9f7d2a3659469cde2bf026fa073a3",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "8fe267d47bb8a6f4a139f6232e618cba1d362e1c61e5839f35bba5c6e47d30b1",
+        "fingerprint": "1de98613ac7ab882700904590919a5b331726888ba63bc91829614232b11f374",
+        "observationId": "ac268b436feff41435689dfdb6ea729be2f75e82189710416e5ce7f6f2be6f4c",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "4c7fd6b23c43acbd792abb6b65c627dd5cfeededafb8b3275790079ffb6803c6",
+        "fingerprint": "57f94d909d7724b5cbca7fe0cdee25766a8d6d7f8545bc4e90490ecdcf1f69f2",
+        "observationId": "c44d5be38cbac4c7fb7068d406569033a0d14855918a34520d32b8216959de6c",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "c427a8a65aeb31c5557c2362f8e2c9d2446c07e1f824ad360c290d43b78c06b3",
+        "fingerprint": "44ada791d606a7c655efceda2c47542b45cb8baeeb8dcd4d707d41d313892d65",
+        "observationId": "466a162041b9eddacdc2fbc31dfb09a0f45b1e4d992c4568c78adb144eb3c480",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "69987d413b5742636f8810e35c69d3adfcee37b945546b73bcd333eaca856dad",
+        "fingerprint": "78e93636bf5f3cc7b9c27c63161096e94af9e97b1807200a0cfa6f5b58ff49e8",
+        "observationId": "7a86a7decec6743abf03753f08222676ed396e2fb458535aa1ff82d981d96c15",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "ff7e72b195783104915f296245633af39309363ba5a55005426186288ab621b0",
+        "fingerprint": "ac88d593442543c37109b614763b0786dbd9374c0014b5ad94ec2f3540f0cd27",
+        "observationId": "e4700b805489b003170369a2d3a617b8388e437d81fb290d80ef429907822605",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "193605550db4f56932e51dc744579437adf5e02c55757aaad12af1acfb6ec66b",
+        "fingerprint": "5ec505a64815679cd2beb6e085b89d1a1b15f494c04e93889f509c665571ee82",
+        "observationId": "10221d05c595bd7ae2067e2efec501284ebe21a2417b3ae59707edd79fa11241",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "86fb25e4958fb79c078ab4f53006f5e262e83ba03b3be02cffa9de7350d959c4",
+        "fingerprint": "d33eb09b2d033a901e8f3b008b5f1200a7f080b8ecab612b50710fdc0d35e9c2",
+        "observationId": "66cf370570b31edc2cff59b0d9be31ef28c731b760f2e9cd95aa53bfbe696801",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "135e763c17b43ca0d5df99d5a7bb8907c80a45baca59e1122949e789a5aa9e89",
+        "fingerprint": "ddca836168e3705dc93835fcd7e53ba201e9bfd4fa89564032ba44143abf67e1",
+        "observationId": "360f1429b4c1251306f7ab8f8ca83d614bbdd99e1b9449ad4eb646423b7de95c",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "fd32759692529654a0ce11f82eb407d0e971f56d1cc679d36df6e89026d149c0",
+        "fingerprint": "2517b7aaf4264a816251040c54acb4fc82b606bedd1d2647640911482a570cd2",
+        "observationId": "a2026e22a26e76570af49832785d6cdf49b02cf897a5628a3619f8085d307b3a",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "1a07c1ac9bc2519b2eaadb9057cdad5e2d71ea28af043b9ba5ab65a26e733a00",
+        "fingerprint": "016a0dd30f31d2768f69ed707b0b896ea4b8ee958ff8671b658883a4fda2e7f7",
+        "observationId": "7a13b89409cb5d5bf6c43ae956cdc80e49ec01e9f17e66be3b13d181367e51e7",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "5b892ff1fff8c6ff966ea463686c83faf92338fd2127aa1e41c7950136b61f1c",
+        "fingerprint": "2412f54d1e41abd99daee39f84b0de576645b16d3629d18d3a53905296d1bd81",
+        "observationId": "3b5ed12749713fa0f7388c868026d6ccce96f03e484caa92762defd9e44a5cc2",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "fa235b4cfbb88f7b1a662597bc946ccf69558ec15dbbcb2fadf7d2614b57be22",
+        "fingerprint": "816bfcf742a5d7da32a328fd4b575489bb6cd25f752a89bee53c9d0a17cdd797",
+        "observationId": "42adb82554aa3cf15949f6e086475f5b48b4f7a2813f31ad28b04a7baae20951",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "89d01c39eb2bd33ce396ad0e0bc82dc3d40dac9dca992aa1b2f55d7c237a19de",
+        "fingerprint": "a0c0d2119466f8f2aa446bb01a6845e2f22e8f8c74974805102ea9df130feb97",
+        "observationId": "83c6587bd0f7bd526d1ec7f1f8984d26f2c08ee95a840f367f23421a16c17d15",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "e8c2f331794b2ea71cf8f66a6729b42662d18453ed3e32946d2cc31dca204ef6",
+        "fingerprint": "9e3e3e7bf9bb34eb416699ed6c472ecb8161702670bd1bd19b57e36d18b74f7e",
+        "observationId": "62daf957a6af04f515d8b98a1e4f2a1abf15eeecde4c5a1be51624ba6cd658ca",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "d9ef78210131c98aa6f20450f5c39a23270f8297aa78135d7cbb2b353de5fc83",
+        "fingerprint": "9d21852da7358fd89581b6c35200251ea543e6c3de407dd96582fac893a670b2",
+        "observationId": "4d568413b86e9cee44471d9767824a94d2477a60323e281f46e8d711574a4256",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "e479c40cafce4fc1fe3fa08de4969a0119c27a1c1e2a94603b6e14cac0416a8e",
+        "fingerprint": "b885d5086677449d3e44bf7017d8afd54fee2e3a7f5cb199b84daac22e12f0e2",
+        "observationId": "93da5c8e166fc5a9fe15dcae1502c1e5a88916dbe9f2550dfcb5e98b71c0610c",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "958c405bcb2ffa56d6cdcbd215dd2adeaa049bec7641bfec3815cbcad4e9830e",
+        "fingerprint": "626479cb279b1fec4ce8a7d62e59ff9412c3f5603673c539bef56227cce3dd14",
+        "observationId": "8b445c7995f36e01941e3def2be0af21c1b49e57986424de49ba740788392331",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "85793e06a584ff964212419d19c0bf926581fba7cf240c883d381c7bf74bbcbb",
+        "fingerprint": "014d0f5c9970e4ea92fe126f9d139381ba7ca2ae6ea3835df6083c73ae1501dc",
+        "observationId": "5f1f15ecde2ec43de4bd9ea36081a9eeca3ac92a3a75d9ba1bb4e5b4bb135ceb",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "59193a9f49ed71d2eb58e85c70a8ad2f4a5b5e4b2f197f5acd0b6f2210a368ce",
+        "fingerprint": "c9f1a090586f213d2a85f11220988656153f424f10aee4bf3f8bb7a13b5acee7",
+        "observationId": "0f361233bbce35bcce134cc85ef7c16c89002d2a8d25b6bb2aa848dc10efbf29",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "f832b231e034ed213190de1516a0ebb8b56ce120df63ca6d9791f9e0da8170dd",
+        "fingerprint": "b72d5139b6f966159e5e24e7c4705f8c992fa7f2db5a5c5a44fe98caac0bb4a6",
+        "observationId": "af6c502730fa47e68fc4373e1bc148baa037b8f53041860eed31dc4c0d244581",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "aaba0a04de9d15070b40d3843ee663ad76a876163b7aef335e5646267cc71239",
+        "fingerprint": "df34b3c2e5f52932c4ffde0a0988c217188efa23e04c213fdedc2fb4eeab9b58",
+        "observationId": "3e84323984ee2f007585b524d50df10f32f2e08677c31d03fcabb69913f55dd3",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "e1db63d602c7265124b2002ad14ba9d5eff5fdda232250018e3c6bb306a3ff42",
+        "fingerprint": "d73b94a53bfd4e500ff61050a09368f2b6a473690cce896a97a1b4ea5310c83a",
+        "observationId": "dc8110e4b2a5cc2b8f108781359f606e47c51167e2ff9b956b91802dee636c61",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "356f505b113e56b33796350cbe1677752fecc10e3696586435fc13282b887135",
+        "fingerprint": "573490fd174e68e52d663926fd3a158cb935367ebffdb68b184b0b97c0c11890",
+        "observationId": "6640bb20ed90d209835811597549321b7ae9a4ae65667831cb0ec7d3287e1aeb",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "d764058bce40dcb1ef9ee647699799a27b67d25d62f4641450da30365fc999e7",
+        "fingerprint": "1db1d44d2aa3469680d1685ccf31757608ea94ecce5bd9fcb0634fd13468a22b",
+        "observationId": "9f15779a3727f1ae51d5061f46d79c57e8426c1d310ad67271a7f73e91b0abf4",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "6d8b26cdc28174aa7e1e8f5142aeb395de94976bdfd2b2c501da55eb19bbded5",
+        "fingerprint": "0eb80ad038bc0af841aefabbea26a17487665395ff31b6a28e98490300ff2df4",
+        "observationId": "c345eb5e1b85c2f2766fc14a9f7c251d668a8b24d8797764a2adcfc058d6332d",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "14302f79aa3f1c7ca096324a351920c1b541bb5c600608aac3a3264903683ae3",
+        "fingerprint": "c914402b01a71425e199d56ac60db1ca8a5691656fef8d15c06b26193502ac59",
+        "observationId": "95aa91db4582fe11318a4aecfc985c0dd3f2816e70e2c208717bbcc898174b59",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "f88d084b468dd9cfa607e84a1c5535aa6579ef85a76cde1ac98a84dbdfd86a0c",
+        "fingerprint": "8d3e0f14f6fbf9daaf8065a219e0bab33e972507564974302e2c34b7d91f2622",
+        "observationId": "4c94baf87414174018bb177057bde3b54da544bb94a684e74077b30bc9e8d783",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "e8f1d7ade1d211523024d2574ac701fb62918817dce7e672f16d88cf94c6245f",
+        "fingerprint": "580714994d60a04382789cc6795b03375e347ed2865cce942fb0f9bcc41c811d",
+        "observationId": "c4add684223574573a3f6a7c21628680a0a349a7b1f375bca17bb4cd0a99bcfa",
+        "decision": "approved-for-isolated-validation",
+        "reviewer": "Assistant documentary review",
+        "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
+      },
+      {
+        "requestId": "64aae889fa87130a1f6de6b9a425ff75973f9fdb5d410e9cffd06a2a749e80cb",
+        "fingerprint": "c4908aeeca8c0f34d6bbe8024bb8c5b64f300a0d9f0a3e8e2058b5bd95d34260",
+        "observationId": "8ceebdfa96d38e7b3578b5986571776e5861634308dc8ca0f80cdf89bc0e5cca",
         "decision": "approved-for-isolated-validation",
         "reviewer": "Assistant documentary review",
         "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
