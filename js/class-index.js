@@ -938,7 +938,7 @@ function skillIcon(row,skill,embedded={}){
 function build(meta,acq,inventory,loaded,art){
  const rows=new Map(),owned=new Set(inventory.filter(x=>isClass(x.Type)&&Number(x.Count)>0).map(x=>ownedName(classIdentity(x.Name,null).name)));
  const arts=new Map();for(const a of [...art,...reviewedRecords.map(r=>r.art)]){if(a.type!=='Class'||!source(a.source)||!a.credit||a.representative||!/^https:\/\//.test(a.image||''))continue;const k=JSON.stringify([norm(a.name),source(a.source)]);if(!arts.has(k))arts.set(k,a);}
- function add(v,src){if(!v||!isClass(v.type)||typeof v.name!=='string'||!v.name.trim())return;const identity=classIdentity(v.name,src),name=identity.name,url=identity.source,id=JSON.stringify([norm(name),url]);if(rows.has(id))return;const reviewed=reviewedRecord({name,source:url}),canonical=profileBindings[JSON.stringify([name,url])]||name;const image=classPortrait({name,source:url})||arts.get(id)||arts.get(JSON.stringify([norm(canonical),url]))||null;rows.set(id,{id,name,canonical,source:url,flags:v.flags||[],family:reviewed?.family||null,baseRecommendation:reviewed?.base||null,roles:reviewed?reviewedRoles[reviewed.family]:name==='ArchPaladin (0 AC)'&&url===wikiBase+'archpaladin-0-ac'?['Defensive Support','Healer']:roles[canonical]||bridgeById.get(id)?.roles||[],art:image,ownership:owned.has(ownedName(name))?'Owned':loaded?'Not owned':'Unknown'});}
+ function add(v,src){if(!v||!isClass(v.type)||typeof v.name!=='string'||!v.name.trim())return;const identity=classIdentity(v.name,src),name=identity.name,url=identity.source,id=JSON.stringify([norm(name),url]);if(rows.has(id))return;const reviewed=reviewedRecord({name,source:url}),canonical=profileBindings[JSON.stringify([name,url])]||name;const image=classPortrait({name,source:url})||arts.get(id)||arts.get(JSON.stringify([norm(canonical),url]))||null;rows.set(id,{id,name,canonical,source:url,flags:v.flags||[],family:reviewed?.family||null,baseRecommendation:reviewed?.base||null,roles:reviewed?reviewedRoles[reviewed.family]:roles[canonical]||bridgeById.get(id)?.roles||[],art:image,ownership:owned.has(ownedName(name))?'Owned':loaded?'Not owned':'Unknown'});}
  for(const v of meta.values())add(v,v.slug);
  for(const [key,v] of acq){
   const base=meta.get(key),bad=conflictingAcquisition.get(v?.name);
@@ -1298,11 +1298,23 @@ function recommend(rows,ctx,missing,plans){
 }
 const sessionChoices={pair:['',''],activity:'Farming',fight:'',grades:new Map(),gear:new Map()};
 
+// Display-only capability refinement; keep reviewed engine ledger replay identical.
+function displayRoles(row){
+ const ref=row.reference||row;
+ if(ref.name==='ArchPaladin (0 AC)'&&ref.source===wikiBase+'archpaladin-0-ac'&&row.roles.includes('Defensive Support'))return [...new Set([...row.roles,'Healer'])];
+ if(row.reference?.label==='ArchPaladin'&&row.roles.includes('Defensive Support'))return [...new Set([...row.roles,'Healer'])];
+ return row.roles;
+}
+const historicalRoles=new Set(['hobo-highlord-class','simple-class','no-class','obsidian-no-class','giftbox-class','infinity-hero','hollowborn-no-class','umbra-infinity-demo-class','ctr-aegis'].map(s=>wikiBase+s));
+function roleLabel(row){
+ const labels=displayRoles(row);
+ return labels.length?labels.join(' · '):historicalRoles.has(row.source)?'Historical / test kit':'Role not classified';
+}
 function render(root,ctx){
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const button=(text,fn,cls='smallbutton')=>{const n=el('button',text,cls);n.type='button';n.onclick=fn;return n;};
  const link=(text,url)=>{const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
- const rows=build(ctx.meta,ctx.acq,ctx.inventory,ctx.loaded,ctx.art),grid=root.querySelector('[data-ci-grid]'),detail=root.querySelector('[data-ci-detail]'),search=root.querySelector('[data-ci-search]'),role=root.querySelector('[data-ci-role]'),own=root.querySelector('[data-ci-own]'),summary=root.querySelector('[data-ci-summary]'),mode=root.querySelector('[data-ci-mode]');
+ const rows=build(ctx.meta,ctx.acq,ctx.inventory,ctx.loaded,ctx.art).map(r=>({...r,roles:displayRoles(r)})),grid=root.querySelector('[data-ci-grid]'),detail=root.querySelector('[data-ci-detail]'),search=root.querySelector('[data-ci-search]'),role=root.querySelector('[data-ci-role]'),own=root.querySelector('[data-ci-own]'),summary=root.querySelector('[data-ci-summary]'),mode=root.querySelector('[data-ci-mode]');
  const alternate=root.querySelector('[data-ci-alternate]'),remoteIcons=root.querySelector('[data-ci-remote-icons]');
  const state=sessionChoices,collection=catalogState(rows),catalog=rows.filter(r=>exactPage(r));
  const plans=new Map(catalog.map(r=>[r.id,classPlan(r,ctx)]));
@@ -1618,7 +1630,7 @@ function render(root,ctx){
   frame.append(img);img.src=primary;
   return frame;
  }
- function tags(r){const n=el('p',r.roles.length?r.roles.join(' · '):'Role not classified','ci-roles');if(r.roles.length)n.title='Editorial capability labels; not measured rankings';return n;}
+ function tags(r){const n=el('p',roleLabel(r),'ci-roles');if(r.roles.length)n.title='Editorial capability labels; not measured rankings';return n;}
  function navigate(id){if(ctx.navigate)ctx.navigate(id);else{setSelection(id);draw();}}
  function show(r){navigate(r.id);}
  function profile(r){
@@ -1714,5 +1726,5 @@ function render(root,ctx){
  for(const input of [search,role,own,mode,access].filter(Boolean))input[input===search?'oninput':'onchange']=()=>{limit=48;if(selection!==null)navigate(null);else draw();};
  draw();
 }
-return {catalogState,classPlan,recommend,stockProgress,accessFor,evidenceFor,setupsFor,forgeState,build,skills,skillIcon,skillStats,filter,searchGroups,previewSkills,roles,render,setSelection,readRoute,recordRoute,groupClasses,coverage};
+return {displayRoles,roleLabel,catalogState,classPlan,recommend,stockProgress,accessFor,evidenceFor,setupsFor,forgeState,build,skills,skillIcon,skillStats,filter,searchGroups,previewSkills,roles,render,setSelection,readRoute,recordRoute,groupClasses,coverage};
 });
