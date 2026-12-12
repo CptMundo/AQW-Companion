@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');
+const api=require('../js/merge-dependencies.js');
+const row=(name,rank,trackedPct,missingTypes)=>({project:{name},recommendation:{rank,missingTypes},stats:{trackedPct}});
+const rows=[row('Unknown',3,100),row('Ready',0,0),row('Many',1,99,3),row('Few',1,20,1),row('Check',2,100)];
+assert.deepEqual(api.progressionOrder(rows).map(x=>x.project.name),['Ready','Few','Many','Check','Unknown']);
+assert.equal(rows[0].project.name,'Unknown');
+const accept={join:'/join a',entries:[{type:'goal',item:'Goal A'}],routines:[{roles:[{role:'Accept / check turn-in'}],matches:[{item:'X',missing:3,goals:['A','B','C']}]}]};
+const farm={join:'/join z',entries:[{type:'material',kind:'consume',item:'X',count:3,goals:['A','B']}],routines:[{roles:[{role:'Farm / boss'}],matches:[{item:'X',missing:3,goals:['A','B']},{item:'Y',missing:2,goals:['C']}]}]};
+assert.deepEqual(api.farmingOpportunity(accept),{goals:0,materials:0});
+assert.deepEqual(api.farmingOpportunity(farm),{goals:3,materials:2});
+assert.deepEqual(api.farmingOrder([accept,farm]),[farm,accept]);
+console.log('Progression and farming opportunity checks passed');
