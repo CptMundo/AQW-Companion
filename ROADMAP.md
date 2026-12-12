@@ -2,6 +2,8 @@
 Update when owner changes priorities; don't assume every historical idea is approved. Technical status must be refreshed from main/PRs, not this roadmap.
 ## P0 active
 
+- 2026-12-12 owner approved implementation of points 1, 2 and 4 (Smart Progression V2, Personal Farming V2, performance). PR480 first integration opened; see MASTER for exact-head status. Account Intelligence not approved in this turn. Continue deeper evidence-aware planning and measured optimization; no merge approval yet. Class icon acquisition remains paused.
+
 - 2026-12-12 owner decision: pause remaining Class Index icon acquisition until authorized Wikidot API access/asset transfer is available. PR479 published, 327 distinct icons pending; no repeated retrieval audits. Recommended next product work is account-wide Smart Progression and Personal Farming Planner extension of PR471, then Engine Reliability and measured performance; implementation details to be approved. Existing scope and exclusions unchanged.
 
 - Owner approved Smart Progression Engine, Personal Farming Planner and Engine Reliability; defer Equipment Advisor and Personal Loadouts. PR471 first integration merged and published (main 15a3d9490afee3641a37c23bfb44a737ac66b8cc; 26/26 PR, 18/18 main including Pages): reviewed action ordering in Home, shared farming-map prioritization in existing Wishlist and safe mixed-literal journal parser. Full account-wide progression, broader planning, 114 evidence requests remain. Journal matches main with zero warnings; no new tabs or unauthorized API access.
