@@ -1946,9 +1946,7 @@
           "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification."
         }
       ]
-    }
-  ],
-  "pending": [
+    },
   {
     "schema": 1,
     "id": "endgame-20261212",
@@ -15483,5 +15481,6 @@
     { "requestId": "4b4a985b380ddfab06464ef6ec671daf207225d4b49cff6ae1529a3d7cef6b14", "fingerprint": "c07ee0c5b106aa467e808c073df67ab506c85f2c67410e8cee6a31e8361f2709", "observationId": "d669155dd34ea25585b3ddc06eaf3d60648828924498a67c264a918ea4c083c4", "decision": "approved-for-isolated-validation", "reviewer": "Assistant documentary review", "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification." },
     { "requestId": "85895066f0eeb2262c7741dd9fd965827983433e5373ad19ddc7e35941c43dab", "fingerprint": "cc6c27da5e4efdc19675b800e6ade42b3b91e3471b67ac0d50431b7570db0ca7", "observationId": "bf3c61a0a616cfd63a0f45559bfcf92481971f36b5fdf422504d9253452cc106", "decision": "approved-for-isolated-validation", "reviewer": "Assistant documentary review", "note": "Exact source checked; isolated candidate only, no owner approval for publication or gameplay certification." } ]
 }
-  ]
+  ],
+  "pending": []
 }
