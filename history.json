@@ -807,6 +807,53 @@
         "independentlyVerified": 0,
         "blockedCandidates": 0
       }
+    },
+    {
+      "runId": "48970699810",
+      "at": "2026-12-12T11:50:47.000Z",
+      "baseSha": "8dbef815a4716726ad68538591bd1af2cad0a75b",
+      "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
+      "metrics": {
+        "checks": 237999,
+        "totalChecks": 237999,
+        "requests": 3012,
+        "routed": 2898,
+        "unrouted": 114,
+        "missingArt": 42096,
+        "identityReview": 5903,
+        "seasonalUnassigned": 6091,
+        "externalCalls": 0,
+        "productionApplied": 0,
+        "sourcePages": 48784,
+        "manualObservations": 0,
+        "reviewedCandidates": 0,
+        "eligibleCandidates": 0,
+        "artworkRecords": 48812,
+        "seasonalKnown": 7583,
+        "seasonalAssigned": 1492,
+        "repairCandidateChanges": 0,
+        "repairBlockedSignals": 2888,
+        "classEntries": 375,
+        "classGroups": 373,
+        "classArt": 63,
+        "classSkills": 374,
+        "classRoles": 366,
+        "classIncomplete": 312,
+        "classRequests": 322,
+        "classRouted": 322,
+        "classUnrouted": 0,
+        "uniquePages": 48672,
+        "duplicatePageGroups": 48187,
+        "multiEnginePages": 42238,
+        "targetLinks": 144944,
+        "artworkIdentityReview": 5903,
+        "seasonalMissingMaps": 38,
+        "seasonalUnrouted": 0,
+        "observationsActive": 0,
+        "observationsInactive": 0,
+        "independentlyVerified": 0,
+        "blockedCandidates": 0
+      }
     }
   ]
 }
