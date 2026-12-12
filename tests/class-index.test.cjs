@@ -64,3 +64,35 @@ assert.equal(unrelated.find(x=>x.name==='Bard (Class)').source,url('alternate'))
 assert.equal(api.skillStats(null,null,'Passive'),'Passive');
 assert.equal(api.skillStats(null,2,'Physical'),'Mana unconfirmed · 2s · Physical');
 assert.equal(api.skillStats(0,2,'Physical'),'0 mana · 2s · Physical');
+
+// Full catalog checks use exact identities, including the case-only pair.
+const catalogById=new Map(all.map(row=>[row.id,row]));
+assert.equal(catalogById.size,all.length);
+for(const name of ['PaladinSlayer','PALADINSLAYER']){
+ const rows=api.build(new Map(db.items),new Map(db.acquisition),[{Name:name,Type:'Class',Count:1}],true,art)
+   .filter(row=>row.name.toLowerCase()==='paladinslayer');
+ assert.equal(rows.length,2);
+ assert.deepEqual(rows.filter(row=>row.ownership==='Owned').map(row=>row.name),[name]);
+ assert.equal(new Set(rows.map(row=>row.source)).size,2);
+}
+const kit=name=>api.skills(all.find(row=>row.name===name),existing);
+assert.equal(kit('Giftbox (Class)').length,1);
+assert.equal(kit('Hobo Highlord (Class)').length,4);
+assert.equal(kit('Infinity Hero').length,3);
+assert.equal(kit('Eternal Inversionist (Class) (AC)').find(row=>row[1]==='Ancient Wrap')[3],null);
+assert.equal(kit('Eternal Inversionist (Class) (Non-AC)').find(row=>row[1]==='Ancient Wrap')[3],12);
+assert.equal(kit('Mythic Elemental Warrior (Class)').length,8);
+assert.equal(kit('Troll Spellsmith (Non-AC)').find(row=>row[1]==='Spellsmith Sigil')[4],2);
+assert.equal(kit('Troll Spellsmith (AC)').find(row=>row[1]==='Spellsmith Sigil')[4],5);
+assert.equal(kit('KS Alpha Pirate').length,7);
+assert.equal(kit('CTR Aegis').length,0);
+const additions=require('../data/class_evidence_batches.json').integrated.filter(b=>['legacy-20261212','variants-20261212','directory-a-20261212','directory-b-20261212'].includes(b.id));
+assert.equal(additions.length,4);
+const skillClaims=additions.flatMap(b=>b.submissions.map(o=>o.claim)).filter(c=>c.family==='class-skills');
+assert.equal(skillClaims.length,160);
+assert.equal(skillClaims.reduce((n,x)=>n+x.value.length,0),1227);
+for(const claim of skillClaims){
+ const row=all.find(r=>r.name===claim.name&&r.source===claim.source);
+ assert.ok(row,claim.name);
+ assert.deepEqual(api.skills(row,existing),claim.value,claim.name);
+}
