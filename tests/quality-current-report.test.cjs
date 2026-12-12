@@ -17,7 +17,7 @@ const document={
 };
 const current='a'.repeat(40),previous='b'.repeat(40);
 const row=(runId,baseSha,classSkills)=>({
- runId,baseSha,metrics:{classSkills},at:'2026-12-12T11:02:0'+runId+'Z'
+ runId,baseSha,metrics:{classSkills,classIconLocal:classSkills===374?2082:0},at:'2026-12-12T11:02:0'+runId+'Z'
 });
 const history={schema:1,runs:[row('1',current,30),row('2',current,374),row('3',previous,214)]};
 const journal={schema:1,baseSha:current,total:0,retained:0,batches:[],warnings:[]};
@@ -31,6 +31,7 @@ function verify(count,id){
  const details=tile.children.at(-1).children;
  const skills=details.find(d=>d.children[0]?.textContent==='Skill profiles');
  assert.equal(skills.children[1].textContent,String(count));
+ const icons=details.find(d=>d.children[0]?.textContent==='Local skill icons');assert.equal(icons.children[1].textContent,count===374?'2,082':'0');
  assert.ok(details.at(-1).href.endsWith('/runs/'+id));
  assert.equal(nodes.refresh.disabled,false);
 }
