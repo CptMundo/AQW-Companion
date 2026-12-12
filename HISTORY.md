@@ -39,3 +39,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: PowerShell header control-character error; corrected local free-only test supplied, connection not confirmed. No credential recorded.
 
 - 2026-12-12: local free test returned 401 after manual key entry; recommend rotate and copy key, verify authentication separately. No secret recorded.
+
+- 2026-12-12: repeated PowerShell secure-input control character error; clipboard diagnostic supplied, authentication not confirmed. No credential recorded.
