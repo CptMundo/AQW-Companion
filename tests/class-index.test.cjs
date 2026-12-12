@@ -293,8 +293,11 @@ for(const name of ['ArchFiend (AC)','ArchFiend (0 AC)','Arcana Invoker','ArchMag
 {
  const state=api.catalogState(ownedVariants);
  assert.equal(state.total,292);
- assert.equal(state.owned,1);
+ // BladeMaster is now a documented generic family reference; no exact edition is inferred.
+ assert.equal(state.owned,2);
  assert.equal(state.collected,1);
+ assert.ok(variant('BladeMaster').reference);
+ assert.equal(variant('BladeMaster (Class) (0 AC)').ownership,'Not owned');
  assert.ok(!state.absent.has(variant('ArchFiend (AC)').id));
  assert.ok(!state.absent.has(variant('BladeMaster (Class) (0 AC)').id));
  assert.equal(api.catalogState(all).absent.size,0);
