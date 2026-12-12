@@ -25,3 +25,5 @@ Add dated compact decision/change with PR/head, test evidence, limitations, next
 - 2026-12-12: Claude Code discussed as optional independent reviewer; proposal only, no integration or product changes. PR475/476 remain open; source-permission blocker unchanged. See MASTER.
 
 - 2026-12-12: Claude pricing and independent quotas verified; proposed free review then optional Pro and GitHub handoffs. No implementation or spending authorized.
+
+- 2026-12-12: optional Gemini/Grok and multi-model chat/coordinator discussed; no implementation or billing authorized. See MASTER.
