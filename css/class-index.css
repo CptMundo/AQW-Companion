@@ -47,3 +47,16 @@ html[data-aqwc-background="light"] #class-index h2{color:var(--txt)!important}
 .ci-view-options label{display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;font-size:.85rem}
 .ci-view-options label[hidden]{display:none}
 .ci-view-options input[type=checkbox]{width:16px;height:16px;min-width:0;margin:0;accent-color:var(--cyan);cursor:pointer}
+
+/* Grouped cards keep exact item selection in the profile. */
+.ci-types,.ci-variants{display:flex;flex-wrap:wrap;gap:5px}
+.ci-types span{padding:2px 6px;border:1px solid var(--line);border-radius:6px;font-size:.72rem;line-height:1.25;overflow-wrap:anywhere}
+.ci-types .ci-owned{border-color:currentColor}
+.ci-variants{gap:8px}
+.ci-variants h3{width:100%;margin:0 0 3px}
+.ci-variants .ci-variant{display:grid;gap:3px;min-height:46px;min-width:0;align-content:center;text-align:left;padding:8px 12px;overflow-wrap:anywhere}
+.ci-variant[aria-pressed=true]{opacity:1;cursor:default;box-shadow:inset 0 0 0 2px var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,transparent)}
+.ci-variant:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.ci-strip{display:flex;gap:3px;max-width:100%}
+.ci-strip .ci-skill-icon{flex:0 1 26px;min-width:0;height:auto;width:auto;aspect-ratio:1;font-size:.7rem;line-height:1;color:var(--muted);border-radius:5px}
+@media(max-width:500px){.ci-variants .ci-variant{flex:1 1 112px}.ci-strip{gap:2px}}
