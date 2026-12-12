@@ -285,3 +285,49 @@ for(const name of ['ArchFiend (AC)','ArchFiend (0 AC)','Arcana Invoker','ArchMag
   assert.ok(!api.skillIcon(row,skill,globalThis.AQW_DRAKATH_SKILL_ICONS).startsWith('https:'),name+' · '+skill[1]);
  }
 }
+
+// Collection and planning must use exact records, never ownership from a sibling.
+{
+ const state=api.catalogState(ownedVariants);
+ assert.equal(state.total,292);
+ assert.equal(state.owned,1);
+ assert.equal(state.collected,1);
+ assert.ok(!state.absent.has(variant('ArchFiend (AC)').id));
+ assert.ok(!state.absent.has(variant('BladeMaster (Class) (0 AC)').id));
+ assert.equal(api.catalogState(all).absent.size,0);
+ const exact=name=>all.find(r=>r.name===name);
+ const testCtx={loaded:true,stock:(item,type)=>item==='Abyssal Contract'&&type==='Misc'?1:0,goals:[]};
+ assert.equal(api.classPlan(exact('ArchFiend (0 AC)'),testCtx).ready,true);
+ assert.equal(api.classPlan(exact('ArchFiend (AC)'),testCtx),null);
+ assert.equal(api.classPlan({...exact('ArchFiend (0 AC)'),source:url('wrong')},testCtx),null);
+ assert.equal(api.classPlan(exact('ArchFiend (0 AC)'),{...testCtx,loaded:false}).fraction,null);
+ assert.equal(api.stockProgress([['Coin',6],['Coin',6]],()=>10).ready,false);
+ assert.equal(api.stockProgress([['Coin',6]],()=>null).fraction,null);
+ assert.equal(api.stockProgress([],()=>0).ready,false);
+ assert.ok(api.accessFor(exact('Frostval Barbarian (AC)')).has('Seasonal'));
+ assert.ok(api.accessFor(exact('Chrono ShadowHunter')).has('HeroMart'));
+ assert.ok(!api.accessFor(exact('ArchFiend (0 AC)')).has('Farmable')||!api.accessFor(exact('ArchFiend (0 AC)')).has('Rare'));
+ const group={title:'Encounter',activity:'Ultras',ratings:[{name:'ArchFiend',rating:5,role:'Support'}],url:'https://example.org',team:[{cls:'ArchFiend',slots:['Praxis','Lucky','Anima','Vainglory']}]};
+ assert.equal(api.evidenceFor(exact('ArchFiend (AC)'),'Ultras',group).grade,'S+');
+ assert.equal(api.evidenceFor(exact('ArchFiend (0 AC)'),'Ultras',group),null);
+ assert.equal(api.evidenceFor(exact('ArchMage (Class)'),'Farming').grade,'S');
+ assert.equal(api.evidenceFor(exact('ArchMage (Class)'),'PvP',group),null);
+ assert.equal(api.setupsFor(exact('ArchFiend (AC)'),{fights:[group]})[0].slots.length,4);
+ assert.equal(api.setupsFor(exact('ArchFiend (AC)'),{fights:[{...group,restriction:'❌ Vainglory'}]}).length,0);
+ assert.equal(api.setupsFor(exact('ArchFiend (0 AC)'),{fights:[group]}).length,0);
+ assert.equal(api.forgeState('Helm','Base Forge',{forge:[{slot:'Helm',id:'x',name:'Forge'}],unlocked:new Set(['x'])}).marked,true);
+ assert.equal(api.forgeState('Weapon','Base Forge',{forge:[{slot:'Helm',id:'x',name:'Forge'}]}),null);
+ const plans=new Map(ownedVariants.map(r=>[r.id,api.classPlan(r,testCtx)]));
+ const recommended=api.recommend(ownedVariants,testCtx,state.absent,plans);
+ assert.ok(!recommended.some(i=>i.name.includes('ArchFiend')));
+ assert.equal(api.recommend(ownedVariants,{...testCtx,loaded:false},state.absent,plans).length,0);
+ const gear={name:'Test Cape',type:'Cape',wishlistPinned:true,steps:[{kind:'manual',status:'done'},{kind:'manual',label:'Reach Rank 10'}]};
+ const ranking=api.recommend([],{...testCtx,goals:[gear]},new Set(),new Map());
+ assert.equal(ranking[0].goal,gear);
+ assert.ok(ranking[0].reasons.some(x=>x.includes('Rank 10')));
+ const fights=['workbookUltraFights','workbookOtherFights'].flatMap((key,i)=>Object.entries(JSON.parse(html.split('const '+key+'=')[1].split(';\n')[0])).filter(([,f])=>f.kind==='group'&&f.ratings).map(([id,f])=>({...f,id,activity:i?'Group Boss':'Ultras'})));
+ assert.equal(fights.length,22);
+ const scores=fights.flatMap(f=>all.map(r=>api.evidenceFor(r,f.activity,f)).filter(Boolean));
+ console.log('CLASS_DECISIONS',{encounters:fights.length,ratings:scores.length,setups:all.flatMap(r=>api.setupsFor(r,{fights})).length});
+ assert.ok(scores.length>200);
+}

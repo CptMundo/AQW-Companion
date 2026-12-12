@@ -1113,12 +1113,421 @@ function skillStats(mana,cd,type){
  const cost=mana===null?'Mana unconfirmed':mana+' mana';
  return cost+' · '+cd+'s · '+type;
 }
+
+// Decisions are projections of a snapshot, never assignments of stock or ownership.
+const exactPage=r=>visualFor(r)?r.source.slice(wikiBase.length):'';
+const classGoals=new Map([
+ ['archfiend-0-ac',[['Abyssal Contract',1]]],
+ ['void-highlord-class',[['Roentgenium of Nulgath',15],['Void Crystal A',1],['Void Crystal B',1]]],
+ ['stonecrusher-merge',[["Earth's Song Token",1],['Shaman Armor',1,'Armor']]],
+ ['cryomancer-merge',[['Glacera Ice Token',84]]],
+ ['pyromancer-class-merge',[['Shurpu Blaze Token',84]]],
+ ['blaze-binder-merge',[['Darkness Sigil',1],['Flame Sigil',1]]]
+]);
+const accessPages={
+ Farmable:new Set([...classGoals.keys(),'legion-revenant-class','archmage-class','chaos-avenger','arcana-invoker','dragon-of-time-class','lord-of-order-quest','verus-doomknight-class','king-s-echo','yami-no-ronin-class','archpaladin-0-ac','shaman','master-ranger','lich-class','frostval-barbarian-0-ac']),
+ HeroMart:new Set(['chrono-shadowhunter','cardclasher-class','chronomancer','chronocorruptor','chrono-dataknight','timekiller','infinity-knight','paladin-chronomancer-class']),
+ Seasonal:new Set(['frostval-barbarian-0-ac','frostval-barbarian-ac'])
+};
+function accessFor(r){
+ const slug=exactPage(r),flags=new Set(r.flags||[]);
+ if(!slug)return new Set();
+ if(/^AC(?: \d+)?$/.test(variantOf(r)?.type||''))flags.add('AC');
+ for(const [k,pages] of Object.entries(accessPages))if(pages.has(slug))flags.add(k);
+ if(variantOf(r)?.type==='Merge'||/^Merge \d+$/.test(variantOf(r)?.type||''))flags.add('Farmable');
+ if(flags.has('Rare'))flags.delete('Farmable');
+ return flags;
+}
+function catalogState(rows){
+ const known=rows.filter(r=>exactPage(r)),groups=groupClasses(known);
+ const unresolved=new Set(rows.filter(r=>!exactPage(r)&&r.ownership==='Owned').map(r=>ownedName(r.name)));
+ const unclear=g=>unresolved.has(ownedName(g.label))||g.variants.some(v=>unresolved.has(ownedName(v.canonical))||unresolved.has(ownedName(v.name.replace(/ \(Class\)$/,''))));
+ const owned=g=>g.variants.some(v=>v.ownership==='Owned');
+ const absent=new Set(groups.filter(g=>!unclear(g)&&g.variants.every(v=>v.ownership==='Not in snapshot')).flatMap(g=>g.variants.map(v=>v.id)));
+ return {total:groups.length,owned:groups.filter(owned).length,versions:known.length,
+  collected:known.filter(v=>v.ownership==='Owned').length,absent};
+}
+function stockProgress(needs,read){
+ const totals=new Map();
+ for(const [item,count,type='Misc'] of needs){
+  if(!item||!Number.isSafeInteger(count)||count<=0)return null;
+  const key=JSON.stringify([norm(item),type]);
+  if(!totals.has(key))totals.set(key,{item,type,target:0});
+  totals.get(key).target+=count;
+ }
+ const lines=[...totals.values()].map(n=>{
+  const qty=read?.(n.item,n.type);
+  return {...n,have:Number.isSafeInteger(qty)&&qty>=0?qty:null};
+ });
+ const known=lines.length>0&&lines.every(l=>l.have!==null);
+ const fraction=known?lines.reduce((a,l)=>a+Math.min(1,l.have/l.target),0)/lines.length:null;
+ return {lines,fraction,ready:known&&lines.every(l=>l.have>=l.target)};
+}
+const difficultyNotes=new Map([
+ ['void-highlord-class','Manage HP costs and switch stances.'],
+ ['legion-revenant-class','Time the short Decay window and refresh party buffs.'],
+ ['archpaladin-ac','Time the seal and avoid breaking it too early.'],
+ ['chrono-shadowhunter','Track rounds, reloads and rift timing.'],
+ ['archmage-class','Balance missing health against remaining mana.'],
+ ['arcana-invoker','Track Arcana order and the changing reversed effect.']
+]);
+const activities=['Farming','Solo','Group Boss','Ultras','PvP'];
+const grades=['S+','S','A','B','C','D'];
+const equipment=['Weapon','Class','Helm','Cape'];
+const farmTest=new Map([
+ ['arcana-invoker',1],['archmage-class',2],['king-s-echo',3],['dark-lord',4],
+ ['legion-swordmaster-assassin',6],['scion-of-flames-class',7],
+ ['legion-revenant-class',9],['necrotic-chronomancer',10]
+]);
+const farmSource='https://www.reddit.com/r/AQW/comments/1t9rbjh/day_4_of_testing_farming_classes_arcana_invoker/';
+const workbookName=r=>{
+ if(!exactPage(r)||['chrono-shadowslayer-class','obsidian-paladin-chronomancer-class'].includes(exactPage(r)))return '';
+ return norm(r.canonical||r.name);
+};
+function evidenceFor(r,activity,fight){
+ const slug=exactPage(r);
+ if(!slug)return null;
+ if(activity==='Farming'){
+  const position=farmTest.get(slug);
+  return position?{grade:position===1?'S+':position<=3?'S':position<=6?'A':'B',note:(position===1?'First':position<=3?'Top three':position<=6?'4th–6th':'7th–10th')+' · May 2026 farming test',url:farmSource}:null;
+ }
+ if(!fight||fight.activity!==activity||!['Group Boss','Ultras'].includes(activity))return null;
+ const hit=fight.ratings?.find(v=>norm(v.name)===workbookName(r));
+ if(!hit||!Number.isInteger(hit.rating)||hit.rating<0||hit.rating>5)return null;
+ return {grade:grades[5-hit.rating],note:hit.role+' · '+hit.rating+'/5 in '+fight.title,url:fight.url};
+}
+function setupsFor(r,ctx){
+ if(!exactPage(r))return [];
+ const list=(ctx.presets?.(r.canonical||r.name)||[]).map(p=>({...p,activity:p.activity==='Solo / Boss'?'Solo':p.activity}));
+ for(const fight of ctx.fights||[]){
+  const member=fight.team?.find(t=>norm(t.cls)===workbookName(r));
+  if(!member||member.slots?.length!==4||!member.slots.every(Boolean))continue;
+  const values=member.slots.map(x=>x==='Arcana Concerto'?'Arcana’s Concerto':x);
+  const restriction=fight.restriction||'';
+  if((/Vainglory/i.test(restriction)&&/vainglory/i.test(values[3]))||
+     (/avoid forge helm|❌.*forge helm/i.test(restriction)&&/forge|anima|pneuma|vim|examen|hearty/i.test(values[2])))continue;
+  list.push({activity:fight.activity,title:fight.title,source:fight.url,
+   note:[restriction,'Workbook row '+member.row,'Check the full encounter guide before equipping'].filter(Boolean).join(' · '),
+   slots:equipment.map((label,i)=>[label,values[i]])});
+ }
+ return list;
+}
+function forgeState(label,value,ctx){
+ const key=x=>norm(x).replace(/[’']/g,'').replace(/^base forge$/,'forge');
+ const f=ctx.forge?.find(e=>e.slot===label&&key(e.name)===key(value));
+ return f?{marked:ctx.unlocked?.has(f.id)===true,requirements:f.requirements}:null;
+}
+function wishMatch(r,goals){
+ return goals.find(g=>isClass(g.type)&&ownedName(g.name)===ownedName(r.name));
+}
+function classPlan(r,ctx){
+ const slug=exactPage(r);
+ if(!slug)return null;
+ const needs=classGoals.get(slug);
+ if(!needs)return null;
+ const gate=slug==='stonecrusher-merge'?'Brightoak Rank 10':'';
+ const checked=gate&&wishMatch(r,ctx.goals||[])?.steps?.some(s=>s.kind==='manual'&&s.status==='done'&&s.label==='Verify '+gate);
+ return {...stockProgress(needs,ctx.loaded?ctx.stock:null),gate,checked:!!checked,source:r.source};
+}
+function recommend(rows,ctx,missing,plans){
+ if(!ctx.loaded)return [];
+ const result=[],goals=ctx.goals||[],used=new Set();
+ const ownedRoles=new Set(rows.filter(r=>r.ownership==='Owned').flatMap(r=>r.roles));
+ const seasonal=ctx.events||[];
+ function add(r,goal,plan){
+  const steps=goal?.steps||[],name=r?.name||goal.name;
+  const reasons=[],manual=steps.filter(s=>s.kind==='manual');
+  const rank=manual.find(s=>s.status!=='done'&&/rank \d|reputation/i.test(s.label));
+  const outstanding=manual.filter(s=>s.status!=='done').length;
+  const event=seasonal.find(e=>['frostval','mogloween','dage','nulgath'].some(k=>norm(name).includes(k)&&norm(e.name).includes(k)));
+  const gap=r?.roles.find(role=>!ownedRoles.has(role));
+  let points=0;
+  if(goal?.wishlistPinned){points+=30;reasons.push('Pinned')}
+  if(goal){points+=8;reasons.push('On your Wishlist')}
+  if(plan?.checked)reasons.push(plan.gate+' confirmed in Wishlist');
+  if(plan?.fraction!=null){
+   points+=Math.floor(plan.fraction*50);
+   if(plan.ready){points+=20;reasons.push('Listed materials covered')}
+   else reasons.push(Math.floor(plan.fraction*100)+'% of listed materials');
+  }else if(goal&&steps.length){
+   const done=steps.filter(s=>s.kind==='manual'?s.status==='done':ctx.done?.(s)).length;
+   points+=Math.floor(50*done/steps.length);reasons.push(done+'/'+steps.length+' steps confirmed');
+  }
+  if(gap){points+=5;reasons.push('New role in this snapshot · '+gap)}
+  if(event){points+=4;reasons.push('Calendar match · '+event.name)}
+  if((plan?.gate&&!plan.checked)||rank){reasons.push('Check '+(plan?.gate||rank.label));points-=4}
+  else if(outstanding)reasons.push(outstanding+' manual checks left');
+  if(r&&accessFor(r).has('Seasonal'))reasons.push('Confirm seasonal availability');
+  const next=plan?.lines.find(l=>l.have!==null&&l.have<l.target);
+  if(next)reasons.push('Next · '+next.item+' ×'+(next.target-next.have));
+  else if(plan?.fraction===null)reasons.push('Stock needs verification');
+  result.push({r,goal,name,points,reasons});
+ }
+ for(const r of rows){
+  if(!missing.has(r.id)||!accessFor(r).has('Farmable'))continue;
+  const goal=wishMatch(r,goals),plan=plans.get(r.id);
+  if(!goal&&!plan&&(!r.roles.length||!accessPages.Farmable.has(exactPage(r))))continue;
+  if(goal)used.add(goal);
+  add(r,goal,plan);
+ }
+ for(const goal of goals){
+  if(used.has(goal)||ctx.finished?.(goal)||!goal.steps?.length)continue;
+  if(isClass(goal.type)&&(!rows.some(r=>r.name===goal.name&&missing.has(r.id))||rows.some(r=>r.ownership==='Owned'&&ownedName(r.name)===ownedName(goal.name))))continue;
+  add(null,goal,null);
+ }
+ return result.sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+}
+const sessionChoices={pair:['',''],activity:'Farming',fight:'',grades:new Map(),gear:new Map()};
+
 function render(root,ctx){
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const button=(text,fn,cls='smallbutton')=>{const n=el('button',text,cls);n.type='button';n.onclick=fn;return n;};
  const link=(text,url)=>{const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
  const rows=build(ctx.meta,ctx.acq,ctx.inventory,ctx.loaded,ctx.art),grid=root.querySelector('[data-ci-grid]'),detail=root.querySelector('[data-ci-detail]'),search=root.querySelector('[data-ci-search]'),role=root.querySelector('[data-ci-role]'),own=root.querySelector('[data-ci-own]'),summary=root.querySelector('[data-ci-summary]'),mode=root.querySelector('[data-ci-mode]');
  const alternate=root.querySelector('[data-ci-alternate]');
+ const state=sessionChoices,collection=catalogState(rows),catalog=rows.filter(r=>exactPage(r));
+ const plans=new Map(catalog.map(r=>[r.id,classPlan(r,ctx)]));
+ const goals=ctx.goals||[],fights=ctx.fights||[];
+ const access=root.querySelector('[data-ci-access]'),progress=root.querySelector('[data-ci-progress]');
+ const choose=(label,options,value,onchange)=>{
+  const select=el('select');select.setAttribute('aria-label',label);
+  for(const [id,title] of options){const opt=el('option',title);opt.value=id;select.append(opt)}
+  select.value=value;select.onchange=()=>onchange(select.value);return select;
+ };
+ const fine=t=>el('p',t,'muted tiny');
+ const section=title=>{const panel=el('section',undefined,'ci-section');panel.append(el('h3',title));return panel};
+ function meter(count,total){
+  const bar=el('progress');bar.max=total||1;bar.value=count;
+  bar.setAttribute('aria-label','Class groups owned');return bar;
+ }
+ if(progress){
+  progress.replaceChildren();
+  if(!ctx.loaded)progress.append(fine('Import a full inventory to see collection progress and farm suggestions.'));
+  else{
+   progress.append(el('strong',collection.owned+' / '+collection.total+' classes'),meter(collection.owned,collection.total),
+    el('span',collection.collected+' / '+collection.versions+' versions','muted tiny'));
+   if(rows.length>catalog.length)progress.append(fine((rows.length-catalog.length)+' unlinked inventory or catalog entries are excluded from progress.'));
+  }
+ }
+ function chooseMode(value){
+  mode.value=value;limit=48;
+  if(selection!==null)navigate(null);else draw();
+ }
+ function filters(){
+  const kind=access?.value;
+  return rows.filter(r=>{
+   if(own.value==='missing'&&!collection.absent.has(r.id))return false;
+   if(!kind||kind==='all')return true;
+   if(kind==='ready')return plans.get(r.id)?.ready&&r.ownership==='Not in snapshot';
+   if(kind==='tracked')return !!wishMatch(r,goals);
+   return accessFor(r).has(kind);
+  });
+ }
+ function actions(r,box){
+  const bar=el('div',undefined,'ci-actions');
+  if(ctx.addGoal&&exactPage(r)){
+   const tracked=wishMatch(r,goals);
+   if(tracked)bar.append(button('View in Wishlist',()=>ctx.openGoal(tracked)));
+   else if(r.ownership!=='Owned'){
+    const add=button('+ Add to Wishlist',()=>{
+     if(ctx.addGoal(r,plans.get(r.id))){
+      add.textContent='View in Wishlist';add.onclick=()=>ctx.openGoal(r);
+     }
+    });
+    bar.append(add);
+   }
+  }
+  if(exactPage(r))bar.append(button('Compare',()=>{
+   const other=state.pair.find(id=>id!==r.id&&catalog.some(v=>v.id===id));
+   state.pair=[r.id,other||''];chooseMode('compare');
+  }));
+  box.append(bar);
+ }
+ function ingredients(r){
+  const plan=plans.get(r.id);
+  if(!plan)return;
+  const panel=section('Merge materials');
+  for(const l of plan.lines){
+   const line=el('div',undefined,'ci-line');
+   line.append(el('span',l.item),el('strong',(l.have??'?')+' / '+l.target,l.have>=l.target?'ci-owned':''));
+   panel.append(line);
+  }
+  if(plan.ready)panel.append(el('strong','Listed materials covered','ci-owned'));
+  panel.append(fine((plan.gate?plan.gate+(plan.checked?' marked complete. ':' required. '):'')+'Bag and bank combined. Check access and turn-in requirements in game.'),link('Merge source ↗',plan.source));
+  detail.append(panel);
+ }
+ function slotStatus(cell,label,value){
+  const status=forgeState(label,value,ctx);
+  if(!status)return;
+  cell.append(el('small',status.marked?'Tracked unlocked':'Not marked unlocked',status.marked?'ci-owned':'muted'));
+  if(!status.marked&&status.requirements){
+   const check=el('details');check.append(el('summary','Requirements'),fine(status.requirements));cell.append(check);
+  }
+ }
+ function setupCard(build){
+  const block=el('div',undefined,'ci-setup'),slots=el('div',undefined,'ci-slots');
+  if(build.title)block.append(el('strong',build.title));
+  for(const [label,value] of build.slots){
+   const cell=el('div');cell.append(el('small',label,'muted'),el('strong',value||'Not documented'));
+   slotStatus(cell,label,value);slots.append(cell);
+  }
+  block.append(slots);
+  if(build.note)block.append(fine(build.note));
+  if(build.alternative)block.append(fine('Alternative · '+build.alternative));
+  if(build.source)block.append(link('Build source ↗',build.source));
+  return block;
+ }
+ function buildPanel(r){
+  const builds=section('Enhancements'),options=setupsFor(r,ctx);
+  const picker=el('div',undefined,'ci-actions'),body=el('div'),editor=el('details',undefined,'ci-editor');
+  let activity=options.some(p=>p.activity===state.activity)?state.activity:options[0]?.activity||state.activity;
+  let encounter='';
+  function refresh(){
+   const current=options.filter(p=>p.activity===activity);
+   picker.replaceChildren(choose('Build activity',activities.map(a=>[a,a]),activity,v=>{activity=v;encounter='';refresh()}));
+   if(current.length>1)picker.append(choose('Encounter',current.map((p,i)=>[String(i),p.title||activity]),encounter||'0',v=>{encounter=v;refresh()}));
+   if(ctx.openForge)picker.append(button('Forge Tracker',ctx.openForge));
+   const build=current[Number(encounter)];
+   body.replaceChildren(build?setupCard(build):fine('No reviewed four-slot setup for this activity yet.'));
+   if(activity==='PvP')body.append(link('AQW PvP guide ↗','https://www.aq.com/lore/guides/pvpguide'));
+   if(r.baseRecommendation)body.append(fine('Wiki base enhancement · '+r.baseRecommendation));
+   editor.replaceChildren(el('summary','Plan your own setup · this session'));
+   const key=JSON.stringify([r.id,activity,build?.title]),draft=state.gear.get(key)||{};
+   const slots=el('div',undefined,'ci-slots');
+   for(const [i,label] of equipment.entries()){
+    const base=build?.slots[i]?.[1]||'';
+    const values=[...new Set([base,'Lucky','Wizard','Fighter','Healer','Thief','Hybrid','Adventurer',...(ctx.forge||[]).filter(f=>f.slot===label).map(f=>f.name)].filter(Boolean))];
+    const cell=el('div'),status=el('div');
+    const select=choose('Plan '+label,[['','Choose…'],...values.map(v=>[v,v])],draft[label]??base,v=>{
+     draft[label]=v;state.gear.set(key,draft);status.replaceChildren();slotStatus(status,label,v);
+    });
+    slotStatus(status,label,select.value);
+    cell.append(el('small',label),select,status);slots.append(cell);
+   }
+   editor.append(slots,fine('Personal choices stay in this tab. Unlock status comes from your Forge Tracker.'));
+  }
+  refresh();builds.append(picker,body,editor);detail.append(builds);
+ }
+ function ratingsControls(panel,allowPersonal){
+  const line=el('div',undefined,'ci-actions');
+  if(allowPersonal)line.append(choose('Ranking source',[['source','Source ratings'],['personal','My tiers · this session']],state.personal?'personal':'source',v=>{state.personal=v==='personal';draw()}));
+  line.append(choose('Activity',activities.map(a=>[a,a]),state.activity,v=>{state.activity=v;state.fight='';draw()}));
+  const entries=fights.filter(f=>f.activity===state.activity);
+  if(entries.length){
+   if(!entries.some(f=>f.id===state.fight))state.fight=entries[0].id;
+   line.append(choose('Boss',entries.map(f=>[f.id,f.title]),state.fight,v=>{state.fight=v;draw()}));
+  }
+  panel.append(line);
+  return entries.find(f=>f.id===state.fight);
+ }
+ function explanation(panel,fight){
+  if(fight){
+   panel.append(fine('Encounter ratings · 12 Dec 2026 snapshot. S+ = 5 stars, S = 4, A = 3, B = 2, C = 1, D = 0. Each score is for the listed role and boss.'),link('Community workbook ↗',fight.url));
+  }else if(state.activity==='Farming'){
+   panel.append(fine('Batata-Sofi · 11 May 2026. Static weapon with 51% boost, no potions or other boosts. Companion bands use the published order. S+ = 1st, S = 2–3, A = 4–6, B = 7–10. Unclear versions omitted. Results may change with balance updates.'),link('Farming test ↗',farmSource));
+  }else panel.append(fine('No comparable scores for this activity yet. Use My tiers to make your own list.'));
+ }
+ function compare(){
+  const panel=section('Compare classes'),fight=ratingsControls(panel,false);
+  const pair=[0,1].map(i=>catalog.find(r=>r.id===state.pair[i]));
+  const columns=el('div',undefined,'ci-pair');
+  for(const i of [0,1]){
+   const r=pair[i],column=el('div');
+   const choices=catalog.filter(x=>x.id!==pair[1-i]?.id);
+   column.append(choose('Class '+(i+1),[['','Choose a class…'],...choices.map(x=>[x.id,x.name])],r?.id||'',value=>{state.pair[i]=value;draw()}));
+   if(r){
+    const open=button('',()=>show(r),'ci-compare-open');
+    open.append(picture(r),el('strong',r.name));column.append(open,el('small',r.ownership,r.ownership==='Owned'?'ci-owned':'muted'));
+   }
+   columns.append(column);
+  }
+  panel.append(columns);
+  const metric=(label,read)=>{
+   const line=el('div',undefined,'ci-pair ci-metric');line.append(el('strong',label));
+   for(const r of pair){
+    const result=r?read(r):'—';line.append(typeof result==='string'?el('span',result):result);
+   }
+   panel.append(line);
+  };
+  if(pair.some(Boolean)){
+   metric('Roles',r=>r.roles.join(' · ')||'Unclassified');
+   metric('Farming test',r=>evidenceFor(r,'Farming')?.note||'Unranked');
+   metric('Solo',r=>r.roles.includes('Solo DPS')?'Solo DPS role':'No solo rating');
+   metric('Survivability',r=>r.roles.filter(v=>['Tank','Healer','Defensive Support'].includes(v)).join(' · ')||'Not rated');
+   metric('Support',r=>r.roles.filter(v=>/Support|Healer/.test(v)).join(' · ')||'Not rated');
+   metric('Difficulty',r=>difficultyNotes.get(exactPage(r))||'Not rated');
+   metric(state.activity+' · rating',r=>{const hit=evidenceFor(r,state.activity,fight);return hit?hit.grade+' · '+hit.note:'Unranked'});
+   metric('Enhancements',r=>{
+    const b=setupsFor(r,ctx).find(x=>x.activity===state.activity&&(!fight||x.title===fight.title));
+    return b?setupCard(b):'No reviewed setup';
+   });
+   metric('Active skills',r=>{const box=el('div');for(const s of previewSkills(skills(r,ctx.skillRows)))box.append(fine(s[0]+' · '+s[1]+' · '+skillStats(s[3],s[4],s[5])));return box});
+   metric('Sources',r=>link('Class page ↗',r.source));
+   panel.append(fine('Difficulty notes describe mechanics from each class page. They are editorial observations, not measured scores.'),link('Farming test ↗',farmSource));
+   explanation(panel,fight);
+  }
+  panel.append(button('Back to classes',()=>chooseMode('index')));grid.append(panel);
+ }
+ function tiers(matches){
+  const panel=section('Tier List'),fight=ratingsControls(panel,true);
+  const available=matches.flatMap(g=>g.variants).filter(exactPage);
+  const ratingKey=r=>JSON.stringify([r.id,state.activity,fight?.id||'']);
+  const ranked=new Map(grades.map(g=>[g,[]]));
+  for(const r of available){
+   const hit=state.personal?state.grades.get(ratingKey(r)):evidenceFor(r,state.activity,fight);
+   if(hit)ranked.get(hit.grade).push({r,hit});
+  }
+  if(state.personal){
+   const tools=el('div',undefined,'ci-actions');
+   const select=choose('Class to rank',[['','Select a version…'],...available.map(r=>[r.id,r.name])],'',()=>{});
+   const grade=choose('Your grade',[...grades,'Unranked'].map(g=>[g,g]),'A',()=>{});
+   const note=el('input');note.placeholder='Reason for this grade';note.maxLength=180;note.setAttribute('aria-label',note.placeholder);
+   const change=button('Apply grade',()=>{
+    const r=available.find(v=>v.id===select.value);if(!r){select.focus();return}
+    if(grade.value==='Unranked')state.grades.delete(ratingKey(r));
+    else state.grades.set(ratingKey(r),{grade:grade.value,note:note.value.trim()||'Personal rating'});
+    draw();
+   });
+   tools.append(select,grade,note,change);panel.append(tools,fine('Personal ratings stay in this tab and are separate from community sources.'));
+  }else explanation(panel,fight);
+  let count=0;
+  for(const [grade,members] of ranked){
+   const line=el('div',undefined,'ci-tier'),tiles=el('div',undefined,'ci-tiles');
+   line.append(el('strong',grade),tiles);
+   for(const {r,hit} of members){
+    const tile=button('',()=>show(r),'ci-tile');
+    tile.append(picture(r),el('strong',r.name),el('small',hit.note,'muted'));
+    if(r.ownership==='Owned')tile.append(el('small','Owned','ci-owned'));
+    tiles.append(tile);count++;
+   }
+   if(!members.length)tiles.append(el('small','—','muted'));
+   panel.append(line);
+  }
+  summary.textContent=count+' rated · '+(available.length-count)+' unranked';
+  panel.append(fine('Unranked versions have no matching assessment. Community sources have not been independently playtested here.'));
+  grid.append(panel);
+ }
+ function nextFarm(){
+  const panel=section('What should I farm next?');
+  grid.append(panel);summary.textContent='Farm suggestions';
+  if(!ctx.loaded){panel.append(fine('Import a full inventory to compare your materials, Wishlist and class roles.'));return}
+  const list=recommend(catalog,ctx,collection.absent,plans);
+  panel.append(fine('Prioritizes your pinned goals, material progress and roles missing from the snapshot. Check rank and event access in game. Each goal uses the same snapshot independently.'));
+  const method=el('details');method.append(el('summary','How suggestions are sorted'),fine('Up to 50 points for the average share of each material or for completed steps, 30 for a pin, 20 for covered materials, 8 for a tracked goal, 5 for a new role and 4 for a matching calendar theme. An unconfirmed rank costs 4 points. Ties use name order. No time or difficulty estimates.'));
+  panel.append(method);
+  const options=el('div',undefined,'ci-actions');
+  if(ctx.openWishlist)options.append(button('Open Wishlist',ctx.openWishlist));
+  options.append(button('Browse classes',()=>chooseMode('index')));panel.append(options);
+  if(!list.length)panel.append(fine('No eligible goals found. Add a class or equipment goal to Wishlist.'));
+  for(const [i,rec] of list.slice(0,6).entries()){
+   const box=el('div',undefined,'ci-suggestion'),copy=el('div');
+   if(rec.r)box.append(picture(rec.r));
+   copy.append(el('strong',(i+1)+'. '+rec.name),fine(rec.reasons.join(' · ')));
+   const open=button(rec.r?'View class':'View goal',()=>rec.r?show(rec.r):ctx.openGoal?.(rec.goal));
+   copy.append(open);box.append(copy);panel.append(box);
+  }
+ }
+
  function highlight(node,value){
   const term=searchText(search.value),i=term&&!shortcuts.has(term)?searchText(value).indexOf(term):-1;
   if(i<0){node.textContent=value;return;}
@@ -1194,7 +1603,7 @@ function render(root,ctx){
  function navigate(id){if(ctx.navigate)ctx.navigate(id);else{setSelection(id);draw();}}
  function show(r){navigate(r.id);}
  function profile(r){
-  grid.hidden=true;detail.hidden=false;detail.replaceChildren(button('← All classes',()=>{navigate(null);search.focus();}));const head=el('div',undefined,'ci-profile-head'),info=el('div');info.append(el('h2',r.name),tags(r),el('p',[r.ownership,...r.flags].join(' · '),'muted tiny'));if(r.source)info.append(link(directoryPages.has(r.source)?'AQW Wiki · source & acquisition ↗':'AQW Wiki · source ↗',r.source));
+  grid.hidden=true;detail.hidden=false;detail.replaceChildren(button(mode.value==='index'?'← All classes':'← Back to results',()=>{navigate(null);(mode.value==='index'?search:mode).focus();}));const head=el('div',undefined,'ci-profile-head'),info=el('div');info.append(el('h2',r.name),tags(r),el('p',[r.ownership,...r.flags].join(' · '),'muted tiny'));if(r.source)info.append(link(directoryPages.has(r.source)?'AQW Wiki · source & acquisition ↗':'AQW Wiki · source ↗',r.source));
   if(!directoryPages.has(r.source))info.append(button('How to obtain',()=>ctx.obtain(r.name)));
   if(r.art?.original){
    const credits=el('details',undefined,'ci-credits');
@@ -1202,7 +1611,7 @@ function render(root,ctx){
    if(r.art.alternate)credits.append(' · ',link('Alternate image ↗',r.art.alternate.original));
    info.append(credits);
   }
-  head.append(picture(r),info);detail.append(head);
+  actions(r,info);head.append(picture(r),info);detail.append(head);
   if(r.source&&['hollowborn-vindicator-member-preview','legion-paladin-member-trial','void-highlord-tester','umbra-infinity-demo-class','cryomancer-mini-pet-coming-soon','giftbox-class','necromancer-ptr','legion-doomknight-tester','legion-revenant-member-test','lightcaster-test','pvp-test-healer','pvp-test-bard'].includes(r.source.slice(wikiBase.length))){
    info.append(el('p','Historical or test version. Skills apply only to this entry.','muted tiny'));
   }
@@ -1223,6 +1632,7 @@ function render(root,ctx){
     detail.append(section);
    }
   }
+  ingredients(r);buildPanel(r);
   const ss=skills(r,ctx.skillRows),sec=el('section',undefined,'ci-section');sec.append(el('h3','Skills & effects'),el('p','Base mana and cooldown before modifiers. Source summaries, not encounter rotations.','muted tiny'));
   if(r.source===wikiBase+'ctr-aegis'&&r.name==='CTR Aegis'){
    sec.append(el('p','CTR Aegis held different abilities during testing. It was replaced by a Limited Event Coin on January 20, 2023. No fixed skill set is documented.'));
@@ -1235,21 +1645,24 @@ function render(root,ctx){
    body.append(title,el('p',skillStats(mana,cd,type),'muted tiny'),description);
    row.append(ico,body);sec.append(row);
   }
-  detail.append(sec);const builds=el('section',undefined,'ci-section');builds.append(el('h3','Enhancements'));const presets=r.source?ctx.presets(r.canonical||r.name):[];if(!presets.length)builds.append(el('p','No verified setup yet.','muted tiny'));
-  for(const p of presets){const block=el('div',undefined,'ci-setup');block.append(el('strong',p.activity));const slots=el('div',undefined,'ci-slots');for(const [label,value] of p.slots){const cell=el('div');cell.append(el('small',label,'muted'),el('strong',value||'Not documented'));slots.append(cell);}block.append(slots,el('p',p.note||'Community example; not a universal best build.','muted tiny'));if(p.source)block.append(link('Build source ↗',p.source));builds.append(block);}if(r.baseRecommendation){builds.append(el('p','Wiki base enhancement: '+r.baseRecommendation+' (not a tested Forge loadout).','muted tiny'));}if(presets.length||r.baseRecommendation)detail.append(builds);
+  detail.append(sec);
  }
  function draw(){
   const selected=rows.find(r=>r.id===selection);
+  const filtersBox=root.querySelector('[data-ci-filters]');
+  if(filtersBox)filtersBox.hidden=!!selected||['compare','next'].includes(mode.value);
   alternate.parentElement.hidden=selected?!selected.art?.alternate:mode.value==='tier';
   if(selected){
-   mode.value='index';
+
    const count=skills(selected,ctx.skillRows).length;
    summary.textContent=selected.source===wikiBase+'ctr-aegis'?'Rotating test class':count+(count===1?' skill':' skills');
    profile(selected);return;
   }detail.hidden=true;grid.hidden=false;grid.replaceChildren();
-  const matches=searchGroups(rows,search.value,role.value,own.value,ctx.skillRows);
+  if(mode.value==='compare'){summary.textContent='Compare';compare();return}
+  if(mode.value==='next'){nextFarm();return}
+  const matches=searchGroups(filters(),search.value,role.value,own.value==='missing'?'all':own.value,ctx.skillRows);
   summary.textContent=matches.length+(matches.length===1?' class group':' class groups');
-  if(mode.value==='tier'){const panel=el('section',undefined,'ci-section');panel.append(el('h3','Tier List'),el('p','Rankings are not available yet.','muted'),button('Browse classes',()=>{mode.value='index';draw();}));grid.append(panel);return;}
+  if(mode.value==='tier'){tiers(matches);return}
   for(const g of matches.slice(0,limit)){
    const r=g.primary,card=button('',()=>show(r),'ci-card');
    card.append(picture(r,true),el('strong',g.label));
@@ -1271,14 +1684,16 @@ function render(root,ctx){
    const status=g.variants.length>1&&r.ownership!=='Unknown'?
     g.variants.filter(v=>v.ownership==='Owned').length+' of '+g.variants.length+' owned':r.ownership;
    card.append(tags(r),el('small',status,r.ownership==='Owned'?'ci-owned':'muted'));
+   const ready=g.variants.filter(v=>v.ownership==='Not in snapshot'&&plans.get(v.id)?.ready);
+   if(ready.length)card.append(el('small','Materials covered · '+ready.map(v=>variantOf(v)?.type||v.name).join(', '),'ci-owned'));
    grid.append(card);
   }
   if(matches.length>limit)grid.append(button('Show more ('+(matches.length-limit)+')',()=>{limit+=48;draw();}));
   if(!matches.length)grid.append(el('p',rows.length?'No matching classes.':'Catalog loading or unavailable.','muted'));
  }
  alternate.onchange=draw;
- for(const input of [search,role,own,mode])input[input===search?'oninput':'onchange']=()=>{limit=48;if(selection!==null)navigate(null);else draw();};
+ for(const input of [search,role,own,mode,access].filter(Boolean))input[input===search?'oninput':'onchange']=()=>{limit=48;if(selection!==null)navigate(null);else draw();};
  draw();
 }
-return {build,skills,skillIcon,skillStats,filter,searchGroups,previewSkills,roles,render,setSelection,readRoute,recordRoute,groupClasses,coverage};
+return {catalogState,classPlan,recommend,stockProgress,accessFor,evidenceFor,setupsFor,forgeState,build,skills,skillIcon,skillStats,filter,searchGroups,previewSkills,roles,render,setSelection,readRoute,recordRoute,groupClasses,coverage};
 });

@@ -1,0 +1,52 @@
+'use strict';
+const assert=require('node:assert/strict');
+module.exports=async function classDecisions(page,selectTheme,capture){
+ const root=page.locator('#class-index'),mode=root.locator('[data-ci-mode]'),search=root.locator('[data-ci-search]');
+ const pick=async(label,value)=>root.getByLabel(label,{exact:true}).selectOption(value);
+ const fit=async label=>{
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+  assert.ok(overflow<=2,label+' overflow '+overflow);
+ };
+ await page.locator('.primarynav [data-group="builds"]').click();
+ await root.locator('[data-ci-progress]').getByText(/292 classes/).waitFor({timeout:20000});
+ await search.fill('ArchFiend');
+ await root.locator('.ci-card').click();
+ await root.locator('.ci-variant').filter({hasText:'0 AC'}).evaluate(b=>{if(!b.disabled)b.click()});
+ await root.getByText('Abyssal Contract',{exact:true}).waitFor();
+ await root.getByRole('button',{name:'+ Add to Wishlist'}).click();
+ await root.getByRole('button',{name:'View in Wishlist'}).waitFor();
+ const goals=await page.evaluate(()=>JSON.parse(localStorage.getItem('aqw-companion-unlocks')));
+ const target=goals.filter(g=>g.name==='ArchFiend (0 AC)');
+ assert.equal(target.length,1);assert.equal(target[0].type,'Class');
+ assert.ok(target[0].steps.some(s=>s.item==='Abyssal Contract'));
+ await root.getByRole('button',{name:'Compare',exact:true}).click();
+ await pick('Class 2',{label:'Legion Revenant (Class)'});
+ await pick('Activity','Ultras');
+ await pick('Boss',{label:'Ultra Ezrajal'});
+ assert.match(await root.locator('.ci-metric').allTextContents().then(a=>a.join(' ')),/5 in Ultra Ezrajal/);
+ for(const [width,theme] of [[1360,'light'],[390,'stars'],[320,'dark']]){
+  await page.setViewportSize({width,height:850});await selectTheme(theme);
+  await fit('compare '+width);if(width===390)await capture('class-compare-mobile');
+ }
+ await mode.selectOption('tier');await search.fill('');
+ await root.locator('.ci-tile').first().waitFor();
+ await fit('tier');assert.equal(await root.locator('.ci-tier').count(),6);
+ await pick('Activity','Farming');
+ await root.locator('.ci-tile').filter({hasText:'Arcana Invoker'}).waitFor();
+ await pick('Ranking source','personal');
+ await pick('Class to rank',{label:'Shaman'});await pick('Your grade','S');
+ await root.getByRole('button',{name:'Apply grade'}).click();
+ assert.equal(await root.locator('.ci-tile').count(),1);
+ await pick('Ranking source','source');
+ await mode.selectOption('next');
+ await root.locator('.ci-suggestion').first().waitFor();await fit('farm');
+ await mode.selectOption('index');
+ await pick('Acquisition or progress','tracked');
+ await root.locator('.ci-card').filter({hasText:'ArchFiend'}).click();
+ await pick('Build activity','PvP');
+ await root.locator('.ci-editor summary').click();
+ await pick('Plan Helm','Anima');
+ await root.locator('.ci-editor').getByText('Not marked unlocked').waitFor();
+ await fit('profile');
+ console.log('CLASS_DECISIONS_BROWSER_OK');
+};
