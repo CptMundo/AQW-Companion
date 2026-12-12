@@ -203,7 +203,7 @@ for(const r of all){
  if(complete)completeKits++;
 }
 assert.deepEqual([...copies].sort(),fs.readdirSync('assets/class-skills').filter(x=>x.endsWith('.png')).map(x=>'assets/class-skills/'+x).sort());
-assert.ok(localUses>=1949&&completeKits>=158&&sources.size>=166);
+assert.ok(localUses>=2082&&completeKits>=208&&sources.size>=207);
 assert.ok(results('Cutlass Combo').every(g=>g.primary.art&&api.skillIcon(g.primary,g.skill).startsWith('assets/')));
 for(const r of results('VHL').map(g=>g.primary))assert.ok(api.skills(r,existing).every(s=>api.skillIcon(r,s).startsWith('assets/')));
 console.log('LOCAL_SKILL_ICONS',{localUses,completeKits,distinct:sources.size});

@@ -51,3 +51,7 @@ The ordinary grid now shows up to five active slots, sorted numerically. On the 
 On 2026-12-12, 43 original skill PNGs were verified in selected rendered Companion profiles. Each retains the filename under https://aqwwiki.wdfiles.com/local--files/classes-skills/ already recorded for that slot. They cover Abyssal Angel, Arachnomancer, ArchFiend, Arcana Invoker, ArchMage, Blaze Binder, Legion DoomKnight, DeathKnight, DeathKnight Lord and Frostval Barbarian, plus entries with the same documented asset URL. No icon was inferred from the family label. Contributor and game-art attribution above applies.
 
 Local profile coverage is 1,949 of 2,901 placements, 166 distinct local icons including 24 embedded, and 158 complete kits. 952 placements still depend on 370 external references. The unfiltered card previews gained 51 local placements. The previous intermediate release had 730 local placements across 215 cards.
+
+### Near-complete profiles · 2026-12-12
+
+41 additional exact PNG filenames from 21 displayed profiles cover 133 more placements and complete another 50 variants. 40 distinct byte sequences were decoded. Skill54.png and Skill68.png share bytes and retain their separate source filenames. Use the existing contributor credits and classes-skills URL above. The current totals are 2,082 local placements, 208 complete kits, 207 local icon references and 329 remaining remote references covering 819 slots. The default grid uses 880 local active images on 225 cards. No external requests added.
