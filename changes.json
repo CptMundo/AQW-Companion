@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "baseSha": "f2a494d4ab97bae451d9b5570d4e821ec103fa81",
+  "baseSha": "2473ee16e2aa1c674422b59308c419ec63783f43",
   "scope": "Tracked public data merged in recent first-parent Git history; not deployment or engine authorship verification. Selected structured sources only.",
   "commitsCompared": 20,
-  "total": 42,
-  "retained": 42,
+  "total": 34,
+  "retained": 34,
   "counts": {
-    "skill": 32,
+    "skill": 24,
     "artwork": 5,
     "class": 5
   },
@@ -517,136 +517,6 @@
           }
         }
       ]
-    },
-    {
-      "commit": "f81249ca4b996b4ee2ea6a19afbb6204c871655c",
-      "at": "2026-12-11T14:33:41+01:00",
-      "counts": {
-        "skill": 8
-      },
-      "total": 8,
-      "changes": [
-        {
-          "kind": "skill",
-          "name": "ShadowScythe General",
-          "source": null,
-          "field": "Shadow Slam",
-          "action": "added",
-          "before": null,
-          "after": [
-            "Skill268.png",
-            0,
-            3,
-            "Physical",
-            "Single target; builds Consuming Shadows, trades resistance for skill damage and briefly reduces enemy haste and damage."
-          ]
-        },
-        {
-          "kind": "skill",
-          "name": "ShadowScythe General",
-          "source": null,
-          "field": "Shadow Blast",
-          "action": "added",
-          "before": null,
-          "after": [
-            "Skill269.png",
-            0,
-            8,
-            "Hybrid",
-            "Up to six enemies; chance to petrify, stacks Consuming Shadows and grants haste."
-          ]
-        },
-        {
-          "kind": "skill",
-          "name": "ShadowScythe General",
-          "source": null,
-          "field": "Bone Picker",
-          "action": "added",
-          "before": null,
-          "after": [
-            "Skill270.png",
-            0,
-            6,
-            "Hybrid",
-            "Up to six enemies; builds Consuming Shadows and stacking damage/healing power."
-          ]
-        },
-        {
-          "kind": "skill",
-          "name": "ShadowScythe General",
-          "source": null,
-          "field": "Undead Rebirth",
-          "action": "added",
-          "before": null,
-          "after": [
-            "Skill271.png",
-            0,
-            10,
-            "Hybrid",
-            "Self healing over time, Decay on up to six enemies and Shadow Seal against specified light auras."
-          ]
-        },
-        {
-          "kind": "skill",
-          "name": "ShadowScythe General",
-          "source": null,
-          "field": "Shadow Void",
-          "action": "added",
-          "before": null,
-          "after": [
-            "Skill272.png",
-            0,
-            12,
-            "Hybrid",
-            "Consumes Consuming Shadows for a guaranteed critical hit; up to six targets, reduces dodge and hit chance."
-          ]
-        },
-        {
-          "kind": "skill",
-          "name": "ShadowScythe General",
-          "source": null,
-          "field": "Living Dead",
-          "action": "added",
-          "before": null,
-          "after": [
-            "Skill273.png",
-            null,
-            null,
-            "Passive",
-            "Damage resistance up to 80% and resistance to damage-resistance debuffs."
-          ]
-        },
-        {
-          "kind": "skill",
-          "name": "ShadowScythe General",
-          "source": null,
-          "field": "Unblindable",
-          "action": "added",
-          "before": null,
-          "after": [
-            "Skill273.png",
-            null,
-            null,
-            "Passive",
-            "+30% hit chance."
-          ]
-        },
-        {
-          "kind": "skill",
-          "name": "ShadowScythe General",
-          "source": null,
-          "field": "Sepulchure's Blessing",
-          "action": "added",
-          "before": null,
-          "after": [
-            "Skill273.png",
-            null,
-            null,
-            "Passive",
-            "+20% critical chance."
-          ]
-        }
-      ]
     }
   ],
   "warnings": [
@@ -667,21 +537,6 @@
     },
     {
       "commit": "20cfc88623f7ee958397a0235d651ccabacd4855",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "ab5b07af3fd77e808e122772d95f29cf2ea583aa",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "f81249ca4b996b4ee2ea6a19afbb6204c871655c",
-      "path": "index.html",
-      "reason": "Source format unavailable or unsupported"
-    },
-    {
-      "commit": "1d10a4dff20abdcfe76c0af7a517ad44522fdc83",
       "path": "index.html",
       "reason": "Source format unavailable or unsupported"
     }
