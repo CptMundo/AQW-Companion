@@ -72,6 +72,7 @@ async function main(){
     }
    }
   }
+  await require('../tests/class-decisions.browser.cjs')(page,selectTheme,capture);
   const report={scope:'Synthetic inventory; external requests blocked; 1360/390 viewport widths, not physical device. Hidden/internal views invoked through existing handlers. Whole-page horizontal overflow is a release regression; intentional internal scroll regions are not certified.',guest,rows,errors};
   fs.writeFileSync(path.join(out,'matrix.json'),JSON.stringify(report,null,2)+'\n');
   console.log('UX_MATRIX '+JSON.stringify({guest:guest.length,views:rows.length,overflow:rows.filter(r=>r.documentOverflow>2).map(r=>[r.tab,r.theme,r.width,r.documentOverflow]),errors}));
