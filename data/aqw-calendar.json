@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T18:34:28+00:00",
-  "newsCheckedAt": "2026-12-12T18:34:28+00:00",
-  "designNotesCheckedAt": "2026-12-12T18:34:28+00:00",
+  "updatedAt": "2026-12-13T09:10:58+00:00",
+  "newsCheckedAt": "2026-12-13T09:10:58+00:00",
+  "designNotesCheckedAt": "2026-12-13T09:10:58+00:00",
   "status": "News page fetched; Design Notes dated sections imported; not live boost status; other announcement formats may be missing",
   "sources": [
     "https://www.artix.com/calendar/",
@@ -249,6 +249,31 @@
       "url": "https://www.aq.com/gamedesignnotes/aqw-cursedharvest26-20nov26-10529",
       "category": "event",
       "source": "curated"
+    },
+    {
+      "date": "2026-12-11",
+      "name": "Server Boost: Get double EXP until Monday!",
+      "desc": "Announced weekend boost; calendar days only, exact activation and end time not verified.",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "category": "boost",
+      "source": "official-design-notes",
+      "endDate": "2026-12-13"
+    },
+    {
+      "date": "2026-12-12",
+      "name": "Saturday gift: Snowman house items drop from the Snow Fairy, Snow Golem, Snowman Soldier, and Frosty",
+      "desc": "Dated weekend gift announcement; confirm availability in game.",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "category": "drop",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-13",
+      "name": "Sunday gift: Battle the Black Ice Dragon in /DragonFrostval to get the rare Winter Solstice Dragonspear through January 15th",
+      "desc": "Dated weekend gift announcement; confirm availability in game.",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "category": "drop",
+      "source": "official-design-notes"
     },
     {
       "date": "2027-01-11",
