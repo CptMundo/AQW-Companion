@@ -1,0 +1,5096 @@
+[
+  {
+    "domain": "collection-groups",
+    "id": "2096",
+    "name": "ShadowClaw",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2105",
+    "name": "Shadowflame Bruiser",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2107",
+    "name": "Shadowflame Kyron",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2108",
+    "name": "Shadowflame Militia (Version 1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2109",
+    "name": "ShadowFlame Phedra (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2110",
+    "name": "Shadowflame Soldier",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2111",
+    "name": "Shadowflame Warrior (Monster) (Level 40)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2112",
+    "name": "Shadowflame Yulgar",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2114",
+    "name": "ShadowKnight Gar (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 9
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2120",
+    "name": "Shadowslayer",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 20
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2129",
+    "name": "Shard Golem",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2130",
+    "name": "Shard Spinner",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2131",
+    "name": "Shark",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 11
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2137",
+    "name": "Shimazu (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2140",
+    "name": "Ship's Mechanic",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2144",
+    "name": "Shrade (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2145",
+    "name": "Shrade (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 10
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2146",
+    "name": "Shrade (2) (Level 90)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2147",
+    "name": "Shrade Cultist",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2148",
+    "name": "Shub-Hathrys",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2149",
+    "name": "Shurpu Ring Guardian",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2152",
+    "name": "Sigrid Sunshield",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2153",
+    "name": "Silly Karrot (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2155",
+    "name": "Sir Knight",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2156",
+    "name": "Sir Kut",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2157",
+    "name": "Skeletal Fire Mage (Level 2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2158",
+    "name": "Skeletal Minion (1) (Level 25)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2159",
+    "name": "Skeletal Soldier (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2160",
+    "name": "Skeletal Subjugator",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2161",
+    "name": "Skeletal Warrior (Level 3 (Version 1))",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2162",
+    "name": "Skello Kitty (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2163",
+    "name": "Sketchy ChickenCow",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2164",
+    "name": "Sketchy Dragon",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2165",
+    "name": "Sketchy Frogzard",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2166",
+    "name": "Sketchy Frogzard (Version 2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2178",
+    "name": "Sleep Paralysis",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 11
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2180",
+    "name": "Sleezter Bunny (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2182",
+    "name": "Slime (Monster) (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2183",
+    "name": "Slime Collector",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2184",
+    "name": "Slime Lord",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2185",
+    "name": "Slork",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2187",
+    "name": "Sluagh Mellori",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2188",
+    "name": "Sludgelord",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2189",
+    "name": "Slugbutter",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2190",
+    "name": "Smoldur",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2191",
+    "name": "Smorgasbord",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2193",
+    "name": "Sneevil (Level 2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2194",
+    "name": "Sneevil Goalie (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 14
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2195",
+    "name": "Sneevil Toy Maker",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2198",
+    "name": "Sneeviltron (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2200",
+    "name": "Snow Golem (Monster) (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2201",
+    "name": "Snow Golem (Monster) (2) (Level 15) (Version 1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2204",
+    "name": "So",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2205",
+    "name": "Sock Goose (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2206",
+    "name": "Sock Gorilla",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2207",
+    "name": "Sock Wraith",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2208",
+    "name": "Solar Flare",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2209",
+    "name": "Solar Incarnation",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2210",
+    "name": "Solar Phoenix",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2211",
+    "name": "Soricomorpha",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2212",
+    "name": "Soul Wyvern",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2214",
+    "name": "Soulseeker",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2217",
+    "name": "Sparkle Guard",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2218",
+    "name": "Sparkletooth",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2219",
+    "name": "Spectral Jellyfish",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 11
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2220",
+    "name": "Spiced Zombie",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2221",
+    "name": "Spidderbeast",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2222",
+    "name": "Spider (Level 28)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2223",
+    "name": "Spider (Level 4)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2224",
+    "name": "SpiderWing (Level 30)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2225",
+    "name": "SpiderWing (Level 9)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2227",
+    "name": "Spirit Butterfly",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2228",
+    "name": "Spirit of Ptahmun",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2229",
+    "name": "Spirit of Voland",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2237",
+    "name": "Spooky Fur",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2239",
+    "name": "Spring Tog",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2240",
+    "name": "Spy Drone",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2241",
+    "name": "Sriracha HolyCud",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 10
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2242",
+    "name": "Ssikari",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2243",
+    "name": "Staff of Inversion (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2245",
+    "name": "Stalagbite (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2246",
+    "name": "Stalagbite (Monster) (Level 16)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2247",
+    "name": "Stalkwalker",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2253",
+    "name": "Starving Paladin Commander",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2254",
+    "name": "Steaming Dragon",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2255",
+    "name": "Stinger",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2256",
+    "name": "Stolen Heart",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 33
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2257",
+    "name": "Stone Golem",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2262",
+    "name": "Storm Drakel",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2263",
+    "name": "Storm Scout",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2268",
+    "name": "Suffocated Light",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2269",
+    "name": "Sugarrush Ghoul",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2270",
+    "name": "Suki (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2273",
+    "name": "Sulfur Imp",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2278",
+    "name": "sundered-darkblood-1,Sundered Darkblood (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2279",
+    "name": "Sunstone",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2281",
+    "name": "Super Death",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 12
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2284",
+    "name": "Super Dragon Twig",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2286",
+    "name": "Super Lowe-Viathan",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2287",
+    "name": "Super Moglinster",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2288",
+    "name": "Super Prince",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 9
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2289",
+    "name": "Super-Charged Karok",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2290",
+    "name": "Supercharged Laken",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2291",
+    "name": "SuperCollector",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2296",
+    "name": "Supply Locker",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 10
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2298",
+    "name": "Svelgr the Devourer",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2302",
+    "name": "Swamp Frogdrake",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2303",
+    "name": "Swamp Lurker",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2304",
+    "name": "Swamp Thing",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2305",
+    "name": "Swarmer (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2306",
+    "name": "Swarmer (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2307",
+    "name": "Swarmer (3)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2308",
+    "name": "Swarmer (4)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2313",
+    "name": "Swordhaven Highlord",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2314",
+    "name": "Swordhaven Knight (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2328",
+    "name": "Tanuki",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2330",
+    "name": "Taro Blademaster",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 14
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2331",
+    "name": "Tattersail Pirate",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2332",
+    "name": "Taxidermied Servant",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2338",
+    "name": "Technocaster Rogue",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 12
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2339",
+    "name": "Tempest Dracolich",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2340",
+    "name": "Tempest Soldier",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2341",
+    "name": "Tempest Soldier (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2342",
+    "name": "Temple Gibbon",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2344",
+    "name": "Temptation 1",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2345",
+    "name": "Temptation 2",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2346",
+    "name": "Temptation 3",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2347",
+    "name": "Tentaflame",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2348",
+    "name": "Tentarachnid",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2349",
+    "name": "Tentastrike",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2351",
+    "name": "Terradactyl",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2352",
+    "name": "Terrane (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2355",
+    "name": "Terrarsite (Level 28)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2356",
+    "name": "Terrorfiend",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2357",
+    "name": "Thanotops (Monster) (Version 1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2359",
+    "name": "THAT (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2360",
+    "name": "The Beast (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2364",
+    "name": "The Engineer",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 10
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2370",
+    "name": "The Moon",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2372",
+    "name": "The Neverborn (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2376",
+    "name": "The Queen's Gift",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2384",
+    "name": "The Sun",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2387",
+    "name": "The Unrequited (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2389",
+    "name": "The Warden",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2395",
+    "name": "Thermax",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2398",
+    "name": "THIS YEAR",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2401",
+    "name": "Thrax Ironhide",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2402",
+    "name": "Thriller",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2404",
+    "name": "Thwompcat",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2405",
+    "name": "Ti",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2406",
+    "name": "Ti (Level 42)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2407",
+    "name": "Tibicenas (Monster) (Level 35)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2408",
+    "name": "Tibicenas (Monster) (Level 40)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2410",
+    "name": "Tiger Leech",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2411",
+    "name": "Tiki Mask",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2412",
+    "name": "Tiki Sneak",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2417",
+    "name": "Time Wraith (Level 60)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2425",
+    "name": "Titan Drakath (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2426",
+    "name": "Titan Fluffy",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2427",
+    "name": "Titan Leech",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2428",
+    "name": "Titan Shadow Dragonlord",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2431",
+    "name": "Titania",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2432",
+    "name": "Titanic Destroyer (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2433",
+    "name": "Titanic DoomKnight",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2434",
+    "name": "Titanic Paladin",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2435",
+    "name": "Titanic Vindicator",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2436",
+    "name": "Tomb Robber (Version 1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2437",
+    "name": "Tomb Spider",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2438",
+    "name": "Tonitru",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2446",
+    "name": "Toxic Souleater (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2447",
+    "name": "Toxic Wisteria",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2450",
+    "name": "Traitor Knight",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2452",
+    "name": "Trash Can",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2453",
+    "name": "Trash Pile",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2454",
+    "name": "Treacherous Bandit",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2455",
+    "name": "Treachery",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2458",
+    "name": "Treasure Pile (Monster) (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 12
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2459",
+    "name": "Treasure Pile (Monster) (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 14
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2460",
+    "name": "Treasure Pile (Monster) (Version 2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 12
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2463",
+    "name": "Treeant",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2464",
+    "name": "Treeant (Level 3)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2466",
+    "name": "Trick or Treater",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 23
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2471",
+    "name": "Trigoras (Monster) (Level 40)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2473",
+    "name": "Trobbolegion",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2474",
+    "name": "Troblor",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2477",
+    "name": "Trolluk",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2478",
+    "name": "Trolluk (Level 50)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2479",
+    "name": "Trumpeter",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2484",
+    "name": "tsukumo-gami-1,Tsukumo-Gami (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2485",
+    "name": "Tune-a-Fish (Version 1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2488",
+    "name": "Turdraken (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2489",
+    "name": "Turdrakolich",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2490",
+    "name": "TurKing",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 14
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2494",
+    "name": "Twiggy Krueger",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2497",
+    "name": "Twilly Pinata",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 12
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2501",
+    "name": "Twisted Goblin",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2502",
+    "name": "Twisted Ice",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2503",
+    "name": "Twisted Paw",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2505",
+    "name": "Twisted Undine",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2506",
+    "name": "Twistedtooth",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2507",
+    "name": "Tyndarius",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2509",
+    "name": "Ubear (Monster",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2510",
+    "name": "Ubear (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 18
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2512",
+    "name": "Udaroth",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2513",
+    "name": "Uji No Hashihime",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2514",
+    "name": "Ukki",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2515",
+    "name": "Ultra Akriloth",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2516",
+    "name": "Ultra Alteon (Monster) (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2518",
+    "name": "Ultra Belo",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 13
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2519",
+    "name": "Ultra Bibliospectre",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2520",
+    "name": "Ultra Blood Titan",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2522",
+    "name": "Ultra Cuca",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2523",
+    "name": "Ultra Cuddles",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2530",
+    "name": "Ultra Dreadhaven General",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2532",
+    "name": "Ultra Exos",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2534",
+    "name": "Ultra Frankenwerepire",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 13
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2535",
+    "name": "Ultra Iadoa",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2537",
+    "name": "Ultra Kathool",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2539",
+    "name": "Ultra Lobthulhu (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2540",
+    "name": "Ultra Maladrite",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2541",
+    "name": "Ultra Necronaut",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2542",
+    "name": "Ultra Nightmare Frostmane",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2545",
+    "name": "Ultra Phedra (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2546",
+    "name": "Ultra Shrade",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2547",
+    "name": "Ultra SN.O.W.",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2548",
+    "name": "Ultra Tibicenas",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2549",
+    "name": "Ultra Turdrakolich",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2551",
+    "name": "Ultra Tyndarius (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2552",
+    "name": "Ultra Uji No Hashihime",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 11
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2553",
+    "name": "Ultra Xiang",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2554",
+    "name": "Ultra Yaomo",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2555",
+    "name": "Ultra-Carnax (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2556",
+    "name": "Ultra-Tibicenas",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2560",
+    "name": "Umitora",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 16
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2561",
+    "name": "Unbroken Minion",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2562",
+    "name": "Undead Berserker (Monster) (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2563",
+    "name": "Undead Berserker (Monster) (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2564",
+    "name": "Undead Defender",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 24
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2565",
+    "name": "Undead Dolly",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2566",
+    "name": "Undead Giant",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 10
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2567",
+    "name": "Undead Knight (Level 20)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2568",
+    "name": "Undead Legend (Level 30)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2569",
+    "name": "Undead Legend (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2570",
+    "name": "Undead Legend (Monster) (Level 45)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2572",
+    "name": "Undead Pirate (1) (Level 40)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2573",
+    "name": "Undead Pirate V",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2574",
+    "name": "Undead Space Marine",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2575",
+    "name": "Undead Space Warrior",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2578",
+    "name": "Underfiend",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2586",
+    "name": "Underworld Hound (2) (Version 2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2588",
+    "name": "Unending Avatar",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2593",
+    "name": "Uriax",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2594",
+    "name": "Ursice Savage",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2595",
+    "name": "Urstrix",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2596",
+    "name": "UW3017 Gunner (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2597",
+    "name": "Vaderix",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2600",
+    "name": "Valsarian",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2602",
+    "name": "Vampire Ghoul (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2605",
+    "name": "Vampire Minion",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2607",
+    "name": "Varga (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2609",
+    "name": "Vath (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2610",
+    "name": "Vath (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2611",
+    "name": "Vegetable Prince",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 10
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2612",
+    "name": "Vending Machine",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 7
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2613",
+    "name": "Venom Draconian",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2614",
+    "name": "VenomWing",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2615",
+    "name": "Villager",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2617",
+    "name": "Vincenzo",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2618",
+    "name": "Vindicator Recruit",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2619",
+    "name": "Vindicator Soldier",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2620",
+    "name": "Violence",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2621",
+    "name": "Violence's Gatekeeper",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2622",
+    "name": "Viscyra",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2625",
+    "name": "Void Draconian",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2626",
+    "name": "Void Dragon (Level 30 (Version 1))",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2627",
+    "name": "Void Dragon (Level 30) (Version 1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2628",
+    "name": "Void Elemental (1) (Level 30)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2631",
+    "name": "Void Larva (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2636",
+    "name": "Void Wyrm",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2641",
+    "name": "Vorefax",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2642",
+    "name": "Vortex Hawk (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2644",
+    "name": "Vulchurion",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2645",
+    "name": "Vulture Man",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2646",
+    "name": "Wandering Onryo (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2647",
+    "name": "War (Level 50)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2648",
+    "name": "War Hyena",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2649",
+    "name": "War Mummy",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2652",
+    "name": "Warden Elfis",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2654",
+    "name": "Wargoth the Frozen",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 9
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2656",
+    "name": "Warlord Icewing (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2661",
+    "name": "Water Draconian",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2662",
+    "name": "Water Elemental (Level 25)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2667",
+    "name": "Weeping Widowmaker",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2668",
+    "name": "Well Guardian",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2669",
+    "name": "Wendigo (Monster) (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2670",
+    "name": "Werepyre Guard (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2676",
+    "name": "Wind Elemental (Level 25)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2681",
+    "name": "Wisteria",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 9
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2682",
+    "name": "Wisterrora (Version 2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2683",
+    "name": "Wolf (Level 15)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2684",
+    "name": "Wolfwing (Monster) (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2685",
+    "name": "Wolfwing (Monster) (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2687",
+    "name": "Wolfwood (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2695",
+    "name": "Wrathful Vestis",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2696",
+    "name": "Wretched Rider",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 10
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2700",
+    "name": "Xan (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 10
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2701",
+    "name": "Xavier Lionfang",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2703",
+    "name": "Xiang (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2704",
+    "name": "Xingzhi (Level 25)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2705",
+    "name": "Yaomo",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2707",
+    "name": "Year Ball",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 43
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2708",
+    "name": "Yellow L.O.S.E.R. (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2723",
+    "name": "Yurrod the Gold",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2725",
+    "name": "Zahad",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2726",
+    "name": "Zal",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2728",
+    "name": "Zard (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 150
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2729",
+    "name": "Zardman Grunt",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2730",
+    "name": "Zardman Hunter",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2731",
+    "name": "ZaZOOOL",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 24
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2732",
+    "name": "Zelkur",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2733",
+    "name": "Zellare",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2734",
+    "name": "Zeph'gorog",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 13
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2736",
+    "name": "Zeuster Projection",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2737",
+    "name": "Zhongchéng",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 9
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2738",
+    "name": "Zhoombie",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2741",
+    "name": "Zognax (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2743",
+    "name": "Zombeh",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2744",
+    "name": "Zombette",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2745",
+    "name": "Zombetter",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2746",
+    "name": "Zombie Alina",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2747",
+    "name": "Zombie Dragon (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2748",
+    "name": "Zombie Galanoth",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2749",
+    "name": "Zombie King Alteon",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2751",
+    "name": "Zombie Rolith",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2752",
+    "name": "Zombie Terror",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 30
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2753",
+    "name": "Zombie Warlic",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2754",
+    "name": "Zombro",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2755",
+    "name": "Zombroski",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2756",
+    "name": "Zorba the Bakk (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 14
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2761",
+    "name": "Zorblatt",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 16
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2763",
+    "name": "Zorbot (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2764",
+    "name": "Zweinichthirsch",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "0:4",
+    "name": "Golden Ruins",
+    "type": "Frostval",
+    "source": "https://aqwwiki.wikidot.com/frostval",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "0:10",
+    "name": "IceRise Keep",
+    "type": "Frostval",
+    "source": "https://aqwwiki.wikidot.com/frostval",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "0:12",
+    "name": "Ultra Frostfang",
+    "type": "Frostval",
+    "source": "https://aqwwiki.wikidot.com/frostval",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "0:14",
+    "name": "Frozen Tower",
+    "type": "Frostval",
+    "source": "https://aqwwiki.wikidot.com/frostval",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "0:15",
+    "name": "Frozen Ruins",
+    "type": "Frostval",
+    "source": "https://aqwwiki.wikidot.com/frostval",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "0:20",
+    "name": "Frostval 2016",
+    "type": "Frostval",
+    "source": "https://aqwwiki.wikidot.com/frostval",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "0:23",
+    "name": "Frostval in Peril",
+    "type": "Frostval",
+    "source": "https://aqwwiki.wikidot.com/frostval",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "1:0",
+    "name": "Arch Portal",
+    "type": "Nulgath's Birthday",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-birthday-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "1:1",
+    "name": "Fiendshard",
+    "type": "Nulgath's Birthday",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-birthday-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "1:2",
+    "name": "Originul",
+    "type": "Nulgath's Birthday",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-birthday-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "1:3",
+    "name": "Fiend Past",
+    "type": "Nulgath's Birthday",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-birthday-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "1:4",
+    "name": "CraggleRock",
+    "type": "Nulgath's Birthday",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-birthday-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "2:1",
+    "name": "Love's Curse",
+    "type": "Heroes Heart Day",
+    "source": "https://aqwwiki.wikidot.com/heroes-heart-day-map",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "2:2",
+    "name": "Tournament of Hearts",
+    "type": "Heroes Heart Day",
+    "source": "https://aqwwiki.wikidot.com/heroes-heart-day-map",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "2:3",
+    "name": "Beleen's Dream",
+    "type": "Heroes Heart Day",
+    "source": "https://aqwwiki.wikidot.com/heroes-heart-day-map",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "2:8",
+    "name": "Wubbles",
+    "type": "Heroes Heart Day",
+    "source": "https://aqwwiki.wikidot.com/heroes-heart-day-map",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "3:0",
+    "name": "Dark Birthday",
+    "type": "Dage's Birthday",
+    "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "3:2",
+    "name": "Dark Fortress (1)",
+    "type": "Dage's Birthday",
+    "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "3:4",
+    "name": "Future War",
+    "type": "Dage's Birthday",
+    "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "3:8",
+    "name": "Seven Circles",
+    "type": "Dage's Birthday",
+    "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "5:0",
+    "name": "Blood Isles",
+    "type": "Talk Like a Pirate Day",
+    "source": "https://aqwwiki.wikidot.com/talk-like-a-pirate-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "5:1",
+    "name": "Blood Testament Isles",
+    "type": "Talk Like a Pirate Day",
+    "source": "https://aqwwiki.wikidot.com/talk-like-a-pirate-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "5:2",
+    "name": "Pirate Blood War Hub",
+    "type": "Talk Like a Pirate Day",
+    "source": "https://aqwwiki.wikidot.com/talk-like-a-pirate-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "5:3",
+    "name": "Pirate Blood War (Lycan)",
+    "type": "Talk Like a Pirate Day",
+    "source": "https://aqwwiki.wikidot.com/talk-like-a-pirate-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "5:4",
+    "name": "Pirate Blood War (Vampire)",
+    "type": "Talk Like a Pirate Day",
+    "source": "https://aqwwiki.wikidot.com/talk-like-a-pirate-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "6:1",
+    "name": "Candy Corn",
+    "type": "Mogloween",
+    "source": "https://aqwwiki.wikidot.com/portal-to-mogloween-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "6:4",
+    "name": "Castle Alnswick",
+    "type": "Mogloween",
+    "source": "https://aqwwiki.wikidot.com/portal-to-mogloween-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "6:7",
+    "name": "Crusher",
+    "type": "Mogloween",
+    "source": "https://aqwwiki.wikidot.com/portal-to-mogloween-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "6:8",
+    "name": "Eldritch Battletown",
+    "type": "Mogloween",
+    "source": "https://aqwwiki.wikidot.com/portal-to-mogloween-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "6:16",
+    "name": "Poe Hub",
+    "type": "Mogloween",
+    "source": "https://aqwwiki.wikidot.com/portal-to-mogloween-event",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "8:1",
+    "name": "Grenwog Warren",
+    "type": "Grenwog",
+    "source": "https://aqwwiki.wikidot.com/releases-2026",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "8:2",
+    "name": "Infinity Grenwog (Location)",
+    "type": "Grenwog",
+    "source": "https://aqwwiki.wikidot.com/releases-2026",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "8:3",
+    "name": "Elixir Grenwog (Location)",
+    "type": "Grenwog",
+    "source": "https://aqwwiki.wikidot.com/releases-2026",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "9:0",
+    "name": "Mana Harvest",
+    "type": "Harvest Day",
+    "source": "https://aqwwiki.wikidot.com/harvest-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "9:2",
+    "name": "EbilCorp Mech",
+    "type": "Harvest Day",
+    "source": "https://aqwwiki.wikidot.com/harvest-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "9:8",
+    "name": "Feast of Souls",
+    "type": "Harvest Day",
+    "source": "https://aqwwiki.wikidot.com/harvest-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "9:14",
+    "name": "Harvest Slayer",
+    "type": "Harvest Day",
+    "source": "https://aqwwiki.wikidot.com/harvest-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "seasonal-maps",
+    "id": "9:17",
+    "name": "Memento",
+    "type": "Harvest Day",
+    "source": "https://aqwwiki.wikidot.com/harvest-day",
+    "findings": [
+      "no-matched-seasonal-candidates"
+    ],
+    "evidence": "partial-catalog-not-current-availability"
+  },
+  {
+    "domain": "badges",
+    "id": "639",
+    "name": "2026 Calendar",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/charpage:351",
+    "findings": [
+      "badge-requirements-unconfirmed"
+    ],
+    "badgeId": "cp-351",
+    "evidence": "snapshot-only"
+  },
+  {
+    "domain": "badges",
+    "id": "776",
+    "name": "XXV Chrono Capsule",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/charpage:668",
+    "findings": [
+      "badge-requirements-unconfirmed"
+    ],
+    "badgeId": "cp-668",
+    "evidence": "snapshot-only"
+  },
+  {
+    "domain": "badges",
+    "id": "777",
+    "name": "Coloring Book of Lore",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/charpage:669",
+    "findings": [
+      "badge-requirements-unconfirmed"
+    ],
+    "badgeId": "cp-669",
+    "evidence": "snapshot-only"
+  },
+  {
+    "domain": "badges",
+    "id": "781",
+    "name": "XXVI Chrono Capsule",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/charpage:721",
+    "findings": [
+      "badge-requirements-unconfirmed"
+    ],
+    "badgeId": "cp-721",
+    "evidence": "snapshot-only"
+  },
+  {
+    "domain": "badges",
+    "id": "788",
+    "name": "REUSE",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/charpage:788",
+    "findings": [
+      "missing-or-placeholder-badge-art",
+      "badge-requirements-unconfirmed"
+    ],
+    "badgeId": "cp-788",
+    "evidence": "snapshot-only"
+  },
+  {
+    "domain": "badges",
+    "id": "789",
+    "name": "REUSE",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/charpage:789",
+    "findings": [
+      "missing-or-placeholder-badge-art",
+      "badge-requirements-unconfirmed"
+    ],
+    "badgeId": "cp-789",
+    "evidence": "snapshot-only"
+  },
+  {
+    "domain": "badges",
+    "id": "790",
+    "name": "Anything Goes Battle Series 1 Packs",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/charpage:790",
+    "findings": [
+      "badge-requirements-unconfirmed"
+    ],
+    "badgeId": "cp-790",
+    "evidence": "snapshot-only"
+  },
+  {
+    "domain": "badges",
+    "id": "791",
+    "name": "Anything Goes Battle Cards Bundle",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/charpage:791",
+    "findings": [
+      "badge-requirements-unconfirmed"
+    ],
+    "badgeId": "cp-791",
+    "evidence": "snapshot-only"
+  },
+  {
+    "domain": "routine-quests",
+    "id": "20",
+    "name": "A Grain of Dirt",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/malakai-s-katana-pet-s-quests",
+    "findings": [
+      "missing-quest-join"
+    ],
+    "questId": "wiki-malakai-s-katana-pet-s-quests-a-grain-of-dirt",
+    "frequency": "daily",
+    "evidence": "indexed-quest-not-live-verified"
+  },
+  {
+    "domain": "routine-quests",
+    "id": "41",
+    "name": "Chaorrupted Dark Fire",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/hardcore-paragon-pet-s-quests",
+    "findings": [
+      "missing-quest-join"
+    ],
+    "questId": "wiki-hardcore-paragon-pet-s-quests-chaorrupted-dark-fire",
+    "frequency": "daily",
+    "evidence": "indexed-quest-not-live-verified"
+  },
+  {
+    "domain": "routine-quests",
+    "id": "43",
+    "name": "Contender Challenge",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/nulgath-challenge-pet-s-quests",
+    "findings": [
+      "missing-quest-join"
+    ],
+    "questId": "wiki-nulgath-challenge-pet-s-quests-contender-challenge",
+    "frequency": "daily",
+    "evidence": "indexed-quest-not-live-verified"
+  },
+  {
+    "domain": "routine-quests",
+    "id": "86",
+    "name": "GRUMBLE, GRUMBLE...",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/crag-s-quests",
+    "findings": [
+      "missing-quest-join"
+    ],
+    "questId": "wiki-crag-s-quests-grumble-grumble",
+    "frequency": "daily",
+    "evidence": "indexed-quest-not-live-verified"
+  },
+  {
+    "domain": "routine-quests",
+    "id": "94",
+    "name": "Ice Treasure Chest Quest",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/icy-treasure-chest-and-quest-s-quest",
+    "findings": [
+      "missing-quest-join"
+    ],
+    "questId": "wiki-icy-treasure-chest-and-quest-s-quest-ice-treasure-chest-quest",
+    "frequency": "daily",
+    "evidence": "indexed-quest-not-live-verified"
+  },
+  {
+    "domain": "routine-quests",
+    "id": "131",
+    "name": "Quest for the Bonebreaker",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/summon-s-quest",
+    "findings": [
+      "missing-quest-join"
+    ],
+    "questId": "wiki-summon-s-quest-quest-for-the-bonebreaker",
+    "frequency": "daily",
+    "evidence": "indexed-quest-not-live-verified"
+  },
+  {
+    "domain": "routine-quests",
+    "id": "159",
+    "name": "Tenacity Challenge",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/nulgath-challenge-pet-s-quests",
+    "findings": [
+      "missing-quest-join"
+    ],
+    "questId": "wiki-nulgath-challenge-pet-s-quests-tenacity-challenge",
+    "frequency": "daily",
+    "evidence": "indexed-quest-not-live-verified"
+  },
+  {
+    "domain": "class-build-links",
+    "id": "0",
+    "name": "Chrono ShadowHunter",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+    "findings": [
+      "class-build-identity-unconfirmed"
+    ],
+    "evidence": "structure-only"
+  },
+  {
+    "domain": "class-build-links",
+    "id": "1",
+    "name": "Phantasm Chronomancer",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/phantom-chronomancer-class",
+    "findings": [
+      "class-build-identity-unconfirmed"
+    ],
+    "evidence": "structure-only"
+  },
+  {
+    "domain": "class-build-links",
+    "id": "2",
+    "name": "Kathool Adept",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/kathool-adept",
+    "findings": [
+      "class-build-identity-unconfirmed"
+    ],
+    "evidence": "structure-only"
+  },
+  {
+    "domain": "class-build-links",
+    "id": "5",
+    "name": "ArchFiend",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/archfiend",
+    "findings": [
+      "class-build-identity-unconfirmed"
+    ],
+    "evidence": "structure-only"
+  },
+  {
+    "domain": "class-build-links",
+    "id": "8",
+    "name": "Guardian",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/guardian",
+    "findings": [
+      "class-build-identity-unconfirmed"
+    ],
+    "evidence": "structure-only"
+  },
+  {
+    "domain": "class-build-links",
+    "id": "9",
+    "name": "Chrono ShadowSlayer",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+    "findings": [
+      "class-build-identity-unconfirmed"
+    ],
+    "evidence": "structure-only"
+  },
+  {
+    "domain": "class-build-links",
+    "id": "10",
+    "name": "Phantom Chronomancer",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/phantom-chronomancer-class",
+    "findings": [
+      "class-build-identity-unconfirmed"
+    ],
+    "evidence": "structure-only"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "radiant-goddess-of-war",
+    "name": "radiant-goddess-of-war",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/radiant-goddess-of-war",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/nEQngZq.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "chaorrupter-locked",
+    "name": "chaorrupter-locked",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/chaorrupter-locked",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/uQcCYUP.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "chaorrupter-unlocked-ac",
+    "name": "chaorrupter-unlocked-ac",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/chaorrupter-unlocked-ac",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/uQcCYUP.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "binky-s-man-eating-uni-horn",
+    "name": "binky-s-man-eating-uni-horn",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/binky-s-man-eating-uni-horn",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/5k7Uxdm.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "blazing-light-of-destiny",
+    "name": "blazing-light-of-destiny",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/blazing-light-of-destiny",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/tbJLSUR.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "celestial-abyss-blade",
+    "name": "celestial-abyss-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/celestial-abyss-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/tgKAv6e.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "celestial-blade-of-judgement",
+    "name": "celestial-blade-of-judgement",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/celestial-blade-of-judgement",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/BhY1M2y.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "crownslayer-bananach",
+    "name": "crownslayer-bananach",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/crownslayer-bananach",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/ogWj4Qr.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "hollowborn-blade-of-chaos",
+    "name": "hollowborn-blade-of-chaos",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/hollowborn-blade-of-chaos",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/UgmDj4s.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "hollowborn-blades-of-chaos",
+    "name": "hollowborn-blades-of-chaos",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/hollowborn-blades-of-chaos",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/5wnX0RC.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "infernal-abyss-blade",
+    "name": "infernal-abyss-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/infernal-abyss-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/6Bziykh.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "infernal-blade-of-judgement",
+    "name": "infernal-blade-of-judgement",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/infernal-blade-of-judgement",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Gbr4hYy.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "liberta-aeterna",
+    "name": "liberta-aeterna",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/liberta-aeterna",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Xt1SSk8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "star-light-of-destiny",
+    "name": "star-light-of-destiny",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/star-light-of-destiny",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/AyWxBpM.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "star-lights-of-destiny",
+    "name": "star-lights-of-destiny",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/star-lights-of-destiny",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Uc9RG8u.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "unreal-shadowreaper-of-doom",
+    "name": "unreal-shadowreaper-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/unreal-shadowreaper-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/YzuQdMr.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "unreal-skullstaff-of-doom",
+    "name": "unreal-skullstaff-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/unreal-skullstaff-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Bii9cDa.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "unreal-twin-blades-of-doom",
+    "name": "unreal-twin-blades-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/unreal-twin-blades-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/KJTkoSb.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "war-blade-of-courage",
+    "name": "war-blade-of-courage",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/war-blade-of-courage",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/78YPylr.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "war-blade-of-power",
+    "name": "war-blade-of-power",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/war-blade-of-power",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/qmrhU1n.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "war-blade-of-speed",
+    "name": "war-blade-of-speed",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/war-blade-of-speed",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/RlsRHlJ.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "war-blade-of-strength",
+    "name": "war-blade-of-strength",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/war-blade-of-strength",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/VBq9mLv.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "war-blade-of-wisdom",
+    "name": "war-blade-of-wisdom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/war-blade-of-wisdom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/JpTzBE8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "war-blades-of-courage",
+    "name": "war-blades-of-courage",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/war-blades-of-courage",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/MUdyi2c.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "war-blades-of-speed",
+    "name": "war-blades-of-speed",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/war-blades-of-speed",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/3AK2ZG2.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "blade-of-rubedo",
+    "name": "blade-of-rubedo",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/blade-of-rubedo",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/wcGHPjw.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "dual-chaorrupter-locked",
+    "name": "dual-chaorrupter-locked",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/dual-chaorrupter-locked",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/N8nQK3X.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "cyber-void-light-of-destiny",
+    "name": "cyber-void-light-of-destiny",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/cyber-void-light-of-destiny",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/QF6YKdP.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "dual-hollowborn-dragonblade-of-nulgath",
+    "name": "dual-hollowborn-dragonblade-of-nulgath",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/dual-hollowborn-dragonblade-of-nulgath",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/kzUY8ic.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "enchanted-kisshoten-naginata",
+    "name": "enchanted-kisshoten-naginata",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/qtNGqIo.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "firebird-s-fury-blade",
+    "name": "firebird-s-fury-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/firebird-s-fury-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/kkwja71.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "firebird-s-fury-blades",
+    "name": "firebird-s-fury-blades",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/firebird-s-fury-blades",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/1OZtjSP.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "firebird-s-fury-spear",
+    "name": "firebird-s-fury-spear",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/firebird-s-fury-spear",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/eGIcCq8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "flame-usurper-blades",
+    "name": "flame-usurper-blades",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/flame-usurper-blades",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/3WmgISK.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "infernal-wanderer-s-scythe",
+    "name": "infernal-wanderer-s-scythe",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/infernal-wanderer-s-scythe",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/mHRwig5.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "nulgath-s-oathbreaker",
+    "name": "nulgath-s-oathbreaker",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-oathbreaker",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/63w8Hap.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "umbral-metamorphosis-scythe-and-tome",
+    "name": "umbral-metamorphosis-scythe-and-tome",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/umbral-metamorphosis-scythe-and-tome",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/rk5PYGH.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "unstable-betrayal-blade",
+    "name": "unstable-betrayal-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/unstable-betrayal-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/GHVHU4U.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "unstable-betrayal-blades",
+    "name": "unstable-betrayal-blades",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/unstable-betrayal-blades",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/SkJC7be.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "corrupt-shadowreaper-of-doom",
+    "name": "corrupt-shadowreaper-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/corrupt-shadowreaper-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/OEfL0h8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "corrupt-skullstaff-of-doom",
+    "name": "corrupt-skullstaff-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/corrupt-skullstaff-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/ZUr9Ou9.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "corrupt-twin-blades-of-doom",
+    "name": "corrupt-twin-blades-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/corrupt-twin-blades-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/cbwO6wO.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "burning-sword-of-doom",
+    "name": "burning-sword-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/burning-sword-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/LySHtno.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-charged-oblivion-blade",
+    "name": "empowered-charged-oblivion-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-charged-oblivion-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/M75mTUx.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-dual-hollowborn-caladbolgs",
+    "name": "empowered-dual-hollowborn-caladbolgs",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-dual-hollowborn-caladbolgs",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/hRfIn5H.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-hollowborn-caladbolg",
+    "name": "empowered-hollowborn-caladbolg",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-hollowborn-caladbolg",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/7HsHod8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-hollowborn-overfiend-blade",
+    "name": "empowered-hollowborn-overfiend-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-hollowborn-overfiend-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/P1QdNKV.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-oblivion-blade",
+    "name": "empowered-oblivion-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-oblivion-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/CABbqMR.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-sole-bloodletter",
+    "name": "empowered-sole-bloodletter",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-sole-bloodletter",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Q1v6hAb.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "gramiel-s-divine-enoch",
+    "name": "gramiel-s-divine-enoch",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/gramiel-s-divine-enoch",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/rbiqTY1.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "hollowborn-doomknight-armor",
+    "name": "hollowborn-doomknight-armor",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/hollowborn-doomknight-armor",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/i6T5LL8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "hollowborn-sword-of-doom-sword",
+    "name": "hollowborn-sword-of-doom-sword",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/hollowborn-sword-of-doom-sword",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/EQpG2yx.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "malgor-s-shadowflame-blade",
+    "name": "malgor-s-shadowflame-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/4fknVeI.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "necrotic-sword-of-the-abyss",
+    "name": "necrotic-sword-of-the-abyss",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/necrotic-sword-of-the-abyss",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/YxJiOyp.png",
+    "evidence": "registered-not-render-tested"
+  }
+]
