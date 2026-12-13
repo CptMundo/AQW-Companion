@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "signature": "cdf724edaaa36d9208b11f8dd000a4cd2fbfbc24ad7b73569742fc744b507ce7",
-  "codeSha": "aeea9fad212bde49991cced0dea81d751dd6cb43",
+  "signature": "0e7c6b82b99e697ee4bc7cdf27cbf108deb9d5cf665365f728fcfaf91a2e4373",
+  "codeSha": "c13b24fdba5ef4abcc7df49917ca1d0908d2016b",
   "catalogCounts": {
     "items": 43217,
     "acquisition": 24843,
@@ -10,8 +10,8 @@
   },
   "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
   "sourceBaseline": "User-uploaded upstream files, 2026-11-15 (not verified against live upstream commit)",
-  "scanned": 237999,
-  "total": 237999,
+  "scanned": 238002,
+  "total": 238002,
   "remaining": 0,
   "complete": true,
   "domains": {
@@ -178,10 +178,10 @@
       "sourceLinked": 8
     },
     "calendar-events": {
-      "scanned": 30,
+      "scanned": 33,
       "withFindings": 0,
       "proposals": 0,
-      "sourceLinked": 30
+      "sourceLinked": 33
     },
     "boost-artwork": {
       "scanned": 106,
