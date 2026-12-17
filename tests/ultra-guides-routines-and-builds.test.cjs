@@ -1067,7 +1067,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  assert.ok(home.includes('steps complete'));assert.ok(home.includes("document.createElement('progress')"));
  assert.ok(home.includes('Quests that help your Wishlist'));assert.ok(home.includes('section.open=expanded'));
  assert.ok(!home.includes('home-next-metric'));assert.ok(!home.includes('Materials / gates'));
- assert.match(home,/stock=projectStock\(read,p\);if\([^\n]*stock>0\)continue/);assert.ok(home.includes('api.progressionOrder(rows)'));assert.ok(home.includes('reviewed actions first, checklist progress second'));
+ assert.match(home,/stock=projectStock\(read,p\);if\([^\n]*stock>0\)continue/);assert.ok(home.includes('api.progressionOrder(rows)'));assert.ok(!home.includes('reviewed actions first, checklist progress second'));
  // Run the actual Home goal loop against synthetic ownership states.
  assert.ok(!home.includes('Your next adventure'));assert.ok(!home.includes('home-next-account'));
  const renderSource=home.slice(0,home.indexOf('function appendNextRoutineOpportunities('));

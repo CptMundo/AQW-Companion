@@ -449,7 +449,7 @@ async function main(){
   assert.equal(await page.locator('#planner-suggestions .planner-quest-card:focus').getAttribute('data-quest-id'),nextQuestId);
   await page.locator('#plannersearch').fill('');
   await go('home','overview');
-  assert.ok(await next.getByText('Your next steps · reviewed actions first, checklist progress second.',{exact:false}).isVisible());
+  assert.equal(await next.getByText('Your next steps · reviewed actions first, checklist progress second.',{exact:false}).count(),0);
    const states=await next.locator('.home-next-goals .home-next-project').evaluateAll(rows=>rows.map(row=>row.dataset.state));
    const ranks={'Verify claim':0,'Turn-in stock available':0,'Direct stock available':0,'Materials missing':1,'Possession gate missing':1,'Stock unknown':2,'Verify previous quest':2,'Verify requirement order':2,'Pending review':3};
    assert.ok(states.every(s=>Object.hasOwn(ranks,s)),'Recognized progression states');
