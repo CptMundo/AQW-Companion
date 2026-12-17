@@ -9,6 +9,9 @@ Owner clarified the Wishlist requirements, not AI art, are the problem; use orig
 
 2026-12-17 merge authorized for PR484. Original head failed three workflows because tests/ultra-guides-routines-and-builds.test.cjs still asserted 42 reviewed recipes instead of 43; corrected count in head 18661dd04d03ddc14482b203d629f77f0721cfee. New exact-head CI observed 12 runs, 0 success. Merge not yet performed; require green exact-head CI. Original house recipe test passed. No browser/live deployment verification.
 
+
+2026-12-17 owner reiterated conditional merge approval. Exact head 18661dd04d03ddc14482b203d629f77f0721cfee has 11/12 successful checks, zero failures; Visual guide and public extension package still running. Conditional automation creation rejected by account limit (5/5); no background task exists. Do not merge until exact-head CI is entirely green.
+
 ## Historical state — December 13, PR482 open; PR481 merged
 Owner requested removal of redundant Home Wishlist intro sentence. PR482 https://github.com/CptMundo/AQW-Companion/pull/482 head 134f3b22e238cc151e2d118ef9e7ee6cac8a105c, base main aeea9fad212bde49991cced0dea81d751dd6cb43. Removed only paragraph above cards and updated regression to require absence; ranking and goal guidance unchanged. Two files changed, +1/-2 lines. CI and explicit merge approval pending; not published.
 
