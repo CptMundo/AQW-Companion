@@ -3,3 +3,5 @@ Owner clarified the Wishlist requirements, not AI art, are the problem; use orig
 
 
 2026-12-17 merge authorized for PR484. Original head failed three workflows because tests/ultra-guides-routines-and-builds.test.cjs still asserted 42 reviewed recipes instead of 43; corrected count in head 18661dd04d03ddc14482b203d629f77f0721cfee. New exact-head CI observed 12 runs, 0 success. Merge not yet performed; require green exact-head CI. Original house recipe test passed. No browser/live deployment verification.
+
+2026-12-17 PR484 squash merged after explicit authorization and all 12/12 exact-head workflows successful (head 18661dd04d03ddc14482b203d629f77f0721cfee). GitHub confirmed merged at d7a662e3b0e196d5a97c3a98449c910869869405. Post-merge push workflows observed: 6, successful: 0; Pages publication not independently confirmed. Original artwork and base house quest chain remain separate work. No other PR merged.
