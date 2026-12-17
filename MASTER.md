@@ -12,6 +12,9 @@ Owner clarified the Wishlist requirements, not AI art, are the problem; use orig
 
 2026-12-17 owner reiterated conditional merge approval. Exact head 18661dd04d03ddc14482b203d629f77f0721cfee has 11/12 successful checks, zero failures; Visual guide and public extension package still running. Conditional automation creation rejected by account limit (5/5); no background task exists. Do not merge until exact-head CI is entirely green.
 
+
+2026-12-17 PR484 squash merged after explicit authorization and all 12/12 exact-head workflows successful (head 18661dd04d03ddc14482b203d629f77f0721cfee). GitHub confirmed merged at d7a662e3b0e196d5a97c3a98449c910869869405. Post-merge push workflows observed: 6, successful: 0; Pages publication not independently confirmed. Original artwork and base house quest chain remain separate work. No other PR merged.
+
 ## Historical state — December 13, PR482 open; PR481 merged
 Owner requested removal of redundant Home Wishlist intro sentence. PR482 https://github.com/CptMundo/AQW-Companion/pull/482 head 134f3b22e238cc151e2d118ef9e7ee6cac8a105c, base main aeea9fad212bde49991cced0dea81d751dd6cb43. Removed only paragraph above cards and updated regression to require absence; ranking and goal guidance unchanged. Two files changed, +1/-2 lines. CI and explicit merge approval pending; not published.
 
