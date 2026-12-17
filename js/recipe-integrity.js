@@ -44,7 +44,9 @@
  const DOOM=["Accursed Arsenic","Baneful Beryllium","Calamitous Chromium","Malefic Mercury","Pernicious Palladium","Reprehensible Rhodium","Treacherous Thorium"];
  const LIGHT_SOURCE="https://aqwwiki.wikidot.com/light-merge";
  const LIGHT_MERGE=[["Blade of Destiny",[["Basic Weapon Kit",1],["Blessed Barium of Destiny",1],["Spirit Orb",15],["Loyal Spirit Orb",1],["Brilliant Aura",1]]],["Bright Blade of Destiny",[["Blade of Destiny",1],["Advanced Weapon Kit",1],["Brilliant Aura",1]]],["Blinding Blade of Destiny",[["Bright Blade of Destiny",1],["Ultimate Weapon Kit",1]]],["Broadsword of Destiny",[["Basic Weapon Kit",1],["Glorious Gold of Destiny",1],["Spirit Orb",20],["Loyal Spirit Orb",1],["Brilliant Aura",1]]],["Bright Broadsword of Destiny",[["Broadsword of Destiny",1],["Advanced Weapon Kit",1],["Bright Aura",1],["Undead Energy",25]]],["Blinding Broadsword of Destiny",[["Bright Broadsword of Destiny",1],["Ultimate Weapon Kit",1]]],["Daggers of Destiny",[["Basic Weapon Kit",1],["Almighty Aluminum of Destiny",1],["Spirit Orb",50]]],["Bright Daggers of Destiny",[["Undead Energy",50],["Daggers of Destiny",1],["Advanced Weapon Kit",1],["Spirit Orb",75]]],["Blinding Daggers of Destiny",[["Bright Daggers of Destiny",1],["Ultimate Weapon Kit",1]]],["Bow of Destiny",[["Basic Weapon Kit",1],["Sanctified Silver of Destiny",1],["Undead Energy",17],["Spirit Orb",13],["Loyal Spirit Orb",1],["Brilliant Aura",1]]],["Bright Bow of Destiny",[["Bow of Destiny",1],["Advanced Weapon Kit",1],["Loyal Spirit Orb",3]]],["Blinding Bow of Destiny",[["Bright Bow of Destiny",1],["Ultimate Weapon Kit",1]]],["Mace of Destiny",[["Basic Weapon Kit",1],["Celestial Copper of Destiny",1],["Undead Energy",7],["Spirit Orb",20],["Loyal Spirit Orb",1]]],["Bright Mace of Destiny",[["Mace of Destiny",1],["Advanced Weapon Kit",1],["Bright Aura",2]]],["Blinding Mace of Destiny",[["Bright Mace of Destiny",1],["Ultimate Weapon Kit",1]]],["Scythe of Destiny",[["Basic Weapon Kit",1],["Immortal Iron of Destiny",1],["Undead Energy",10],["Spirit Orb",10],["Loyal Spirit Orb",2]]],["Bright Scythe of Destiny",[["Scythe of Destiny",1],["Advanced Weapon Kit",1],["Brilliant Aura",2]]],["Blinding Scythe of Destiny",[["Bright Scythe of Destiny",1],["Ultimate Weapon Kit",1]]],["Bright Aura",[["Loyal Spirit Orb",50]]],["Brilliant Aura",[["Bright Aura",25]]],["Loyal Spirit Orb",[["Spirit Orb",100]]],["Spirit Orb",[["Undead Energy",50]]]];
+ const HOUSE_SOURCE="https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house";
  const reviewed=[
+  {name:"Enchanted Nulgath Nation House",type:"House",source:HOUSE_SOURCE,sourceKind:"dirtlicker-house",reviewedOn:"2026-12-17",ingredients:[["Nulgath Nation House",1],["Pink Star Diamond of Nulgath",1],["Musgravite of Nulgath",2]]},
   {name:"Sin of the Abyss",type:"Weapon",source:SIN_SOURCE,sourceKind:"final-merge",reviewedOn:"2026-11-23",ingredients:SIN},
   ...DESTINY.map(metal=>({name:metal+" of Destiny",type:"Misc",source:FORGE_SOURCE,sourceKind:"forge-metal",reviewedOn:"2026-11-23",ingredients:[["Loyal Spirit Orb",5],["Bright Aura",2],[metal,1]]})),
   ...DOOM.map(metal=>({name:metal+" of Doom",type:"Misc",source:FORGE_SOURCE,sourceKind:"forge-metal",reviewedOn:"2026-11-23",ingredients:[["Corrupt Spirit Orb",5],["Ominous Aura",2],[metal,1]]})),
@@ -74,8 +76,8 @@
   return {
    name:entry.name,type:entry.type,origin:"reviewed",wiki:entry.source,
    complete:"final-merge",ingredients:entry.ingredients.map(row=>[...row]),
-   methods:[{type:"Merge/Shop",title:entry.sourceKind==="forge-metal"?"Forge Metal — Geopetal, Dwarfhold Keep":entry.sourceKind==="light-merge"?"Light Merge — Artix, Necropolis":entry.sourceKind==="void-highlord-shop"?"Void Highlord Merge Shop — Tercessuinotlim":"Nulgath's Merge Shop (Ultra Nulgath)",
-    url:entry.source,join:entry.sourceKind==="forge-metal"?"/join dwarfhold":entry.sourceKind==="light-merge"?"/join necropolis":entry.sourceKind==="void-highlord-shop"?"/join tercessuinotlim":"/join ultranulgath",
+   methods:[{type:"Merge/Shop",title:entry.sourceKind==="forge-metal"?"Forge Metal — Geopetal, Dwarfhold Keep":entry.sourceKind==="light-merge"?"Light Merge — Artix, Necropolis":entry.sourceKind==="void-highlord-shop"?"Void Highlord Merge Shop — Tercessuinotlim":entry.sourceKind==="dirtlicker-house"?"Dirtlicker's Shop — Arch Portal":"Nulgath's Merge Shop (Ultra Nulgath)",
+    url:entry.source,join:entry.sourceKind==="forge-metal"?"/join dwarfhold":entry.sourceKind==="light-merge"?"/join necropolis":entry.sourceKind==="void-highlord-shop"?"/join tercessuinotlim":entry.sourceKind==="dirtlicker-house"?"/join archportal":"/join ultranulgath",
     details:"These are the ingredients for this merge, not prerequisites of a later quest."+(accessNote(entry)?" "+accessNote(entry):""),accessNote:accessNote(entry)}]
   };
  }
@@ -97,8 +99,9 @@
     if(found[0].kind!==kind||Number(found[0].target)!==target)
      wrongQuantity.push({item,expected:target,actual:found[0].target});
    }
+   const staleHouse=entry.sourceKind==="dirtlicker-house"&&steps.some(housePlaceholder);
    const staleForge=entry.sourceKind==="forge-metal"&&hasForgeQuestArtifacts(project);
-   return {status:missing.length||wrongQuantity.length||duplicates.length||staleForge?"needs-sync":"reviewed",
+   return {status:missing.length||wrongQuantity.length||duplicates.length||staleForge||staleHouse?"needs-sync":"reviewed",
     reviewed:true,source:entry.source,expectedCount:entry.ingredients.length,
     missing,wrongQuantity,duplicates,communityExtra:[],staleQuest:staleForge};
   }
@@ -150,11 +153,14 @@
     ["unknown",null,undefined].includes(step.status)&&
     (step.label==="Own "+name||step.label===name+" ×1"));
  }
+ function housePlaceholder(step){return step?.kind==="manual"&&step.label==="Claim reward"&&!step.item&&[undefined,null,"unknown","todo"].includes(step.status);}
+ function isLegacyHouse(project){return getVerified(project?.name)?.sourceKind==="dirtlicker-house"&&Array.isArray(project.steps)&&project.steps.length===1&&housePlaceholder(project.steps[0]);}
  function sync(project,makeStep){
   const entry=getVerified(project?.name);
   if(!entry||!Array.isArray(project.steps)||typeof makeStep!=="function")
    return {changed:false,added:0,updated:0,removedPlaceholder:0};
   let added=0,updated=0,removedPlaceholder=0;
+  if(entry.sourceKind==="dirtlicker-house"&&(!project.type||normalize(project.type)==="unknown")){project.type=entry.type;updated++;}
   for(const expected of toSteps(entry)){
    const existing=project.steps.find(step=>stepMatches(step,expected.item));
    if(existing){
@@ -168,13 +174,14 @@
   project.steps=project.steps.filter(step=>{
    if(entry.sourceKind==="forge-metal")return !forgeArtifact(step,entry.name);
    if(entry.sourceKind==="void-highlord-shop")return !isOldPlaceholderStep(step,entry.name);
+   if(entry.sourceKind==="dirtlicker-house")return !housePlaceholder(step)&&!isOldPlaceholderStep(step,entry.name);
    return !(step.kind==="manual"&&step.label===SIN_PLACEHOLDER);
   });
   removedPlaceholder=before-project.steps.length;
   return {changed:!!(added||updated||removedPlaceholder),added,updated,removedPlaceholder};
  }
  function upgradeUntouchedLegacy(project,makeStep){
-  return isLegacySin(project)||isLegacyForge(project)||oldPlaceholder(project)?sync(project,makeStep).changed:false;
+  return isLegacySin(project)||isLegacyForge(project)||isLegacyHouse(project)||oldPlaceholder(project)?sync(project,makeStep).changed:false;
  }
 
  const WIKI="https://aqwwiki.wikidot.com/";

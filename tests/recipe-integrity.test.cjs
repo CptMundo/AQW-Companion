@@ -112,7 +112,7 @@ const forgeMetalNames=[
  "Calamitous Chromium of Doom","Malefic Mercury of Doom","Pernicious Palladium of Doom",
  "Reprehensible Rhodium of Doom","Treacherous Thorium of Doom"
 ];
-assert.equal(api.reviewedNames.length,42,"Sin + 14 Forge Metal + 22 Light Merge + 5 Void Highlord shop recipes reviewed");
+assert.equal(api.reviewedNames.length,43,"Previous 42 reviewed merges plus Enchanted Nulgath Nation House");
 for(const name of forgeMetalNames){
  const entry=api.getRecipe(name);
  assert.equal(entry.steps.length,3,name+" needs the three Forge Metal ingredients");
@@ -262,4 +262,21 @@ for(const [name,exact,legacy] of [["Sin of the Abyss","Sin of Revontheus (Sword)
  assert.equal(p.steps.find(s=>s.item===exact).id,id);assert.equal(p.steps.find(s=>s.item===exact).status,"done");
  assert.equal(p.steps.some(s=>s.item===legacy),false);
  assert.equal(api.sync(p,()=>{throw Error("idempotent")}).changed,false);
+}
+
+// Enchanted Nulgath Nation House — exact source-confirmed merge and saved goal migration.
+{
+ const name="Enchanted Nulgath Nation House", expected=[["Nulgath Nation House",1],["Pink Star Diamond of Nulgath",1],["Musgravite of Nulgath",2]];
+ const recipe=api.getRecipe(name), acquisition=api.getAcquisition(name);
+ assert.equal(recipe.type,"House");assert.deepEqual(recipe.steps.map(s=>[s.item,s.target]),expected);
+ assert.equal(acquisition.methods[0].join,"/join archportal");assert.equal(acquisition.methods[0].title,"Dirtlicker's Shop — Arch Portal");
+ assert.equal(acquisition.wiki,"https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house");
+ const saved={id:"saved-house",name,type:"Unknown",steps:[{id:"placeholder",kind:"manual",label:"Claim reward",status:"todo"}]};
+ assert.equal(api.upgradeUntouchedLegacy(saved,make),true);assert.equal(saved.id,"saved-house");assert.equal(saved.type,"House");
+ assert.deepEqual(saved.steps.map(s=>[s.item,s.target]),expected);assert.equal(api.upgradeUntouchedLegacy(saved,make),false);
+ const custom={name,steps:[{id:"custom",kind:"manual",label:"My personal plan",status:"done"},{id:"claim",kind:"manual",label:"Claim reward",status:"todo"}]};
+ assert.equal(api.upgradeUntouchedLegacy(custom,make),false);api.sync(custom,make);assert.equal(custom.steps.length,4);
+ assert.ok(custom.steps.some(s=>s.id==="custom"&&s.status==="done"));assert.ok(!custom.steps.some(s=>s.id==="claim"));
+ const completed={name,steps:[{kind:"manual",label:"Claim reward",status:"done"}]};assert.equal(api.upgradeUntouchedLegacy(completed,make),false);
+ assert.equal(api.getRecipe("Nulgath Nation House"),null,"Do not conflate the base house quest with the upgraded merge");
 }
