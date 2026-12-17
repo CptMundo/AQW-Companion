@@ -1008,7 +1008,7 @@ console.log('Community feedback: all four Deadmoor dailies and single shared Mog
  const route=api.farmingDestinations(api.combine([forge],()=>0),integrity);
  assert.match(route.groups.find(g=>g.join==='/join dwarfhold').entries.find(r=>r.type==='goal').accessNote,/Facing Vath/);
  assert.match(api.describe('Sin of the Abyss',integrity).accessNote,/base level 95/);
- assert.equal(integrity.reviewedNames.length,42);
+ assert.equal(integrity.reviewedNames.length,43);
  assert.match(badges.find(b=>b.id==='cp-332').announcement,/aqw-seasonalset-november-9037$/);
  const rows=[{project:{name:'Example'},recommendation:{needs:[{item:'Test Material',missing:100}]}}];
  const task=(id,reward)=>({id,name:id,freq:'daily',wiki:'https://aqwwiki.wikidot.com/test-quest',rewards:[reward]});
