@@ -1,0 +1,541 @@
+[
+  {
+    "domain": "collection-groups",
+    "id": "0",
+    "name": "13th Doom Lord",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "2",
+    "name": "2019",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "3",
+    "name": "2021 Ball",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "4",
+    "name": "2022 Ball",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "9",
+    "name": "5 Headed Dracolich (1st Head)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "10",
+    "name": "5 Headed Dracolich (3rd Head)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "11",
+    "name": "5 Headed Dracolich (4th Head)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "12",
+    "name": "5 Headed Dracolich (5th Head)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "14",
+    "name": "8-Bit Lionfang",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "17",
+    "name": "A.R.C",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "18",
+    "name": "Abaddon",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "19",
+    "name": "Abel (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "20",
+    "name": "Aberrant Horror",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "21",
+    "name": "Abomineator",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "22",
+    "name": "Absurd Foot",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "23",
+    "name": "Abumi Guchi",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "29",
+    "name": "Acornent (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "31",
+    "name": "Actual Sloth Dragon",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "32",
+    "name": "Ada (Monster) (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "33",
+    "name": "Ada (Monster) (2)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "34",
+    "name": "Ada (Monster) (3)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "36",
+    "name": "Adventus",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "38",
+    "name": "Agape",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 30
+  },
+  {
+    "domain": "collection-groups",
+    "id": "41",
+    "name": "Aisha's Drake",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 8
+  },
+  {
+    "domain": "collection-groups",
+    "id": "44",
+    "name": "Aku",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "45",
+    "name": "Albino Bat (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "48",
+    "name": "Alien Dino",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "49",
+    "name": "All Fears",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 9
+  },
+  {
+    "domain": "collection-groups",
+    "id": "52",
+    "name": "Alteon (Monster) (1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "55",
+    "name": "Amadeus",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "57",
+    "name": "Amethite (Level 30)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "58",
+    "name": "Amia the Cult Leader",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "60",
+    "name": "Amira 2.0",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "61",
+    "name": "Ancient Creature",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 2
+  },
+  {
+    "domain": "collection-groups",
+    "id": "62",
+    "name": "Ancient Creature (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 11
+  },
+  {
+    "domain": "collection-groups",
+    "id": "63",
+    "name": "Ancient Mecha",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 11
+  },
+  {
+    "domain": "collection-groups",
+    "id": "68",
+    "name": "Angler Trobble (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "69",
+    "name": "Anglerfish (Level 25) (Version 1)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "70",
+    "name": "Angry Broccoli (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "71",
+    "name": "Angry Punch",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "72",
+    "name": "Angry Zombie (Doom War)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "74",
+    "name": "Animus of Ice",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "75",
+    "name": "Anubis Deathguard",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 1
+  },
+  {
+    "domain": "collection-groups",
+    "id": "77",
+    "name": "Aozora Kijimuna",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  },
+  {
+    "domain": "collection-groups",
+    "id": "78",
+    "name": "Apephryx",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 5
+  },
+  {
+    "domain": "collection-groups",
+    "id": "81",
+    "name": "Aqua Familiar",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "82",
+    "name": "Aquamancer",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 4
+  },
+  {
+    "domain": "collection-groups",
+    "id": "85",
+    "name": "Aracara",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 6
+  },
+  {
+    "domain": "collection-groups",
+    "id": "86",
+    "name": "Aranx (Monster)",
+    "type": "drop",
+    "source": null,
+    "findings": [
+      "missing-group-source"
+    ],
+    "candidates": 3
+  }
+]
