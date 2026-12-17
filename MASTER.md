@@ -1,9 +1,12 @@
 # AQW Companion — CURRENT checkpoint
-Date: 2026-12-13 Europe/Zurich. Continuity v2.
+Date: 2026-12-17 Europe/Zurich. Continuity v2.
 Repository https://github.com/CptMundo/AQW-Companion ; site https://cptmundo.github.io/AQW-Companion/
 Read AGENTS.md, PROJECT_RULES.md and ROADMAP.md on project-context. Documentation-only branch. Prior MASTER blob bf1b22c058aec756b583f6b1a172e50eb4ec1de5 retained in Git history.
 
-## Current state — PR482 open; PR481 merged
+## 2026-12-17 — PR484 open, Enchanted Nulgath Nation House
+Owner clarified the Wishlist requirements, not AI art, are the problem; use original game screenshots only. PR484 https://github.com/CptMundo/AQW-Companion/pull/484 head 08321414859f08447ddf710ae26967022fed51ef base main 6e0fec4589c7a205ef6d2b160ed9c7c8ff51fc77. Reviewed item and Dirtlicker's Shop Wiki: Nulgath Nation House x1, Pink Star Diamond of Nulgath x1, Musgravite of Nulgath x2; /join archportal. Registry + regression tests changed, migration for exact single pending manual Claim reward, Unknown type repaired during sync, custom/completed notes preserved. CI snapshot: 12 observed runs, 0 successful. Browser and live account not verified; not merged or deployed. Base house Terraforming route and exact image resolver remain separate work; no generated art added. PR482 still open when checked, earlier checkpoint is historical; current main differs from prior recorded main. Next inspect exact-head CI and actual migration/render, obtain explicit merge approval. No private data.
+
+## Historical state — December 13, PR482 open; PR481 merged
 Owner requested removal of redundant Home Wishlist intro sentence. PR482 https://github.com/CptMundo/AQW-Companion/pull/482 head 134f3b22e238cc151e2d118ef9e7ee6cac8a105c, base main aeea9fad212bde49991cced0dea81d751dd6cb43. Removed only paragraph above cards and updated regression to require absence; ranking and goal guidance unchanged. Two files changed, +1/-2 lines. CI and explicit merge approval pending; not published.
 
 Owner explicitly authorized merge. PR481 https://github.com/CptMundo/AQW-Companion/pull/481 exact head b2779654c5173e7534b484e6a229cbf67ee1ac67 passed 25/25 observed PR workflows, including Visual guide/public extension 49038242756 and browser performance 49038242805; combined statuses empty. Squash merged into main aeea9fad212bde49991cced0dea81d751dd6cb43, verified main and zero open PRs. All 17 observed post-merge push workflows subsequently verified successful; Pages publication not verified. Owner rejected Your next adventure; compact goal-first Home Wishlist restored, optional related quests and ownership ambiguity checks retained; account summary and Forge helper logic retained but not displayed. Farming session focus and performance improvements retained. No data/schema/extension changes. Do not reintroduce rejected panel without approval.
