@@ -26,7 +26,7 @@ Category proposals: 124
 | housing-acquisition | 8 | 8 | 0 |
 | locations | 6219 | 9 | 0 |
 | artwork-registry | 1296 | 106 | 0 |
-| resolver | 48624 | 37393 | 0 |
+| resolver | 48624 | 37392 | 0 |
 | collection-groups | 2765 | 1398 | 0 |
 | seasonal-maps | 121 | 38 | 0 |
 | badges | 792 | 8 | 0 |
@@ -37,4 +37,4 @@ Category proposals: 124
 | calendar-events | 33 | 0 | 0 |
 | boost-artwork | 106 | 54 | 0 |
 
-Full evidence gaps and proposals: runs/8066dc5bf36cda90671c1a9c0dc1269f02ee0fc2c9489e637a2bb67d27162bc6/findings-*.json. No automatic fixes or guide changes.
+Full evidence gaps and proposals: runs/72f039ff31c9808f5b73803314b5729ec0a1f763fd3d94e973eaf53ae3d0f1d7/findings-*.json. No automatic fixes or guide changes.

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "signature": "8066dc5bf36cda90671c1a9c0dc1269f02ee0fc2c9489e637a2bb67d27162bc6",
-  "codeSha": "7a5aabe1f282f83900b91c41b90899cbc670c6e6",
+  "signature": "72f039ff31c9808f5b73803314b5729ec0a1f763fd3d94e973eaf53ae3d0f1d7",
+  "codeSha": "d7a662e3b0e196d5a97c3a98449c910869869405",
   "catalogCounts": {
     "items": 43217,
     "acquisition": 24843,
@@ -131,7 +131,7 @@
     },
     "resolver": {
       "scanned": 48624,
-      "withFindings": 37393,
+      "withFindings": 37392,
       "proposals": 0,
       "sourceLinked": 23865
     },
@@ -225,7 +225,7 @@
     "artwork-registry:art-metadata-identity-unconfirmed": 106,
     "resolver:known-ingredients-not-in-checklist": 527,
     "resolver:multiple-candidate-routes": 472,
-    "resolver:no-resolved-checklist": 36754,
+    "resolver:no-resolved-checklist": 36753,
     "resolver:checklist-differs-from-all-catalog-candidates": 31,
     "resolver:ownership-only": 9,
     "resolver:no-acquisition-record": 23599,

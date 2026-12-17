@@ -1,0 +1,2560 @@
+[
+  {
+    "domain": "drops",
+    "id": "14336:0",
+    "name": "Emerald Willowcreek Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/emerald-willowcreek-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14341:0",
+    "name": "Enchanted Balloon Rapier",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/enchanted-balloon-rapier",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "BalloonZard (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14342:0",
+    "name": "Enchanted Balloon Chainsaw",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/enchanted-balloon-chainsaw",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "BalloonZard (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14344:0",
+    "name": "Enchanted Balloon Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/enchanted-balloon-katana",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "BalloonZard (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14345:0",
+    "name": "Enchanted Balloon Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/enchanted-balloon-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "BalloonZard (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14351:0",
+    "name": "Enchanted Crafted LongSword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/enchanted-crafted-longsword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Clawg (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14352:0",
+    "name": "Enchanted Crafted Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/enchanted-crafted-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Clawg (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14354:0",
+    "name": "Fiery Necrodrake",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/fiery-necrodrake",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14357:0",
+    "name": "Fire Dragon's Guile",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/fire-dragon-s-guile",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Living Fire",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14372",
+    "name": "Gilded Knight Zweihander",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/gilded-knight-zweihander",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14374:0",
+    "name": "Gilded TreasureHunter's Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/gilded-treasurehunter-s-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14379:0",
+    "name": "Gladius' Dragon Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/gladius-dragon-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Gladius",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14386:0",
+    "name": "Hollowborn Kindness",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-kindness",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14399:0",
+    "name": "Hook Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/hook-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14401:0",
+    "name": "Legion Scout's Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14403",
+    "name": "Legion Wolf Sword (Merge)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/legion-wolf-sword-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14411",
+    "name": "Lilith Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/lilith-katana",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14428:0",
+    "name": "Phantasmagoric Vengeance",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/phantasmagoric-vengeance",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14429",
+    "name": "Phoenix Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/phoenix-blade",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14429:0",
+    "name": "Phoenix Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/phoenix-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14430:0",
+    "name": "Pie-rate Birthday Cutlass +5 2014",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pie-rate-birthday-cutlass-5-2014",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Undead Pirate (2) (Level 40)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14441:0",
+    "name": "Pirate Ninja Cutlass",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pirate-ninja-cutlass",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14444:0",
+    "name": "Plasmic Energy Blade 3000",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Two HeroPoints"
+  },
+  {
+    "domain": "shops",
+    "id": "14466:0",
+    "name": "Rheyl's Edge",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14470:0",
+    "name": "Scimitar of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14478:0",
+    "name": "SeedSpitter's Vine Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/seedspitter-s-vine-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Seed Spitter (1) (Level 25) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14489:0",
+    "name": "Shadow Chaorrupter +5",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/shadow-chaorrupter-5",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaos Draconian (Level 27) (Mount DoomSkull)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14493:0",
+    "name": "The Fibulious Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/the-fibulious-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14498:0",
+    "name": "The Impaler",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/the-impaler",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Angry Zombie (Doom War)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14499:0",
+    "name": "The Long Rest",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/darknight-stalker-shop-tier-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Darknight Stalker (Shop) (Tier 1)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14499:1",
+    "name": "The Long Rest",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/darknight-stalker-shop-tier-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Darknight Stalker (Shop) (Tier 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14503:0",
+    "name": "The Sword of the Fanatics",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/the-sword-of-the-fanatics",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14511:0",
+    "name": "Void Draconian Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/void-draconian-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Void Draconian",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14518:0",
+    "name": "Void Piercer Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/void-piercer-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14521:0",
+    "name": "Blood Needle",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/blood-needle",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14530",
+    "name": "Blue Giftbox Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/blue-giftbox-sword",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "14538:0",
+    "name": "Corruption Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/corruption-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Tibicenas (Monster) (Level 40)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14541:0",
+    "name": "Crimson Blade of Flames",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crimson-blade-of-flames",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14542:0",
+    "name": "Crimson Brightsword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crimson-brightsword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14543:0",
+    "name": "Crimson Cutter",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crimson-cutter",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14544",
+    "name": "Crimson Dark Lord's Double Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crimson-dark-lord-s-double-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "14545",
+    "name": "Crimson Dark Lord's Dark Laserblade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crimson-dark-lord-s-dark-laserblade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "14546",
+    "name": "Crimson Dark Lord's Laserblade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crimson-dark-lord-s-laserblade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "14561",
+    "name": "Guardian of Virtue",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/guardian-of-virtue",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14561:0",
+    "name": "Guardian of Virtue",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/guardian-of-virtue",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14569",
+    "name": "Silver Sun Cutlass",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/silver-sun-cutlass",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14571:0",
+    "name": "Silver Vindicator Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/silver-vindicator-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vindicator Recruit",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14572:0",
+    "name": "Silver Wing Dagger",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Two HeroPoints"
+  },
+  {
+    "domain": "drops",
+    "id": "14578:0",
+    "name": "Sketchy 1st Betrayal Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sketchy-1st-betrayal-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sketchy Frogzard (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14579:0",
+    "name": "Sketchy 2nd Betrayal Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sketchy-2nd-betrayal-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sketchy Frogzard (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14580:0",
+    "name": "Sketchy 3rd Betrayal Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sketchy-3rd-betrayal-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sketchy Frogzard (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14581:0",
+    "name": "Sketchy 5th Betrayal Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sketchy-5th-betrayal-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sketchy Frogzard (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14582:0",
+    "name": "Sketchy 6th Betrayal Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sketchy-6th-betrayal-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sketchy Frogzard (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14583:0",
+    "name": "Sketchy 4th Betrayal Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sketchy-4th-betrayal-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sketchy Frogzard (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14584:0",
+    "name": "Sketchy 7th Betrayal Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sketchy-7th-betrayal-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sketchy Frogzard (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14586:0",
+    "name": "Sketchy 8th Betrayal Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sketchy-8th-betrayal-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sketchy Frogzard (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14596:0",
+    "name": "Brutal Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/brutal-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14598:0",
+    "name": "Cursed Bone Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cursed-bone-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14604:0",
+    "name": "Custom Dragonsaw Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/custom-dragonsaw-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Gladius",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14606",
+    "name": "Cutlass of the Dead",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cutlass-of-the-dead",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata",
+      "base:duplicate-ingredient"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "14608",
+    "name": "Cyber Caladbolg 3018 (Merge)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cyber-caladbolg-3018-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "14611:0",
+    "name": "Dragon's Call",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dragon-s-call",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Proto-Earth Dracolich (Level 27)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14621:0",
+    "name": "Dravir Shortsword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dravir-shortsword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14639:0",
+    "name": "SoulEater's Dark Claymore",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/souleater-s-dark-claymore",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14647:0",
+    "name": "Bone Claymore",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/bone-claymore",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14662",
+    "name": "Crusader Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crusader-sword",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14670:0",
+    "name": "Crystal Ice Dagger",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crystal-ice-dagger",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14671:0",
+    "name": "Crystal Ice Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crystal-ice-katana",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14678:0",
+    "name": "CrystalSea Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/crystalsea-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14683:0",
+    "name": "Dragon Overlord Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dragon-overlord-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Gladius",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14686:0",
+    "name": "Dragon Roar Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dragon-roar-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Tyndarius",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14691:0",
+    "name": "Skullcrasher Cutlass",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/skullcrasher-cutlass",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14692",
+    "name": "Skulls and Doom Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/skulls-and-doom-blade",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "14693:0",
+    "name": "SkyForce",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/skyforce",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14696:0",
+    "name": "Slayer's Neophyte Broadsword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/slayer-s-neophyte-broadsword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14698:0",
+    "name": "Slice of Awe",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Flaming Feathers Quest"
+  },
+  {
+    "domain": "recipes",
+    "id": "14698",
+    "name": "Slice of Awe",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/slice-of-awe",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14699:0",
+    "name": "Slice of Darkness",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/slice-of-darkness",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14703:0",
+    "name": "Slithering Hunter's Knife",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/slithering-hunter-s-knife",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14709",
+    "name": "Burning Blade Of Abezeth",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "14717",
+    "name": "Cyber Legion Doomblade (Merge)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cyber-legion-doomblade-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "14723:0",
+    "name": "Drow Sabre",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/drow-sabre",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14741:0",
+    "name": "Starlight Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/starlight-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14742:0",
+    "name": "Stark Groglurk Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/stark-groglurk-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Scarletta",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14745:0",
+    "name": "Stellar Khopesh",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/moonlight-khopesh",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moonlight Khopesh",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14754:0",
+    "name": "Sullied Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14755:0",
+    "name": "Sullied Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14759:0",
+    "name": "Swarthy Skean",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/swarthy-skean",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14763:0",
+    "name": "Black Wire Whip",
+    "type": "whips",
+    "source": "https://aqwwiki.wikidot.com/black-wire-whip",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14766:0",
+    "name": "Geist's Chain Whip",
+    "type": "whips",
+    "source": "https://aqwwiki.wikidot.com/geist-s-chain-whip",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14768:0",
+    "name": "HammerHead Whip",
+    "type": "whips",
+    "source": "https://aqwwiki.wikidot.com/hammerhead-whip",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "sandshark,Sandshark (Level 30) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14769:0",
+    "name": "HammerHead Whip +10",
+    "type": "whips",
+    "source": "https://aqwwiki.wikidot.com/hammerhead-whip-10",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "sandshark,Sandshark (Level 30) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14771:0",
+    "name": "Maximillian's Ice Whip",
+    "type": "whips",
+    "source": "https://aqwwiki.wikidot.com/maximillian-s-ice-whip",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Maximillian Lionfang (Golden Ruins)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14772:0",
+    "name": "Red Wire Whip",
+    "type": "whips",
+    "source": "https://aqwwiki.wikidot.com/red-wire-whip",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14774:0",
+    "name": "SeedSpitter's Whip",
+    "type": "whips",
+    "source": "https://aqwwiki.wikidot.com/seedspitter-s-whip",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Seed Spitter (1) (Level 25) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14782:0",
+    "name": "Enchanted Balloon Wand",
+    "type": "wands",
+    "source": "https://aqwwiki.wikidot.com/enchanted-balloon-wand",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "BalloonZard (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14785",
+    "name": "Formal Paragon Cane (Merge)",
+    "type": "wands",
+    "source": "https://aqwwiki.wikidot.com/formal-paragon-cane-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14792",
+    "name": "Magical Butter Stick of Power",
+    "type": "wands",
+    "source": "https://aqwwiki.wikidot.com/magical-butter-stick-of-power",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14797:0",
+    "name": "Warlic's Wand",
+    "type": "wands",
+    "source": "https://aqwwiki.wikidot.com/warlic-s-wand",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14801:0",
+    "name": "Sword Of Priests",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sword-of-priests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14804:0",
+    "name": "Sword of Sanctuary",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sword-of-sanctuary",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14809:0",
+    "name": "Sword of the Unicorn",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sword-of-the-unicorn",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14811:0",
+    "name": "Bronze PvP Medal +2000",
+    "type": "necklaces",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14812:0",
+    "name": "Silver PvP Medal +2500",
+    "type": "necklaces",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14815:0",
+    "name": "Stealthy the Icegloob",
+    "type": "battle-pets",
+    "source": "https://aqwwiki.wikidot.com/stealthy-the-icegloob",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Glacial Troll",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14827",
+    "name": "Summoning Portal of Carnax",
+    "type": "grounds",
+    "source": "https://aqwwiki.wikidot.com/summoning-portal-of-carnax",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14835:0",
+    "name": "A Void Motivation #1",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14836:0",
+    "name": "A Void Motivation #12",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-12",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14837:0",
+    "name": "A Void Motivation #10",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-10",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14838:0",
+    "name": "A Void Motivation #11",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-11",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14839:0",
+    "name": "A Void Motivation #13",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-13",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14840:0",
+    "name": "A Void Motivation #3",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-3",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14841:0",
+    "name": "A Void Motivation #2",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14842:0",
+    "name": "A Void Motivation #4",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-4",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14843:0",
+    "name": "A Void Motivation #5",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-5",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14844:0",
+    "name": "A Void Motivation #6",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-6",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14845:0",
+    "name": "A Void Motivation #7",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-7",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14846:0",
+    "name": "A Void Motivation #9",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-9",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14847:0",
+    "name": "A Void Motivation #8",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/a-void-motivation-8",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14848:0",
+    "name": "Abhorrent Remnant",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/abhorrent-remnant",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "leyak,Leyak",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14852:0",
+    "name": "Acolyte's Braille",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/acolyte-s-braille",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaos Healer (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14854:0",
+    "name": "Aegis Armor",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/aegis-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Skeletal Warrior (Level 7 (2))",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14856:0",
+    "name": "Aegis Ward",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/aegis-ward",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Pactagonal Knight (Monster)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14857",
+    "name": "Aevedar Key",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/aevedar-key",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "14857:0",
+    "name": "Aevedar Key",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14861:0",
+    "name": "Akriloth's Scale",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/kyron-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Heated Defense"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14861:1",
+    "name": "Akriloth's Scale",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/kyron-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Shadows Burn"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14861:2",
+    "name": "Akriloth's Scale",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/kyron-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Fear the Firestorm"
+  },
+  {
+    "domain": "recipes",
+    "id": "14861",
+    "name": "Akriloth's Scale",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/akriloth-s-scale",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14861:0",
+    "name": "Akriloth's Scale",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/akriloth-s-scale",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14862:0",
+    "name": "Algid Token",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/algid-token",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14863",
+    "name": "All Access Pass",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/all-access-pass",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "14864:0",
+    "name": "Alien Annihilated",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/alien-annihilated",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14866:0",
+    "name": "Almighty Aluminum of Destiny",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "route:self-dependency"
+    ],
+    "route": "Almighty Aluminum of Destiny"
+  },
+  {
+    "domain": "drops",
+    "id": "14867:0",
+    "name": "Amethyst Gem (1)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/amethyst-gem-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14868:0",
+    "name": "Amethyst Gem (2)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/amethyst-gem-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Maximillian Lionfang",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14871:0",
+    "name": "Ancient Evil of the Necropolis",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ancient-evil-of-the-necropolis",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "5-headed-dracolich,5 Headed Dracolich (1st Head)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14874:0",
+    "name": "Angry Zombie Skull",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/angry-zombie-skull",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Angry Zombie (Doom War)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14875:0",
+    "name": "Anka's Followers Slain",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/anka-s-followers-slain",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "creeping-shadow,Creeping Shadow (Level 61)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14878:0",
+    "name": "Anomaly Silenced",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/anomaly-silenced",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Portal War",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14879:0",
+    "name": "Anti-Au Crystals",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Getting the Gauntlet"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14879:1",
+    "name": "Anti-Au Crystals",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Evaporating Enemy Angles"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14879:2",
+    "name": "Anti-Au Crystals",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Nubar's Numbskulls"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14879:3",
+    "name": "Anti-Au Crystals",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/phione-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Golden Guys"
+  },
+  {
+    "domain": "recipes",
+    "id": "14879",
+    "name": "Anti-Au Crystals",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/anti-au-crystals",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14879:0",
+    "name": "Anti-Au Crystals",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/anti-au-crystals",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14880:0",
+    "name": "Anti-Negg (Misc)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/anti-negg-misc",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Greymoor",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14881:0",
+    "name": "Anti-Matter Gem",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/the-wanderer-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Reflections of Victory"
+  },
+  {
+    "domain": "recipes",
+    "id": "14881",
+    "name": "Anti-Matter Gem",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/anti-matter-gem",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14881:0",
+    "name": "Anti-Matter Gem",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/anti-matter-gem",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14882:0",
+    "name": "Anti-Neggshells",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/anti-neggshells",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "auto-gremlin,Auto Gremlin",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14883:0",
+    "name": "AntiTitan Supplies",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/antititan-supplies",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14884:0",
+    "name": "Aquamarine of Nulgath",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/aquamarine-of-nulgath",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14885:0",
+    "name": "Arachna Gem",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/kyron-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Fear the Firestorm"
+  },
+  {
+    "domain": "recipes",
+    "id": "14885",
+    "name": "Arachna Gem",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/arachna-gem",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14885:0",
+    "name": "Arachna Gem",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/arachna-gem",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14888",
+    "name": "Arcane Quill",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/arcane-quill",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14890:0",
+    "name": "Archfiend's Favor",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/deleuze-tundra-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Zheleznymi Zubami"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14890:1",
+    "name": "Archfiend's Favor",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/dirtlicker-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Proof of Recruitment"
+  },
+  {
+    "domain": "recipes",
+    "id": "14890",
+    "name": "Archfiend's Favor",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/archfiend-s-favor",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14890:0",
+    "name": "Archfiend's Favor",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/archfiend-s-favor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14891:0",
+    "name": "Arm Pieces",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/arm-pieces",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14899:0",
+    "name": "Bag of Gold (2)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bag-of-gold-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chest (3)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14902:0",
+    "name": "Banana",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/banana",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14945:0",
+    "name": "BioBits",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/biobits",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14949:0",
+    "name": "Bits of Cloth (1)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bits-of-cloth-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14950:0",
+    "name": "Bits of Hair",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bits-of-hair",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14954:0",
+    "name": "Blade Found!",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/blade-found",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14959:0",
+    "name": "Blessed Barium of Destiny",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/artix-s-quests",
+    "findings": [
+      "route:self-dependency"
+    ],
+    "route": "Blessed Barium of Destiny"
+  },
+  {
+    "domain": "drops",
+    "id": "14964:0",
+    "name": "Blinding Light Fragments",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/blinding-light-fragments",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Undead Energy",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:0",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/astral-orb-pet-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Astral Hanzo Orb Quest"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:1",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bounty-hunter-blade-pet-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Time is Money"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:2",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bounty-hunter-s-drone-pet-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "New Worlds, New Opportunities"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:3",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ceremonial-void-blade-of-nulgath-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Void Knight Sword Quest"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:5",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/crimson-orb-pet-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Crimson Hanzo Orb Quest"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:6",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Nulgath's Roulette of Misfortune"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:7",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-challenge-pet-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Tenacity Challenge"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:8",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-larvae-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Nulgath's Roulette of Misfortune"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:9",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-birthday-gift-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "New Worlds, New Opportunities"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:10",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Nulgath's Roulette of Misfortune"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:11",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Kiss the Void"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:12",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "The Perfect Pet"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:13",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Nulgath's Roulette of Misfortune"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:14",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Nulgath (Rare)"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:16",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Swindle's Return Policy"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:17",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Dirt-y Deeds Done Dirt Cheap"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:18",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/swindle-bilk-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Swindle's Bonus Deal"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:21",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/daily-quest-board-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Wrong Turn at Voidbuquerque"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:22",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Contract Exchange"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:23",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Drudgen the Salesman"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:24",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Nulgath's Roulette of Misfortune"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:25",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Kiss the Void"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14967:28",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/memory-of-nulgath-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Wrong Turn at Voidbuquerque"
+  },
+  {
+    "domain": "recipes",
+    "id": "14967",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/blood-gem-of-the-archfiend",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:1",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/astral-orb-pet-s-quest",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Astral Hanzo Orb Quest",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:2",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bounty-hunter-blade-pet-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Time is Money",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:3",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/bounty-hunter-s-drone-pet-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "New Worlds, New Opportunities",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:4",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/ceremonial-void-blade-of-nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Void Knight Sword Quest",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:5",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/crag-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "GRUMBLE, GRUMBLE...",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:6",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/crimson-orb-pet-s-quest",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Crimson Hanzo Orb Quest",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:7",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/mini-king-klunk-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Nulgath's Roulette of Misfortune",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:8",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-challenge-pet-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Tenacity Challenge",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:9",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-larvae-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Nulgath's Roulette of Misfortune",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:10",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-birthday-gift-s-quest",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "New Worlds, New Opportunities",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:11",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Nulgath's Roulette of Misfortune",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:12",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kiss the Void",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:13",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "The Perfect Pet",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:14",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Nulgath's Roulette of Misfortune",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:15",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Nulgath (Rare)",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:20",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/tendurrr-the-assistant-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Assisting Drudgen",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:21",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/tendurrr-the-assistant-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Assisting Crag and Bamboozle",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:23",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Contract Exchange",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:24",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/drudgen-the-assistant-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Drudgen the Salesman",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:25",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Nulgath's Roulette of Misfortune",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:26",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kiss the Void",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:27",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Forge Blood Gems for Nulgath",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "14967:28",
+    "name": "Blood Gem of the Archfiend",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Carve the Unidentified Gemstone",
+    "join": null
+  }
+]
