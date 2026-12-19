@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-19T17:12:21+00:00",
-  "newsCheckedAt": "2026-12-19T17:12:21+00:00",
-  "designNotesCheckedAt": "2026-12-19T17:12:21+00:00",
+  "updatedAt": "2026-12-19T21:29:52+00:00",
+  "newsCheckedAt": "2026-12-19T21:29:52+00:00",
+  "designNotesCheckedAt": "2026-12-19T21:29:52+00:00",
   "status": "News page fetched; Design Notes dated sections imported; not live boost status; other announcement formats may be missing",
   "sources": [
     "https://www.artix.com/calendar/",
@@ -270,6 +270,31 @@
     {
       "date": "2026-12-13",
       "name": "Sunday gift: Battle the Black Ice Dragon in /DragonFrostval to get the rare Winter Solstice Dragonspear through January 15th",
+      "desc": "Dated weekend gift announcement; confirm availability in game.",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "category": "drop",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-18",
+      "name": "Server Boost: Get double Class Points until Monday!",
+      "desc": "Announced weekend boost; calendar days only, exact activation and end time not verified.",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "category": "boost",
+      "source": "official-design-notes",
+      "endDate": "2026-12-20"
+    },
+    {
+      "date": "2026-12-19",
+      "name": "Saturday gift: Defeat the DragonLords in /CapellaPeak for a chance to get the a-DAWWW-rable seasonal Icy Baby Dragon pet!",
+      "desc": "Dated weekend gift announcement; confirm availability in game.",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "category": "drop",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-20",
+      "name": "Sunday gift: Battle Wargoth the Frozen in /FrostvalFuture to get the seasonal Ebeneezer Mort pet!",
       "desc": "Dated weekend gift announcement; confirm availability in game.",
       "url": "https://www.aq.com/gamedesignnotes/",
       "category": "drop",
