@@ -1,0 +1,1449 @@
+[
+  {
+    "domain": "drops",
+    "id": "7725:0",
+    "name": "Drakel Guard Morph",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/drakel-guard-morph",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "7749",
+    "name": "Solo Ship Captain's Tricorn Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/solo-ship-captain-s-tricorn-locks",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "7751",
+    "name": "Sonjjang",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/sonjjang",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "7752",
+    "name": "Sophisticated Top Hat + Monocle",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/sophisticated-top-hat-monocle",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "7776",
+    "name": "Crystallis Drifter's Morph",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/crystallis-drifter-s-morph",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "7786:0",
+    "name": "Dreadhaven General Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dreadhaven-general-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7790:0",
+    "name": "Dreaming Tiki Head",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dreaming-tiki-head",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7804:0",
+    "name": "Soulfire Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/soulfire-hair",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Blade Master (Monster) (Level 56)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7805:0",
+    "name": "Soulfire Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/soulfire-locks",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Blade Master (Monster) (Level 56)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7807:0",
+    "name": "Soulfire Hair + Scarf",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/soulfire-hair-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Blade Master (Monster) (Level 56)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7808:0",
+    "name": "Soulfire Ponytail",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/soulfire-ponytail",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Blade Master (Monster) (Level 56)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7810:0",
+    "name": "Soulfire Ponytail + Scarf",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/soulfire-ponytail-scarf",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Blade Master (Monster) (Level 56)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7811:0",
+    "name": "Soulfire Warmonger's Face",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/soulfire-warmonger-s-face",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Blade Master (Monster) (Level 56)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "7813",
+    "name": "Crystallis Voyager's Halo + Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/crystallis-voyager-s-halo-locks",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "7829",
+    "name": "Cupid of Gold Crown",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/cupid-of-gold-crown",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "7830",
+    "name": "Cupid of Love Halo",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/cupid-of-love-halo",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "7846",
+    "name": "Dwakel Morph",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dwakel-morph",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "7855:0",
+    "name": "Spiked Groglurk Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/spiked-groglurk-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Scarletta",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7861:0",
+    "name": "Striped Autumn Beanie",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/striped-autumn-beanie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Spider (Level 28)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "7868",
+    "name": "Cutie Chaos Naval Top Hat (Free Player) (Rare)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/cutie-chaos-naval-top-hat-free-player-rare",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "7876",
+    "name": "Cyber Legion DoomKnight Helm (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/cyber-legion-doomknight-helm-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "7943:0",
+    "name": "Steel Afterlife",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "7944",
+    "name": "Steampunk Valentine Top Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/steampunk-valentine-top-hat",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "7945:0",
+    "name": "Steel Masked Oni",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/steel-masked-oni",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7946:0",
+    "name": "Stinky Provolone",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/stinky-provolone",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Greenrat (Lv 2)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "7958:0",
+    "name": "Sullied BladeMaster Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7959:0",
+    "name": "Summoner's Cowl",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/summoner-s-cowl",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Proto-Earth Dracolich (Level 27)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7990:0",
+    "name": "Astravian Hanging Lantern",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/astravian-hanging-lantern",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7992:0",
+    "name": "Astravian Lantern (R)",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/astravian-lantern-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "7993:0",
+    "name": "Astravian Lantern (L)",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/astravian-lantern-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8015:0",
+    "name": "Cash Register",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/cash-register",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8030:0",
+    "name": "Diner Ad 2",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/diner-ad-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8031:0",
+    "name": "Diner Ad 1",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/diner-ad-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8033:0",
+    "name": "Disco Sparklepants",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/disco-sparklepants",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8059:0",
+    "name": "Flag of Albania",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-albania",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8060:0",
+    "name": "Flag of Austria",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-austria",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8061:0",
+    "name": "Flag of Algeria",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-algeria",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8062:0",
+    "name": "Flag of Argentina",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-argentina",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8063:0",
+    "name": "Flag of Armenia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-armenia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8064:0",
+    "name": "Flag of Belarus",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-belarus",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8065:0",
+    "name": "Flag of Bangladesh",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-bangladesh",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8066:0",
+    "name": "Flag of Azerbaijan",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-azerbaijan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8067:0",
+    "name": "Flag of Belgium",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-belgium",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8068:0",
+    "name": "Flag of Bosnia And Herzegovina",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-bosnia-and-herzegovina",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8069:0",
+    "name": "Flag of Botswana",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-botswana",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8070:0",
+    "name": "Flag of Brasil",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-brasil",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8071:0",
+    "name": "Flag of Canada",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-canada",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8072:0",
+    "name": "Flag of China",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-china",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8073:0",
+    "name": "Flag of Chile",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-chile",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8074:0",
+    "name": "Flag of Croatia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-croatia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8075:0",
+    "name": "Flag of Costa Rica",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-costa-rica",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8076:0",
+    "name": "Flag of Colombia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-colombia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8077:0",
+    "name": "Flag of Cuba",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-cuba",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8078:0",
+    "name": "Flag of Dominica",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-dominica",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8079:0",
+    "name": "Flag of Denmark",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-denmark",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8080:0",
+    "name": "Flag of Cyprus",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-cyprus",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8081:0",
+    "name": "Flag of Ecuador",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-ecuador",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8082:0",
+    "name": "Flag of Egypt",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-egypt",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8083:0",
+    "name": "Flag of El Salvador",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-el-salvador",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8084:0",
+    "name": "Flag of Fiji",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-fiji",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8085:0",
+    "name": "Flag of England",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-england",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8086:0",
+    "name": "Flag of Equatorial Guinea",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-equatorial-guinea",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8087:0",
+    "name": "Flag of Finland",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-finland",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8088:0",
+    "name": "Flag of Georgia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-georgia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8089:0",
+    "name": "Flag of Germany",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-germany",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8090:0",
+    "name": "Flag of France",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-france",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8091:0",
+    "name": "Flag of Guatemala",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-guatemala",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8092:0",
+    "name": "Flag of Guinea",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-guinea",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8093:0",
+    "name": "Flag of Greek Cypriot",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-greek-cypriot",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8094:0",
+    "name": "Flag of Greece",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-greece",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8095:0",
+    "name": "Flag of Guinea Bissau",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-guinea-bissau",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8096:0",
+    "name": "Flag of Honduras",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-honduras",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8097:0",
+    "name": "Flag of Hong Kong",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-hong-kong",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8098:0",
+    "name": "Flag of Hungary",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-hungary",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8099:0",
+    "name": "Flag of Iceland",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-iceland",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8116:0",
+    "name": "Hargoyle Portrait",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/hargoyle-portrait",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "8131",
+    "name": "Legion Mirror",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/legion-mirror",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "8133",
+    "name": "Legion Looking Glass",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/legion-looking-glass",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "8177:0",
+    "name": "Portal to Worried Twilly",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/portal-to-worried-twilly",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8187:0",
+    "name": "Rockin' Ceiling Lights",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/rockin-ceiling-lights",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8237:0",
+    "name": "Flag of Switzerland",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-switzerland",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8238:0",
+    "name": "Flag of Thailand",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-thailand",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8239:0",
+    "name": "Flag of Taiwan",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-taiwan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8240:0",
+    "name": "Flag of Syria",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-syria",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8241:0",
+    "name": "Flag of the Cote d'Ivoire",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-the-cote-d-ivoire",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8242:0",
+    "name": "Flag of the Cayman Islands",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-the-cayman-islands",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8243:0",
+    "name": "Flag of the Republic Of Ireland",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-the-republic-of-ireland",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8244:0",
+    "name": "Flag of the UAE",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-the-uae",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8245:0",
+    "name": "Flag of the Netherlands",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-the-netherlands",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8246:0",
+    "name": "Flag of the Philippines",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-the-philippines",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8247:0",
+    "name": "Flag of the Ukraine",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-the-ukraine",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8248:0",
+    "name": "Flag of the US Virgin Islands",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-the-us-virgin-islands",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8249:0",
+    "name": "Flag of the USA",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-the-usa",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8250:0",
+    "name": "Flag of Timor Leste",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-timor-leste",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8251:0",
+    "name": "Flag of Tonga",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-tonga",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8252:0",
+    "name": "Flag of Trinidad and Tobago",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-trinidad-and-tobago",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8253:0",
+    "name": "Flag of Turkey",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-turkey",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8254:0",
+    "name": "Flag of Uzbekistan",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-uzbekistan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8255:0",
+    "name": "Flag of Tunisia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-tunisia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8256:0",
+    "name": "Flag of Uganda",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-uganda",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8257:0",
+    "name": "Flag of Uruguay",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-uruguay",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8258:0",
+    "name": "Flag of Vietnam",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-vietnam",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8259:0",
+    "name": "Flag of Venezuela",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-venezuela",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8260:0",
+    "name": "Flag of Wales",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-wales",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8261:0",
+    "name": "Flag of Zambia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-zambia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8262:0",
+    "name": "Flag of Zimbabwe",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-zimbabwe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8264:0",
+    "name": "Food Fight Splat (R)",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/food-fight-splat-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8265:0",
+    "name": "Food Fight Splat (L)",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/food-fight-splat-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8277:0",
+    "name": "7th Head of Orochi (House Item)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/7th-head-of-orochi-house-item",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8291:0",
+    "name": "Astravian Guard (R)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/astravian-guard-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8292:0",
+    "name": "Astravian Guard (L)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/astravian-guard-l",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8323:0",
+    "name": "Bucket-O-Candy",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/bucket-o-candy",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8329:0",
+    "name": "Chromafection In Your House (R)",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/chromafection-in-your-house-r",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chromafection (Monster",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8345:0",
+    "name": "Diner Booth + Table",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/diner-booth-table",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8346:0",
+    "name": "Diner Cooler",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/diner-cooler",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8347:0",
+    "name": "Diner Coolers",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/diner-coolers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8348:0",
+    "name": "Diner Jukebox",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/diner-jukebox",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8349:0",
+    "name": "Diner Radiator",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/diner-radiator",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8350:0",
+    "name": "Diner Stool",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/diner-stool",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8351:0",
+    "name": "Diner Table",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/diner-table",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8352:0",
+    "name": "Diner Stools",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/diner-stools",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "ChickenCow (Level 26)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "8368:0",
+    "name": "DragonROARS!",
+    "type": "floor-items",
+    "source": "https://aqwwiki.wikidot.com/dragonroars",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  }
+]
