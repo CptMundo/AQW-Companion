@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-15T01:58:50.662Z",
+  "generatedAt": "2026-12-21T17:56:44.700Z",
   "stats": {
     "WikiItems.json": 46979,
     "Classes.json": 287,
@@ -9,22 +9,22 @@
   },
   "warnings": [],
   "items": {
-    "previous": 43217,
+    "previous": 0,
     "current": 43217,
-    "added": 0,
+    "added": 43217,
     "removed": 0
   },
   "acquisition": {
-    "previous": 24843,
+    "previous": 0,
     "current": 24843,
-    "added": 0,
+    "added": 24843,
     "removed": 0
   },
   "locations": {
-    "previous": 5581,
+    "previous": 0,
     "current": 5581,
-    "added": 0,
+    "added": 5581,
     "removed": 0
   },
-  "sha256": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa"
+  "sha256": "a06548578dbb428a823fc7c64534a897f868fe2e5b02f5a1aab175a86099b7a6"
 }
