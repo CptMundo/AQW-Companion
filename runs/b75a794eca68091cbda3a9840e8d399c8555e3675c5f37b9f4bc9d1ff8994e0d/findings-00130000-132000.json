@@ -1,0 +1,1360 @@
+[
+  {
+    "domain": "drops",
+    "id": "13696:0",
+    "name": "Molten GreatSword (1)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/molten-greatsword-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13702",
+    "name": "Mortal Fiend Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-katana",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "13703:0",
+    "name": "Mountain Oak Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/living-dungeon-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Living Dungeon Merge",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13704:0",
+    "name": "Pocky Manslayer",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Flaming Feathers Quest"
+  },
+  {
+    "domain": "recipes",
+    "id": "13704",
+    "name": "Pocky Manslayer",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pocky-manslayer",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13715:0",
+    "name": "Primordial Edge",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/primordial-edge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13725",
+    "name": "Robot Parade Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/robot-parade-sword",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13726:0",
+    "name": "Rock of the Djinn",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/rock-of-the-djinn",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13728:0",
+    "name": "Rose Thorn Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/rose-thorn-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13744:0",
+    "name": "Shadowed Fury",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/shadowed-fury",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13746:0",
+    "name": "Tidal Terror",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/tidal-terror",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Crystalized Jellyfish",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13764",
+    "name": "Toxic Alchemist's Noxious Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/toxic-alchemist-s-noxious-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13769",
+    "name": "Toxic Ivy Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/toxic-ivy-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "13778",
+    "name": "Ascended Overfiend Blade of Nulgath (Merge)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ascended-overfiend-blade-of-nulgath-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "13784:0",
+    "name": "Blade of Pain",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/blade-of-pain",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13809:0",
+    "name": "Choco-Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/choco-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13811:0",
+    "name": "ChocoBlade of DOOM",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Flaming Feathers Quest"
+  },
+  {
+    "domain": "recipes",
+    "id": "13811",
+    "name": "ChocoBlade of DOOM",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/chocoblade-of-doom",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "13814",
+    "name": "DeathFiend Blade of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/deathfiend-blade-of-nulgath",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13816",
+    "name": "Death's Bright Blade (Sword)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/death-s-bright-blade-misc",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "misc-acquisition-artwork",
+    "id": "13816",
+    "name": "Death's Bright Blade (Sword)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/death-s-bright-blade-misc",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "13816:0",
+    "name": "Death's Bright Blade (Sword)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/death-s-bright-blade-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Death's Head",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13816:1",
+    "name": "Death's Bright Blade (Sword)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/death-s-bright-blade-misc",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Death's Head",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13827:0",
+    "name": "Deluge Dreadnaught",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/deluge-dreadnaught",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moganth",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13828:0",
+    "name": "Demented Doom Broadsword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/demented-doom-broadsword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "krahen,Krahen",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13830",
+    "name": "Enchanted Skulls on Skulls Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/enchanted-skulls-on-skulls-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13843",
+    "name": "Estuary's Edge",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/estuary-s-edge",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "13843:0",
+    "name": "Estuary's Edge",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ancient-mudluk-forge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ancient Mudluk Forge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13846:0",
+    "name": "FrostSpawn Invader Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/frostspawn-invader-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13852:0",
+    "name": "Frozen Aurora Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/frozen-aurora-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "2022 Ball",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13853:0",
+    "name": "Frostval On a Steeck",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/frostval-on-a-steeck",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13866:0",
+    "name": "Golden Potion Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/golden-potion-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13868:0",
+    "name": "Golden Wing Dagger",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Two HeroPoints"
+  },
+  {
+    "domain": "shops",
+    "id": "13872:0",
+    "name": "GorlushBlade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ancient-mudluk-forge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ancient Mudluk Forge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13876:0",
+    "name": "Grateful Undead Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/grateful-undead-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Grateful Undead (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13880:0",
+    "name": "Great Dragon Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/great-dragon-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13881:0",
+    "name": "Great Fire DragonBlade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/great-fire-dragonblade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Fire Guardian Dragon",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "13884:0",
+    "name": "Great Moonlit Khopesh",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/moonlight-khopesh",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moonlight Khopesh",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13889",
+    "name": "Prismatic Maugs Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/prismatic-maugs-blade",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13896",
+    "name": "Proto Caladbolg",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/proto-caladbolg",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13932",
+    "name": "A Blade too Cold to Hold",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/a-blade-too-cold-to-hold",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata",
+      "base:duplicate-ingredient"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "13934:0",
+    "name": "Activated Legion Devourer of Souls Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13944",
+    "name": "Balor's Cruelty",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/balor-s-cruelty",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13947:0",
+    "name": "Banana Thorn Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/banana-thorn-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13948:0",
+    "name": "Bat Broad Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/bat-broad-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "13949:0",
+    "name": "Basic War Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "13953:0",
+    "name": "Beast King's Lightning",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "13956:0",
+    "name": "Behemoth Blade of Light",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "13957:0",
+    "name": "Behemoth Blade of Shadow",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13964:0",
+    "name": "Cardboard Chainsaw",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cardboard-chainsaw",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chainsaw Actor",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13965:0",
+    "name": "Cardboard of Awe",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Flaming Feathers Quest"
+  },
+  {
+    "domain": "recipes",
+    "id": "13965",
+    "name": "Cardboard of Awe",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/cardboard-of-awe",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13966",
+    "name": "Carnax Disciple's Dagger",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/carnax-disciple-s-dagger",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "13972:0",
+    "name": "Celestial Khopesh",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/moonlight-khopesh",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moonlight Khopesh",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13976:0",
+    "name": "Dage's Desolation G",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Two HeroPoints"
+  },
+  {
+    "domain": "drops",
+    "id": "13981:0",
+    "name": "DaiTengu Blade of Wind",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/daitengu-blade-of-wind",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dai Tengu",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13982:0",
+    "name": "Damaged Onslaught Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/damaged-onslaught-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Maximillian Lionfang",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13994:0",
+    "name": "Ebony DragonBlade of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Demanding Items of Nulgath"
+  },
+  {
+    "domain": "quest-methods",
+    "id": "13994:1",
+    "name": "Ebony DragonBlade of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Demanding Items of Nulgath",
+    "join": null
+  },
+  {
+    "domain": "quest-methods",
+    "id": "13994:2",
+    "name": "Ebony DragonBlade of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sword-of-nulgath-s-quests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Demanding Items Of Nulgath",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13997:0",
+    "name": "EctoBlade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ectoblade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14003:0",
+    "name": "Elegant Runeblade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/elegant-runeblade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14004:0",
+    "name": "Faerie Guardian's Keyblade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/faerie-guardian-s-keyblade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14006:0",
+    "name": "Fall of Order Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/fall-of-order-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14007:0",
+    "name": "Fall of Order Blade +3",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/fall-of-order-blade-3",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14010:0",
+    "name": "FallFire Warglaive",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/fall-dryad-merge-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Fall Dryad Merge Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14013:0",
+    "name": "Feral DoomBlade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/feral-doomblade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14014:0",
+    "name": "Feral Blade of Doom",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/feral-blade-of-doom",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14028",
+    "name": "Geom2",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/geom2",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "14029",
+    "name": "Geom",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/geom",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "14033",
+    "name": "Giftbox Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/giftbox-sword",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14034",
+    "name": "Hanzamune Dragon Koi Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/hanzamune-dragon-koi-blade",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "quest-routes",
+    "id": "14043:0",
+    "name": "Ice Calibreaker",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/yara-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Shatter It Just a Little Bit"
+  },
+  {
+    "domain": "drops",
+    "id": "14045:0",
+    "name": "Ice Cold Steel",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ice-cold-steel",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14062:0",
+    "name": "Kalestri Cutlass",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/kalestri-cutlass",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14064:0",
+    "name": "Kappa Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/kappa-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kappa Ninja (1)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14081",
+    "name": "Lán sè Shu Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/lan-se-shu-katana",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "14095:0",
+    "name": "Legion Devourer of Souls Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14097:0",
+    "name": "Legion DoomBlade (Merge)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14101:0",
+    "name": "Legion Marauder's Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14107:0",
+    "name": "Malachite Brightsword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/malachite-brightsword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14117",
+    "name": "Mammoth Crusher Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/mammoth-crusher-blade",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14119:0",
+    "name": "Natatorium Scimitar",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/natatorium-scimitar",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14120:0",
+    "name": "Natural Selection",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/natural-selection",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "5 Headed Dracolich (5th Head)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14123:0",
+    "name": "Necrayaya's Spear",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/necrayaya-s-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14135",
+    "name": "Oblivion Legion Broadsword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/oblivion-legion-broadsword",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14136",
+    "name": "Obsidian FrostReaver (AC)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/obsidian-frostreaver-legend",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "14136",
+    "name": "Obsidian FrostReaver (AC)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/obsidian-frostreaver-legend",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "recipes",
+    "id": "14140",
+    "name": "OG Vindicator Of They Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/og-vindicator-of-they-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14143:0",
+    "name": "Onigatana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/onigatana",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14152:0",
+    "name": "Paragon of Loyalty Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14153",
+    "name": "Particle Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/particle-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14161:0",
+    "name": "Rapier of the Star",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/rapier-of-the-star",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14163:0",
+    "name": "Ravager of Chaos Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ravager-of-chaos-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "14183",
+    "name": "Savage Blade of Dilligaf",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/savage-blade-of-dilligaf",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "14184:0",
+    "name": "Sapphire Willowcreek Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sapphire-willowcreek-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14187:0",
+    "name": "Savage Reaver",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/savage-reaver",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14188",
+    "name": "Sawtooth Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sawtooth-sword",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14191:0",
+    "name": "Tainted Barbarian Blade of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/tainted-barbarian-blade-of-nulgath",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Evil Elemental",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14193:0",
+    "name": "Tannenbaum's Tinder",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/tannenbaum-s-tinder",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Northlands Polar Bear",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14201",
+    "name": "Tempest Soldier Laserblade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/tempest-soldier-laserblade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "14207",
+    "name": "Thaumaturgus Omega",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/thaumaturgus-omega",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "14208",
+    "name": "Thaumaturgus Ultima",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/thaumaturgus-ultima",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14210:0",
+    "name": "Ukki's Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ukki-s-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ukki",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14213:0",
+    "name": "Ultra Beast King's Glory",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14238:0",
+    "name": "Venomous Nightshade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "14241:0",
+    "name": "Vhall's Violence",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14246:0",
+    "name": "WardKeeper's Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/wardkeeper-s-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Treasure Pile (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14249:0",
+    "name": "WardKeeper's Double-edged Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/wardkeeper-s-double-edged-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Treasure Pile (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14253:0",
+    "name": "Warrior's Golden Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/warrior-s-golden-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14257:0",
+    "name": "Wave of Virility",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/wave-of-virility",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14271:0",
+    "name": "Amethyst Willowcreek Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/amethyst-willowcreek-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14272:0",
+    "name": "Ameythst Dragon's Laser",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ameythst-dragon-s-laser",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaos Draconian (Level 27) (Mount DoomSkull)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14273",
+    "name": "Anatomically Alien",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/anatomically-alien",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "14285:0",
+    "name": "Angelic Golden Flame Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/angelic-golden-flame-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "14287:0",
+    "name": "Angelic Silver Flame Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/angelic-silver-flame-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "14315",
+    "name": "Chaorrupter Unlocked (Free Player)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/chaorrupter-unlocked-free-player",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "14326",
+    "name": "Dark Lord's Laserblade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-lord-s-laserblade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "14327",
+    "name": "Dark Lord's Double Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/dark-lord-s-double-blade",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  }
+]
