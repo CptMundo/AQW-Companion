@@ -1,0 +1,1805 @@
+[
+  {
+    "domain": "drops",
+    "id": "9065:0",
+    "name": "Magma Bow",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/magma-bow",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "9068:0",
+    "name": "Plasmic Energy Bow 3000",
+    "type": "bows",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Two HeroPoints"
+  },
+  {
+    "domain": "drops",
+    "id": "9079:0",
+    "name": "Amethyst Pickaxe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/amethyst-pickaxe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Tibicenas (Monster) (Level 40)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9105",
+    "name": "Blood Axe Of Destruction (1)",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/blood-axe-of-destruction-1",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "9105:0",
+    "name": "Blood Axe Of Destruction (1)",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/blood-axe-of-destruction-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9106:0",
+    "name": "Bloodstone Battle-Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/bloodstone-battle-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9109:0",
+    "name": "Bone Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/bone-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Big Jack Sprat",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9112",
+    "name": "Carnax Devotee's BattleAxe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/carnax-devotee-s-battleaxe",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "9131:0",
+    "name": "Corrupted Deadmoor BattleAxe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/corrupted-deadmoor-battleaxe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Nightmarer",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9133:0",
+    "name": "Dark Crown Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/dark-crown-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9136:0",
+    "name": "Dark Tribe Skull Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/dark-tribe-skull-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Swamp Frogdrake",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9146:0",
+    "name": "Dragon Crown BroadAxe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/dragon-crown-broadaxe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Firestorm Corporal (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9148:0",
+    "name": "Dread Deadmoor BattleAxe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/dread-deadmoor-battleaxe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Nightmarer",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9149:0",
+    "name": "Dreadhaven Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/dreadhaven-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9172:0",
+    "name": "Frozen Aurora Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/frozen-aurora-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "2022 Ball",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9175:0",
+    "name": "General Porkon's Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/general-porkon-s-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9176:0",
+    "name": "Golden Axe of Kalestri",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/golden-axe-of-kalestri",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9179:0",
+    "name": "Glowing Crown Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/glowing-crown-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Doomwood Soldier",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9193:0",
+    "name": "Horc Grunt Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/horc-grunt-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Horc Warrior (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9194:0",
+    "name": "Honor of Swordhaven",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/honor-of-swordhaven",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dreadhaven General (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9197:0",
+    "name": "Infection Cutter",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/infection-cutter",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9198:0",
+    "name": "Iron and Gold Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/iron-and-gold-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9199",
+    "name": "Junkyard Doohickey",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/junkyard-doohickey",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "9205",
+    "name": "Lesser Junkyard Gizmo",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/lesser-junkyard-gizmo",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "9219:0",
+    "name": "Mushroom Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/mushroom-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9222",
+    "name": "Nightmare Carnax's BattleAxe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-battleaxe",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "9231:0",
+    "name": "Sapphire Pickaxe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/sapphire-pickaxe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Khasaanda",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9233:0",
+    "name": "Scarab Mace",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/scarab-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9234:0",
+    "name": "Septaxe of Earth",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/septaxe-of-earth",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moganth",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9237:0",
+    "name": "Septaxe of Fire",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/septaxe-of-fire",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zellare",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9238",
+    "name": "Shadow Terror Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/shadow-terror-axe",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "9239",
+    "name": "Shadowed Axe of Corruption",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/shadowed-axe-of-corruption",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "9245:0",
+    "name": "Skull Cleaver",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/skull-cleaver",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sanguine Souleater",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9250:0",
+    "name": "Slaughter's Slicer",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/slaughter-s-slicer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9251:0",
+    "name": "Slice of Harmony",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/slice-of-harmony",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9253:0",
+    "name": "Snowy Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/snowy-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9258:0",
+    "name": "TimeReaper Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/timereaper-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9259:0",
+    "name": "Tourmaline Pickaxe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/tourmaline-pickaxe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Pony Gary Yellow (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9260:0",
+    "name": "Toxic Deadmoor BattleAxe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/toxic-deadmoor-battleaxe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Nightmarer",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9265:0",
+    "name": "Twisted Eldritch Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/twisted-eldritch-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kathool (Level 50) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9268:0",
+    "name": "Underworld Shrade Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/underworld-shrade-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9276",
+    "name": "VoidWarlord of Nulgath Axe (2)",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/voidwarlord-of-nulgath-axe-2",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "9284:0",
+    "name": "Axe of Many Flames",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/axe-of-many-flames",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9288",
+    "name": "Axe of the Black Knight",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/axe-of-the-black-knight",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "quest-routes",
+    "id": "9294:0",
+    "name": "Burger of Destiny",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Flaming Feathers Quest"
+  },
+  {
+    "domain": "recipes",
+    "id": "9294",
+    "name": "Burger of Destiny",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/burger-of-destiny",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "9295",
+    "name": "Cruel Axe of Midnight",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/cruel-axe-of-midnight",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "9296:0",
+    "name": "Cry Of Chaos",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/cry-of-chaos",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9299:0",
+    "name": "Cursed Bone Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/cursed-bone-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9300:0",
+    "name": "Dwakel Axe",
+    "type": "axes",
+    "source": "https://aqwwiki.wikidot.com/dwakel-axe",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dwakel Soldier (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9307:0",
+    "name": "Flag of Iraq",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-iraq",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9308:0",
+    "name": "Flag of Israel",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-israel",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9309:0",
+    "name": "Flag of Iran",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-iran",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9310:0",
+    "name": "Flag of Japan",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-japan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9311:0",
+    "name": "Flag of Jamaica",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-jamaica",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9312:0",
+    "name": "Flag of Kazakhstan",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-kazakhstan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9313:0",
+    "name": "Flag of Italy",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-italy",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9314:0",
+    "name": "Flag of Korea",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-korea",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9315:0",
+    "name": "Flag of Latvia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-latvia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9316:0",
+    "name": "Flag of Kyrgyzstan",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-kyrgyzstan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9317:0",
+    "name": "Flag of Lesotho",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-lesotho",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9318:0",
+    "name": "Flag of Lebanon",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-lebanon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9319:0",
+    "name": "Flag of Lithuania",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-lithuania",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9320:0",
+    "name": "Flag of Liechtenstein",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-liechtenstein",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9321:0",
+    "name": "Flag of Libya",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-libya",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9322:0",
+    "name": "Flag of Macedonia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-macedonia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9323:0",
+    "name": "Flag of Malaysia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-malaysia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9324:0",
+    "name": "Flag of Madagascar",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-madagascar",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9325:0",
+    "name": "Flag of Maldives",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-maldives",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9326:0",
+    "name": "Flag of Mexico",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-mexico",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9327:0",
+    "name": "Flag of Moldova",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-moldova",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9328:0",
+    "name": "Flag of Micronesia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-micronesia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9329:0",
+    "name": "Flag of Monaco",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-monaco",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9330:0",
+    "name": "Flag of Mozambique",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-mozambique",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9331:0",
+    "name": "Flag of Mongolia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-mongolia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9332:0",
+    "name": "Flag of Montenegro",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-montenegro",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9333:0",
+    "name": "Flag of Nepal",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-nepal",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9334:0",
+    "name": "Flag of Northern Ireland",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-northern-ireland",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9335:0",
+    "name": "Flag of Nicaragua",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-nicaragua",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9336:0",
+    "name": "Flag of Nigeria",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-nigeria",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9337:0",
+    "name": "Flag of Norway",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-norway",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9338:0",
+    "name": "Flag of Pakistan",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-pakistan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9339:0",
+    "name": "Flag of Palau",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-palau",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9340:0",
+    "name": "Flag of Palestine",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-palestine",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9341:0",
+    "name": "Flag of Panama",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-panama",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9342:0",
+    "name": "Flag of Paraguay",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-paraguay",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9343:0",
+    "name": "Flag of Poland (House Item)",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-poland-house-item",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Stalagbite (Monster) (Level 16)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9344:0",
+    "name": "Flag of Peru",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-peru",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9345:0",
+    "name": "Flag of Qatar",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-qatar",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9346:0",
+    "name": "Flag of Portugal",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-portugal",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9347:0",
+    "name": "Flag of Russia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-russia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9348:0",
+    "name": "Flag of Romania",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-romania",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9349:0",
+    "name": "Flag of San Marino",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-san-marino",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9350:0",
+    "name": "Flag of Saudi Arabia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-saudi-arabia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9351:0",
+    "name": "Flag of Scotland",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-scotland",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9353:0",
+    "name": "Flag of Singapore",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-singapore",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9354:0",
+    "name": "Flag of Slovenia",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-slovenia",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9355:0",
+    "name": "Flag of Spain",
+    "type": "wall-items",
+    "source": "https://aqwwiki.wikidot.com/flag-of-spain",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9369:0",
+    "name": "Symbiote Infection",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/symbiote-infection",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9379",
+    "name": "Arcane Dark Caster Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/arcane-dark-caster-daggers",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9380",
+    "name": "ArchFiend Enchanted Orbs",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/archfiend-enchanted-orbs",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "9384",
+    "name": "Blademaster Assassin Dual Katanas (AC)",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/blademaster-assassin-dual-katanas-legend",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "9384",
+    "name": "Blademaster Assassin Dual Katanas (AC)",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/blademaster-assassin-dual-katanas-legend",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "acquisition",
+    "id": "9385",
+    "name": "Blademaster Assassin Dual Backwards Katana (AC)",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/blademaster-assassin-dual-backwards-katana-ac",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9386",
+    "name": "BladeMaster's Sword and Sheath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/blademaster-s-sword-and-sheath",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "9395:0",
+    "name": "Blinding Explosion",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/blinding-explosion",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9406:0",
+    "name": "Chaotic Sand Reavers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/chaotic-sand-reavers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Tibicenas (Monster) (Level 40)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9417",
+    "name": "Chocolate Sandwich Cookie (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chocolate-sandwich-cookie-mace",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "9417",
+    "name": "Chocolate Sandwich Cookie (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chocolate-sandwich-cookie-mace",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "9417:0",
+    "name": "Chocolate Sandwich Cookie (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chocolate-sandwich-cookie-dagger",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vending Machine",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9417:1",
+    "name": "Chocolate Sandwich Cookie (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/chocolate-sandwich-cookie-mace",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vending Machine",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9433",
+    "name": "Dark Styx",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dark-styx",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9434",
+    "name": "Dark Undead Assassin Swords",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/dark-undead-assassin-swords",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "9454:0",
+    "name": "Flame Dagger",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/flame-dagger",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9458:0",
+    "name": "Fortress Shield and Spear",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/fortress-shield-and-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9459",
+    "name": "Freak on a Leash Hands",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/freak-on-a-leash-hands",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "9480:0",
+    "name": "Golden Sword and Shield",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9482:0",
+    "name": "Golden Warrior's Blade + Sheath",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/golden-warrior-s-blade-sheath",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9496:0",
+    "name": "Horc Quickblades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/horc-quickblades",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9507:0",
+    "name": "Kappa Kama",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/kappa-kama",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kappa Ninja (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9517:0",
+    "name": "Kua-Toa Dagger",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/kua-toa-dagger",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Drow Assassin (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9521:0",
+    "name": "Kurogatana + Onigatana",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/kurogatana-onigatana",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9524",
+    "name": "Lorosian Hunter Gun Set",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/lorosian-hunter-gun-set",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "9525",
+    "name": "Lorosian Hunter Handguns",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/lorosian-hunter-handguns",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "9535:0",
+    "name": "Moganth's Calamity",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/moganth-s-calamity",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moganth",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "9536",
+    "name": "Mortal Fiend Armblades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-armblades",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "9537",
+    "name": "Mortal Fiend Claws",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-claws",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "9538",
+    "name": "Mortal Fiend Katanas",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-katanas",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "9539",
+    "name": "Mortal Fiend Reavers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-reavers",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "9540:0",
+    "name": "Murgish Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/ancient-mudluk-forge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ancient Mudluk Forge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9546:0",
+    "name": "Mystical Ice Katanas",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/mystical-ice-katanas",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "FrozenSoul Queen (Level 100)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9549:0",
+    "name": "Oblivion's Shadow Weapon",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/oblivion-s-shadow-weapon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Death's Head",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9550:0",
+    "name": "Onslaught Battle Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/onslaught-battle-daggers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9552:0",
+    "name": "Orange Gummi Were-bear and Lolly",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/orange-gummi-were-bear-and-lolly",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9554:0",
+    "name": "Ornate Daggers of Time",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/ornate-daggers-of-time",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Water Elemental (Level 25)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9555:0",
+    "name": "Ornate Platinum Impalers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/ornate-platinum-impalers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9596",
+    "name": "ShadowBlast Flames (0 AC)",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/shadowblast-flames-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "9596",
+    "name": "ShadowBlast Flames (0 AC)",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/shadowblast-flames-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "9616:0",
+    "name": "TreasureHunter's Dirk",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/treasurehunter-s-dirk",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9619:0",
+    "name": "Underworld Scourge's Armblades",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/underworld-scourge-s-armblades",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Undead Legend (Monster) (Level 45)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9636:0",
+    "name": "Viper Sickles",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/viper-sickles",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9641:0",
+    "name": "Void Slicer Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/void-slicer-daggers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9642",
+    "name": "Voidborn Warlock Chakrams (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/voidborn-warlock-chakrams-mace",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "9642",
+    "name": "Voidborn Warlock Chakrams (Dagger)",
+    "type": "maces",
+    "source": "https://aqwwiki.wikidot.com/voidborn-warlock-chakrams-mace",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "9650:0",
+    "name": "Zombie Cleavers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/zombie-cleavers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "9652",
+    "name": "Zurvana's Pity (Dagger)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/zurvana-s-pity-sword",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "9652",
+    "name": "Zurvana's Pity (Dagger)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/zurvana-s-pity-sword",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "recipes",
+    "id": "9666",
+    "name": "Aulorian Armaments",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/aulorian-armaments",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "9669",
+    "name": "Aulorian Pistols",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/aulorian-pistols",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "9670",
+    "name": "Aulorian Guns",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/aulorian-guns",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "9678:0",
+    "name": "Book and Wand",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/book-and-wand",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9681:0",
+    "name": "Bright Blades of the Light",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/bright-blades-of-the-light",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sigrid Sunshield",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9684:0",
+    "name": "Clavic Daggers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/clavic-daggers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9698:0",
+    "name": "Corundum Carvers",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/corundum-carvers",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Infernal Goblin (Level 15)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "9699:0",
+    "name": "Corundum Kris",
+    "type": "daggers",
+    "source": "https://aqwwiki.wikidot.com/corundum-kris",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  }
+]
