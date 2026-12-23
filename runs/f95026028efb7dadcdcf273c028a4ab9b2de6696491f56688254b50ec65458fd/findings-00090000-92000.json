@@ -1,0 +1,1574 @@
+[
+  {
+    "domain": "drops",
+    "id": "391:0",
+    "name": "Frosty Cheerleader",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/frosty-cheerleader",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ice Master Yeti (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "392:0",
+    "name": "Frosty Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/frosty-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frosty",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "395:0",
+    "name": "Frozen Pyromancer (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/frozen-pyromancer-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frozen Pyromancer (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "399:0",
+    "name": "Furred Ice Giant",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/furred-ice-giant",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sluagh Mellori",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "408:0",
+    "name": "Groglurk Knight",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/groglurk-knight",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "412",
+    "name": "Prismatic Maugs Slayer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/prismatic-maugs-slayer",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "413",
+    "name": "Prismatic Paragon Plate",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/prismatic-paragon-plate",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "415:0",
+    "name": "Pristine Blades of Order",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/pristine-blades-of-order",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "418",
+    "name": "ProtoSartorium (Armor)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/protosartorium-class",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "class-acquisition",
+    "id": "418",
+    "name": "ProtoSartorium (Armor)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/protosartorium-class",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "relatedAcquisitionId": "418"
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "418",
+    "name": "ProtoSartorium (Armor)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/protosartorium-class",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "419:0",
+    "name": "Pumpkin Lord Armor (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/pumpkin-lord-armor-legend",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "420",
+    "name": "Shadowed Legion Vampire",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowed-legion-vampire",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "427:0",
+    "name": "ShadowFlame Healer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-healer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Mana-Burdened Mage (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "428:0",
+    "name": "ShadowFlame Mage",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowflame-mage",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Mana-Burdened Mage (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "453:0",
+    "name": "Cuca's Outfit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cuca-s-outfit",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "457",
+    "name": "Cupid of Love",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cupid-of-love",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "458",
+    "name": "Cupid of Gold",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cupid-of-gold",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "468:0",
+    "name": "Skyguard Warrior",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/skyguard-warrior",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "471",
+    "name": "Sleezter Bunny (Armor)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/sleezter-bunny-pet",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "471",
+    "name": "Sleezter Bunny (Armor)",
+    "type": "pets",
+    "source": "https://aqwwiki.wikidot.com/sleezter-bunny-pet",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "474:0",
+    "name": "Slithering Shadowslayer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/slithering-shadowslayer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "478:0",
+    "name": "Snowvers' Onesie",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/snowvers-onesie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "488:0",
+    "name": "Cruise Captain",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cruise-captain",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "489",
+    "name": "Cryomancer Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cryomancer-armor-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "489",
+    "name": "Cryomancer Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cryomancer-armor-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "recipes",
+    "id": "500",
+    "name": "Divine Guardian Of Aegis",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/divine-guardian-of-aegis",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "502",
+    "name": "Divine Ox Garments",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/divine-ox-garments",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "506:0",
+    "name": "Doom Attendant",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/doom-attendant",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "508",
+    "name": "Doom Disciple Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/doom-disciple-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "511",
+    "name": "Doom Lord Vaal and Vayle (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/doom-lord-vaal-and-vayle-non-legend",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "511",
+    "name": "Doom Lord Vaal and Vayle (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/doom-lord-vaal-and-vayle-non-legend",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "515:0",
+    "name": "Silver Vindicator Recruit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/silver-vindicator-recruit",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vindicator Recruit",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "525:0",
+    "name": "Skulls of the Necromancer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/skulls-of-the-necromancer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Dragon (Level 25)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "533",
+    "name": "Arcane Warfiend of Nulgath",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/arcane-warfiend-of-nulgath",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "534:0",
+    "name": "Arch Lich",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/arch-lich",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Queen of Hope (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "536:0",
+    "name": "Blackhorn Runes Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/blackhorn-runes-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "540",
+    "name": "Blade Master (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/blade-master-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "543",
+    "name": "BladeMaster Assassin Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/blademaster-assassin-armor-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "547:0",
+    "name": "Blessed Inquisitor Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "548:0",
+    "name": "Blessed Karok (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "552:0",
+    "name": "Chaos Manticore Trainer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaos-manticore-trainer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "560:0",
+    "name": "Chaos SpyGames",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaos-spygames",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "570:0",
+    "name": "Dark Thief Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Three HeroPoints"
+  },
+  {
+    "domain": "acquisition",
+    "id": "571",
+    "name": "Dark Undead Assassin",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-undead-assassin",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "573",
+    "name": "Dark Void Knight (0 AC)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-void-knight-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "573",
+    "name": "Dark Void Knight (0 AC)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-void-knight-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "acquisition",
+    "id": "574",
+    "name": "Dark Void Monk (0 AC)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-void-monk-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "574",
+    "name": "Dark Void Monk (0 AC)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-void-monk-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "584:0",
+    "name": "Enchanted Necrayaya Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/enchanted-necrayaya-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "592",
+    "name": "Flintfang Armor (0 AC)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/flintfang-armor-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "592",
+    "name": "Flintfang Armor (0 AC)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/flintfang-armor-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "607:0",
+    "name": "Golden Healer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/golden-healer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Giant Chickencow",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "609:0",
+    "name": "Golden Mage",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/golden-mage",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Giant Chickencow",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "610:0",
+    "name": "Golden Rogue",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/golden-rogue",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Giant Chickencow",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "616:0",
+    "name": "Golden Warrior (Armor) (2)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/golden-warrior-armor-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Giant Chickencow",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "617:0",
+    "name": "Golem Skin",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/golem-skin",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Stone Golem",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "626:0",
+    "name": "Living Tree Titan (Permanent)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/living-dungeon-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Living Dungeon Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "629:0",
+    "name": "Lord of Broken Bones",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/lord-of-broken-bones-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Lord of Broken Bones 1",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "629:1",
+    "name": "Lord of Broken Bones",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/warlord-of-broken-bones-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Warlord of Broken Bones 2",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "641",
+    "name": "Monster BladeMaster Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/monster-blademaster-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "656:0",
+    "name": "Rotting Lich General",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/rotting-lich-general",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "666",
+    "name": "Royal Vampire Lord (Armor) (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/royal-vampire-lord-armor-ac",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "666",
+    "name": "Royal Vampire Lord (Armor) (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/royal-vampire-lord-armor-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "667:0",
+    "name": "Royal Yukata",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/royal-yukata",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dai Tengu",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "678:0",
+    "name": "Shadow Legion Vampire (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/evolved-legion-vampire-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Evolved Legion Vampire (Shop)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "682:0",
+    "name": "Tomb Thief",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/tomb-thief",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Hand of Ma'at",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "684:0",
+    "name": "Tower Mystic",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/tower-mystic",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "695:0",
+    "name": "Archdemon",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/archdemon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Undead Knight (Level 20)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "701",
+    "name": "Archfiend Warlord",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/archfiend-warlord",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "720:0",
+    "name": "Bluddron the Beast",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "721",
+    "name": "Blue Giftbox Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/blue-giftbox-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "731",
+    "name": "Charon (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/charon-armor",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "736",
+    "name": "Chicken Self",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chicken-self",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "748",
+    "name": "Darkness (Armor)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/darkness-misc",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "misc-acquisition-artwork",
+    "id": "748",
+    "name": "Darkness (Armor)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/darkness-misc",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "748:0",
+    "name": "Darkness (Armor)",
+    "type": "misc-items",
+    "source": "https://aqwwiki.wikidot.com/darkness-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "749:0",
+    "name": "Darknight Stalker (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/darknight-stalker-shop-tier-1",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Darknight Stalker (Shop) (Tier 1)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "749:1",
+    "name": "Darknight Stalker (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/darknight-stalker-shop-tier-2",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Darknight Stalker (Shop) (Tier 2)",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "771:0",
+    "name": "Enforcer Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/taravya-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "ProtoSartorium Parts"
+  },
+  {
+    "domain": "recipes",
+    "id": "771",
+    "name": "Enforcer Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/enforcer-armor",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "774",
+    "name": "FP5 Fan",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/fp5-fan",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "775:0",
+    "name": "Envy Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "781",
+    "name": "Freak on a Leash (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/freak-on-a-leash-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "787:0",
+    "name": "Frost Draconian",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/frost-draconian",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frostwyrm Rider",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "788",
+    "name": "Frost Legion Nightmare Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/frost-legion-nightmare-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "790",
+    "name": "Frost Void of Nulgath",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/frost-void-of-nulgath",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "805:0",
+    "name": "Great Thief Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Three HeroPoints"
+  },
+  {
+    "domain": "drops",
+    "id": "811:0",
+    "name": "Loremaster Disciple Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/loremaster-disciple-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "815:0",
+    "name": "Love Knight",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/love-knight",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "827:0",
+    "name": "Prismatic Doom Attendant",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/prismatic-doom-attendant",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "828",
+    "name": "Prismatic Dragon Morph (Armor)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/prismatic-dragon-morph-helm",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "828",
+    "name": "Prismatic Dragon Morph (Armor)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/prismatic-dragon-morph-helm",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "833:0",
+    "name": "Shadow Pyromancer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadow-pyromancer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frozen Pyromancer (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "837:0",
+    "name": "ShadowBlade Samurai",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowblade-samurai",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "838",
+    "name": "Shadowcraft Dark Gunner",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowcraft-dark-gunner",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "838",
+    "name": "Shadowcraft Dark Gunner",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowcraft-dark-gunner",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "839",
+    "name": "Shadowed Dark Caster (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowed-dark-caster-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "840",
+    "name": "Shadowed Dark Gunner (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowed-dark-gunner-ac",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "840",
+    "name": "Shadowed Dark Gunner (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowed-dark-gunner-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "recipes",
+    "id": "840",
+    "name": "Shadowed Dark Gunner (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadowed-dark-gunner-ac",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "850",
+    "name": "Alpha Omega Suit (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/alpha-omega-suit-non-legend",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "850",
+    "name": "Alpha Omega Suit (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/alpha-omega-suit-non-legend",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "866:0",
+    "name": "Benevolent Yukata",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/benevolent-yukata",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "samurai-nopperabo-monster,Samurai Nopperabo (Monster) (Level 16)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "882",
+    "name": "Cerise Dragon Spirit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cerise-dragon-spirit",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "883",
+    "name": "Cerulean Dragon Spirit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cerulean-dragon-spirit",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "898:0",
+    "name": "Elegant Masquerade",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/elegant-masquerade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "902:0",
+    "name": "Elementary Student Uniform",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/elementary-student-uniform",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dogear (Monster) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "906",
+    "name": "Fenrir Legion Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/fenrir-legion-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "907:0",
+    "name": "Feral DoomKnight",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/feral-doomknight",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "917",
+    "name": "Fiend Minion",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/fiend-minion",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "918",
+    "name": "Fiend Warrior",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/fiend-warrior",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "925",
+    "name": "Giftbox Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/giftbox-armor-2",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "930:0",
+    "name": "Gilded Gladiator",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "952",
+    "name": "Infernal Flame Pyromancer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/infernal-flame-pyromancer",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "958",
+    "name": "Infernalfiend of Nulgath",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/infernalfiend-of-nulgath",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "968",
+    "name": "Legendary Dragon Spirit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legendary-dragon-spirit",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "970:0",
+    "name": "Legendary Shinobi",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legendary-shinobi",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "972",
+    "name": "Legion Arcane Dark Caster",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-arcane-dark-caster",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "976",
+    "name": "Legion DoomKnight Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-doomknight-armor-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "976",
+    "name": "Legion DoomKnight Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-doomknight-armor-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "shops",
+    "id": "976:0",
+    "name": "Legion DoomKnight Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "978",
+    "name": "Legion Evolved Dark Caster (Armor)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/legion-evolved-dark-caster-class",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "class-acquisition",
+    "id": "978",
+    "name": "Legion Evolved Dark Caster (Armor)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/legion-evolved-dark-caster-class",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "relatedAcquisitionId": "978"
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "978",
+    "name": "Legion Evolved Dark Caster (Armor)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/legion-evolved-dark-caster-class",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "recipes",
+    "id": "982",
+    "name": "Legion Lich Lord + Staff",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-lich-lord-staff",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "983:0",
+    "name": "Legion Marauder",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "984",
+    "name": "Legion Mercenary",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-mercenary",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "988:0",
+    "name": "Legion Operative",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "994:0",
+    "name": "Maximillian Arctic Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/maximillian-arctic-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Maximillian Lionfang (Golden Ruins)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "996:0",
+    "name": "Meanest Bully",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/meanest-bully",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "999:0",
+    "name": "Necrotic Caster",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/necrotic-caster",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shrade (2)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1010",
+    "name": "Nightmare Carnax Devotee",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/nightmare-carnax-devotee",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "1011",
+    "name": "Nightmare Carnax Disciple",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/nightmare-carnax-disciple",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "1016",
+    "name": "Onyx Legion Vampire (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/onyx-legion-vampire-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1022",
+    "name": "Original Drakath Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/original-drakath-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1022",
+    "name": "Original Drakath Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/original-drakath-armor",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1027:0",
+    "name": "Piggy Clown",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/piggy-clown",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Creepy Clown (2)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1044",
+    "name": "Regal Lady Lua",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/regal-lady-lua",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  }
+]
