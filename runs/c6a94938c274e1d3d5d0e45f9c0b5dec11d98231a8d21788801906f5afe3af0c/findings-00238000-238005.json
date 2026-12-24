@@ -1,0 +1,14 @@
+[
+  {
+    "domain": "boost-artwork",
+    "id": "necrotic-sword-of-the-abyss",
+    "name": "necrotic-sword-of-the-abyss",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/necrotic-sword-of-the-abyss",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/YxJiOyp.png",
+    "evidence": "registered-not-render-tested"
+  }
+]
