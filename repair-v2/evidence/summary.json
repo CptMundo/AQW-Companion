@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "baseSha": "32f234b03ba5f323046ec8ffaae53ee67a5c8704",
-  "auditSignature": "3bb665351ba861f955565979839fb78027f7b183db457e9bfedadb22a4ce89ca",
+  "baseSha": "b230afc5e341b014499f22259d3d7c4609519b16",
+  "auditSignature": "4bd46c60515ac25e36e07c6373bf7fee0ea18cde364b00039c2e6713a662ad01",
   "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
   "requests": {
     "recipe": 54,
     "category": 124,
     "join": 2370,
-    "artwork": 464
+    "artwork": 466
   },
-  "totalRequests": 3012,
-  "sourceGroups": 2983,
+  "totalRequests": 3014,
+  "sourceGroups": 2985,
   "memory": {
     "stored": 0,
     "active": 0,
@@ -27,5 +27,5 @@
     "productionApplied": 0
   },
   "externalAccessEnabled": false,
-  "inputsHash": "9b041fd875f1c7b2b4e82bdc98366955ad71e873fd089b6c4ec01ae29fe15aa6"
+  "inputsHash": "54b7de140e5dcbd05a7e218716d8a6385006b562228a886fea12ebeda755a608"
 }

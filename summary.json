@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "signature": "3bb665351ba861f955565979839fb78027f7b183db457e9bfedadb22a4ce89ca",
-  "codeSha": "32f234b03ba5f323046ec8ffaae53ee67a5c8704",
+  "signature": "4bd46c60515ac25e36e07c6373bf7fee0ea18cde364b00039c2e6713a662ad01",
+  "codeSha": "b230afc5e341b014499f22259d3d7c4609519b16",
   "catalogCounts": {
     "items": 43217,
     "acquisition": 24843,
@@ -10,8 +10,8 @@
   },
   "catalogHash": "951d96b3790df3dc290d7e1b2669a8b3e89a25309dfb8ae5e846a0274ad648fa",
   "sourceBaseline": "User-uploaded upstream files, 2026-11-15 (not verified against live upstream commit)",
-  "scanned": 238005,
-  "total": 238005,
+  "scanned": 238056,
+  "total": 238056,
   "remaining": 0,
   "complete": true,
   "domains": {
@@ -23,7 +23,7 @@
     },
     "artwork-coverage": {
       "scanned": 40313,
-      "withFindings": 39143,
+      "withFindings": 39112,
       "proposals": 0,
       "sourceLinked": 40313
     },
@@ -124,10 +124,10 @@
       "sourceLinked": 0
     },
     "artwork-registry": {
-      "scanned": 1296,
+      "scanned": 1347,
       "withFindings": 106,
       "proposals": 0,
-      "sourceLinked": 1296
+      "sourceLinked": 1347
     },
     "resolver": {
       "scanned": 48624,
@@ -191,7 +191,7 @@
     }
   },
   "findings": {
-    "artwork-coverage:no-exact-art-reference": 39033,
+    "artwork-coverage:no-exact-art-reference": 39002,
     "items:unknown-category": 7,
     "unknown-artwork:no-exact-art-reference": 7,
     "items:acquisition-key-name-conflict": 140,
@@ -239,7 +239,7 @@
     "boost-artwork:boost-art-catalog-slug-unconfirmed": 54
   },
   "categoryCandidates": 124,
-  "uniqueSourceLinks": 49589,
+  "uniqueSourceLinks": 49605,
   "independentLiveChecks": 0,
   "scope": "offline snapshot / registered evidence only; all live source, artwork rendering, availability, combat and unsupported data remain unverified"
 }

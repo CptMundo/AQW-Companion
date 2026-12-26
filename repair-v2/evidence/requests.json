@@ -235298,6 +235298,63 @@
       "status": "awaiting-evidence"
     },
     {
+      "id": "1cd4294d3afff48f7e3570ec41892117be76b504bd28bdc8595ccdecc0e40dc5",
+      "fingerprint": "5896cb7dc63020c8ed2698c8db467e6aba85dde29891eb05bffefc5ac4405466",
+      "family": "artwork",
+      "priority": 4,
+      "name": "Void Warlock Staff",
+      "sourceHint": "https://aqwwiki.wikidot.com/void-warlock-staff",
+      "reason": "no-unique-exact-credited-reference",
+      "request": "Confirm exact item variant, image URL, credit and permission to reuse.",
+      "target": {
+        "key": "void warlock staff",
+        "name": "Void Warlock Staff",
+        "source": "https://aqwwiki.wikidot.com/void-warlock-staff",
+        "index": 35348
+      },
+      "context": {
+        "record": [
+          "void warlock staff",
+          {
+            "name": "Void Warlock Staff",
+            "type": "staffs",
+            "slug": "https://aqwwiki.wikidot.com/void-warlock-staff",
+            "flags": [
+              "AC"
+            ]
+          }
+        ],
+        "references": [
+          {
+            "name": "Void Warlock Staff",
+            "type": "Weapon",
+            "source": "https://aqwwiki.wikidot.com/void-warlock-staff",
+            "image": "https://i.imgur.com/tO4KCpo.png",
+            "credit": "Apus"
+          }
+        ],
+        "comparison": {
+          "key": "void warlock staff",
+          "name": "Void Warlock Staff",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-staff",
+          "type": "Staff",
+          "status": "blocked",
+          "reason": "no-unique-exact-credited-reference",
+          "image": null,
+          "credit": null
+        }
+      },
+      "suggestedSources": [
+        {
+          "id": "aqw-wiki",
+          "url": "https://aqwwiki.wikidot.com/",
+          "role": "primary",
+          "lineage": "wiki-community"
+        }
+      ],
+      "status": "awaiting-evidence"
+    },
+    {
       "id": "1cecc6b388889b0c6e5e2dd6a7efa77a6f29121eaed8e5404e79290a605702f6",
       "fingerprint": "b328c74f041c9987eb1801e304a5c3119de212e26b7c43d1077033aa842c1e71",
       "family": "artwork",
@@ -241586,6 +241643,63 @@
           "name": "A Blade too Cold to Hold",
           "source": "https://aqwwiki.wikidot.com/a-blade-too-cold-to-hold",
           "type": "Sword",
+          "status": "blocked",
+          "reason": "no-unique-exact-credited-reference",
+          "image": null,
+          "credit": null
+        }
+      },
+      "suggestedSources": [
+        {
+          "id": "aqw-wiki",
+          "url": "https://aqwwiki.wikidot.com/",
+          "role": "primary",
+          "lineage": "wiki-community"
+        }
+      ],
+      "status": "awaiting-evidence"
+    },
+    {
+      "id": "5c77789781591097cec90c01c0ad2495b7c1ef2a2545231778b679ae52d2eec8",
+      "fingerprint": "1b3db14ec85a6756be5d01b23fbad01555faa79fb1c061af1ec77daf11d10444",
+      "family": "artwork",
+      "priority": 4,
+      "name": "Void Warlock Scythe",
+      "sourceHint": "https://aqwwiki.wikidot.com/void-warlock-scythe",
+      "reason": "no-unique-exact-credited-reference",
+      "request": "Confirm exact item variant, image URL, credit and permission to reuse.",
+      "target": {
+        "key": "void warlock scythe",
+        "name": "Void Warlock Scythe",
+        "source": "https://aqwwiki.wikidot.com/void-warlock-scythe",
+        "index": 34219
+      },
+      "context": {
+        "record": [
+          "void warlock scythe",
+          {
+            "name": "Void Warlock Scythe",
+            "type": "polearms",
+            "slug": "https://aqwwiki.wikidot.com/void-warlock-scythe",
+            "flags": [
+              "AC"
+            ]
+          }
+        ],
+        "references": [
+          {
+            "name": "Void Warlock Scythe",
+            "type": "Weapon",
+            "source": "https://aqwwiki.wikidot.com/void-warlock-scythe",
+            "image": "https://i.imgur.com/HasWeF2.png",
+            "credit": "Apus"
+          }
+        ],
+        "comparison": {
+          "key": "void warlock scythe",
+          "name": "Void Warlock Scythe",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-scythe",
+          "type": "Polearm",
           "status": "blocked",
           "reason": "no-unique-exact-credited-reference",
           "image": null,
@@ -279671,6 +279785,20 @@
       "sourceHint": "https://aqwwiki.wikidot.com/undeadslayer-non-ac",
       "requests": [
         "0caf88362e5e40b4ff58b23b4c57af8fd463b4a5812177967b92e21a045c3417"
+      ],
+      "priority": 4
+    },
+    {
+      "sourceHint": "https://aqwwiki.wikidot.com/void-warlock-scythe",
+      "requests": [
+        "5c77789781591097cec90c01c0ad2495b7c1ef2a2545231778b679ae52d2eec8"
+      ],
+      "priority": 4
+    },
+    {
+      "sourceHint": "https://aqwwiki.wikidot.com/void-warlock-staff",
+      "requests": [
+        "1cd4294d3afff48f7e3570ec41892117be76b504bd28bdc8595ccdecc0e40dc5"
       ],
       "priority": 4
     }
