@@ -53,6 +53,9 @@ async function captureAccountInventory(onProgress,jobId){
  // Keep network concurrency bounded at two requests and retain ordered validation.
  // This reduces the number of sequential round trips when the server caps bulk reads.
  for(let base=0;base<total;base+=200){
+  // Space batch starts by at least 150 ms. Network and validation time
+  // already count toward that interval, especially in background tabs.
+  const started=performance.now?.()??Date.now();
   const offsets=[base,...(base+100<total?[base+100]:[])];
   const pages=await Promise.all(offsets.map(offset=>readPage(offset,100,true)));
   for(let i=0;i<pages.length;i++){
@@ -61,7 +64,10 @@ async function captureAccountInventory(onProgress,jobId){
    if(page.rows.length!==Math.min(100,total-offset))throw Error('Incomplete inventory page at offset '+offset+'. No inventory was changed.');
    append(page.rows,offset);
   }
-  if(base+200<total)await new Promise(resolve=>setTimeout(resolve,150));
+  if(base+200<total){
+   const remaining=150-((performance.now?.()??Date.now())-started);
+   if(remaining>0)await new Promise(resolve=>setTimeout(resolve,Math.ceil(remaining)));
+  }
  }
  return result();
  }catch(e){
