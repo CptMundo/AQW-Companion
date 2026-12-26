@@ -1,11 +1,698 @@
 {
   "schema": 1,
-  "baseSha": "32f234b03ba5f323046ec8ffaae53ee67a5c8704",
+  "baseSha": "14f3944acb68e0818e8c4be42e1d154c404ee791",
   "scope": "Tracked public data merged in recent first-parent Git history; not deployment or engine authorship verification. Selected structured sources only.",
   "commitsCompared": 20,
-  "total": 0,
-  "retained": 0,
-  "counts": {},
-  "batches": [],
+  "total": 51,
+  "retained": 51,
+  "counts": {
+    "artwork": 51
+  },
+  "batches": [
+    {
+      "commit": "14f3944acb68e0818e8c4be42e1d154c404ee791",
+      "at": "2026-12-26T15:37:53+01:00",
+      "counts": {
+        "artwork": 51
+      },
+      "total": 51,
+      "changes": [
+        {
+          "kind": "artwork",
+          "name": "Fiend's Creed Blade",
+          "source": "https://aqwwiki.wikidot.com/fiend-s-creed-blade",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/O540quc.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Santaslayer Hat",
+          "source": "https://aqwwiki.wikidot.com/santaslayer-hat",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/W8zZnqd.png",
+            "alternates": [],
+            "credit": "Egl"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Santaslayer Cap",
+          "source": "https://aqwwiki.wikidot.com/santaslayer-cap",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/ZJL70Qb.png",
+            "alternates": [],
+            "credit": "Egl"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Holiday Elf Fa",
+          "source": "https://aqwwiki.wikidot.com/holiday-elf-fa",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/ZLVAF9B.png",
+            "alternates": [],
+            "credit": "Tris"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Holiday Elf Ballyhoo",
+          "source": "https://aqwwiki.wikidot.com/holiday-elf-ballyhoo",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/4s2oSAW.png",
+            "alternates": [],
+            "credit": "Toy"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Holiday Elf Tara",
+          "source": "https://aqwwiki.wikidot.com/holiday-elf-tara",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/xn39UxQ.png",
+            "alternates": [],
+            "credit": "Toy"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Holiday Elf Zhoom",
+          "source": "https://aqwwiki.wikidot.com/holiday-elf-zhoom",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/Pg0iPUo.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Mecha Binky Companion",
+          "source": "https://aqwwiki.wikidot.com/mecha-binky-companion",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/9rarP5r.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Battle-Ready Mecha Binky",
+          "source": "https://aqwwiki.wikidot.com/battle-ready-mecha-binky",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/9rarP5r.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Gemstone of Nulgath",
+          "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/QU14pRE.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Yami no Ronin",
+          "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/PezGr7e.png",
+            "alternates": [
+              "https://i.imgur.com/6PROR6D.png"
+            ],
+            "credit": "Apus, Malifor77, Taryth and Tux47"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Evolved Blood Orb",
+          "source": "https://aqwwiki.wikidot.com/evolved-blood-orb",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/zfKKcXK.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Evolved Hex Orb",
+          "source": "https://aqwwiki.wikidot.com/evolved-hex-orb",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/pze6DAK.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Evolved Shadow Orb",
+          "source": "https://aqwwiki.wikidot.com/evolved-shadow-orb",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/nhrAzPT.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Gramiel's Divine Enoch Pet",
+          "source": "https://aqwwiki.wikidot.com/gramiel-s-divine-enoch-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/70xunw2.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Akh-a Companion",
+          "source": "https://aqwwiki.wikidot.com/akh-a-companion",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/0V8STRh.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Nightstar Companion",
+          "source": "https://aqwwiki.wikidot.com/nightstar-companion",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/ZqyMxcn.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Polly Roger",
+          "source": "https://aqwwiki.wikidot.com/polly-roger",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/IFQnLd8.png",
+            "alternates": [],
+            "credit": "Exvo"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Overfiend Blade Pet",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-overfiend-blade-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/1A7obX5.png",
+            "alternates": [
+              "https://i.imgur.com/tiNIt8C.png"
+            ],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock",
+          "source": "https://aqwwiki.wikidot.com/void-warlock",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/taeiwYJ.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Scythe",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-scythe",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/HasWeF2.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Staff",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-staff",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/tO4KCpo.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Overfiend Blade",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-overfiend-blade",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/IVnUIsi.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Crown",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-crown",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/D9tZJTD.png",
+            "alternates": [],
+            "credit": "Weedfire24 and Max Dualwing"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Helm",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-helm",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/IFqdbf6.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Hood",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-hood",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/XS9xldd.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Cape",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-cape",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/l92RvkX.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Tendrils Cape",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-tendrils-cape",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/RjgrSsk.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Tendrils",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-tendrils",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/sw7Xld2.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Void Warlock Horns",
+          "source": "https://aqwwiki.wikidot.com/void-warlock-horns",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/v56shZA.png",
+            "alternates": [],
+            "credit": "Max Dualwing and Lord Vordred 101"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Sin of the Underworld",
+          "source": "https://aqwwiki.wikidot.com/sin-of-the-underworld",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/LVzqIm2.png",
+            "alternates": [
+              "https://i.imgur.com/gVee2vM.png",
+              "https://i.imgur.com/OTuQR7y.png"
+            ],
+            "credit": "Ness860"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Battlefiend Blade of Nulgath",
+          "source": "https://aqwwiki.wikidot.com/battlefiend-blade-of-nulgath",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/GURznmi.png",
+            "alternates": [],
+            "credit": "Aeonarial, GM_ francis, ToXXeR and Trevor 1"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Guardian Crystal Phoenix Blade of Nulgath",
+          "source": "https://aqwwiki.wikidot.com/guardian-crystal-phoenix-blade-of-nulgath",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/X3W3blY.png",
+            "alternates": [],
+            "credit": "Eve_919, GM_ francis, Haileym1, Rezurrect and Xia"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "8th Betrayal Blade of Nulgath Pet",
+          "source": "https://aqwwiki.wikidot.com/8th-betrayal-blade-of-nulgath-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/ITneZv8.png",
+            "alternates": [],
+            "credit": "Dukey, rickyb20 and Skyguard ninja"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Bounty Hunter's Drone Pet",
+          "source": "https://aqwwiki.wikidot.com/bounty-hunter-s-drone-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/NwhTgqV.png",
+            "alternates": [],
+            "credit": "Rare"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Drone Armor Customizer Pet",
+          "source": "https://aqwwiki.wikidot.com/drone-armor-customizer-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/NwhTgqV.png",
+            "alternates": [],
+            "credit": "Rare"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Nulgath's Birthday Gift",
+          "source": "https://aqwwiki.wikidot.com/nulgath-s-birthday-gift",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/duueR3D.png",
+            "alternates": [],
+            "credit": "Saikya00"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Evolved Primal Orb",
+          "source": "https://aqwwiki.wikidot.com/evolved-primal-orb",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/GWqlVcE.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Evolved Void Orb Pet",
+          "source": "https://aqwwiki.wikidot.com/evolved-void-orb-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/jTEDx05.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Astral Orb Pet",
+          "source": "https://aqwwiki.wikidot.com/astral-orb-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://aqwwiki.wdfiles.com/local--files/astral-orb-pet/AstralOrbN.png",
+            "alternates": [
+              "https://aqwwiki.wdfiles.com/local--files/astral-orb-pet/AstralOrbO.png"
+            ],
+            "credit": "masterfighter9000"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Crimson Orb Pet",
+          "source": "https://aqwwiki.wikidot.com/crimson-orb-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://aqwwiki.wdfiles.com/local--files/crimson-orb-pet/CrimsonOrb.png",
+            "alternates": [],
+            "credit": "Swordlord"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Mini King Klunk",
+          "source": "https://aqwwiki.wikidot.com/mini-king-klunk",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://aqwwiki.wdfiles.com/local--files/mini-king-klunk/MiniKingKlunk.png",
+            "alternates": [],
+            "credit": "Cahyo kurosaki and Malak93"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Oblivion Blade of Nulgath (Pet)",
+          "source": "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://aqwwiki.wdfiles.com/local--files/oblivion-blade-of-nulgath-pet/OBoN.png",
+            "alternates": [
+              "https://aqwwiki.wdfiles.com/local--files/oblivion-blade-of-nulgath-pet/OBoNC.png"
+            ],
+            "credit": "Bramman111, ingomarelementary, Tendou no Mazo, The Legendary Hero and .Shadow//"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Evolved Warlord Orb of Nulgath",
+          "source": "https://aqwwiki.wikidot.com/evolved-warlord-orb-of-nulgath",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/uxZZXIV.png",
+            "alternates": [],
+            "credit": "Rare"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Malakai's Katana Pet",
+          "source": "https://aqwwiki.wikidot.com/malakai-s-katana-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/0SarB1n.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "VoidCaster Orb Pet",
+          "source": "https://aqwwiki.wikidot.com/voidcaster-orb-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://aqwwiki.wdfiles.com/local--files/voidcaster-orb-pet/VoidCasterOrbPet.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Frost Lichking",
+          "source": "https://aqwwiki.wikidot.com/frost-lichking",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/aloWvcO.png",
+            "alternates": [],
+            "credit": "Egl"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Frost Lichking Crown",
+          "source": "https://aqwwiki.wikidot.com/frost-lichking-crown",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/gVBo2yh.png",
+            "alternates": [],
+            "credit": "Egl"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Bounty Hunter Blade Pet",
+          "source": "https://aqwwiki.wikidot.com/bounty-hunter-blade-pet",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/V8AXrzJ.png",
+            "alternates": [],
+            "credit": "Apus"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Ceremonial Void Knight Sword (1)",
+          "source": "https://aqwwiki.wikidot.com/ceremonial-void-knight-sword-1",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/atQIwRK.png",
+            "alternates": [],
+            "credit": "Aerox"
+          }
+        },
+        {
+          "kind": "artwork",
+          "name": "Ceremonial Void Knight Sword (2)",
+          "source": "https://aqwwiki.wikidot.com/ceremonial-void-knight-sword-2",
+          "field": "Artwork",
+          "action": "added",
+          "before": null,
+          "after": {
+            "image": "https://i.imgur.com/atQIwRK.png",
+            "alternates": [],
+            "credit": "Aerox and Zealotus"
+          }
+        }
+      ]
+    }
+  ],
   "warnings": []
 }
