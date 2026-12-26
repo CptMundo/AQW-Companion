@@ -1786,3 +1786,13 @@ html[data-aqwc-background] #unlocks .wishlist-step-complete .wishlist-material-i
 #unlocks .wishlist-manual-preview .wishlist-quick-confirm{flex:none;min-width:23px;padding:1px 5px;line-height:1.3;color:var(--aqwc-success-text,#54d69a);border-color:var(--aqwc-success-border,#398765)}
 #unlocks .wishlist-compact-preview .wishlist-compact-line{gap:5px}
 #unlocks .wishlist-compact-preview .wishlist-compact-count{white-space:nowrap}
+
+/* Keep acquisition instructions legible in narrow Wishlist cards. */
+#unlocks #unlocklist .wishlist-manual-preview .wishlist-compact-line .wishlist-manual-title {
+ white-space:normal;overflow-wrap:anywhere;line-height:1.4;display:block;max-height:none;
+}
+#unlocks #unlocklist .wishlist-manual-preview .wishlist-quest-tools {
+ display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;
+}
+#unlocks #unlocklist .unlockhead .wishlist-item-art:not(a) {display:none}
+#unlocks #unlocklist .unlockhead .wishlist-item-art.wishlist-art-failed {height:auto;min-height:44px}
