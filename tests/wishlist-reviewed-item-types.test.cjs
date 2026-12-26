@@ -69,7 +69,7 @@ assert.ok(html.includes("if(reviewed)dictionary.set(normalizedName(name),{name,t
  "Reviewed recipes override stale community suggestions");
 assert.ok(html.includes("heading.append(itemTypeNode(canonicalWishlistType(project.name,project.type))"),
  "Wishlist icons use canonical type even before storage migration");
-assert.ok(html.includes("node('small',itemTypeLabel(canonicalWishlistType(project.name,project.type))"),
+assert.ok(html.includes("node('small',wishlistCardLabel(project)")&&html.includes("return itemTypeLabel(canonicalWishlistType(project.name,project.type));"),
  "Wishlist labels use canonical type too");
 assert.ok(!html.includes("remove-step-quiet"),"Do not reintroduce removed X buttons");
 assert.ok(html.includes("const rm=node('button','×','smallbutton wishlist-dismiss')"),
