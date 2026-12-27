@@ -37,4 +37,4 @@ Category proposals: 124
 | calendar-events | 36 | 0 | 0 |
 | boost-artwork | 106 | 54 | 0 |
 
-Full evidence gaps and proposals: runs/d5aac398c108f591ea29ee73e89776020640c41bd30e7b9310f142fba7e1bdbe/findings-*.json. No automatic fixes or guide changes.
+Full evidence gaps and proposals: runs/29b04f71d8a5f7161f33b587f0b289576a75580d41913b4650864232b06b9b6f/findings-*.json. No automatic fixes or guide changes.
