@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T01:22:41+00:00",
-  "newsCheckedAt": "2026-12-28T01:22:41+00:00",
+  "updatedAt": "2026-12-28T11:54:26+00:00",
+  "newsCheckedAt": "2026-12-28T11:54:26+00:00",
   "designNotesCheckedAt": "2026-12-28T01:22:41+00:00",
-  "status": "News page fetched; Design Notes dated sections imported; not live boost status; other announcement formats may be missing",
+  "status": "News page fetched; Design Notes check incomplete; not live boost status; other announcement formats may be missing",
   "sources": [
     "https://www.artix.com/calendar/",
     "https://www.artix.com/games/aqworlds/",
