@@ -1,0 +1,1448 @@
+[
+  {
+    "domain": "acquisition",
+    "id": "1058",
+    "name": "Scarlet Sorceress Armor (0 AC)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/scarlet-sorceress-armor-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "1058",
+    "name": "Scarlet Sorceress Armor (0 AC)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/scarlet-sorceress-armor-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "1058:0",
+    "name": "Scarlet Sorceress Armor (0 AC)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/scarlet-sorceress-armor-0-ac",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Scarletta",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1064:0",
+    "name": "Scroll Keeper (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/scroll-keeper-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Scroll Keeper (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1069:0",
+    "name": "Sean and Dawn Are The Dead",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/sean-and-dawn-are-the-dead",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1071:0",
+    "name": "The Loop Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/the-loop-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1076",
+    "name": "The Seekers of Chaos (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/the-seekers-of-chaos-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "1076",
+    "name": "The Seekers of Chaos (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/the-seekers-of-chaos-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "recipes",
+    "id": "1076",
+    "name": "The Seekers of Chaos (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/the-seekers-of-chaos-ac",
+    "findings": [
+      "base:self-dependency",
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1076:0",
+    "name": "The Seekers of Chaos (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/the-seekers-of-chaos-legend",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaorrupted Orb",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1079:0",
+    "name": "Thermal Titan",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/thermal-titan",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1088:0",
+    "name": "Undead Paladin (Rare)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/undead-paladin-rare",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1093:0",
+    "name": "Undead Warrior Bruiser",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/undead-warrior-bruiser",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1094",
+    "name": "Undead Warrior Judge",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/undead-warrior-judge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "1100:0",
+    "name": "Violet Cruise Captain",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/violet-cruise-captain",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1103",
+    "name": "Violet Tech Suit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/violet-tech-suit",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "1104",
+    "name": "VIP Bride and Groom Groupie Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/vip-bride-and-groom-groupie-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "1111:0",
+    "name": "Void Nation Cheerleader",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/void-nation-cheerleader",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1121",
+    "name": "WIN Hero",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/win-hero",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "1125:0",
+    "name": "Winter Assassin",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/ylsa-s-gift-sac",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ylsa's Gift Sac",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1133:0",
+    "name": "Abnormal Kappa Shinobi",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/abnormal-kappa-shinobi",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1150:0",
+    "name": "Battle Sassafras",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/battle-sassafras",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1155:0",
+    "name": "Caecalian Defender",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/caecalian-defender",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1156:0",
+    "name": "Caliente Carnaval Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/caliente-carnaval-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1166:0",
+    "name": "Carpet Racer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/carpet-racer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1169",
+    "name": "Celestial Amadis (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/celestial-amadis-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "1169",
+    "name": "Celestial Amadis (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/celestial-amadis-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "recipes",
+    "id": "1172",
+    "name": "Dage's Ferryman",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dage-s-ferryman",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1186:0",
+    "name": "Ebilcorp Hitman",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/ebilcorp-hitman",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1187",
+    "name": "Ebony Dragon Spirit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/ebony-dragon-spirit",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "1204",
+    "name": "Fancy Awards Show Tux",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/fancy-awards-show-tux",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "1212:0",
+    "name": "Gaian Warrior",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/living-dungeon-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Living Dungeon Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1215",
+    "name": "Galactic Treasure Hunter",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/galactic-treasure-hunter",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "1227",
+    "name": "Genesis of Revontheus",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/genesis-of-revontheus",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1229",
+    "name": "Hard Rocker",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/hard-rocker",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "1231:0",
+    "name": "HarpyHunter",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/harpyhunter",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "1254:0",
+    "name": "Kaiju Naval Commander (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/kaiju-corsair-chest-s-quest",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata",
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Kaiju Naval Recreation"
+  },
+  {
+    "domain": "drops",
+    "id": "1257:0",
+    "name": "Kathool Annihilator",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/kathool-annihilator",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kathool (Level 50) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1258:0",
+    "name": "Kezeroth's Armor 13 (Rare)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/kezeroth-s-armor-13-rare",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1259:0",
+    "name": "Kezeroth's Armor (Legend)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/kezeroth-s-armor-legend",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1279",
+    "name": "Lán sè Shu Ninja",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/lan-se-shu-ninja",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "1289:0",
+    "name": "Mad Doctor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/committed-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Committed Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1291",
+    "name": "Mad Ubear Conductor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/mad-ubear-conductor",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1315:0",
+    "name": "Necrayaya Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/necrayaya-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1322:0",
+    "name": "Oblivion Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/oblivion-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Death's Head",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1325",
+    "name": "Obsidian BladeMaster (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/obsidian-blademaster-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "1329:0",
+    "name": "Oceanic TreasureHunter",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/oceanic-treasurehunter",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1332",
+    "name": "Paladin Disciple Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/paladin-disciple-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "1334:0",
+    "name": "PaladinSlayer Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/paladinslayer-gear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PaladinSlayer Gear",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1336",
+    "name": "Paladorian",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/paladorian",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1337:0",
+    "name": "Pantherian Priests",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/pantherian-priests",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Maximillian Lionfang",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "1338:0",
+    "name": "Paragon of Loyalty",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1340",
+    "name": "Particle Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/particle-armor",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1344:0",
+    "name": "Rage",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/rage",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1361:0",
+    "name": "Sailor Mate",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/sailor-mate",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1371",
+    "name": "Tacomancer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/tacomancer",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1371",
+    "name": "Tacomancer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/tacomancer",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1372:0",
+    "name": "Tanuki Morph",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/tanuki-morph",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1377",
+    "name": "Tempest Soldier (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/tempest-soldier-armor",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "1387",
+    "name": "Ultimate Dark Caster (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/ultimate-dark-caster-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "1387",
+    "name": "Ultimate Dark Caster (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/ultimate-dark-caster-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "shops",
+    "id": "1387:0",
+    "name": "Ultimate Dark Caster (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "1394:0",
+    "name": "Ultra FiendHunter",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1395",
+    "name": "Ultra OmniKnight Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/ultra-omniknight-armor-ac",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "1395",
+    "name": "Ultra OmniKnight Armor (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/ultra-omniknight-armor-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "acquisition",
+    "id": "1407",
+    "name": "Vampire Lord (Armor) (2) (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/vampire-lord-armor-2-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1408",
+    "name": "Vampire of Nulgath",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/vampire-of-nulgath",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "1417:0",
+    "name": "Wannabe Pally",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/wannabe-pally",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "1419:0",
+    "name": "Warden of Light",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1427:0",
+    "name": "Warrior of the Star",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/warrior-of-the-star",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1429:0",
+    "name": "Weaver Mage",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/weaver-mage",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "1435:0",
+    "name": "Ancient Evil Commander",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1444",
+    "name": "Black Death of the Legion",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/black-death-of-the-legion",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "1447:0",
+    "name": "Black Ice Wizard",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/black-ice-wizard",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Glacial Elemental (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1448:0",
+    "name": "Black Kirin Parade Costume",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/black-kirin-parade-costume",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1450:0",
+    "name": "Black Mirror Drakath",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/black-mirror-drakath",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Drakath (Monster) (2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1457:0",
+    "name": "Chaorrupted AntiTitan Corps",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaorrupted-antititan-corps",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1458",
+    "name": "Chaorrupted Artix &amp; Beleen",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaorrupted-artix-beleen",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1460",
+    "name": "Chaorrupted Cysero &amp; Alina",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaorrupted-cysero-alina",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "1462:0",
+    "name": "Chaorrupted Defender",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaorrupted-defender",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ultra Alteon (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1463:0",
+    "name": "Chaorrupted Lycan Hunter (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaorrupted-lycan-hunter-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1472:0",
+    "name": "Chaos Dragon Slayer",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaos-dragon-slayer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1476:0",
+    "name": "Chaos Lionfang Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaos-lionfang-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1478:0",
+    "name": "Chaos Lord Alteon (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/chaos-lord-alteon-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1481",
+    "name": "Dark Legion Guard (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-legion-guard-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1482",
+    "name": "Dark Lord Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-lord-armor",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1486:0",
+    "name": "Dark Ninja Garb",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-ninja-garb",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1507:0",
+    "name": "Fire Monkey",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/fire-monkey",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1508:0",
+    "name": "Fireproof Suit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/fireproof-suit",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1526",
+    "name": "Gold Parade Costume",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/gold-parade-costume",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "1533",
+    "name": "Hollow Zerker",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/hollow-zerker",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1549:0",
+    "name": "Hollowborn Valkyrie",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-valkyrie",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Lord (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1550:0",
+    "name": "Hollowink Garb",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/hollowink-garb",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "1563:0",
+    "name": "Legion Scout",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1564",
+    "name": "Legion Priest",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-priest",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1565",
+    "name": "Legion ProtoParagon X1",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-protoparagon-x1",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1570",
+    "name": "Legion Titan",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-titan",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "1572",
+    "name": "Legion Wedding Outfit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-wedding-outfit",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1573",
+    "name": "Legion Wolf (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-wolf-ac",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "1573",
+    "name": "Legion Wolf (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/legion-wolf-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "shops",
+    "id": "1575:0",
+    "name": "Legion's Fiend",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1577:0",
+    "name": "Leonine Storm",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/leonine-storm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1591",
+    "name": "Ninja Disciple Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/ninja-disciple-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1604",
+    "name": "Pirate Disciple Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/pirate-disciple-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "1605:0",
+    "name": "Pirate Ninja",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/pirate-ninja",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "1617:0",
+    "name": "Robed Evolved Legion Vampire (Merge)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/evolved-legion-vampire-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Evolved Legion Vampire (Shop)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1618",
+    "name": "Robot Parade Chassis",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/robot-parade-chassis",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "1619",
+    "name": "Rocker Hoodie",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/rocker-hoodie",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "1623:0",
+    "name": "Senior Student Uniform",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/senior-student-uniform",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dogear (Monster) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1625",
+    "name": "Seraphic Grave Digger",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/seraphic-grave-digger",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1628",
+    "name": "Serpent Parade Blue",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/serpent-parade-blue",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "1629",
+    "name": "Serpent Parade Green",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/serpent-parade-green",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "1630",
+    "name": "Serpent Parade Red",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/serpent-parade-red",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "1631",
+    "name": "Serpent Parade Violet",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/serpent-parade-violet",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "1637:0",
+    "name": "Shadow Born",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/shadow-born",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1639:0",
+    "name": "Thunderborn Battlegear",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/thunderborn-battlegear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1642:0",
+    "name": "Tibicenas (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/tibicenas-armor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1653:0",
+    "name": "Titan Attendant",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/titan-attendant",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1659:0",
+    "name": "Underworld Gladiator",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/underworld-gladiator",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Legion Gladiator (Level 35)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "1665:0",
+    "name": "Underworld Shrade",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/underworld-shrade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1672",
+    "name": "CyberCaster Armor",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/cybercaster-armor",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "1679",
+    "name": "DragonSoul Shinobi (Armor)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/dragonsoul-shinobi-class",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "class-acquisition",
+    "id": "1679",
+    "name": "DragonSoul Shinobi (Armor)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/dragonsoul-shinobi-class",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "relatedAcquisitionId": "1679"
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "1679",
+    "name": "DragonSoul Shinobi (Armor)",
+    "type": "Class",
+    "source": "https://aqwwiki.wikidot.com/dragonsoul-shinobi-class",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "acquisition",
+    "id": "1682",
+    "name": "Drakath Armor (Permanent)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/drakath-armor-permanent",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "1707:0",
+    "name": "Squish Game Suit",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "1714",
+    "name": "Dwakel Warrior (Armor)",
+    "type": "armors",
+    "source": "https://aqwwiki.wikidot.com/dwakel-warrior-armor",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  }
+]
