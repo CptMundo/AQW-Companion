@@ -1,0 +1,326 @@
+[
+  {
+    "domain": "boost-artwork",
+    "id": "cyber-void-light-of-destiny",
+    "name": "cyber-void-light-of-destiny",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/cyber-void-light-of-destiny",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/QF6YKdP.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "dual-hollowborn-dragonblade-of-nulgath",
+    "name": "dual-hollowborn-dragonblade-of-nulgath",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/dual-hollowborn-dragonblade-of-nulgath",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/kzUY8ic.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "enchanted-kisshoten-naginata",
+    "name": "enchanted-kisshoten-naginata",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/qtNGqIo.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "firebird-s-fury-blade",
+    "name": "firebird-s-fury-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/firebird-s-fury-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/kkwja71.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "firebird-s-fury-blades",
+    "name": "firebird-s-fury-blades",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/firebird-s-fury-blades",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/1OZtjSP.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "firebird-s-fury-spear",
+    "name": "firebird-s-fury-spear",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/firebird-s-fury-spear",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/eGIcCq8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "flame-usurper-blades",
+    "name": "flame-usurper-blades",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/flame-usurper-blades",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/3WmgISK.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "infernal-wanderer-s-scythe",
+    "name": "infernal-wanderer-s-scythe",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/infernal-wanderer-s-scythe",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/mHRwig5.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "nulgath-s-oathbreaker",
+    "name": "nulgath-s-oathbreaker",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/nulgath-s-oathbreaker",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/63w8Hap.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "umbral-metamorphosis-scythe-and-tome",
+    "name": "umbral-metamorphosis-scythe-and-tome",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/umbral-metamorphosis-scythe-and-tome",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/rk5PYGH.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "unstable-betrayal-blade",
+    "name": "unstable-betrayal-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/unstable-betrayal-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/GHVHU4U.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "unstable-betrayal-blades",
+    "name": "unstable-betrayal-blades",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/unstable-betrayal-blades",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/SkJC7be.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "corrupt-shadowreaper-of-doom",
+    "name": "corrupt-shadowreaper-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/corrupt-shadowreaper-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/OEfL0h8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "corrupt-skullstaff-of-doom",
+    "name": "corrupt-skullstaff-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/corrupt-skullstaff-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/ZUr9Ou9.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "corrupt-twin-blades-of-doom",
+    "name": "corrupt-twin-blades-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/corrupt-twin-blades-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/cbwO6wO.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "burning-sword-of-doom",
+    "name": "burning-sword-of-doom",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/burning-sword-of-doom",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/LySHtno.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-charged-oblivion-blade",
+    "name": "empowered-charged-oblivion-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-charged-oblivion-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/M75mTUx.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-dual-hollowborn-caladbolgs",
+    "name": "empowered-dual-hollowborn-caladbolgs",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-dual-hollowborn-caladbolgs",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/hRfIn5H.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-hollowborn-caladbolg",
+    "name": "empowered-hollowborn-caladbolg",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-hollowborn-caladbolg",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/7HsHod8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-hollowborn-overfiend-blade",
+    "name": "empowered-hollowborn-overfiend-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-hollowborn-overfiend-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/P1QdNKV.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-oblivion-blade",
+    "name": "empowered-oblivion-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-oblivion-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/CABbqMR.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "empowered-sole-bloodletter",
+    "name": "empowered-sole-bloodletter",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/empowered-sole-bloodletter",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/Q1v6hAb.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "gramiel-s-divine-enoch",
+    "name": "gramiel-s-divine-enoch",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/gramiel-s-divine-enoch",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/rbiqTY1.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "hollowborn-doomknight-armor",
+    "name": "hollowborn-doomknight-armor",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/hollowborn-doomknight-armor",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/i6T5LL8.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "hollowborn-sword-of-doom-sword",
+    "name": "hollowborn-sword-of-doom-sword",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/hollowborn-sword-of-doom-sword",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/EQpG2yx.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "malgor-s-shadowflame-blade",
+    "name": "malgor-s-shadowflame-blade",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/4fknVeI.png",
+    "evidence": "registered-not-render-tested"
+  },
+  {
+    "domain": "boost-artwork",
+    "id": "necrotic-sword-of-the-abyss",
+    "name": "necrotic-sword-of-the-abyss",
+    "type": null,
+    "source": "https://aqwwiki.wikidot.com/necrotic-sword-of-the-abyss",
+    "findings": [
+      "boost-art-catalog-slug-unconfirmed"
+    ],
+    "image": "https://i.imgur.com/YxJiOyp.png",
+    "evidence": "registered-not-render-tested"
+  }
+]
