@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T17:22:37+00:00",
-  "newsCheckedAt": "2026-12-31T17:22:37+00:00",
-  "designNotesCheckedAt": "2026-12-31T06:52:03+00:00",
-  "status": "News page fetched; Design Notes check incomplete; not live boost status; other announcement formats may be missing",
+  "updatedAt": "2026-12-31T23:44:42+00:00",
+  "newsCheckedAt": "2026-12-31T23:44:42+00:00",
+  "designNotesCheckedAt": "2026-12-31T23:44:42+00:00",
+  "status": "News page fetched; Design Notes dated sections imported; not live boost status; other announcement formats may be missing",
   "sources": [
     "https://www.artix.com/calendar/",
     "https://www.artix.com/games/aqworlds/",
@@ -298,6 +298,30 @@
       "desc": "Dated weekend gift announcement; confirm availability in game.",
       "url": "https://www.aq.com/gamedesignnotes/",
       "category": "drop",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "Release: Artix Legacy Boss: Battle a simulation of Calladus from AdventureQuest!",
+      "desc": "Listed in the dated Design Notes New Game Release section.",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "category": "release",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "Release: Friday: Void Promethean Upgrade Bonus Pack",
+      "desc": "Listed in the dated Design Notes New Game Release section.",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "category": "release",
+      "source": "official-design-notes"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "Release: New Year's Eve events return",
+      "desc": "Listed in the dated Design Notes New Game Release section.",
+      "url": "https://www.aq.com/gamedesignnotes/",
+      "category": "release",
       "source": "official-design-notes"
     },
     {
