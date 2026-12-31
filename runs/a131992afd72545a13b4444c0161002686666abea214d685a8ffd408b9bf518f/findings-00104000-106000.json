@@ -1,0 +1,1232 @@
+[
+  {
+    "domain": "drops",
+    "id": "5058:0",
+    "name": "Shadow Born Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/shadow-born-mask",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5064:0",
+    "name": "Shadow Conqueror Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5067:0",
+    "name": "Titan Hunter Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/titan-hunter-locks",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5069:0",
+    "name": "Titan Hunter Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/titan-hunter-hair",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "5071",
+    "name": "Titan Drakath's Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/titan-drakath-s-helm",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5072",
+    "name": "Shadow Dancer Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/shadow-dancer-mask",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "5081:0",
+    "name": "Tomcat Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/tomcat-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "DoomKitten (Monster) (1) (Level 22)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5087:0",
+    "name": "Urban Samurai Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5088:0",
+    "name": "Urban Samurai Mask + Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5089:0",
+    "name": "Urban Samurai Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5103:0",
+    "name": "Uw3017 Hooded Skull",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/uw3017-hooded-skull",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "UW3017 Gunner (Monster)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "5106",
+    "name": "Void SkinWalker's Morph",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/void-skinwalker-s-morph",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5107",
+    "name": "Void SkinWalker's Horns",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/void-skinwalker-s-horns",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "5114",
+    "name": "Worshipper Face of Nulgath",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/worshipper-face-of-nulgath",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5117",
+    "name": "Worshipper Visage of Nulgath",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/worshipper-visage-of-nulgath",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "5162:0",
+    "name": "Benevolent Festival Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/benevolent-festival-locks",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "samurai-nopperabo-monster,Samurai Nopperabo (Monster) (Level 16)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5163:0",
+    "name": "Benevolent Festival Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/benevolent-festival-hair",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "samurai-nopperabo-monster,Samurai Nopperabo (Monster) (Level 16)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5164:0",
+    "name": "Benevolent Festival Visage + Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/benevolent-festival-visage-locks",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "samurai-nopperabo-monster,Samurai Nopperabo (Monster) (Level 16)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5167:0",
+    "name": "Benevolent Festival Visage",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/benevolent-festival-visage",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "samurai-nopperabo-monster,Samurai Nopperabo (Monster) (Level 16)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "5182",
+    "name": "Cerise Dragon Spirit Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/cerise-dragon-spirit-helm",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5185",
+    "name": "Cerulean Dragon Spirit Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/cerulean-dragon-spirit-helm",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "5186:0",
+    "name": "Chain of Nulgath",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/chain-of-nulgath",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Dragon (Level 25)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5191:0",
+    "name": "Chaorrupted Defender Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/chaorrupted-defender-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ultra Alteon (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "5201",
+    "name": "Dark Lord's Masked Hood",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dark-lord-s-masked-hood",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5202",
+    "name": "Dark Lord's Hood + Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dark-lord-s-hood-hair",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5203",
+    "name": "Dark Lord's Hood",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dark-lord-s-hood",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5204",
+    "name": "Dark Lord's Underworld Hood",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dark-lord-s-underworld-hood",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "5216:0",
+    "name": "Elemental Hot Head",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/elemental-hot-head",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zellare",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5218:0",
+    "name": "Elementary Student Hat + Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/elementary-student-hat-locks",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dogear (Monster) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5219:0",
+    "name": "Elementary Student Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/elementary-student-hat",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dogear (Monster) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5220:0",
+    "name": "Festival Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/festival-hair",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "samurai-nopperabo-monster,Samurai Nopperabo (Monster) (Level 16)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5221:0",
+    "name": "Festival Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/festival-locks",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "samurai-nopperabo-monster,Samurai Nopperabo (Monster) (Level 16)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5248:0",
+    "name": "Gleaming Helm Of Pride",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/gleaming-helm-of-pride",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dreadhaven General (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5249:0",
+    "name": "Gleaming Horns Of Pride",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/gleaming-horns-of-pride",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dreadhaven General (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5254",
+    "name": "Hidden Dark Caster Helm (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/hidden-dark-caster-helm-ac",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "5254",
+    "name": "Hidden Dark Caster Helm (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/hidden-dark-caster-helm-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "acquisition",
+    "id": "5255",
+    "name": "Hidden Dark Caster Locks (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/hidden-dark-caster-locks-ac",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "5255",
+    "name": "Hidden Dark Caster Locks (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/hidden-dark-caster-locks-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "5264:0",
+    "name": "Hitman's Hair",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/hitman-s-hair",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5267:0",
+    "name": "Intact Hockey Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/intact-hockey-mask",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5282:0",
+    "name": "Iron Caveira",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/iron-caveira",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5283:0",
+    "name": "Iron Bat Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/iron-bat-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Vampire Bat (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5286:0",
+    "name": "Legion Symbol Hood",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5290",
+    "name": "Legion Wolf Hair (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/legion-wolf-hair-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5291",
+    "name": "Legion Wolf Morph (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/legion-wolf-morph-ac",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "5291",
+    "name": "Legion Wolf Morph (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/legion-wolf-morph-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "shops",
+    "id": "5296:0",
+    "name": "Legion's Fiend Skull Helm (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "5314",
+    "name": "Masquerade Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/masquerade-mask",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5320",
+    "name": "Nightmare Queen's Face",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/nightmare-queen-s-face",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5321",
+    "name": "Nightmare Queen's Morph",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/nightmare-queen-s-morph",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5322",
+    "name": "Nightmare Queen's Tiara",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/nightmare-queen-s-tiara",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "5323:0",
+    "name": "Nightmare Tiki Head",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/nightmare-tiki-head",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5326:0",
+    "name": "Pirate Ninja Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/pirate-ninja-hat",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5335:0",
+    "name": "Plank's Skull Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/plank-s-skull-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Mysterious Stranger (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5357:0",
+    "name": "Revontheus Visage",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/revontheus-visage",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5361:0",
+    "name": "Rheyl's Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dark Birthday Token Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5372:0",
+    "name": "Sediment Semblance",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/sediment-semblance",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moganth",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5373:0",
+    "name": "SeedSpitter's Head",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/seedspitter-s-head",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Seed Spitter (1) (Level 25) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5374:0",
+    "name": "SeedSpitter's Face",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/seedspitter-s-face",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Seed Spitter (1) (Level 25) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5375:0",
+    "name": "Sekt's Mummy's Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/sekt-s-mummy-s-hat",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sekt's Mummy",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5376:0",
+    "name": "Senior Student Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/senior-student-hat",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dogear (Monster) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5377:0",
+    "name": "Senior Student Hat + Locks",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/senior-student-hat-locks",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dogear (Monster) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5378",
+    "name": "Seraphic Grave Digger Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/seraphic-grave-digger-mask",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5379",
+    "name": "Seraphic Grave Digger Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/seraphic-grave-digger-hat",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "5395",
+    "name": "Serpent Festive Hat",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/serpent-festive-hat",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "5431:0",
+    "name": "Underworld Shrade Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/underworld-shrade-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5491:0",
+    "name": "Arcane Hair Morph",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/arcane-hair-morph",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5493:0",
+    "name": "Arcane Locks Morph",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/arcane-locks-morph",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5501",
+    "name": "Blazing Naval Top Hat (Free Player) (Seasonal)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/blazing-naval-top-hat-free-player-seasonal",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5502",
+    "name": "Blazing Naval Top Hat (Free Player) (Rare)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/blazing-naval-top-hat-free-player-rare",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "shops",
+    "id": "5505:0",
+    "name": "Blessed Inquisitor Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5506:0",
+    "name": "Blessed Inquisitor Female Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5507:0",
+    "name": "Blessed Karok Horned Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5508:0",
+    "name": "Blessed Karok Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golden-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golden Merge",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5515:0",
+    "name": "ChaosGoggles - Female",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/chaosgoggles-female",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "chaos-spider-1,Chaos Spider (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5516:0",
+    "name": "ChaosGoggles - Male",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/chaosgoggles-male",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "chaos-spider-1,Chaos Spider (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5520:0",
+    "name": "Chaotic Executioner Hood",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/chaotic-executioner-hood",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5537:0",
+    "name": "Darkness Hood",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/darkness-hood",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "5542",
+    "name": "Darkon's Debris 66 Halo Horns Bang",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/darkon-s-debris-66-halo-horns-bang",
+    "findings": [
+      "base:self-dependency"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "5562:0",
+    "name": "Fighter helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/fighter-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Skeletal Warrior (Level 3 (Version 1))",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5570:0",
+    "name": "Fire Monkey Shag",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/fire-monkey-shag",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5571:0",
+    "name": "Fire Monkey Twintails",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/fire-monkey-twintails",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5579:0",
+    "name": "Golden Helm Of Pride",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golden-helm-of-pride",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dreadhaven General (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5580:0",
+    "name": "Golden Horns Of Pride",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golden-horns-of-pride",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dreadhaven General (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5582:0",
+    "name": "Golden Reaper Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golden-reaper-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Treasure Pile (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5583:0",
+    "name": "Golden Rogue's Locks + Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golden-rogue-s-locks-mask",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Giant Chickencow",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5584:0",
+    "name": "Golden Rogue's Shag + Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golden-rogue-s-shag-mask",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Giant Chickencow",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5591:0",
+    "name": "Golgar's Head",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/golgar-s-head",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Golgar",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "5592",
+    "name": "Good ChaosLord's Ponytail",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/good-chaoslord-s-ponytail",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "5597:0",
+    "name": "Hollowborn Valkyrie's Helmet",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/hollowborn-valkyrie-s-helmet",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Shadow Lord (Monster) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5599:0",
+    "name": "Hollowed Oniga Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/hollowed-oniga-helm",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5619:0",
+    "name": "Living Titan Morph",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/living-dungeon-merge",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Living Dungeon Merge",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "5620:0",
+    "name": "Locks of Ancient Evil",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5626:0",
+    "name": "Long Black Time Conductor",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/long-black-time-conductor",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "5642",
+    "name": "Mighty Pactagonal Armet",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/mighty-pactagonal-armet",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "5647",
+    "name": "Mighty Cyclops Helm",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/mighty-cyclops-helm",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "5652",
+    "name": "Nulgathinator Grin",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/nulgathinator-grin",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5653",
+    "name": "Nulgathinator Stare",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/nulgathinator-stare",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5695",
+    "name": "Royal Vampire Lord Locks (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/royal-vampire-lord-locks-merge",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5696",
+    "name": "Royal Vampire Lord Morph (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/royal-vampire-lord-morph-ac",
+    "findings": [
+      "no-exact-key-metadata",
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "5696",
+    "name": "Royal Vampire Lord Morph (Merge)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/royal-vampire-lord-morph-ac",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  },
+  {
+    "domain": "drops",
+    "id": "5708:0",
+    "name": "TreasureHunter's Mask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/treasurehunter-s-mask",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5709:0",
+    "name": "TreasureHunter's Divemask",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/treasurehunter-s-divemask",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5710:0",
+    "name": "Treeant's Mane",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/treeant-s-mane",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Treeant",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "5711:0",
+    "name": "TreasureHunter's Tricorn",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/treasurehunter-s-tricorn",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Sea Witch's Curse",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "5718",
+    "name": "Alpha Omega Helmet (Legend)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/alpha-omega-helmet-non-legend",
+    "findings": [
+      "no-exact-key-metadata"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition-artwork",
+    "id": "5718",
+    "name": "Alpha Omega Helmet (Legend)",
+    "type": "helmets-hoods",
+    "source": "https://aqwwiki.wikidot.com/alpha-omega-helmet-non-legend",
+    "findings": [
+      "no-unique-exact-art-reference"
+    ],
+    "evidence": "unconfirmed"
+  }
+]
