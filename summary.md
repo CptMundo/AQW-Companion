@@ -2,7 +2,7 @@
 
 offline snapshot / registered evidence only; all live source, artwork rendering, availability, combat and unsupported data remain unverified
 
-238056 / 238056 check units (overlapping domains, not unique items).
+238059 / 238059 check units (overlapping domains, not unique items).
 Category proposals: 124
 
 | Domain | Scanned | With findings | Proposals |
@@ -34,7 +34,7 @@ Category proposals: 124
 | routine-quests | 193 | 7 | 0 |
 | class-build-links | 12 | 7 | 0 |
 | curated-quest-dependencies | 8 | 0 | 0 |
-| calendar-events | 36 | 0 | 0 |
+| calendar-events | 39 | 0 | 0 |
 | boost-artwork | 106 | 54 | 0 |
 
-Full evidence gaps and proposals: runs/a131992afd72545a13b4444c0161002686666abea214d685a8ffd408b9bf518f/findings-*.json. No automatic fixes or guide changes.
+Full evidence gaps and proposals: runs/5bd44b5713cfcfffa21d14d95c8ce07dfa1437f782f077127f59a5850b7cf363/findings-*.json. No automatic fixes or guide changes.
