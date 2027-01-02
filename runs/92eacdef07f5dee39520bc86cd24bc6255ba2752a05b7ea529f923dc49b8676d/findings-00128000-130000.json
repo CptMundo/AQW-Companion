@@ -1,0 +1,1363 @@
+[
+  {
+    "domain": "recipes",
+    "id": "13032",
+    "name": "Staff of Hail",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/staff-of-hail",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata",
+      "base:duplicate-ingredient"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "13035",
+    "name": "Staff of Justice (2)",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/staff-of-justice-2",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "13044:0",
+    "name": "Staff of the Depths",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/staff-of-the-depths",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Spectral Jellyfish (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13045:0",
+    "name": "Staff of the Dragon Conqueror",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/staff-of-the-dragon-conqueror",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Gladius",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13051:0",
+    "name": "Udaroth's Oath",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/udaroth-s-oath",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moganth",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13062:0",
+    "name": "Violet Sphere",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/violet-sphere",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13066:0",
+    "name": "Void Manipulation Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/void-manipulation-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13069:0",
+    "name": "Wave of Insanity",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/wave-of-insanity",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Living Water (Level 30)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13070:0",
+    "name": "Weaver Mage Orb Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/weaver-mage-orb-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13074",
+    "name": "Winner's Bouquet Cane",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/winner-s-bouquet-cane",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13076",
+    "name": "Winner's Bouquet Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/winner-s-bouquet-staff",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "13077:0",
+    "name": "Witch's Broomstick",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/witch-s-broomstick",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Treeant",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13086:0",
+    "name": "Zard Boss Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/zard-boss-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Boss Zardman",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13087:0",
+    "name": "Yokai Umbrella",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/yokai-umbrella",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "tsukumo-gami-1,Tsukumo-Gami (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13090:0",
+    "name": "Stalagbite Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/stalagbite-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Stalagbite (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13091:0",
+    "name": "Star of the North Pole",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/star-of-the-north-pole",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13104",
+    "name": "Surfboard of the Nation",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/surfboard-of-the-nation",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13105",
+    "name": "Surfboard of the Legion",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/surfboard-of-the-legion",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "13135:0",
+    "name": "Diamonds Of Time",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/diamonds-of-time",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13136:0",
+    "name": "Discordia Rose of Chaos",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/discordia-rose-of-chaos",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaos Lord Discordia (Monster)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13141",
+    "name": "Dragon Dance Fire Stick",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/dragon-dance-fire-stick",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13143:0",
+    "name": "Dragonhead Archon",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/dragonhead-archon",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13146:0",
+    "name": "Dread Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/dread-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13152:0",
+    "name": "Skeleton Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/skeleton-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13153:0",
+    "name": "Skull With Stick",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Flaming Feathers Quest"
+  },
+  {
+    "domain": "recipes",
+    "id": "13153",
+    "name": "Skull With Stick",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/skull-with-stick",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13156:0",
+    "name": "Slime Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/slime-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Slime (Monster) (1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13157:0",
+    "name": "Slimey Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/slimey-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13158:0",
+    "name": "Sneevil Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/sneevil-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13163",
+    "name": "Spear of Hail",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/spear-of-hail",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata",
+      "base:duplicate-ingredient"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13168:0",
+    "name": "Spine Gripper",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/spine-gripper",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13178:0",
+    "name": "Amethyst of Thorns",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Two HeroPoints"
+  },
+  {
+    "domain": "drops",
+    "id": "13205:0",
+    "name": "Canadian Flag Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/canadian-flag-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frogzard (Level 4) (Version 2)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13211",
+    "name": "Celestial Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/celestial-staff",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13211:0",
+    "name": "Celestial Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/celestial-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13220:0",
+    "name": "Chaos Rose",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/chaos-rose",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaos Lord Discordia (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13226:0",
+    "name": "Dark Tribe Skull Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/dark-tribe-skull-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Swamp Lurker",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13239:0",
+    "name": "Elegant Masquerade Cane",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/elegant-masquerade-cane",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13240:0",
+    "name": "Elemental Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/elemental-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13249:0",
+    "name": "Fate's Slasher",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/fate-s-slasher",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13251",
+    "name": "Fiend Minion Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/fiend-minion-staff",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "13261",
+    "name": "Genesis Staff of Revontheus",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/genesis-staff-of-revontheus",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13264",
+    "name": "Gift of The ArchFiend Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/gift-of-the-archfiend-staff",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13266:0",
+    "name": "Gold Lycan Skull Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/gold-lycan-skull-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dracowerepyre",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13267",
+    "name": "Gold Parade Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/gold-parade-staff",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "13271:0",
+    "name": "Golden Staff Of Healing",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13285",
+    "name": "Mortal Fiend Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/mortal-fiend-staff",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13286:0",
+    "name": "Mosquito Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/mosquito-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13289",
+    "name": "Parade Staff Blue",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/parade-staff-blue",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13290",
+    "name": "Parade Staff Green",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/parade-staff-green",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13291",
+    "name": "Parade Staff Red",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/parade-staff-red",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13292",
+    "name": "Parade Staff Violet",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/parade-staff-violet",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13302:0",
+    "name": "Poleaxe of Kheimon (Free Player)",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/poleaxe-of-kheimon-free-player",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "frozensoul-queen-monster,FrozenSoul Queen (Monster) (Level 50)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13312:0",
+    "name": "Scarab Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/scarab-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13313:0",
+    "name": "Scavenged Infernal Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/scavenged-infernal-staff",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Giant Worm of Teeth (Level 35)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13321:0",
+    "name": "Seedspitter Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/seedspitter-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Seed Spitter (Level 25)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13336:0",
+    "name": "Treeant Lore Scroll",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/treeant-lore-scroll",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Treeant",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13337",
+    "name": "Tribal SkinWalker's Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/tribal-skinwalker-s-staff",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13340:0",
+    "name": "Twig Surfboard",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/twig-surfboard",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kitty Boo Boo",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13341:0",
+    "name": "Twilly Surfboard",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/twilly-surfboard",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kitty Boo Boo",
+    "join": null
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13342:0",
+    "name": "Twisted Crystal Staff",
+    "type": "staffs",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Two HeroPoints"
+  },
+  {
+    "domain": "quest-routes",
+    "id": "13369:0",
+    "name": "Blinding Edge of the Good",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/stryche-s-quests",
+    "findings": [
+      "route:ingredient-not-in-exact-metadata"
+    ],
+    "route": "Spend Two HeroPoints"
+  },
+  {
+    "domain": "acquisition",
+    "id": "13397",
+    "name": "Diamond Key Of Revontheus",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/diamond-key-of-revontheus",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13402",
+    "name": "Divine Ox Jian",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/divine-ox-jian",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13412",
+    "name": "Evolved Soulreaper Blade of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/evolved-soulreaper-blade-of-nulgath",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13413",
+    "name": "Exalted Apotheosis",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/exalted-apotheosis",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13415",
+    "name": "Exalted Penultima",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/exalted-penultima",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13417",
+    "name": "Exalted Unity",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/exalted-unity",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13438:0",
+    "name": "Groglurk Sword Reverse",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/groglurk-sword-reverse",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Scarletta",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13444:0",
+    "name": "Infection Waiting to Happen",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/infection-waiting-to-happen",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "rider,Rider",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13445",
+    "name": "Infernal Flame Khopesh",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/infernal-flame-khopesh",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13446:0",
+    "name": "Infernal Rocks",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/infernal-rocks",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13448",
+    "name": "Infinitum",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/infinitum",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "acquisition",
+    "id": "13452",
+    "name": "Jack O Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/jack-o-blade",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "13464:0",
+    "name": "Kurogatana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/kurogatana",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13465",
+    "name": "Kuro's Wrath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/kuro-s-wrath",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13466:0",
+    "name": "Murk's Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/murk-s-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13474",
+    "name": "Nightmare Carnax's Dagger",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-dagger",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13475",
+    "name": "Nightmare Queen's Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/nightmare-queen-s-sword",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13476:0",
+    "name": "Noble Sacrifice",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/noble-sacrifice",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "5 Headed Dracolich (5th Head)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13479:0",
+    "name": "Number 75 - Gunblade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/number-75-gunblade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13485:0",
+    "name": "Ornate Blade of Time",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ornate-blade-of-time",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Wind Elemental (Level 25)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13487:0",
+    "name": "Ornate Skypirate Cutlass",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ornate-skypirate-cutlass",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13496:0",
+    "name": "Ruby Willowcreek Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ruby-willowcreek-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13498",
+    "name": "Runed Legion Broadsword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/runed-legion-broadsword",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13500",
+    "name": "Shadowworn",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/shadowworn",
+    "findings": [
+      "quantity-evidence-absent-not-necessarily-error"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13504:0",
+    "name": "Sheathed Warrior's Golden Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/sheathed-warrior-s-golden-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13507:0",
+    "name": "Shining Fury",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/shining-fury",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13512:0",
+    "name": "Twisted Eldritch Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/twisted-eldritch-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Kathool (Level 50) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13515:0",
+    "name": "Underworld Gladiator's Gladius",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/underworld-gladiator-s-gladius",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Legion Gladiator (Level 35)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13520:0",
+    "name": "Underworld Scourge's Falx",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/underworld-scourge-s-falx",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Undead Legend (Monster) (Level 45)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13521:0",
+    "name": "Underworld Scourge's Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/underworld-scourge-s-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Undead Legend (Monster) (Level 45)",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13528",
+    "name": "Unidentified 65 (Bone Slasher)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/bone-slasher",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13529",
+    "name": "Unidentified 66 (Tyrant Bone Slasher)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/tyrant-bone-slasher",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "drops",
+    "id": "13531:0",
+    "name": "Unshakeable Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/unshakeable-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "13543:0",
+    "name": "Winter Assassin Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ylsa-s-gift-sac",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ylsa's Gift Sac",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "13544:0",
+    "name": "Winter Assassin Ninjato",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/ylsa-s-gift-sac",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Ylsa's Gift Sac",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13547",
+    "name": "Worshipper Key of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/worshipper-key-of-nulgath",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13550",
+    "name": "Wrath of Nulgath",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/wrath-of-nulgath",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "13552:0",
+    "name": "Wrath of Nulgath P",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "shops",
+    "id": "13553:0",
+    "name": "Wrath of Nulgath E",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/pvp-trophy-shop",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "PvP Trophy Shop",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13569",
+    "name": "Apostate Omega",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/apostate-omega",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "recipes",
+    "id": "13571",
+    "name": "Apostate Ultima",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/apostate-ultima",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "13577:0",
+    "name": "Blade of Ancient Evil",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/eagle-s-reach-armory",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Eagle's Reach Armory",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13583",
+    "name": "Blade of Destiny (2)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/blade-of-destiny-2",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13589",
+    "name": "Blade of Hail",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/blade-of-hail",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13596:0",
+    "name": "Chaotic Dragon Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/chaotic-dragon-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Dracowerepyre",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13598:0",
+    "name": "Chaotic Draconian Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/chaotic-draconian-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Chaotic Draconian",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13601:0",
+    "name": "Chaotic manticore Tamer",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/chaotic-manticore-tamer",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Manticore",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13606:0",
+    "name": "Darkblood Symbiotic Sword (Legend)",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/darkblood-symbiotic-sword-legend",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13624:0",
+    "name": "Enchanted Necrayaya's Spear",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/enchanted-necrayaya-s-spear",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Zard (Monster)",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13638:0",
+    "name": "Franken WereSlitter",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/franken-wereslitter",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13642:0",
+    "name": "Frigid Flame Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/frigid-flame-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "\n",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13643:0",
+    "name": "Frost Matriarch Sword",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/frost-matriarch-sword",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frostwyrm Rider",
+    "join": null
+  },
+  {
+    "domain": "drops",
+    "id": "13644:0",
+    "name": "Frost Wyrm Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/frost-wyrm-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Frostwyrm Rider",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13658",
+    "name": "Golden Hanzo Void Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/golden-hanzo-void-katana",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "drops",
+    "id": "13663:0",
+    "name": "Lotic Blade",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/lotic-blade",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Anglerfish (Level 25) (Version 1)",
+    "join": null
+  },
+  {
+    "domain": "recipes",
+    "id": "13668",
+    "name": "Lucky Coin Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/lucky-coin-katana",
+    "findings": [
+      "base:ingredient-not-in-exact-metadata"
+    ]
+  },
+  {
+    "domain": "shops",
+    "id": "13672:0",
+    "name": "Lunar Khopesh",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/moonlight-khopesh",
+    "findings": [
+      "no-join-evidence"
+    ],
+    "method": "Moonlight Khopesh",
+    "join": null
+  },
+  {
+    "domain": "acquisition",
+    "id": "13676",
+    "name": "Lusè Shu Katana",
+    "type": "swords",
+    "source": "https://aqwwiki.wikidot.com/luse-shu-katana",
+    "findings": [
+      "no-listed-acquisition-method"
+    ],
+    "proposal": null
+  }
+]
